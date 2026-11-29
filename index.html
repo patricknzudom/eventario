@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Événements de la semaine</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Événements">
+<meta name="theme-color" content="#FAF5EA">
+<style>
+  :root{
+    --creme:#FAF5EA;
+    --creme-2:#F3EBD8;
+    --encre:#33202E;
+    --encre-doux:#6B5560;
+    --corail:#E4572E;
+    --sarcelle:#0E7C7B;
+    --ocre:#C98A04;
+    --prune:#6C2A4A;
+    --carte:#FFFDF7;
+    --bord:#E4D9C3;
+    --accent:#6C2A4A;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:auto}
+  body{
+    margin:0;background:var(--creme);color:var(--encre);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.4;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  /* ---------- En-tête ---------- */
+  header{
+    position:sticky;top:0;z-index:50;background:var(--creme);
+    border-bottom:2px solid var(--encre);
+    padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+  }
+  .h-title{
+    font-family:Georgia,"Times New Roman",serif;font-weight:700;
+    font-size:22px;letter-spacing:.2px;margin:0 0 8px;
+  }
+  .h-title .amp{color:var(--corail)}
+  .weekbar{display:flex;align-items:center;gap:8px}
+  .warrow{
+    flex:0 0 auto;width:44px;height:44px;border-radius:50%;
+    border:2px solid var(--encre);background:var(--carte);color:var(--encre);
+    font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  }
+  .warrow:disabled{opacity:.3;cursor:default}
+  .wtabs{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
+  .wtab{
+    min-height:44px;padding:8px 14px;border-radius:999px;cursor:pointer;
+    border:2px solid var(--encre);background:var(--carte);color:var(--encre);
+    font-size:14px;font-weight:600;
+  }
+  .wtab.on{background:var(--encre);color:var(--creme)}
+  .h-meta{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin-top:8px;flex-wrap:wrap;
+  }
+  .h-range{font-size:13px;color:var(--encre-doux)}
+  .h-right{display:flex;align-items:center;gap:10px}
+  .h-scan{font-size:12px;color:var(--encre-doux)}
+  .btn-choix{
+    min-height:44px;padding:8px 14px;border-radius:999px;cursor:pointer;
+    border:2px solid var(--sarcelle);background:var(--sarcelle);color:#fff;
+    font-size:14px;font-weight:700;
+  }
+  /* ---------- Étapes (jours) ---------- */
+  nav.steps{
+    display:flex;gap:6px;overflow-x:auto;padding:10px 14px 4px;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  }
+  nav.steps::-webkit-scrollbar{display:none}
+  .step{
+    flex:0 0 auto;min-height:44px;padding:8px 13px;border-radius:12px;cursor:pointer;
+    border:2px solid var(--bord);background:var(--carte);color:var(--encre);
+    font-size:14px;font-weight:600;white-space:nowrap;
+  }
+  .step.on{border-color:var(--accent);background:var(--accent);color:#fff}
+  .step.recap{border-style:dashed}
+  .step.recap.on{border-style:solid}
+  main{padding:6px 14px 40px;max-width:760px;margin:0 auto}
+  /* ---------- Filtre catégories ---------- */
+  .filtres{display:flex;gap:6px;margin:8px 0 14px;flex-wrap:wrap}
+  .filtre{
+    min-height:44px;padding:8px 14px;border-radius:999px;cursor:pointer;
+    border:2px solid var(--encre);background:var(--carte);color:var(--encre);
+    font-size:14px;font-weight:600;
+  }
+  .filtre.on{background:var(--corail);border-color:var(--corail);color:#fff}
+  /* ---------- Tu y vas ---------- */
+  .tuyvas{
+    border:2px solid var(--accent);border-radius:14px;background:var(--carte);
+    padding:10px 12px;margin:0 0 16px;
+  }
+  .tuyvas h2{
+    margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:1.2px;color:var(--accent);
+  }
+  .tyv-row{
+    display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;
+    background:none;border:none;border-top:1px solid var(--bord);
+    padding:10px 2px;min-height:44px;cursor:pointer;font-size:15px;color:var(--encre);
+  }
+  .tyv-row:first-of-type{border-top:none}
+  .tyv-heure{font-weight:700;color:var(--accent);flex:0 0 auto;min-width:52px}
+  .tyv-titre{flex:1}
+  /* ---------- Cartes ---------- */
+  .carte{
+    background:var(--carte);border:2px solid var(--bord);border-radius:16px;
+    overflow:hidden;margin:0 0 18px;scroll-margin-top:190px;
+  }
+  .carte.flash{animation:flash 1.6s ease-out}
+  @keyframes flash{
+    0%{box-shadow:0 0 0 4px var(--accent)}
+    100%{box-shadow:0 0 0 0 transparent}
+  }
+  .carte-head{position:relative;height:160px}
+  .carte-head img{width:100%;height:160px;object-fit:cover;display:block}
+  .carte-head .degrade{
+    height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:4px;color:#fff;text-align:center;padding:10px;
+    background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 10px,transparent 10px 20px);
+  }
+  .monogramme{
+    font-family:Georgia,serif;font-size:40px;font-weight:700;line-height:1;
+    width:74px;height:74px;border:2px solid rgba(255,255,255,.75);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.18);
+  }
+  .degrade .hote{font-weight:700;font-size:16px;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+  .degrade .catmot{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;opacity:.9}
+  .case-zone{
+    position:absolute;top:6px;left:6px;width:44px;height:44px;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    background:none;border:none;padding:0;
+  }
+  .case{
+    width:28px;height:28px;border-radius:8px;pointer-events:none;
+    border:3px solid var(--accent);background:var(--creme);
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;font-weight:900;color:#fff;line-height:1;
+    box-shadow:0 1px 4px rgba(0,0,0,.3);
+  }
+  .case.cochee{background:var(--accent)}
+  .case.cochee::after{content:"✓"}
+  .btn-x{
+    position:absolute;top:6px;right:6px;width:44px;height:44px;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    background:none;border:none;padding:0;
+  }
+  .btn-x span{
+    width:28px;height:28px;border-radius:50%;background:rgba(51,32,46,.72);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:16px;line-height:1;pointer-events:none;
+  }
+  .deja{
+    position:absolute;bottom:8px;left:10px;background:var(--sarcelle);color:#fff;
+    font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;
+  }
+  .carte-body{padding:12px 14px 14px}
+  .c-heure{font-weight:700;color:var(--accent);font-size:15px}
+  .c-titre{font-family:Georgia,serif;font-size:19px;font-weight:700;margin:2px 0 4px}
+  .c-hote{font-weight:600;font-size:14px}
+  .c-lieu{font-size:14px;color:var(--encre-doux)}
+  .c-note{font-size:14px;margin-top:6px}
+  .c-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+  .tag{
+    font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;
+    border:1.5px solid var(--bord);background:var(--creme-2);color:var(--encre);
+  }
+  .tag.prix{border-color:var(--ocre);color:#7A5800;background:#FBF0D2}
+  .tag.danse{border-color:var(--prune);color:var(--prune);background:#F3E3EC}
+  .tag.ajoute{border-color:var(--sarcelle);color:#fff;background:var(--sarcelle)}
+  .c-source{font-size:14px;font-weight:600;color:var(--corail);text-decoration:none}
+  .c-source:active{opacity:.6}
+  /* ---------- Commentaires ---------- */
+  .commentaires{border-top:1px solid var(--bord);margin-top:12px;padding-top:10px}
+  .com{font-size:14px;padding:8px 10px;background:var(--creme);border:1px solid var(--bord);border-radius:10px;margin-bottom:8px}
+  .com .regle{color:var(--sarcelle);font-weight:700}
+  .com .resol{margin-top:4px;color:var(--encre-doux);white-space:pre-wrap}
+  .com .local{font-size:12px;color:var(--encre-doux);font-style:italic}
+  .com-form{display:flex;flex-direction:column;gap:8px}
+  .com-form textarea{
+    width:100%;min-height:48px;border:1.5px solid var(--bord);border-radius:10px;
+    padding:10px;font-size:15px;font-family:inherit;background:#fff;color:var(--encre);resize:vertical;
+  }
+  .com-form button{
+    align-self:flex-start;min-height:44px;padding:8px 16px;border-radius:999px;cursor:pointer;
+    border:2px solid var(--encre);background:var(--carte);color:var(--encre);font-size:14px;font-weight:700;
+  }
+  .com-note{font-size:12px;color:var(--encre-doux)}
+  /* ---------- Récap ---------- */
+  .recap-jour{margin-bottom:18px}
+  .recap-jour h3{
+    margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:1.2px;color:var(--accent);
+  }
+  .recap-row{
+    display:flex;gap:10px;align-items:baseline;background:var(--carte);
+    border:1.5px solid var(--bord);border-radius:10px;padding:10px 12px;margin-bottom:6px;font-size:15px;
+  }
+  .recap-row .tyv-heure{color:var(--accent)}
+  .vide{color:var(--encre-doux);font-size:15px;padding:18px 4px}
+  .chargement{padding:30px 14px;color:var(--encre-doux)}
+</style>
+</head>
+<body>
+<header>
+  <h1 class="h-title">Événements <span class="amp">de la semaine</span></h1>
+  <div class="weekbar">
+    <button class="warrow" id="wPrev" aria-label="Semaine précédente">←</button>
+    <div class="wtabs" id="wTabs"></div>
+    <button class="warrow" id="wNext" aria-label="Semaine suivante">→</button>
+  </div>
+  <div class="h-meta">
+    <span class="h-range" id="hRange"></span>
+    <span class="h-right">
+      <span class="h-scan" id="hScan"></span>
+      <button class="btn-choix" id="btnChoix">Mes choix · 0</button>
+    </span>
+  </div>
+</header>
+<nav class="steps" id="steps"></nav>
+<main id="main"><p class="chargement">Chargement des événements…</p></main>
+<script>
+"use strict";
+var LS_KEY = "evenements-site-v1";
+var DAY_COLORS = {
+  "Lundi":"#0E7C7B","Mardi":"#E4572E","Mercredi":"#6C2A4A","Jeudi":"#C98A04",
+  "Vendredi":"#3E6B8C","Samedi":"#B03A5B","Dimanche":"#8A6D2F"
+};
+var UNI_COLORS = [
+  [/mcgill/i, "#8C1D40", "#C1272D"],
+  [/concordia/i, "#912338", "#5A1522"],
+  [/université de montréal|udem/i, "#005EB8", "#003DA5"],
+  [/polytechnique|poly/i, "#C8102E", "#7A0A1E"],
+  [/hec/i, "#003DA5", "#001F5C"],
+  [/éts|\bets\b/i, "#E31837", "#8F1024"],
+  [/uqam/i, "#00549F", "#002855"]
+];
+var DATA = null;
+var state = loadState();
+var curWeek = 0;
+var curStep = 0; // index into stepsOf(week)
+
+function keyOf(e){ return e.date + "|" + e.title + "|" + e.host; }
+function loadState(){
+  try{
+    var s = JSON.parse(localStorage.getItem(LS_KEY) || "null");
+    if(s && typeof s === "object") return normalize(s);
+  }catch(err){}
+  return normalize({});
+}
+function normalize(s){
+  return {
+    seeded: !!s.seeded,
+    picks: s.picks || {},
+    dismissed: s.dismissed || [],
+    localComments: s.localComments || {},
+    filter: s.filter || "tous"
+  };
+}
+function saveState(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(err){} }
+function isDismissed(e){ return state.dismissed.indexOf(keyOf(e)) !== -1; }
+function isPicked(e){ return !!state.picks[keyOf(e)]; }
+
+function seedPicks(){
+  if(state.seeded) return;
+  eachEvent(function(e){
+    if(e.pickStatus === "ajoute" || e.pickStatus === "choisi") state.picks[keyOf(e)] = true;
+  });
+  state.seeded = true;
+  saveState();
+}
+function eachEvent(fn){
+  DATA.weeks.forEach(function(w){
+    w.days.forEach(function(d){ d.events.forEach(fn); });
+    (w.allWeek || []).forEach(fn);
+  });
+}
+function visibleEvents(list){ return (list || []).filter(function(e){ return !isDismissed(e); }); }
+function matchFilter(e){
+  if(state.filter === "asso") return e.category === "asso";
+  if(state.filter === "groupe") return e.category === "groupe";
+  return true;
+}
+function totalPicks(){
+  var n = 0;
+  eachEvent(function(e){ if(isPicked(e) && !isDismissed(e)) n++; });
+  return n;
+}
+
+/* ---------- Étapes ---------- */
+function stepsOf(w){
+  var steps = w.days.map(function(d, i){ return {type:"day", idx:i, label:shortDay(d)}; });
+  if((w.allWeek || []).length) steps.push({type:"allweek", label:"Toute la semaine"});
+  steps.push({type:"recap", label:"Récap"});
+  return steps;
+}
+function shortDay(d){
+  var parts = d.date.split("-");
+  return d.dayName.slice(0,3) + " " + parseInt(parts[2], 10);
+}
+function dayColor(dayName){ return DAY_COLORS[dayName] || "#6C2A4A"; }
+
+/* ---------- Rendu ---------- */
+function el(html){
+  var t = document.createElement("template");
+  t.innerHTML = html.trim();
+  return t.content.firstChild;
+}
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function fmtScan(iso){
+  if(!iso) return "";
+  var d = new Date(iso);
+  if(isNaN(d)) return "";
+  var mois = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+  return "Dernier scan : " + d.getDate() + " " + mois[d.getMonth()] + " " + d.getFullYear();
+}
+function uniGradient(e){
+  var hay = (e.host || "") + " " + (e.venue || "");
+  for(var i = 0; i < UNI_COLORS.length; i++){
+    if(UNI_COLORS[i][0].test(hay)) return [UNI_COLORS[i][1], UNI_COLORS[i][2]];
+  }
+  return ["#6C2A4A", "#E4572E"];
+}
+function monogram(host){
+  var words = String(host || "?").replace(/[()]/g," ").split(/\s+/).filter(function(w){ return w.length > 1; });
+  if(!words.length) return "?";
+  if(words.length === 1) return words[0].slice(0,2).toUpperCase();
+  return (words[0][0] + words[1][0]).toUpperCase();
+}
+function catWord(e){ return e.category === "groupe" ? "Groupe" : "Asso étudiante"; }
+
+function renderHeader(){
+  var tabs = document.getElementById("wTabs");
+  tabs.innerHTML = "";
+  DATA.weeks.forEach(function(w, i){
+    var b = el('<button class="wtab' + (i === curWeek ? " on" : "") + '">' + esc(w.shortLabel) + "</button>");
+    b.addEventListener("click", function(){ goWeek(i); });
+    tabs.appendChild(b);
+  });
+  document.getElementById("wPrev").disabled = curWeek === 0;
+  document.getElementById("wNext").disabled = curWeek === DATA.weeks.length - 1;
+  var w = DATA.weeks[curWeek];
+  document.getElementById("hRange").textContent = w.rangeLabel;
+  document.getElementById("hScan").textContent = fmtScan(w.lastRefreshAt);
+  document.getElementById("btnChoix").textContent = "Mes choix · " + totalPicks();
+}
+function renderSteps(){
+  var nav = document.getElementById("steps");
+  nav.innerHTML = "";
+  var w = DATA.weeks[curWeek];
+  stepsOf(w).forEach(function(s, i){
+    var b = el('<button class="step' + (s.type === "recap" ? " recap" : "") + (i === curStep ? " on" : "") + '">' + esc(s.label) + "</button>");
+    b.addEventListener("click", function(){ goStep(i); });
+    nav.appendChild(b);
+  });
+}
+function render(){
+  renderHeader();
+  renderSteps();
+  var w = DATA.weeks[curWeek];
+  var step = stepsOf(w)[curStep];
+  var main = document.getElementById("main");
+  main.innerHTML = "";
+  if(step.type === "day"){
+    var day = w.days[step.idx];
+    document.documentElement.style.setProperty("--accent", dayColor(day.dayName));
+    main.appendChild(filterBar());
+    main.appendChild(tuYVas(day));
+    var list = visibleEvents(day.events).filter(matchFilter);
+    if(!list.length) main.appendChild(el('<p class="vide">Aucun événement à afficher pour ce jour avec ce filtre.</p>'));
+    list.forEach(function(e){ main.appendChild(card(e, dayColor(day.dayName))); });
+  } else if(step.type === "allweek"){
+    document.documentElement.style.setProperty("--accent", "#6C2A4A");
+    main.appendChild(filterBar());
+    var list2 = visibleEvents(w.allWeek).filter(matchFilter);
+    if(!list2.length) main.appendChild(el('<p class="vide">Aucun événement sur toute la semaine avec ce filtre.</p>'));
+    list2.forEach(function(e){ main.appendChild(card(e, "#6C2A4A")); });
+  } else {
+    document.documentElement.style.setProperty("--accent", "#0E7C7B");
+    main.appendChild(recapView(w));
+  }
+}
+function filterBar(){
+  var bar = el('<div class="filtres"></div>');
+  [["tous","Tous"],["asso","Assos étudiantes"],["groupe","Groupes et personnes"]].forEach(function(f){
+    var b = el('<button class="filtre' + (state.filter === f[0] ? " on" : "") + '">' + f[1] + "</button>");
+    b.addEventListener("click", function(){
+      if(state.filter === f[0]) return;
+      state.filter = f[0]; saveState(); rerenderKeepScroll();
+    });
+    bar.appendChild(b);
+  });
+  return bar;
+}
+function tuYVas(day){
+  var picks = visibleEvents(day.events).filter(function(e){ return isPicked(e) && matchFilter(e); });
+  picks.sort(function(a, b){ return String(a.startTime || "99").localeCompare(String(b.startTime || "99")); });
+  if(!picks.length) return document.createDocumentFragment();
+  var box = el('<section class="tuyvas"><h2>Tu y vas</h2></section>');
+  picks.forEach(function(e){
+    var row = el('<button class="tyv-row"><span class="tyv-heure">' + esc(e.timeLabel || e.startTime || "") + '</span><span class="tyv-titre">' + esc(e.title) + "</span></button>");
+    row.addEventListener("click", function(){
+      var c = document.getElementById("card-" + cssId(keyOf(e)));
+      if(c){
+        c.scrollIntoView({behavior:"smooth", block:"start"});
+        c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash");
+      }
+    });
+    box.appendChild(row);
+  });
+  return box;
+}
+function cssId(k){ return k.replace(/[^a-zA-Z0-9]+/g, "-"); }
+
+function card(e, accent){
+  var k = keyOf(e);
+  var picked = isPicked(e);
+  var c = el('<article class="carte" id="card-' + cssId(k) + '"></article>');
+  /* en-tête */
+  var head = el('<div class="carte-head"></div>');
+  if(e.imageUrl && e.imageUrl.indexOf("http") === 0){
+    var img = document.createElement("img");
+    img.src = e.imageUrl; img.alt = ""; img.loading = "lazy";
+    head.appendChild(img);
+  } else {
+    var g = uniGradient(e);
+    var deg = el(
+      '<div class="degrade" style="background-color:' + g[0] + ";background-image:linear-gradient(135deg," + g[0] + "," + g[1] + '),repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 10px,transparent 10px 20px)">' +
+      '<div class="monogramme">' + esc(monogram(e.host)) + "</div>" +
+      '<div class="hote">' + esc(e.host) + "</div>" +
+      '<div class="catmot">' + esc(catWord(e)) + "</div></div>"
+    );
+    head.appendChild(deg);
+  }
+  if(e.alreadyInCalendar){
+    head.appendChild(el('<span class="deja">Déjà au calendrier</span>'));
+  } else {
+    var zone = el('<button class="case-zone" aria-label="Cocher cet événement"><span class="case' + (picked ? " cochee" : "") + '" style="border-color:' + accent + (picked ? ";background:" + accent : "") + '"></span></button>');
+    zone.addEventListener("click", function(){
+      if(state.picks[k]) delete state.picks[k]; else state.picks[k] = true;
+      saveState(); rerenderKeepScroll();
+    });
+    head.appendChild(zone);
+  }
+  var bx = el('<button class="btn-x" aria-label="Supprimer cet événement"><span>×</span></button>');
+  bx.addEventListener("click", function(){
+    state.dismissed.push(k);
+    saveState(); rerenderKeepScroll();
+  });
+  head.appendChild(bx);
+  c.appendChild(head);
+  /* corps */
+  var body = el('<div class="carte-body"></div>');
+  var tags = "";
+  if(e.price) tags += '<span class="tag prix">' + esc(e.price) + "</span>";
+  if(e.dance) tags += '<span class="tag danse">Danse</span>';
+  if(picked && e.pickStatus === "ajoute") tags += '<span class="tag ajoute">Ajouté au calendrier</span>';
+  else if(picked) tags += '<span class="tag ajoute">Sélectionné</span>';
+  body.innerHTML =
+    '<div class="c-heure" style="color:' + accent + '">' + esc(e.timeLabel || "") + "</div>" +
+    '<div class="c-titre">' + esc(e.title) + "</div>" +
+    '<div class="c-hote">' + esc(e.host) + "</div>" +
+    (e.venue ? '<div class="c-lieu">' + esc(e.venue) + "</div>" : "") +
+    (e.note ? '<div class="c-note">' + esc(e.note) + "</div>" : "") +
+    (tags ? '<div class="c-tags">' + tags + "</div>" : "") +
+    (e.sourceUrl ? '<div class="c-tags"><a class="c-source" href="' + esc(e.sourceUrl) + '" target="_blank" rel="noopener">Voir la source ↗</a></div>' : "");
+  body.appendChild(commentsBlock(e));
+  c.appendChild(body);
+  return c;
+}
+function commentsBlock(e){
+  var k = keyOf(e);
+  var wrap = el('<div class="commentaires"></div>');
+  (e.comments || []).forEach(function(cm){
+    var d = el('<div class="com"></div>');
+    var html = "<div>" + esc(cm.text) + "</div>";
+    if(cm.resolution){
+      html += '<div class="regle">Réglé ✓</div><div class="resol">' + esc(cm.resolution) + "</div>";
+    } else if(cm.status){
+      html += '<div class="resol">Statut : ' + esc(cm.status) + "</div>";
+    }
+    d.innerHTML = html;
+    wrap.appendChild(d);
+  });
+  (state.localComments[k] || []).forEach(function(cm){
+    var d = el('<div class="com"></div>');
+    d.innerHTML = "<div>" + esc(cm.text) + '</div><div class="local">Gardé sur cet appareil — envoi à Muse en confirmation.</div>';
+    wrap.appendChild(d);
+  });
+  var form = el(
+    '<form class="com-form">' +
+    '<textarea placeholder="Commentaire pour Muse…" aria-label="Commentaire pour Muse"></textarea>' +
+    '<button type="submit">Envoyer à Muse</button>' +
+    '<div class="com-note" hidden>Le canal d\u2019envoi est en confirmation : ton commentaire est gardé sur cet appareil pour l\u2019instant.</div>' +
+    "</form>"
+  );
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var ta = form.querySelector("textarea");
+    var txt = ta.value.trim();
+    if(!txt) return;
+    if(!state.localComments[k]) state.localComments[k] = [];
+    state.localComments[k].push({text: txt, at: new Date().toISOString()});
+    saveState();
+    var y = window.scrollY;
+    var parent = wrap.parentNode;
+    var fresh = commentsBlock(e);
+    parent.replaceChild(fresh, wrap);
+    fresh.querySelector(".com-note").hidden = false;
+    window.scrollTo(0, y);
+  });
+  wrap.appendChild(form);
+  return wrap;
+}
+function recapView(w){
+  var wrap = el("<div></div>");
+  var any = false;
+  var groups = w.days.map(function(d){ return {day: d, list: visibleEvents(d.events)}; });
+  groups.push({day: null, list: visibleEvents(w.allWeek)});
+  groups.forEach(function(g){
+    var picks = g.list.filter(isPicked);
+    if(!picks.length) return;
+    any = true;
+    picks.sort(function(a, b){ return String(a.startTime || "99").localeCompare(String(b.startTime || "99")); });
+    var label = g.day ? (g.day.dayName + " " + parseInt(g.day.date.split("-")[2], 10)) : "Toute la semaine";
+    var sec = el('<section class="recap-jour"><h3>' + esc(label) + "</h3></section>");
+    picks.forEach(function(e){
+      sec.appendChild(el(
+        '<div class="recap-row"><span class="tyv-heure">' + esc(e.timeLabel || e.startTime || "") + "</span>" +
+        '<span class="tyv-titre">' + esc(e.title) + "<br><small>" + esc(e.host) + "</small></span></div>"
+      ));
+    });
+    wrap.appendChild(sec);
+  });
+  if(!any) wrap.appendChild(el('<p class="vide">Aucun événement coché cette semaine pour l\u2019instant.</p>'));
+  return wrap;
+}
+
+/* ---------- Navigation ---------- */
+function goWeek(i){
+  if(i < 0 || i >= DATA.weeks.length || i === curWeek) return;
+  curWeek = i; curStep = 0;
+  render();
+  window.scrollTo(0, 0);
+}
+function goStep(i){
+  curStep = i;
+  render();
+  var main = document.getElementById("main");
+  var y = main.getBoundingClientRect().top + window.scrollY - 8;
+  window.scrollTo(0, Math.max(0, y - document.querySelector("header").offsetHeight - document.getElementById("steps").offsetHeight));
+}
+function rerenderKeepScroll(){
+  var y = window.scrollY;
+  render();
+  window.scrollTo(0, y);
+}
+document.getElementById("wPrev").addEventListener("click", function(){ goWeek(curWeek - 1); });
+document.getElementById("wNext").addEventListener("click", function(){ goWeek(curWeek + 1); });
+document.getElementById("btnChoix").addEventListener("click", function(){
+  var steps = stepsOf(DATA.weeks[curWeek]);
+  goStep(steps.length - 1);
+});
+
+/* ---------- Démarrage ---------- */
+fetch("data.json")
+  .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then(function(d){
+    DATA = d;
+    seedPicks();
+    render();
+  })
+  .catch(function(err){
+    document.getElementById("main").innerHTML =
+      '<p class="vide">Impossible de charger les événements (' + esc(err.message) + "). Réessaie dans un moment.</p>";
+  });
+</script>
+</body>
+</html>
