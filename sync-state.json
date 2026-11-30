@@ -9,7 +9,7 @@
       "startTime": "18:30",
       "endTime": "22:30",
       "venue": "HEC Montréal, Salon Mont-Royal (LGR)",
-      "calendarEventId": null,
+      "calendarEventId": "4D5DF29F-9899-416F-9F74-DC922D602D5F:D919434C-327C-4BE3-9D52-873F017BEFFC",
       "origin": "espace"
     },
     {
@@ -20,7 +20,7 @@
       "startTime": "13:00",
       "endTime": "14:00",
       "venue": "3483 av. du Parc",
-      "calendarEventId": null,
+      "calendarEventId": "4D5DF29F-9899-416F-9F74-DC922D602D5F:4C798013-F5B6-449D-9DA1-45747053AA74",
       "origin": "espace"
     },
     {
@@ -31,7 +31,7 @@
       "startTime": "17:30",
       "endTime": "19:30",
       "venue": "Édifice Trottier, rue University",
-      "calendarEventId": null,
+      "calendarEventId": "4D5DF29F-9899-416F-9F74-DC922D602D5F:32962912-F78C-40A6-8C80-E725F2402EA9",
       "origin": "espace"
     },
     {
@@ -42,7 +42,7 @@
       "startTime": "18:00",
       "endTime": "21:30",
       "venue": "",
-      "calendarEventId": null,
+      "calendarEventId": "4D5DF29F-9899-416F-9F74-DC922D602D5F:5C207394-3D4A-407A-B724-96F1D8530E05",
       "origin": "espace"
     },
     {
@@ -53,7 +53,7 @@
       "startTime": "19:00",
       "endTime": null,
       "venue": "Local de l'asso, C-2167, Pavillon Lionel-Groulx, UdeM",
-      "calendarEventId": null,
+      "calendarEventId": "4D5DF29F-9899-416F-9F74-DC922D602D5F:ED355269-33A7-418C-944C-43E8F4C4F157",
       "origin": "espace"
     },
     {
@@ -64,7 +64,7 @@
       "startTime": "17:00",
       "endTime": null,
       "venue": "La Brunante, 3200 rue Jean-Brillant, 2e étage",
-      "calendarEventId": null,
+      "calendarEventId": "4D5DF29F-9899-416F-9F74-DC922D602D5F:84655D4E-6541-4D28-A383-EC652454849F",
       "origin": "espace"
     },
     {
@@ -75,7 +75,7 @@
       "startTime": "18:00",
       "endTime": null,
       "venue": "AGBU Montreal, 805 rue Manoogian, Saint-Laurent",
-      "calendarEventId": null,
+      "calendarEventId": "4D5DF29F-9899-416F-9F74-DC922D602D5F:D95BFC11-CE34-401A-B4E3-2FD07043B14E",
       "origin": "espace"
     },
     {
@@ -86,7 +86,7 @@
       "startTime": "18:00",
       "endTime": "20:00",
       "venue": "Lev Bukhman Room 203, University Centre",
-      "calendarEventId": null,
+      "calendarEventId": "4D5DF29F-9899-416F-9F74-DC922D602D5F:ABD1E30D-F05C-47A2-9CB2-2F1DD3BFABE6",
       "origin": "espace"
     },
     {
@@ -97,7 +97,7 @@
       "startTime": "17:00",
       "endTime": "19:00",
       "venue": "Local D-3014 (ÉTS)",
-      "calendarEventId": null,
+      "calendarEventId": "4D5DF29F-9899-416F-9F74-DC922D602D5F:170C51D1-04BC-473E-BAB2-684C9F4612AD",
       "origin": "espace"
     },
     {
@@ -108,7 +108,7 @@
       "startTime": null,
       "endTime": null,
       "venue": "Mission Bon Accueil",
-      "calendarEventId": null,
+      "calendarEventId": "4D5DF29F-9899-416F-9F74-DC922D602D5F:C1DC96D5-53E7-4CBE-BACD-66889BA67DF7",
       "origin": "espace"
     },
     {
@@ -119,7 +119,7 @@
       "startTime": "17:00",
       "endTime": "21:00",
       "venue": "Studio Sonya Dance",
-      "calendarEventId": null,
+      "calendarEventId": "4D5DF29F-9899-416F-9F74-DC922D602D5F:37742058-493F-43EC-ACF4-418B9A595DC6",
       "origin": "espace"
     },
     {
@@ -130,7 +130,7 @@
       "startTime": "18:00",
       "endTime": "21:00",
       "venue": "B-Annex Lounge, 2160 rue Bishop, Montréal (Concordia)",
-      "calendarEventId": null,
+      "calendarEventId": "4D5DF29F-9899-416F-9F74-DC922D602D5F:D47C3450-C839-4A3C-8D2E-D43407F530AA",
       "origin": "espace"
     },
     {
@@ -141,9 +141,9 @@
       "startTime": "18:30",
       "endTime": null,
       "venue": "Campus MIL, UdeM",
-      "calendarEventId": null,
+      "calendarEventId": "4D5DF29F-9899-416F-9F74-DC922D602D5F:27A4E56F-C261-4C54-BBA9-7ECA3C56788E",
       "origin": "espace"
     }
   ],
-  "updatedAt": "2026-11-30T03:43:05.000Z"
+  "updatedAt": "2026-11-30T04:24:49.000Z"
 }
