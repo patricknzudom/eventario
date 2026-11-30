@@ -134,6 +134,28 @@
       "origin": "espace"
     },
     {
+      "key": "2026-12-01|5 à tard Country|AÉESUM (UdeM)",
+      "date": "2026-12-01",
+      "title": "5 à tard Country",
+      "host": "AÉESUM (UdeM)",
+      "startTime": "19:00",
+      "endTime": null,
+      "venue": "Bar Spaghetti Western",
+      "calendarEventId": "4D5DF29F-9899-416F-9F74-DC922D602D5F:780497CF-9D29-4EF5-80B4-0F2801022412",
+      "origin": "site"
+    },
+    {
+      "key": "2026-12-02|Soirée jeux de société | Board game night|Services à la vie étudiante de l'UdeM",
+      "date": "2026-12-02",
+      "title": "Soirée jeux de société | Board game night",
+      "host": "Services à la vie étudiante de l'UdeM",
+      "startTime": "16:30",
+      "endTime": "19:30",
+      "venue": "Pavillon J.-A.-DeSève, local A-4301, 2332 boul. Édouard-Montpetit (UdeM)",
+      "calendarEventId": "4D5DF29F-9899-416F-9F74-DC922D602D5F:9930C807-91A8-4649-A289-0C6AA1CFB3A7",
+      "origin": "site"
+    },
+    {
       "key": "2026-12-02|Tournoi Clash Royale|PHYSUM — Comité JOKER (UdeM)",
       "date": "2026-12-02",
       "title": "Tournoi Clash Royale",
@@ -145,5 +167,5 @@
       "origin": "espace"
     }
   ],
-  "updatedAt": "2026-11-30T04:24:49.000Z"
+  "updatedAt": "2026-11-30T18:06:05.000Z"
 }
