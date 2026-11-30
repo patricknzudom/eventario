@@ -190,6 +190,20 @@
     border:2px solid var(--encre);background:var(--carte);color:var(--encre);font-size:14px;font-weight:700;
   }
   .com-note{font-size:12px;color:var(--encre-doux)}
+  /* ---------- Sync calendrier ---------- */
+  .sync-bloc{
+    border:2px solid var(--sarcelle);border-radius:14px;background:var(--carte);
+    padding:14px;margin:0 0 18px;
+  }
+  .sync-bloc h2{margin:0 0 10px;font-size:16px;font-family:Georgia,serif}
+  .btn-sync{
+    width:100%;min-height:48px;padding:10px 18px;border-radius:999px;cursor:pointer;
+    border:2px solid var(--sarcelle);background:var(--sarcelle);color:#fff;
+    font-size:15px;font-weight:700;
+  }
+  .sync-note{font-size:12px;color:var(--encre-doux);margin-top:8px}
+  .sync-status{font-size:13px;font-weight:600;margin-top:8px}
+  .sync-pending{font-size:13px;font-weight:600;margin-top:4px;color:var(--corail)}
   /* ---------- Récap ---------- */
   .recap-jour{margin-bottom:18px}
   .recap-jour h3{
@@ -257,7 +271,9 @@ function normalize(s){
     picks: s.picks || {},
     dismissed: s.dismissed || [],
     localComments: s.localComments || {},
-    filter: s.filter || "tous"
+    filter: s.filter || "tous",
+    syncSentAt: s.syncSentAt || null,
+    syncFingerprint: s.syncFingerprint || null
   };
 }
 function saveState(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(err){} }
@@ -288,6 +304,69 @@ function totalPicks(){
   var n = 0;
   eachEvent(function(e){ if(isPicked(e) && !isDismissed(e)) n++; });
   return n;
+}
+
+/* ---------- Canaux GitHub Issues ---------- */
+var ISSUES_NEW = "https://github.com/patricknzudom/evenements/issues/new";
+function issueUrl(title, body){
+  return ISSUES_NEW + "?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
+}
+function commentIssue(e, text){
+  var title = "Commentaire — " + e.title;
+  var body =
+    "type: commentaire\n\n" +
+    "Événement : " + keyOf(e) + "\n" +
+    "Date : " + (e.date || "") + "\n" +
+    "Titre : " + (e.title || "") + "\n" +
+    "Hôte : " + (e.host || "") + "\n" +
+    "Lieu : " + (e.venue || "") + "\n" +
+    "Heure : " + (e.timeLabel || e.startTime || "") + "\n" +
+    "Source : " + (e.sourceUrl || "") + "\n\n" +
+    "Commentaire de Patrick :\n" + text;
+  return { title: title, body: body, url: issueUrl(title, body) };
+}
+function currentPicksList(){
+  var list = [];
+  eachEvent(function(e){
+    if(isPicked(e) && !isDismissed(e)){
+      list.push({
+        key: keyOf(e),
+        date: e.date,
+        title: e.title,
+        host: e.host,
+        venue: e.venue || "",
+        startTime: e.startTime || null,
+        endTime: e.endTime || null,
+        timeLabel: e.timeLabel || "",
+        sourceUrl: e.sourceUrl || ""
+      });
+    }
+  });
+  list.sort(function(a, b){
+    return (a.date + " " + (a.startTime || "") + " " + a.title)
+      .localeCompare(b.date + " " + (b.startTime || "") + " " + b.title);
+  });
+  return list;
+}
+function fingerprintOf(list){
+  var s = JSON.stringify(list);
+  var h = 5381;
+  for(var i = 0; i < s.length; i++){ h = ((h << 5) + h + s.charCodeAt(i)) | 0; }
+  return "f" + (h >>> 0).toString(36) + "-" + list.length;
+}
+function syncIssue(list){
+  var title = "Sync calendrier";
+  var body = "type: sync-calendrier\n\n```json\n" + JSON.stringify(list, null, 2) + "\n```";
+  return { title: title, body: body, url: issueUrl(title, body) };
+}
+function fmtDateTime(iso){
+  if(!iso) return "";
+  var d = new Date(iso);
+  if(isNaN(d)) return "";
+  var mois = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+  var mm = d.getMinutes();
+  return d.getDate() + " " + mois[d.getMonth()] + " " + d.getFullYear() + ", " +
+    d.getHours() + " h " + (mm < 10 ? "0" : "") + mm;
 }
 
 /* ---------- Étapes ---------- */
@@ -491,14 +570,14 @@ function commentsBlock(e){
   });
   (state.localComments[k] || []).forEach(function(cm){
     var d = el('<div class="com"></div>');
-    d.innerHTML = "<div>" + esc(cm.text) + '</div><div class="local">Gardé sur cet appareil — envoi à Muse en confirmation.</div>';
+    d.innerHTML = "<div>" + esc(cm.text) + '</div><div class="local">Gardé sur cet appareil.</div>';
     wrap.appendChild(d);
   });
   var form = el(
     '<form class="com-form">' +
     '<textarea placeholder="Commentaire pour Muse…" aria-label="Commentaire pour Muse"></textarea>' +
     '<button type="submit">Envoyer à Muse</button>' +
-    '<div class="com-note" hidden>Le canal d\u2019envoi est en confirmation : ton commentaire est gardé sur cet appareil pour l\u2019instant.</div>' +
+    '<div class="com-note">Le commentaire reste sur cet appareil — touche « Envoyer à Muse » pour me le transmettre (formulaire GitHub prérempli, connexion GitHub requise).</div>' +
     "</form>"
   );
   form.addEventListener("submit", function(ev){
@@ -509,18 +588,42 @@ function commentsBlock(e){
     if(!state.localComments[k]) state.localComments[k] = [];
     state.localComments[k].push({text: txt, at: new Date().toISOString()});
     saveState();
+    window.open(commentIssue(e, txt).url, "_blank");
     var y = window.scrollY;
     var parent = wrap.parentNode;
     var fresh = commentsBlock(e);
     parent.replaceChild(fresh, wrap);
-    fresh.querySelector(".com-note").hidden = false;
     window.scrollTo(0, y);
   });
   wrap.appendChild(form);
   return wrap;
 }
+function syncBlock(){
+  var bloc = el('<section class="sync-bloc"></section>');
+  var list = currentPicksList();
+  var html = "<h2>Calendrier « Domicile »</h2>";
+  html += '<button type="button" class="btn-sync">Synchroniser mon calendrier</button>';
+  html += '<div class="sync-note">Envoie ta liste à Muse via GitHub ; les ajouts et les retraits dans ton calendrier « Domicile » sont appliqués en différé (passages réguliers, environ toutes les 30 minutes), pas instantanément.</div>';
+  if(state.syncSentAt){
+    html += '<div class="sync-status">Dernière demande envoyée : ' + esc(fmtDateTime(state.syncSentAt)) + "</div>";
+    if(state.syncFingerprint !== fingerprintOf(list)){
+      html += '<div class="sync-pending">Modifications non synchronisées</div>';
+    }
+  }
+  bloc.innerHTML = html;
+  bloc.querySelector(".btn-sync").addEventListener("click", function(){
+    var l = currentPicksList();
+    window.open(syncIssue(l).url, "_blank");
+    state.syncSentAt = new Date().toISOString();
+    state.syncFingerprint = fingerprintOf(l);
+    saveState();
+    rerenderKeepScroll();
+  });
+  return bloc;
+}
 function recapView(w){
   var wrap = el("<div></div>");
+  wrap.appendChild(syncBlock());
   var any = false;
   var groups = w.days.map(function(d){ return {day: d, list: visibleEvents(d.events)}; });
   groups.push({day: null, list: visibleEvents(w.allWeek)});
