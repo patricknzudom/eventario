@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "appliedPicks": [
+    {
+      "key": "2026-11-21|Sip & Paint|AEPC HEC",
+      "date": "2026-11-21",
+      "title": "Sip & Paint",
+      "host": "AEPC HEC",
+      "startTime": "18:30",
+      "endTime": "22:30",
+      "venue": "HEC Montréal, Salon Mont-Royal (LGR)",
+      "calendarEventId": null,
+      "origin": "espace"
+    },
+    {
+      "key": "2026-11-22|Cours de Spinning — Cohorte 2030|AEEMUM (UdeM)",
+      "date": "2026-11-22",
+      "title": "Cours de Spinning — Cohorte 2030",
+      "host": "AEEMUM (UdeM)",
+      "startTime": "13:00",
+      "endTime": "14:00",
+      "venue": "3483 av. du Parc",
+      "calendarEventId": null,
+      "origin": "espace"
+    },
+    {
+      "key": "2026-11-23|Bridge Kickoff: Research Poster Session & Networking Night|Computer Science Undergraduate Society (McGill)",
+      "date": "2026-11-23",
+      "title": "Bridge Kickoff: Research Poster Session & Networking Night",
+      "host": "Computer Science Undergraduate Society (McGill)",
+      "startTime": "17:30",
+      "endTime": "19:30",
+      "venue": "Édifice Trottier, rue University",
+      "calendarEventId": null,
+      "origin": "espace"
+    },
+    {
+      "key": "2026-11-24|PSSA x ESA Y2K Social|PSSA FYC x ESA (McGill)",
+      "date": "2026-11-24",
+      "title": "PSSA x ESA Y2K Social",
+      "host": "PSSA FYC x ESA (McGill)",
+      "startTime": "18:00",
+      "endTime": "21:30",
+      "venue": "",
+      "calendarEventId": null,
+      "origin": "espace"
+    },
+    {
+      "key": "2026-11-24|7 à 10 Jeux + Apéro|AEPSUM (UdeM)",
+      "date": "2026-11-24",
+      "title": "7 à 10 Jeux + Apéro",
+      "host": "AEPSUM (UdeM)",
+      "startTime": "19:00",
+      "endTime": null,
+      "venue": "Local de l'asso, C-2167, Pavillon Lionel-Groulx, UdeM",
+      "calendarEventId": null,
+      "origin": "espace"
+    },
+    {
+      "key": "2026-11-26|Cocktail inter-universitaire|AEDDHUM (histoire UdeM)",
+      "date": "2026-11-26",
+      "title": "Cocktail inter-universitaire",
+      "host": "AEDDHUM (histoire UdeM)",
+      "startTime": "17:00",
+      "endTime": null,
+      "venue": "La Brunante, 3200 rue Jean-Brillant, 2e étage",
+      "calendarEventId": null,
+      "origin": "espace"
+    },
+    {
+      "key": "2026-11-26|Armenian Dance Workshop|ASA McGill",
+      "date": "2026-11-26",
+      "title": "Armenian Dance Workshop",
+      "host": "ASA McGill",
+      "startTime": "18:00",
+      "endTime": null,
+      "venue": "AGBU Montreal, 805 rue Manoogian, Saint-Laurent",
+      "calendarEventId": null,
+      "origin": "espace"
+    },
+    {
+      "key": "2026-11-26|Board Game Night|SCALE x BGSS (McGill)",
+      "date": "2026-11-26",
+      "title": "Board Game Night",
+      "host": "SCALE x BGSS (McGill)",
+      "startTime": "18:00",
+      "endTime": "20:00",
+      "venue": "Lev Bukhman Room 203, University Centre",
+      "calendarEventId": null,
+      "origin": "espace"
+    },
+    {
+      "key": "2026-11-27|Cours de salsa avec DansÉTS|DansÉTS (ÉTS)",
+      "date": "2026-11-27",
+      "title": "Cours de salsa avec DansÉTS",
+      "host": "DansÉTS (ÉTS)",
+      "startTime": "17:00",
+      "endTime": "19:00",
+      "venue": "Local D-3014 (ÉTS)",
+      "calendarEventId": null,
+      "origin": "espace"
+    },
+    {
+      "key": "2026-11-29|Noël pour tous (bénévolat)|Campus Life & Engagement (McGill)",
+      "date": "2026-11-29",
+      "title": "Noël pour tous (bénévolat)",
+      "host": "Campus Life & Engagement (McGill)",
+      "startTime": null,
+      "endTime": null,
+      "venue": "Mission Bon Accueil",
+      "calendarEventId": null,
+      "origin": "espace"
+    },
+    {
+      "key": "2026-11-29|Slow Sunday|Westie Montréal",
+      "date": "2026-11-29",
+      "title": "Slow Sunday",
+      "host": "Westie Montréal",
+      "startTime": "17:00",
+      "endTime": "21:00",
+      "venue": "Studio Sonya Dance",
+      "calendarEventId": null,
+      "origin": "espace"
+    },
+    {
+      "key": "2026-12-01|Salsa Night|ACI Concordia Chapter",
+      "date": "2026-12-01",
+      "title": "Salsa Night",
+      "host": "ACI Concordia Chapter",
+      "startTime": "18:00",
+      "endTime": "21:00",
+      "venue": "B-Annex Lounge, 2160 rue Bishop, Montréal (Concordia)",
+      "calendarEventId": null,
+      "origin": "espace"
+    },
+    {
+      "key": "2026-12-02|Tournoi Clash Royale|PHYSUM — Comité JOKER (UdeM)",
+      "date": "2026-12-02",
+      "title": "Tournoi Clash Royale",
+      "host": "PHYSUM — Comité JOKER (UdeM)",
+      "startTime": "18:30",
+      "endTime": null,
+      "venue": "Campus MIL, UdeM",
+      "calendarEventId": null,
+      "origin": "espace"
+    }
+  ],
+  "updatedAt": "2026-11-30T03:43:05.000Z"
+}
