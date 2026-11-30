@@ -266,15 +266,29 @@ function loadState(){
   return normalize({});
 }
 function normalize(s){
+  /* Registre des événements explicitement touchés sur cet appareil
+     (cochés, décochés ou supprimés par ×). Migration : sur un état
+     antérieur sans ce registre, il est amorcé avec les picks et les
+     suppressions déjà connus localement. */
+  var touched = s.touched;
+  if(!Array.isArray(touched)){
+    touched = [];
+    Object.keys(s.picks || {}).forEach(function(k){ if(touched.indexOf(k) === -1) touched.push(k); });
+    (s.dismissed || []).forEach(function(k){ if(touched.indexOf(k) === -1) touched.push(k); });
+  }
   return {
     seeded: !!s.seeded,
     picks: s.picks || {},
     dismissed: s.dismissed || [],
+    touched: touched,
     localComments: s.localComments || {},
     filter: s.filter || "tous",
     syncSentAt: s.syncSentAt || null,
     syncFingerprint: s.syncFingerprint || null
   };
+}
+function markTouched(k){
+  if(state.touched.indexOf(k) === -1) state.touched.push(k);
 }
 function saveState(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(err){} }
 function isDismissed(e){ return state.dismissed.indexOf(keyOf(e)) !== -1; }
@@ -287,6 +301,25 @@ function seedPicks(){
   });
   state.seeded = true;
   saveState();
+}
+/* Adoption des picks serveur : un événement dont le pickStatus est
+   « ajoute » dans data.json (déjà appliqué au calendrier par une sync)
+   est coché localement, sauf si cet appareil l'a déjà touché
+   (coché, décoché ou supprimé par ×) — le choix local gagne toujours.
+   Les « choisi » ne sont pas adoptés. Appelé à chaque chargement,
+   après le fetch de data.json, pour rattraper les picks venus d'un
+   autre appareil. */
+function adoptServerPicks(){
+  var changed = false;
+  eachEvent(function(e){
+    if(e.pickStatus !== "ajoute") return;
+    var k = keyOf(e);
+    if(state.touched.indexOf(k) !== -1) return;
+    if(state.picks[k]) return;
+    state.picks[k] = true;
+    changed = true;
+  });
+  if(changed) saveState();
 }
 function eachEvent(fn){
   DATA.weeks.forEach(function(w){
@@ -524,13 +557,16 @@ function card(e, accent){
     var zone = el('<button class="case-zone" aria-label="Cocher cet événement"><span class="case' + (picked ? " cochee" : "") + '" style="border-color:' + accent + (picked ? ";background:" + accent : "") + '"></span></button>');
     zone.addEventListener("click", function(){
       if(state.picks[k]) delete state.picks[k]; else state.picks[k] = true;
+      markTouched(k);
       saveState(); rerenderKeepScroll();
     });
     head.appendChild(zone);
   }
   var bx = el('<button class="btn-x" aria-label="Supprimer cet événement"><span>×</span></button>');
   bx.addEventListener("click", function(){
+    delete state.picks[k];
     state.dismissed.push(k);
+    markTouched(k);
     saveState(); rerenderKeepScroll();
   });
   head.appendChild(bx);
@@ -678,6 +714,7 @@ fetch("data.json")
   .then(function(d){
     DATA = d;
     seedPicks();
+    adoptServerPicks();
     render();
   })
   .catch(function(err){
