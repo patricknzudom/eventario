@@ -294,6 +294,35 @@ function saveState(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); 
 function isDismissed(e){ return state.dismissed.indexOf(keyOf(e)) !== -1; }
 function isPicked(e){ return !!state.picks[keyOf(e)]; }
 
+/* ---------- Événements passés : jamais affichés ---------- */
+function nowToronto(){
+  return new Date(new Date().toLocaleString("en-US", {timeZone:"America/Toronto"}));
+}
+function todayToronto(){
+  var d = nowToronto();
+  function p(n){ return (n < 10 ? "0" : "") + n; }
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+}
+function eventEnd(e, spanEnd){
+  /* Fin de l'événement en heure murale de Montréal. spanEnd (vue
+     « Toute la semaine ») = dernier jour de la semaine. Sans heure de
+     fin : début + 2 h. Sans aucune heure : fin de journée. Une fin
+     avant le début = l'événement finit après minuit, le lendemain. */
+  var base = spanEnd || e.date;
+  var bp = base.split("-");
+  if(spanEnd || (!e.startTime && !e.endTime)) return new Date(+bp[0], +bp[1] - 1, +bp[2], 23, 59, 59);
+  var dp = e.date.split("-");
+  function hm(t){ var p = t.split(":"); return [+p[0], +(p[1] || 0)]; }
+  var s = hm(e.startTime);
+  var start = new Date(+dp[0], +dp[1] - 1, +dp[2], s[0], s[1]);
+  if(!e.endTime) return new Date(start.getTime() + 2 * 3600 * 1000);
+  var en = hm(e.endTime);
+  var end = new Date(+dp[0], +dp[1] - 1, +dp[2], en[0], en[1]);
+  if(end < start) end = new Date(+dp[0], +dp[1] - 1, +dp[2] + 1, en[0], en[1]);
+  return end;
+}
+function isPast(e, spanEnd){ return eventEnd(e, spanEnd) < nowToronto(); }
+
 function seedPicks(){
   if(state.seeded) return;
   eachEvent(function(e){
@@ -327,7 +356,7 @@ function eachEvent(fn){
     (w.allWeek || []).forEach(fn);
   });
 }
-function visibleEvents(list){ return (list || []).filter(function(e){ return !isDismissed(e); }); }
+function visibleEvents(list, spanEnd){ return (list || []).filter(function(e){ return !isDismissed(e) && !isPast(e, spanEnd); }); }
 function matchFilter(e){
   if(state.filter === "asso") return e.category === "asso";
   if(state.filter === "groupe") return e.category === "groupe";
@@ -335,7 +364,10 @@ function matchFilter(e){
 }
 function totalPicks(){
   var n = 0;
-  eachEvent(function(e){ if(isPicked(e) && !isDismissed(e)) n++; });
+  DATA.weeks.forEach(function(w){
+    w.days.forEach(function(d){ d.events.forEach(function(e){ if(isPicked(e) && !isDismissed(e) && !isPast(e)) n++; }); });
+    (w.allWeek || []).forEach(function(e){ if(isPicked(e) && !isDismissed(e) && !isPast(e, w.weekEnd)) n++; });
+  });
   return n;
 }
 
@@ -486,12 +518,12 @@ function render(){
     main.appendChild(filterBar());
     main.appendChild(tuYVas(day));
     var list = visibleEvents(day.events).filter(matchFilter);
-    if(!list.length) main.appendChild(el('<p class="vide">Aucun événement à afficher pour ce jour avec ce filtre.</p>'));
+    if(!list.length) main.appendChild(el('<p class="vide">' + (day.date < todayToronto() ? "Cette journée est terminée — ses événements ne sont plus affichés." : "Aucun événement à afficher pour ce jour avec ce filtre.") + "</p>"));
     list.forEach(function(e){ main.appendChild(card(e, dayColor(day.dayName))); });
   } else if(step.type === "allweek"){
     document.documentElement.style.setProperty("--accent", "#6C2A4A");
     main.appendChild(filterBar());
-    var list2 = visibleEvents(w.allWeek).filter(matchFilter);
+    var list2 = visibleEvents(w.allWeek, w.weekEnd).filter(matchFilter);
     if(!list2.length) main.appendChild(el('<p class="vide">Aucun événement sur toute la semaine avec ce filtre.</p>'));
     list2.forEach(function(e){ main.appendChild(card(e, "#6C2A4A")); });
   } else {
@@ -662,7 +694,7 @@ function recapView(w){
   wrap.appendChild(syncBlock());
   var any = false;
   var groups = w.days.map(function(d){ return {day: d, list: visibleEvents(d.events)}; });
-  groups.push({day: null, list: visibleEvents(w.allWeek)});
+  groups.push({day: null, list: visibleEvents(w.allWeek, w.weekEnd)});
   groups.forEach(function(g){
     var picks = g.list.filter(isPicked);
     if(!picks.length) return;
@@ -715,6 +747,14 @@ fetch("data.json")
     DATA = d;
     seedPicks();
     adoptServerPicks();
+    /* À l'ouverture, on atterrit sur le jour courant. */
+    var t = todayToronto();
+    DATA.weeks.forEach(function(w, wi){
+      if(t >= w.weekStart && t <= w.weekEnd){
+        curWeek = wi;
+        w.days.forEach(function(dd, di){ if(dd.date === t) curStep = di; });
+      }
+    });
     render();
   })
   .catch(function(err){
