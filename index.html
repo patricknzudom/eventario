@@ -445,6 +445,11 @@ function shortDay(d){
   var parts = d.date.split("-");
   return d.dayName.slice(0,3) + " " + parseInt(parts[2], 10);
 }
+var MOIS_FR = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+function fullDayLabel(d){
+  var parts = d.date.split("-");
+  return d.dayName + " " + parseInt(parts[2], 10) + " " + MOIS_FR[parseInt(parts[1], 10) - 1];
+}
 function dayColor(dayName){ return DAY_COLORS[dayName] || "#6C2A4A"; }
 
 /* ---------- Rendu ---------- */
@@ -491,7 +496,9 @@ function renderHeader(){
   document.getElementById("wPrev").disabled = curWeek === 0;
   document.getElementById("wNext").disabled = curWeek === DATA.weeks.length - 1;
   var w = DATA.weeks[curWeek];
-  document.getElementById("hRange").textContent = w.rangeLabel;
+  var step = stepsOf(w)[curStep];
+  document.getElementById("hRange").textContent =
+    (step && step.type === "day") ? fullDayLabel(w.days[step.idx]) : w.rangeLabel;
   document.getElementById("hScan").textContent = fmtScan(w.lastRefreshAt);
   document.getElementById("btnChoix").textContent = "Mes choix · " + totalPicks();
 }
