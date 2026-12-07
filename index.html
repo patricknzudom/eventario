@@ -254,9 +254,11 @@
   .cal-maintenant{
     position:absolute;left:0;right:0;height:0;border-top:2px solid var(--rouge);z-index:5;pointer-events:none;
   }
-  .cal-maintenant::before{
-    content:"";position:absolute;left:-4px;top:-5px;width:8px;height:8px;
-    border-radius:50%;background:var(--rouge);
+  .cal-maintenant.pale{opacity:.18}
+  .cal-maintenant-pilule{
+    position:absolute;right:0;transform:translateY(-50%);z-index:6;pointer-events:none;
+    background:var(--rouge);color:#fff;border-radius:999px;padding:1px 6px;
+    font-size:12.5px;font-weight:700;line-height:1.35;white-space:nowrap;
   }
   /* ---------- Détail d'un événement (vue calendrier) ---------- */
   .voile-detail{z-index:72}
@@ -359,7 +361,7 @@
   <div class="bandeau" id="bandeau"></div>
   <div class="h-date" id="hDate"></div>
 </header>
-<main id="main"><p class="chargement">Chargement des événements…</p></main>
+<main id="main"><p class="chargement">Chargement…</p></main>
 
 <nav class="barre-bas" aria-label="Barre d'outils">
   <div class="barre-bas-inner">
@@ -376,7 +378,7 @@
     <button class="btn-termine" id="btnTermine">Terminé</button>
   </div>
   <div class="feuille-corps">
-    <h3 class="feuille-section-titre">Types d'événements</h3>
+    <h3 class="feuille-section-titre">Types</h3>
     <div class="feuille-liste" id="feuilleTypes"></div>
     <h3 class="feuille-section-titre">Activités</h3>
     <div class="feuille-liste" id="feuilleActivites"></div>
@@ -387,7 +389,7 @@
 <div class="voile voile-detail" id="voileDetail"></div>
 <section class="feuille feuille-detail" id="feuilleDetail" aria-label="Détail de l'événement">
   <div class="feuille-top">
-    <h2>Événement</h2>
+    <h2></h2>
     <button class="btn-termine" id="btnDetailTermine">Terminé</button>
   </div>
   <div class="detail-corps" id="detailCorps"></div>
@@ -665,7 +667,7 @@ function fmtScan(iso){
   var d = new Date(iso);
   if(isNaN(d)) return "";
   var mois = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
-  return "Dernier scan : " + d.getDate() + " " + mois[d.getMonth()] + " " + d.getFullYear();
+  return "Scan : " + d.getDate() + " " + mois[d.getMonth()] + " " + d.getFullYear();
 }
 function pageActuelle(){ return Math.floor(curDay / 7); }
 function dernierePage(){ return Math.max(0, Math.ceil(JOURS.length / 7) - 1); }
@@ -773,9 +775,7 @@ function render(){
   }
   var list = visibleEvents(day.events).filter(function(e){ return matchFilter(e, state.filtres); });
   if(!list.length && !semaine.length){
-    main.appendChild(el('<p class="vide">Aucun événement à afficher pour ce jour avec ce filtre.</p>'));
-  } else if(!list.length){
-    main.appendChild(el('<p class="vide">Aucun autre événement ce jour-là avec ce filtre.</p>'));
+    main.appendChild(el('<p class="vide">Aucun événement</p>'));
   }
   list.forEach(function(e){ main.appendChild(card(e)); });
 }
@@ -828,14 +828,13 @@ function card(e){
   controles.appendChild(bx);
   /* corps : heure à gauche, barre de couleur du type, contenu */
   var tags = "";
-  if(e.alreadyInCalendar) tags += '<span class="tag deja">Déjà au calendrier</span>';
+  if(e.alreadyInCalendar) tags += '<span class="tag deja">Au calendrier</span>';
   if(e.price) tags += '<span class="tag prix">' + esc(e.price) + "</span>";
   ((e.tags && e.tags.length) ? e.tags : ["social"]).forEach(function(id){
     var a = activiteParId(id);
     if(a) tags += '<span class="tag" style="background:' + a.fond + ';color:' + a.texte + '">' + esc(a.court) + "</span>";
   });
-  if(picked && e.pickStatus === "ajoute") tags += '<span class="tag ajoute">Ajouté au calendrier</span>';
-  else if(picked) tags += '<span class="tag ajoute">Sélectionné</span>';
+  if(picked && e.pickStatus === "ajoute" && !e.alreadyInCalendar) tags += '<span class="tag ajoute">Au calendrier</span>';
   var corps = el(
     '<div class="c-row">' +
     '<div class="c-heure">' + esc(fmtPlage(e)) + "</div>" +
@@ -846,7 +845,7 @@ function card(e){
     (e.venue ? '<div class="c-lieu">' + esc(e.venue) + "</div>" : "") +
     (e.note ? '<div class="c-note">' + esc(e.note) + "</div>" : "") +
     (tags ? '<div class="c-tags">' + tags + "</div>" : "") +
-    (e.sourceUrl ? '<div class="c-tags"><a class="c-source" href="' + esc(e.sourceUrl) + '" target="_blank" rel="noopener">Voir la source ↗</a></div>' : "") +
+    (e.sourceUrl ? '<div class="c-tags"><a class="c-source" href="' + esc(e.sourceUrl) + '" target="_blank" rel="noopener">Source ↗</a></div>' : "") +
     "</div></div>"
   );
   corps.appendChild(controles);
@@ -857,12 +856,12 @@ function syncBlock(){
   var bloc = el('<section class="sync-bloc"></section>');
   var list = currentPicksList();
   var html = "<h2>Calendrier « Domicile »</h2>";
-  html += '<button type="button" class="btn-sync">Synchroniser mon calendrier</button>';
-  html += '<div class="sync-note">Envoie ta liste à Muse via GitHub ; les ajouts et les retraits dans ton calendrier « Domicile » sont appliqués en différé (passages réguliers, environ toutes les 30 minutes), pas instantanément.</div>';
+  html += '<button type="button" class="btn-sync">Synchroniser</button>';
+  html += '<div class="sync-note">Via GitHub · ~30 min</div>';
   if(state.syncSentAt){
-    html += '<div class="sync-status">Dernière demande envoyée : ' + esc(fmtDateTime(state.syncSentAt)) + "</div>";
+    html += '<div class="sync-status">Envoyé : ' + esc(fmtDateTime(state.syncSentAt)) + "</div>";
     if(state.syncFingerprint !== fingerprintOf(list)){
-      html += '<div class="sync-pending">Modifications non synchronisées</div>';
+      html += '<div class="sync-pending">Non synchronisé</div>';
     }
   }
   bloc.innerHTML = html;
@@ -905,7 +904,7 @@ function recapView(){
     });
     wrap.appendChild(sec);
   });
-  if(!any) wrap.appendChild(el('<p class="vide">Aucun événement coché pour l\u2019instant.</p>'));
+  if(!any) wrap.appendChild(el('<p class="vide">Rien de coché</p>'));
   return wrap;
 }
 
@@ -1050,13 +1049,9 @@ function calendrierView(){
   parJour.forEach(function(l){ total += l.length; });
   if(!total){
     if(totalAcceptes){
-      wrap.appendChild(el('<p class="cal-vide">Tes événements acceptés sont ' +
-        'masqués par les filtres du calendrier — ouvre « Filtres » en bas ' +
-        'pour les réafficher.</p>'));
+      wrap.appendChild(el('<p class="cal-vide">Filtres actifs</p>'));
     } else {
-      wrap.appendChild(el('<p class="cal-vide">Aucun événement accepté ' +
-        (jours.length > 1 ? "ces deux jours" : "ce jour-là") +
-        ' — coche des événements dans la liste.</p>'));
+      wrap.appendChild(el('<p class="cal-vide">Aucun événement</p>'));
     }
   }
 
@@ -1118,6 +1113,14 @@ function calendrierView(){
     lab.style.top = (h === 0 ? 3 : h * CAL_HAUTEUR_HEURE) + "px";
     heures.appendChild(lab);
   }
+  if(jours.some(function(d){ return d.date === t; })){
+    var nowPilule = nowToronto();
+    var pilule = el('<div class="cal-maintenant-pilule">' +
+      fmtHeureActuelle(nowPilule) + "</div>");
+    pilule.style.top = ((nowPilule.getHours() * 60 + nowPilule.getMinutes()) /
+      60 * CAL_HAUTEUR_HEURE) + "px";
+    heures.appendChild(pilule);
+  }
   grille.appendChild(heures);
   var colsJours = el('<div class="cal-jours"></div>');
   colsJours.style.gridColumn = "2 / -1";
@@ -1155,9 +1158,10 @@ function calendrierView(){
       bloc.addEventListener("click", function(){ ouvrirDetail(it.e, {jour: d}); });
       col.appendChild(bloc);
     });
-    if(d.date === t){
+    if(jours.some(function(j){ return j.date === t; })){
       var now = nowToronto();
-      var ligne = el('<div class="cal-maintenant"></div>');
+      var ligne = el('<div class="cal-maintenant' +
+        (d.date === t ? "" : " pale") + '"></div>');
       ligne.style.top = ((now.getHours() * 60 + now.getMinutes()) / 60 * CAL_HAUTEUR_HEURE) + "px";
       col.appendChild(ligne);
     }
@@ -1188,14 +1192,31 @@ function defilerCalendrier(){
   });
 }
 
+function fmtHeureActuelle(now){
+  var mm = now.getMinutes();
+  return (now.getHours() % 12 || 12) + ":" + (mm < 10 ? "0" : "") + mm;
+}
+function majLigneMaintenant(){
+  if(vue !== "calendrier") return;
+  var pilule = document.querySelector(".cal-maintenant-pilule");
+  var lignes = document.querySelectorAll(".cal-maintenant");
+  if(!pilule && !lignes.length) return;
+  var now = nowToronto();
+  var top = ((now.getHours() * 60 + now.getMinutes()) / 60 * CAL_HAUTEUR_HEURE) + "px";
+  if(pilule){
+    pilule.textContent = fmtHeureActuelle(now);
+    pilule.style.top = top;
+  }
+  lignes.forEach(function(l){ l.style.top = top; });
+}
+setInterval(majLigneMaintenant, 30000);
+
 /* ---------- Détail d'un événement (tap sur un bloc) ---------- */
 function ouvrirDetail(e, contexte){
   contexte = contexte || {};
   var quand;
   if(contexte.semaine){
-    quand = "Toute la semaine" +
-      (contexte.semaine.rangeLabel ? " · " + contexte.semaine.rangeLabel.toLowerCase() : "") +
-      (fmtPlage(e) ? " · " + fmtPlage(e) : "");
+    quand = "Toute la semaine" + (fmtPlage(e) ? " · " + fmtPlage(e) : "");
   } else {
     var d = contexte.jour || {date: e.date, dayName: nomJour(e.date)};
     quand = fullDayLabel(d);
@@ -1221,16 +1242,16 @@ function ouvrirDetail(e, contexte){
     (e.sourceUrl
       ? '<div class="detail-ligne"><span class="detail-label">Source</span>' +
         '<span class="detail-valeur"><a class="c-source" href="' + esc(e.sourceUrl) +
-        '" target="_blank" rel="noopener">Voir la source ↗</a></span></div>'
+        '" target="_blank" rel="noopener">Ouvrir ↗</a></span></div>'
       : "") +
     "</div>";
   if(isPicked(e)){
-    html += '<button class="btn-retirer" id="btnRetirer">Retirer de mes choix</button>';
+    html += '<button class="btn-retirer" id="btnRetirer">Retirer</button>';
     if(e.alreadyInCalendar){
-      html += '<p class="detail-info">Déjà dans ton calendrier Apple ; le retrait s\u2019y appliquera à la prochaine sync.</p>';
+      html += '<p class="detail-info">Retrait à la prochaine sync.</p>';
     }
   } else if(e.alreadyInCalendar){
-    html += '<p class="detail-info">Déjà dans ton calendrier Apple — aucun retrait depuis ici.</p>';
+    html += '<p class="detail-info">Au calendrier</p>';
   }
   var corps = document.getElementById("detailCorps");
   corps.innerHTML = html;
@@ -1259,7 +1280,7 @@ function ligneFiltre(item, actif, onToggle){
   var row = el(
     '<button class="feuille-row' + (actif ? " actif" : "") + '" aria-pressed="' + (actif ? "true" : "false") + '">' +
     '<span class="pastille" style="background:' + item.couleur + '"></span>' +
-    '<span class="nom">' + esc(item.nom) + '</span><span class="coche">✓</span></button>'
+    '<span class="nom">' + esc(item.court || item.nom) + '</span><span class="coche">✓</span></button>'
   );
   row.addEventListener("click", onToggle);
   return row;
@@ -1504,7 +1525,7 @@ fetch("data.json", {cache: "no-store"})
     }
     if(!JOURS.length){
       document.getElementById("main").innerHTML =
-        '<p class="vide">Aucun événement à venir pour le moment.</p>';
+        '<p class="vide">Aucun événement</p>';
       return;
     }
     seedPicks();
@@ -1515,7 +1536,7 @@ fetch("data.json", {cache: "no-store"})
   })
   .catch(function(err){
     document.getElementById("main").innerHTML =
-      '<p class="vide">Impossible de charger les événements (' + esc(err.message) + "). Réessaie dans un moment.</p>";
+      '<p class="vide">Erreur · ' + esc(err.message) + "</p>";
   });
 </script>
 </body>
