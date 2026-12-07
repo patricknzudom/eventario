@@ -163,25 +163,6 @@
   .tag.ajoute{background:#E5F7EA;color:#1E7A34}
   .c-source{font-size:15px;color:var(--bleu);text-decoration:none}
   .c-source:active{opacity:.6}
-  /* ---------- Commentaires ---------- */
-  .commentaires{margin-top:12px}
-  .com{
-    font-size:14px;padding:9px 12px;background:var(--fond-doux);
-    border-radius:10px;margin-bottom:8px;
-  }
-  .com .regle{color:#1E7A34;font-weight:600}
-  .com .resol{margin-top:4px;color:var(--gris);white-space:pre-wrap}
-  .com .local{font-size:12px;color:var(--gris);font-style:italic}
-  .com-form{display:flex;flex-direction:column;gap:8px}
-  .com-form textarea{
-    width:100%;min-height:44px;border:1px solid var(--separateur);border-radius:10px;
-    padding:10px 12px;font-size:15px;font-family:inherit;background:#fff;color:var(--texte);resize:vertical;
-  }
-  .com-form button{
-    align-self:flex-start;min-height:40px;padding:8px 16px;border-radius:999px;cursor:pointer;
-    border:none;background:var(--fond-doux);color:var(--bleu);font-size:15px;font-weight:600;
-  }
-  .com-note{font-size:12px;color:var(--gris)}
   /* ---------- Sync calendrier ---------- */
   .sync-bloc{padding:6px 0 18px;border-bottom:1px solid var(--separateur);margin-bottom:6px}
   .sync-bloc h2{margin:8px 0 12px;font-size:20px;font-weight:700;letter-spacing:-.3px}
@@ -448,20 +429,6 @@ var ISSUES_NEW = "https://github.com/patricknzudom/evenements/issues/new";
 function issueUrl(title, body){
   return ISSUES_NEW + "?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
 }
-function commentIssue(e, text){
-  var title = "Commentaire — " + e.title;
-  var body =
-    "type: commentaire\n\n" +
-    "Événement : " + keyOf(e) + "\n" +
-    "Date : " + (e.date || "") + "\n" +
-    "Titre : " + (e.title || "") + "\n" +
-    "Hôte : " + (e.host || "") + "\n" +
-    "Lieu : " + (e.venue || "") + "\n" +
-    "Heure : " + (e.timeLabel || e.startTime || "") + "\n" +
-    "Source : " + (e.sourceUrl || "") + "\n\n" +
-    "Commentaire de Patrick :\n" + text;
-  return { title: title, body: body, url: issueUrl(title, body) };
-}
 function currentPicksList(){
   var list = [];
   eachEvent(function(e){
@@ -696,53 +663,8 @@ function card(e){
     (e.sourceUrl ? '<div class="c-tags"><a class="c-source" href="' + esc(e.sourceUrl) + '" target="_blank" rel="noopener">Voir la source ↗</a></div>' : "") +
     "</div></div>"
   );
-  corps.querySelector(".c-main").appendChild(commentsBlock(e));
   c.appendChild(corps);
   return c;
-}
-function commentsBlock(e){
-  var k = keyOf(e);
-  var wrap = el('<div class="commentaires"></div>');
-  (e.comments || []).forEach(function(cm){
-    var d = el('<div class="com"></div>');
-    var html = "<div>" + esc(cm.text) + "</div>";
-    if(cm.resolution){
-      html += '<div class="regle">Réglé ✓</div><div class="resol">' + esc(cm.resolution) + "</div>";
-    } else if(cm.status){
-      html += '<div class="resol">Statut : ' + esc(cm.status) + "</div>";
-    }
-    d.innerHTML = html;
-    wrap.appendChild(d);
-  });
-  (state.localComments[k] || []).forEach(function(cm){
-    var d = el('<div class="com"></div>');
-    d.innerHTML = "<div>" + esc(cm.text) + '</div><div class="local">Gardé sur cet appareil.</div>';
-    wrap.appendChild(d);
-  });
-  var form = el(
-    '<form class="com-form">' +
-    '<textarea placeholder="Commentaire pour Muse…" aria-label="Commentaire pour Muse"></textarea>' +
-    '<button type="submit">Envoyer à Muse</button>' +
-    '<div class="com-note">Le commentaire reste sur cet appareil — touche « Envoyer à Muse » pour me le transmettre (formulaire GitHub prérempli, connexion GitHub requise).</div>' +
-    "</form>"
-  );
-  form.addEventListener("submit", function(ev){
-    ev.preventDefault();
-    var ta = form.querySelector("textarea");
-    var txt = ta.value.trim();
-    if(!txt) return;
-    if(!state.localComments[k]) state.localComments[k] = [];
-    state.localComments[k].push({text: txt, at: new Date().toISOString()});
-    saveState();
-    window.open(commentIssue(e, txt).url, "_blank");
-    var y = window.scrollY;
-    var parent = wrap.parentNode;
-    var fresh = commentsBlock(e);
-    parent.replaceChild(fresh, wrap);
-    window.scrollTo(0, y);
-  });
-  wrap.appendChild(form);
-  return wrap;
 }
 function syncBlock(){
   var bloc = el('<section class="sync-bloc"></section>');
