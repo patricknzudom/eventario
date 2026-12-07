@@ -19,6 +19,7 @@
     --fond:#FFFFFF;
     --fond-doux:#F2F2F7;
     --texte:#000000;
+    --entete-h:116px; /* mesurée en JS à chaque rendu */
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html{scroll-behavior:auto}
@@ -56,11 +57,36 @@
     min-height:52px;
   }
   .jour .initiale{font-size:11px;font-weight:600;color:var(--gris);text-transform:uppercase}
+  .jour .rangee-numero{
+    position:relative;width:100%;height:34px;
+    display:flex;align-items:center;justify-content:center;
+  }
   .jour .numero{
+    position:relative;z-index:1;
     width:34px;height:34px;border-radius:50%;
     display:flex;align-items:center;justify-content:center;
     font-size:17px;color:var(--texte);
   }
+  /* Vue calendrier, comme la capture Apple : capsule grise couvrant les
+     2 jours affichés, premier jour en cercle plein, aujourd'hui en rouge. */
+  .jour.capsule-debut .rangee-numero::before,
+  .jour.capsule-fin .rangee-numero::before,
+  .jour.capsule-seul .rangee-numero::before{
+    content:"";position:absolute;top:0;height:34px;background:#E9E9EB;z-index:0;
+  }
+  .jour.capsule-debut .rangee-numero::before{
+    left:calc(50% - 17px);right:0;border-radius:17px 0 0 17px;
+  }
+  .jour.capsule-fin .rangee-numero::before{
+    left:0;right:calc(50% - 17px);border-radius:0 17px 17px 0;
+  }
+  .jour.capsule-seul .rangee-numero::before{
+    left:calc(50% - 17px);right:calc(50% - 17px);border-radius:17px;
+  }
+  .bandeau.mode-calendrier .jour.aujourdhui .initiale{color:var(--gris)}
+  .bandeau.mode-calendrier .jour.aujourdhui .numero{background:none;color:var(--rouge);font-weight:600}
+  .bandeau.mode-calendrier .jour.premier .numero{background:#1C1C1E;color:#fff;font-weight:600}
+  .bandeau.mode-calendrier .jour.premier.aujourdhui .numero{background:var(--rouge);color:#fff}
   .jour.aujourdhui .numero{background:var(--rouge);color:#fff;font-weight:600}
   .jour.aujourdhui .initiale{color:var(--rouge)}
   .jour.choisi:not(.aujourdhui) .numero{background:#1C1C1E;color:#fff;font-weight:600}
@@ -175,23 +201,17 @@
     display:grid;max-width:760px;margin:0 auto;
   }
   .cal-entetes{
-    position:sticky;top:calc(54px + env(safe-area-inset-top));z-index:40;
-    background:rgba(255,255,255,.96);height:54px;
+    position:sticky;top:var(--entete-h);z-index:40;
+    background:rgba(255,255,255,.96);height:36px;
     border-bottom:1px solid var(--separateur);
   }
   .cal-entete-jour{
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-    min-width:0;
+    display:flex;align-items:center;justify-content:center;min-width:0;
+    border-left:1px solid var(--separateur);
+    font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;
   }
-  .cal-entete-jour .initiale{font-size:12px;font-weight:600;color:var(--gris);text-transform:uppercase;line-height:1}
-  .cal-entete-jour .numero{
-    width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    font-size:18px;line-height:1;
-  }
-  .cal-entete-jour.aujourdhui .initiale{color:var(--rouge)}
-  .cal-entete-jour.aujourdhui .numero{background:var(--rouge);color:#fff;font-weight:600}
   .cal-toute-journee{
-    position:sticky;top:calc(108px + env(safe-area-inset-top));z-index:39;
+    position:sticky;top:calc(var(--entete-h) + 36px);z-index:39;
     background:rgba(255,255,255,.96);border-bottom:1px solid var(--separateur);
     padding:3px 0;row-gap:3px;
   }
@@ -207,25 +227,30 @@
   .cal-grille{touch-action:pan-y}
   .cal-heures{position:relative}
   .cal-heure{
-    position:absolute;right:6px;transform:translateY(-50%);
-    font-size:10px;color:var(--gris);line-height:1;white-space:nowrap;
+    position:absolute;right:7px;transform:translateY(-50%);
+    font-size:13px;color:#3A3A3C;line-height:1;white-space:nowrap;text-align:right;
   }
+  .cal-heure .suffixe{font-size:9px;color:var(--gris);margin-left:2px}
+  .cal-heure.midi{font-size:11px;color:var(--gris)}
   .cal-heure:first-child{transform:none;top:3px}
   .cal-jours{position:relative;display:grid}
   .cal-col{
     position:relative;min-width:0;border-left:1px solid var(--separateur);
     background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 51px,var(--separateur) 51px,var(--separateur) 52px);
   }
-  .cal-col.aujourdhui{background-color:rgba(255,59,48,.045)}
   .cal-bloc{
-    position:absolute;border:none;border-left:3px solid;border-radius:5px;cursor:pointer;
-    padding:3px 6px;text-align:left;overflow:hidden;min-width:0;
+    position:absolute;border:none;border-left:4px solid;border-radius:6px;cursor:pointer;
+    padding:3px 6px 3px 7px;text-align:left;overflow:hidden;min-width:0;
   }
   .cal-bloc .cal-titre{
-    display:block;font-size:13px;font-weight:600;line-height:1.2;
+    display:block;font-size:13px;font-weight:700;line-height:1.2;
     overflow:hidden;overflow-wrap:anywhere;
   }
-  .cal-bloc .cal-heure-bloc{display:block;font-size:11px;line-height:1.25;opacity:.85;margin-top:1px}
+  .cal-bloc .cal-lieu{
+    display:block;font-size:11.5px;line-height:1.25;opacity:.9;margin-top:1px;
+    overflow:hidden;overflow-wrap:anywhere;
+  }
+  .cal-bloc .cal-lieu svg{vertical-align:-1px;margin-right:2px}
   .cal-maintenant{
     position:absolute;left:0;right:0;height:0;border-top:2px solid var(--rouge);z-index:5;pointer-events:none;
   }
@@ -633,6 +658,26 @@ function fenetreLabel(){
   var ma = MOIS_FR[parseInt(a[1], 10) - 1], mb = MOIS_FR[parseInt(b[1], 10) - 1];
   return (ma === mb) ? (ja + " au " + jb + " " + mb) : (ja + " " + ma + " au " + jb + " " + mb);
 }
+function capsuleClasses(idx, premier, page, total){
+  /* Vue calendrier : classes de la capsule grise couvrant les 2 jours
+     affichés (premier + lendemain) dans le bandeau. Si le lendemain est
+     sur la page suivante, la capsule ne couvre que le premier jour. */
+  if(idx === premier){
+    var secondVisible = premier + 1 < total &&
+      Math.floor((premier + 1) / 7) === page;
+    return " premier " + (secondVisible ? "capsule-debut" : "capsule-seul");
+  }
+  if(idx === premier + 1) return " second capsule-fin";
+  return "";
+}
+var MOIS_COURT = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+var JOUR_COURT = {"Lundi":"lun.","Mardi":"mar.","Mercredi":"mer.","Jeudi":"jeu.",
+  "Vendredi":"ven.","Samedi":"sam.","Dimanche":"dim."};
+function jourCourt(d){
+  var p = d.date.split("-");
+  var jour = JOUR_COURT[d.dayName] || (String(d.dayName).slice(0, 3).toLowerCase() + ".");
+  return jour + " " + parseInt(p[2], 10) + " " + MOIS_COURT[parseInt(p[1], 10) - 1];
+}
 function renderHeader(){
   var day = JOURS[curDay];
   var page = pageActuelle();
@@ -640,7 +685,9 @@ function renderHeader(){
   document.getElementById("btnVue").textContent = vue === "calendrier" ? "Liste" : "Calendrier";
   var t = todayToronto();
   var bandeau = document.getElementById("bandeau");
-  bandeau.style.display = vue === "calendrier" ? "none" : "";
+  /* Comme la capture Apple : le bandeau de la semaine reste visible en
+     vue calendrier, capsule grise sur les 2 jours affichés. */
+  bandeau.classList.toggle("mode-calendrier", vue === "calendrier");
   document.getElementById("hDate").style.display = vue === "calendrier" ? "none" : "";
   bandeau.innerHTML = "";
   JOURS.slice(page * 7, page * 7 + 7).forEach(function(d, i){
@@ -648,14 +695,23 @@ function renderHeader(){
     var cls = "jour";
     if(d.date === t) cls += " aujourdhui";
     if(idx === curDay) cls += " choisi";
+    if(vue === "calendrier") cls += capsuleClasses(idx, curDay, page, JOURS.length);
     var b = el(
       '<button class="' + cls + '" aria-label="' + esc(fullDayLabel(d)) + '">' +
       '<span class="initiale">' + esc(d.dayName.charAt(0)) + "</span>" +
-      '<span class="numero">' + parseInt(d.date.split("-")[2], 10) + "</span></button>"
+      '<span class="rangee-numero"><span class="numero">' +
+      parseInt(d.date.split("-")[2], 10) + "</span></span></button>"
     );
-    b.addEventListener("click", function(){ goDay(idx); });
+    b.addEventListener("click", function(){
+      if(vue === "calendrier") goCalFocus(idx);
+      else goDay(idx);
+    });
     bandeau.appendChild(b);
   });
+  /* Hauteur réelle de l'en-tête sticky, pour coller les en-têtes de
+     colonnes et la rangée toute la journée juste en dessous. */
+  document.documentElement.style.setProperty(
+    "--entete-h", document.querySelector("header").offsetHeight + "px");
   document.getElementById("hDate").textContent =
     vue === "recap" ? ("Récap · " + fenetreLabel()) : fullDayLabel(day);
 }
@@ -859,8 +915,11 @@ function formatMinutes(min){
   return h12 + ":" + (m < 10 ? "0" : "") + m + " " + suffixe;
 }
 function fmtHeurePleine(h){
+  /* Gouttière façon capture Apple : midi en toutes lettres, suffixe
+     AM/PM en plus petit. Retourne du HTML. */
+  if(h === 12) return "Midi";
   var suffixe = h < 12 ? "AM" : "PM";
-  return (h % 12 || 12) + " " + suffixe;
+  return (h % 12 || 12) + '<span class="suffixe">' + suffixe + "</span>";
 }
 function fmtPlage(e){
   /* Plage horaire affichée, dérivée de startTime/endTime en AM/PM ;
@@ -928,7 +987,7 @@ function layoutJour(items){
 function calendrierView(){
   var jours = calJours();
   var t = todayToronto();
-  var colonnes = "44px repeat(" + jours.length + ",minmax(0,1fr))";
+  var colonnes = "52px repeat(" + jours.length + ",minmax(0,1fr))";
   var wrap = el('<div class="cal-wrap"></div>');
 
   /* Collecte : événements acceptés seulement. */
@@ -973,9 +1032,7 @@ function calendrierView(){
   entetes.appendChild(el("<div></div>"));
   jours.forEach(function(d){
     entetes.appendChild(el(
-      '<div class="cal-entete-jour' + (d.date === t ? " aujourdhui" : "") + '">' +
-      '<span class="initiale">' + esc(d.dayName) + "</span>" +
-      '<span class="numero">' + parseInt(d.date.split("-")[2], 10) + "</span></div>"
+      '<div class="cal-entete-jour">' + esc(jourCourt(d)) + "</div>"
     ));
   });
   wrap.appendChild(entetes);
@@ -1022,7 +1079,8 @@ function calendrierView(){
   var heures = el('<div class="cal-heures"></div>');
   heures.style.height = (24 * CAL_HAUTEUR_HEURE) + "px";
   for(var h = 0; h < 24; h++){
-    var lab = el('<div class="cal-heure">' + fmtHeurePleine(h) + "</div>");
+    var lab = el('<div class="cal-heure' + (h === 12 ? " midi" : "") + '">' +
+      fmtHeurePleine(h) + "</div>");
     lab.style.top = (h === 0 ? 3 : h * CAL_HAUTEUR_HEURE) + "px";
     heures.appendChild(lab);
   }
@@ -1031,7 +1089,7 @@ function calendrierView(){
   colsJours.style.gridColumn = "2 / -1";
   colsJours.style.gridTemplateColumns = "repeat(" + jours.length + ",minmax(0,1fr))";
   jours.forEach(function(d, idx){
-    var col = el('<div class="cal-col' + (d.date === t ? " aujourdhui" : "") + '"></div>');
+    var col = el('<div class="cal-col"></div>');
     col.style.height = (24 * CAL_HAUTEUR_HEURE) + "px";
     var items = parJour[idx];
     layoutJour(items);
@@ -1039,13 +1097,17 @@ function calendrierView(){
       var top = it.debut / 60 * CAL_HAUTEUR_HEURE;
       var hauteur = Math.max(22, (it.fin - it.debut) / 60 * CAL_HAUTEUR_HEURE - 2);
       if(top + hauteur > 24 * CAL_HAUTEUR_HEURE) top = Math.max(0, 24 * CAL_HAUTEUR_HEURE - hauteur);
+      /* Comme la capture : titre gras coloré, lieu en dessous avec
+         épingle, pas d'heure (la position dans la grille la dit).
+         Bloc trop court ou lieu absent : titre seul. */
+      var epingle = '<svg width="9" height="11" viewBox="0 0 12 16" ' +
+        'fill="currentColor" aria-hidden="true"><path d="M6 0a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6zm0 8.2A2.2 2.2 0 1 1 6 3.8a2.2 2.2 0 0 1 0 4.4z"/></svg>';
       var bloc = el(
-        '<button class="cal-bloc" aria-label="' + esc(it.e.title) + '">' +
+        '<button class="cal-bloc" aria-label="' +
+        esc(it.e.title + ", " + fmtPlage(it.e)) + '">' +
         '<span class="cal-titre">' + esc(it.e.title) + "</span>" +
-        (hauteur >= 36
-          ? '<span class="cal-heure-bloc">' +
-            esc(fmtPlage(it.e)) +
-            "</span>"
+        (hauteur >= 40 && it.e.venue
+          ? '<span class="cal-lieu">' + epingle + esc(it.e.venue) + "</span>"
           : "") +
         "</button>"
       );
@@ -1086,7 +1148,8 @@ function defilerCalendrier(){
       }
     });
     var cible = grille.getBoundingClientRect().top + window.scrollY +
-      minutes / 60 * CAL_HAUTEUR_HEURE - 170;
+      minutes / 60 * CAL_HAUTEUR_HEURE -
+      (document.querySelector("header").offsetHeight + 46);
     window.scrollTo(0, Math.max(0, cible));
   });
 }
@@ -1205,8 +1268,25 @@ function goPage(p){
   if(!JOURS.length || p < 0 || p > dernierePage() || p === pageActuelle()) return;
   /* même position dans la page de 7 jours, comme le même jour de semaine chez Apple */
   curDay = Math.min(p * 7 + (curDay % 7), JOURS.length - 1);
+  if(vue === "calendrier"){
+    /* La paire affichée reste bornée à la fourchette, défilement conservé. */
+    curDay = Math.min(curDay, calDebutMax());
+    var y = window.scrollY;
+    render();
+    window.scrollTo(0, y);
+    return;
+  }
   render();
   window.scrollTo(0, 0);
+}
+function goCalFocus(i){
+  /* Tap sur un jour du bandeau en vue calendrier : focus sur ce jour
+     + lendemain (borné en fin de fourchette), défilement conservé. */
+  if(i < 0 || i >= JOURS.length) return;
+  curDay = Math.min(i, calDebutMax());
+  var y = window.scrollY;
+  render();
+  window.scrollTo(0, y);
 }
 function goCalJour(delta){
   /* Vue calendrier 2 jours : swipe = décalage d'un jour en continu,
@@ -1297,7 +1377,8 @@ document.getElementById("btnDetailTermine").addEventListener("click", fermerDeta
     var t = ev.target;
     if(t.closest && t.closest(".feuille, .voile, .barre-bas")) return;
     if(vue === "calendrier"){
-      if(t.closest && t.closest("#main")) zone = "caljour";
+      if(t.closest && t.closest("#bandeau")) zone = "page";
+      else if(t.closest && t.closest("#main")) zone = "caljour";
       else return;
     } else if(vue === "jour"){
       if(t.closest && t.closest("#bandeau")) zone = "page";
