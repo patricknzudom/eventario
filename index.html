@@ -66,7 +66,6 @@
   .jour.aujourdhui .numero{background:var(--rouge);color:#fff;font-weight:600}
   .jour.aujourdhui .initiale{color:var(--rouge)}
   .jour.choisi:not(.aujourdhui) .numero{background:#1C1C1E;color:#fff;font-weight:600}
-  .jour.passe .numero{color:#C7C7CC}
   .h-date{
     border-top:1px solid var(--separateur);
     border-bottom:1px solid var(--separateur);
@@ -237,8 +236,8 @@
   <div class="h-top">
     <h1 class="h-mois" id="hMois"></h1>
     <div class="h-fleches">
-      <button class="warrow" id="wPrev" aria-label="Semaine précédente">‹</button>
-      <button class="warrow" id="wNext" aria-label="Semaine suivante">›</button>
+      <button class="warrow" id="wPrev" aria-label="7 jours précédents">‹</button>
+      <button class="warrow" id="wNext" aria-label="7 jours suivants">›</button>
     </div>
   </div>
   <div class="bandeau" id="bandeau"></div>
@@ -280,9 +279,9 @@ function typeActuel(){
   return TYPES[0];
 }
 var DATA = null;
+var JOURS = [];      // fourchette de 14 jours à partir d'aujourd'hui (jour présent inclus)
 var state = loadState();
-var curWeek = 0;
-var curDay = 0;      // index du jour choisi dans la semaine (0 = lundi)
+var curDay = 0;      // index du jour choisi dans JOURS (0 = aujourd'hui)
 var vue = "jour";    // "jour" ou "recap"
 
 function keyOf(e){ return e.date + "|" + e.title + "|" + e.host; }
@@ -378,10 +377,17 @@ function adoptServerPicks(){
   });
   if(changed) saveState();
 }
+function semainesFenetre(){
+  var vues = [], out = [];
+  JOURS.forEach(function(d){
+    if(d.semaine && vues.indexOf(d.semaine) === -1){ vues.push(d.semaine); out.push(d.semaine); }
+  });
+  return out;
+}
 function eachEvent(fn){
-  DATA.weeks.forEach(function(w){
-    w.days.forEach(function(d){ d.events.forEach(fn); });
-    (w.allWeek || []).forEach(fn);
+  JOURS.forEach(function(d){ d.events.forEach(function(e){ fn(e, null); }); });
+  semainesFenetre().forEach(function(w){
+    (w.allWeek || []).forEach(function(e){ fn(e, w.weekEnd); });
   });
 }
 function visibleEvents(list, spanEnd){ return (list || []).filter(function(e){ return !isDismissed(e) && !isPast(e, spanEnd); }); }
@@ -392,9 +398,8 @@ function matchFilter(e){
 }
 function totalPicks(){
   var n = 0;
-  DATA.weeks.forEach(function(w){
-    w.days.forEach(function(d){ d.events.forEach(function(e){ if(isPicked(e) && !isDismissed(e) && !isPast(e)) n++; }); });
-    (w.allWeek || []).forEach(function(e){ if(isPicked(e) && !isDismissed(e) && !isPast(e, w.weekEnd)) n++; });
+  eachEvent(function(e, spanEnd){
+    if(isPicked(e) && !isDismissed(e) && !isPast(e, spanEnd)) n++;
   });
   return n;
 }
@@ -477,30 +482,39 @@ function fmtScan(iso){
   var mois = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
   return "Dernier scan : " + d.getDate() + " " + mois[d.getMonth()] + " " + d.getFullYear();
 }
+function pageActuelle(){ return Math.floor(curDay / 7); }
+function dernierePage(){ return Math.max(0, Math.ceil(JOURS.length / 7) - 1); }
+function fenetreLabel(){
+  if(!JOURS.length) return "";
+  var a = JOURS[0].date.split("-"), b = JOURS[JOURS.length - 1].date.split("-");
+  var ja = parseInt(a[2], 10), jb = parseInt(b[2], 10);
+  var ma = MOIS_FR[parseInt(a[1], 10) - 1], mb = MOIS_FR[parseInt(b[1], 10) - 1];
+  return (ma === mb) ? (ja + " au " + jb + " " + mb) : (ja + " " + ma + " au " + jb + " " + mb);
+}
 function renderHeader(){
-  var w = DATA.weeks[curWeek];
-  var day = w.days[curDay];
+  var day = JOURS[curDay];
+  var page = pageActuelle();
   document.getElementById("hMois").textContent = moisAnneeLabel(day);
-  document.getElementById("wPrev").disabled = curWeek === 0;
-  document.getElementById("wNext").disabled = curWeek === DATA.weeks.length - 1;
+  document.getElementById("wPrev").disabled = page === 0;
+  document.getElementById("wNext").disabled = page >= dernierePage();
   var t = todayToronto();
   var bandeau = document.getElementById("bandeau");
   bandeau.innerHTML = "";
-  w.days.forEach(function(d, i){
+  JOURS.slice(page * 7, page * 7 + 7).forEach(function(d, i){
+    var idx = page * 7 + i;
     var cls = "jour";
     if(d.date === t) cls += " aujourdhui";
-    if(i === curDay) cls += " choisi";
-    if(d.date < t) cls += " passe";
+    if(idx === curDay) cls += " choisi";
     var b = el(
       '<button class="' + cls + '" aria-label="' + esc(fullDayLabel(d)) + '">' +
       '<span class="initiale">' + esc(d.dayName.charAt(0)) + "</span>" +
       '<span class="numero">' + parseInt(d.date.split("-")[2], 10) + "</span></button>"
     );
-    b.addEventListener("click", function(){ goDay(i); });
+    b.addEventListener("click", function(){ goDay(idx); });
     bandeau.appendChild(b);
   });
   document.getElementById("hDate").textContent =
-    vue === "recap" ? ("Récap · " + w.rangeLabel) : fullDayLabel(day);
+    vue === "recap" ? ("Récap · " + fenetreLabel()) : fullDayLabel(day);
 }
 function renderBarreBas(){
   var t = typeActuel();
@@ -514,27 +528,27 @@ function renderBarreBas(){
   btnRecap.classList.toggle("actif", vue === "recap");
 }
 function render(){
+  if(!DATA || !JOURS.length) return;
   renderHeader();
   renderBarreBas();
-  var w = DATA.weeks[curWeek];
   var main = document.getElementById("main");
   main.innerHTML = "";
   if(vue === "recap"){
-    main.appendChild(recapView(w));
+    main.appendChild(recapView());
     return;
   }
-  var day = w.days[curDay];
+  var day = JOURS[curDay];
   main.appendChild(tuYVas(day));
   /* « Toute la semaine » = les événements « toute la journée » d'Apple :
      en haut de chaque jour de la semaine concernée. */
-  var semaine = visibleEvents(w.allWeek, w.weekEnd).filter(matchFilter);
+  var semaine = day.semaine ? visibleEvents(day.semaine.allWeek, day.semaine.weekEnd).filter(matchFilter) : [];
   if(semaine.length){
     main.appendChild(el('<h2 class="section-titre">Toute la semaine</h2>'));
     semaine.forEach(function(e){ main.appendChild(card(e)); });
   }
   var list = visibleEvents(day.events).filter(matchFilter);
   if(!list.length && !semaine.length){
-    main.appendChild(el('<p class="vide">' + (day.date < todayToronto() ? "Cette journée est terminée — ses événements ne sont plus affichés." : "Aucun événement à afficher pour ce jour avec ce filtre.") + "</p>"));
+    main.appendChild(el('<p class="vide">Aucun événement à afficher pour ce jour avec ce filtre.</p>'));
   } else if(!list.length){
     main.appendChild(el('<p class="vide">Aucun autre événement ce jour-là avec ce filtre.</p>'));
   }
@@ -634,14 +648,20 @@ function syncBlock(){
   });
   return bloc;
 }
-function recapView(w){
+function recapView(){
   var wrap = el("<div></div>");
-  var scan = fmtScan(w.lastRefreshAt);
+  var scan = "";
+  semainesFenetre().forEach(function(w){
+    var s = fmtScan(w.lastRefreshAt);
+    if(s) scan = s;
+  });
   if(scan) wrap.appendChild(el('<p class="recap-meta">' + esc(scan) + "</p>"));
   wrap.appendChild(syncBlock());
   var any = false;
-  var groups = w.days.map(function(d){ return {day: d, list: visibleEvents(d.events)}; });
-  groups.push({day: null, list: visibleEvents(w.allWeek, w.weekEnd)});
+  var groups = JOURS.map(function(d){ return {day: d, list: visibleEvents(d.events)}; });
+  semainesFenetre().forEach(function(w){
+    groups.push({day: null, list: visibleEvents(w.allWeek, w.weekEnd)});
+  });
   groups.forEach(function(g){
     var picks = g.list.filter(isPicked);
     if(!picks.length) return;
@@ -657,7 +677,7 @@ function recapView(w){
     });
     wrap.appendChild(sec);
   });
-  if(!any) wrap.appendChild(el('<p class="vide">Aucun événement coché cette semaine pour l\u2019instant.</p>'));
+  if(!any) wrap.appendChild(el('<p class="vide">Aucun événement coché pour l\u2019instant.</p>'));
   return wrap;
 }
 
@@ -690,35 +710,23 @@ function fermerFeuille(){
 }
 
 /* ---------- Navigation ---------- */
-function goWeek(i){
-  if(!DATA || i < 0 || i >= DATA.weeks.length || i === curWeek) return;
-  curWeek = i; /* même jour de semaine sélectionné, comme Apple */
-  if(curDay >= DATA.weeks[curWeek].days.length) curDay = DATA.weeks[curWeek].days.length - 1;
+function goPage(p){
+  if(!JOURS.length || p < 0 || p > dernierePage() || p === pageActuelle()) return;
+  /* même position dans la page de 7 jours, comme le même jour de semaine chez Apple */
+  curDay = Math.min(p * 7 + (curDay % 7), JOURS.length - 1);
   render();
   window.scrollTo(0, 0);
 }
 function goDay(i){
+  if(i < 0 || i >= JOURS.length) return;
   curDay = i;
   vue = "jour";
   render();
   window.scrollTo(0, 0);
 }
 function goAujourdhui(){
-  if(!DATA) return;
-  var t = todayToronto();
-  var trouve = false;
-  DATA.weeks.forEach(function(w, wi){
-    w.days.forEach(function(d, di){
-      if(d.date === t){ curWeek = wi; curDay = di; trouve = true; }
-    });
-  });
-  if(!trouve){
-    if(t < DATA.weeks[0].weekStart){ curWeek = 0; curDay = 0; }
-    else{
-      curWeek = DATA.weeks.length - 1;
-      curDay = DATA.weeks[curWeek].days.length - 1;
-    }
-  }
+  if(!JOURS.length) return;
+  curDay = 0;
   vue = "jour";
   render();
   window.scrollTo(0, 0);
@@ -728,8 +736,8 @@ function rerenderKeepScroll(){
   render();
   window.scrollTo(0, y);
 }
-document.getElementById("wPrev").addEventListener("click", function(){ goWeek(curWeek - 1); });
-document.getElementById("wNext").addEventListener("click", function(){ goWeek(curWeek + 1); });
+document.getElementById("wPrev").addEventListener("click", function(){ goPage(pageActuelle() - 1); });
+document.getElementById("wNext").addEventListener("click", function(){ goPage(pageActuelle() + 1); });
 document.getElementById("btnAujourdhui").addEventListener("click", goAujourdhui);
 document.getElementById("btnTypes").addEventListener("click", ouvrirFeuille);
 document.getElementById("btnRecap").addEventListener("click", function(){
@@ -739,39 +747,83 @@ document.getElementById("btnRecap").addEventListener("click", function(){
 });
 document.getElementById("voile").addEventListener("click", fermerFeuille);
 document.getElementById("btnTermine").addEventListener("click", fermerFeuille);
-/* Swipe horizontal sur le bandeau : semaine précédente / suivante. */
+/* Swipe horizontal : jour suivant / précédent, comme la vue Jour d'Apple.
+   Sur le contenu et le bandeau ; jamais depuis un contrôle ou la feuille. */
 (function(){
-  var bandeau = document.getElementById("bandeau");
   var x0 = null, y0 = null;
-  bandeau.addEventListener("touchstart", function(ev){
+  document.addEventListener("touchstart", function(ev){
+    if(vue !== "jour" || ev.touches.length !== 1){ x0 = null; return; }
+    var t = ev.target;
+    if(t.closest && t.closest("button, a, input, textarea, select, .feuille, .voile, .barre-bas")){ x0 = null; return; }
     x0 = ev.changedTouches[0].clientX;
     y0 = ev.changedTouches[0].clientY;
   }, {passive:true});
-  bandeau.addEventListener("touchend", function(ev){
+  document.addEventListener("touchend", function(ev){
     if(x0 === null) return;
     var dx = ev.changedTouches[0].clientX - x0;
     var dy = ev.changedTouches[0].clientY - y0;
     x0 = null; y0 = null;
-    if(Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-    goWeek(curWeek + (dx < 0 ? 1 : -1));
+    if(Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    goDay(curDay + (dx < 0 ? 1 : -1));
   }, {passive:true});
 })();
 
 /* ---------- Démarrage ---------- */
+var JOURS_FR = ["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+function nomJour(dateStr){
+  var p = dateStr.split("-");
+  return JOURS_FR[new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay()];
+}
+function jourSuivant(dateStr){
+  var p = dateStr.split("-");
+  var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + 1));
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
+}
 fetch("data.json")
   .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
   .then(function(d){
     DATA = d;
+    /* Aucune date ni événement passé dans le site : avant tout affichage,
+       on retire les semaines terminées, les jours passés et les
+       événements déjà finis. */
+    var t0 = todayToronto();
+    DATA.weeks = (DATA.weeks || []).filter(function(w){ return w.weekEnd >= t0; });
+    DATA.weeks.forEach(function(w){
+      w.days = w.days.filter(function(dd){ return dd.date >= t0; });
+      w.days.forEach(function(dd){
+        dd.events = dd.events.filter(function(e){ return !isPast(e); });
+      });
+      w.allWeek = (w.allWeek || []).filter(function(e){ return !isPast(e, w.weekEnd); });
+    });
+    /* Fourchette de 14 jours à partir d'aujourd'hui, jour présent inclus :
+       jours consécutifs, trous comblés par des jours vides, jamais au-delà
+       du dernier jour couvert par les données. */
+    var parDate = {};
+    DATA.weeks.forEach(function(w){
+      w.days.forEach(function(dd){
+        parDate[dd.date] = {date: dd.date, dayName: dd.dayName, events: dd.events, semaine: w};
+      });
+    });
+    var dates = Object.keys(parDate).sort();
+    JOURS = [];
+    if(dates.length){
+      var curseur = t0, derniere = dates[dates.length - 1];
+      while(curseur <= derniere && JOURS.length < 14){
+        JOURS.push(parDate[curseur] ||
+          {date: curseur, dayName: nomJour(curseur), events: [], semaine: null});
+        curseur = jourSuivant(curseur);
+      }
+    }
+    if(!JOURS.length){
+      document.getElementById("main").innerHTML =
+        '<p class="vide">Aucun événement à venir pour le moment.</p>';
+      return;
+    }
     seedPicks();
     adoptServerPicks();
     /* À l'ouverture, on atterrit sur le jour courant. */
-    var t = todayToronto();
-    DATA.weeks.forEach(function(w, wi){
-      if(t >= w.weekStart && t <= w.weekEnd){
-        curWeek = wi;
-        w.days.forEach(function(dd, di){ if(dd.date === t) curDay = di; });
-      }
-    });
+    curDay = 0;
     render();
   })
   .catch(function(err){
