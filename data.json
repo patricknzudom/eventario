@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T12:31:04.176053+00:00",
+ "generatedAt": "2026-12-07T21:10:20.083046+00:00",
  "weeks": [
   {
    "weekStart": "2026-12-07",
@@ -729,6 +729,319 @@
        "tags": [
         "sport"
        ]
+      },
+      {
+       "date": "2026-12-07",
+       "title": "Salles réservées pour les révisions des examens finaux",
+       "host": "AEHEC (HEC Montréal)",
+       "venue": "Édifice LGR, salle Lima, HEC Montréal",
+       "startTime": "07:00",
+       "endTime": "22:30",
+       "timeLabel": "7 h – 22 h 30",
+       "price": null,
+       "note": "Salles de révision réservées du 4 au 17 déc. (aussi édifice Decelles, amphithéâtre Lévis).",
+       "sourceUrl": "https://www.instagram.com/p/DgVhXs_mz2J/",
+       "category": "asso",
+       "tags": [
+        "etudes"
+       ],
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "id": 2943
+      },
+      {
+       "date": "2026-12-07",
+       "title": "SciLearn Peer Collaboration — espace d'étude",
+       "host": "Office of Science Education (McGill)",
+       "venue": "2001, av. McGill College, lobby",
+       "startTime": "08:00",
+       "endTime": "20:00",
+       "timeLabel": "8 h – 20 h",
+       "price": null,
+       "note": "Espace d'étude en période d'examens ; boissons chaudes et collations.",
+       "sourceUrl": "https://www.mcgill.ca/ose/initiatives/undergraduate-student-initiatives/scilearn/scilearn-peer-collaboration",
+       "category": "asso",
+       "tags": [
+        "etudes"
+       ],
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "id": 2944
+      },
+      {
+       "date": "2026-12-07",
+       "title": "Fragmenta workshop with Misagh Azimi",
+       "host": "Milieux Institute, Machine Agencies (Concordia)",
+       "venue": "EV Building, salle 10.625, 1515, rue Sainte-Catherine O.",
+       "startTime": "10:00",
+       "endTime": "17:00",
+       "timeLabel": "10 h – 17 h",
+       "price": "Gratuit",
+       "note": "Atelier musique et IA générative ; inscription requise, places limitées.",
+       "sourceUrl": "https://www.concordia.ca/cuevents/main/2026/12/07/fragmenta-workshop-with-misagh-azimi.html",
+       "category": "asso",
+       "tags": [
+        "arts",
+        "etudes"
+       ],
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "id": 2945
+      },
+      {
+       "date": "2026-12-07",
+       "title": "PhD Oral Exam – Pouya Javanshirafshar (Business Administration)",
+       "host": "School of Graduate Studies (Concordia)",
+       "venue": "John Molson Building, 1450, rue Guy, salle 11.101/103",
+       "startTime": "15:00",
+       "endTime": "18:00",
+       "timeLabel": "15 h – 18 h",
+       "price": "Gratuit",
+       "note": "Soutenance publique : musique d'ambiance et perception du goût.",
+       "sourceUrl": "https://www.concordia.ca/cuevents/offices/vprgs/sgs/2026/12/07/phd-oral-exam-pouya-javanshirafshar-business-administration.html",
+       "category": "asso",
+       "tags": [
+        "etudes"
+       ],
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "id": 2946
+      },
+      {
+       "date": "2026-12-07",
+       "title": "Study Night",
+       "host": "Moroccan Students' Society at McGill (@mss.mcgill)",
+       "venue": "McGill Student Lounge, 4e étage, SSMU Building",
+       "startTime": "16:00",
+       "endTime": "21:00",
+       "timeLabel": "16 h – 21 h",
+       "price": null,
+       "note": "Soirée d'étude drop-in ; thé, biscuits, boissons énergisantes.",
+       "sourceUrl": "https://www.instagram.com/p/DggRYstR9Tl/",
+       "category": "asso",
+       "tags": [
+        "etudes",
+        "social"
+       ],
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "id": 2947
+      },
+      {
+       "date": "2026-12-07",
+       "title": "Concert de trombone — Classe de Charles Benaroya",
+       "host": "Faculté de musique de l'UdeM",
+       "venue": "",
+       "startTime": "16:00",
+       "endTime": "18:00",
+       "timeLabel": "16 h – 18 h",
+       "price": null,
+       "note": "Concert de classe ; lieu à confirmer.",
+       "sourceUrl": "https://musique.umontreal.ca/concerts-et-evenements/a-laffiche/news//Event/unm/6/uny/2025/",
+       "category": "asso",
+       "tags": [
+        "musique"
+       ],
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "id": 2948
+      },
+      {
+       "date": "2026-12-07",
+       "title": "Soirée cinéma féministe : « My Stolen Planet »",
+       "host": "Association féministe de l'AÉAUM (anthropologie UdeM)",
+       "venue": "Salle B-4310, pavillon Jean-Brillant, UdeM",
+       "startTime": "16:00",
+       "endTime": null,
+       "timeLabel": "16 h",
+       "price": null,
+       "note": "Projection de Farahnaz Sharifi ; collations et matériel artistique.",
+       "sourceUrl": "https://www.instagram.com/p/Dgc4xlYxOG1/",
+       "category": "asso",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "id": 2949
+      },
+      {
+       "date": "2026-12-07",
+       "title": "Programme Startup 101",
+       "host": "Centre d'entrepreneuriat ESG UQAM",
+       "venue": "Local C-R140, 1250, rue Sanguinet",
+       "startTime": "17:05",
+       "endTime": "17:55",
+       "timeLabel": "17 h 05 – 17 h 55",
+       "price": "Gratuit",
+       "note": "Séance du lundi de la série de 9 séminaires ; sur inscription, places limitées.",
+       "sourceUrl": "https://evenements.uqam.ca/evenements/programme-startup-101/32497?date=2026-11-30_17-05-00",
+       "category": "asso",
+       "tags": [
+        "etudes"
+       ],
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "id": 2950
+      },
+      {
+       "date": "2026-12-07",
+       "title": "Quizz spécial droit international",
+       "host": "Comité Avocats sans frontières – UQAM",
+       "venue": "Salle Pierre-Bourgault J-1450, UQAM",
+       "startTime": "18:00",
+       "endTime": "19:00",
+       "timeLabel": "18 h – 19 h",
+       "price": "Gratuit",
+       "note": "Quiz de fin de session ; restauration sur place, prix à gagner.",
+       "sourceUrl": "https://www.zeffy.com/fr-CA/ticketing/quizz-special-droit-international-2",
+       "category": "asso",
+       "tags": [
+        "jeux",
+        "social"
+       ],
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "id": 2951
+      },
+      {
+       "date": "2026-12-07",
+       "title": "Concordia Toastmasters Club — rencontre hebdomadaire",
+       "host": "Concordia Toastmasters Club",
+       "venue": "John Molson School of Business, 1450, rue Guy, salle MB4.206",
+       "startTime": "18:30",
+       "endTime": "20:30",
+       "timeLabel": "18 h 30 – 20 h 30",
+       "price": null,
+       "note": "Art oratoire ; invités bienvenus, arrivée 18 h 15.",
+       "sourceUrl": "https://www.meetup.com/public_speaking_leadership_parler_en_public/events/nkfnztyjcnbhb/",
+       "category": "asso",
+       "tags": [
+        "social",
+        "etudes"
+       ],
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "id": 2952
+      },
+      {
+       "date": "2026-12-07",
+       "title": "FOC : Festival Òmnium de cinema a Montreal",
+       "host": "Pôle d'études catalanes de l'UdeM avec Òmnium Cultural",
+       "venue": "Carrefour des Arts et des sciences, salle de cinéma C-1017-02, pavillon Lionel-Groulx, 3150, rue Jean-Brillant",
+       "startTime": "19:00",
+       "endTime": "21:00",
+       "timeLabel": "19 h – 21 h",
+       "price": "Gratuit",
+       "note": "Courts-métrages catalans sous-titrés en français ; vote et discussion, entrée dès 18 h 30.",
+       "sourceUrl": "https://www.eventbrite.ca/e/billets-foc-festival-omnium-de-cinema-a-montreal-2005101829548",
+       "category": "asso",
+       "tags": [
+        "arts"
+       ],
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "id": 2953
+      },
+      {
+       "date": "2026-12-07",
+       "title": "Concert de l'harmonie",
+       "host": "Département de musique du Cégep Marie-Victorin",
+       "venue": "Salle Desjardins (H-017), Cégep Marie-Victorin",
+       "startTime": "19:00",
+       "endTime": null,
+       "timeLabel": "19 h",
+       "price": "Gratuit",
+       "note": "Concert de fin de session.",
+       "sourceUrl": "https://cegepmv.ca/a-propos/actualites/evenements/concert-de-lharmonie-3",
+       "category": "asso",
+       "tags": [
+        "musique"
+       ],
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "id": 2954
+      },
+      {
+       "date": "2026-12-07",
+       "title": "Chant Jazz/Pop",
+       "host": "Département de musique du Cégep de Saint-Laurent",
+       "venue": "Local E070, Cégep de Saint-Laurent",
+       "startTime": "19:30",
+       "endTime": null,
+       "timeLabel": "19 h 30",
+       "price": "10 $",
+       "note": "Concert de fin de session ; gratuit pour les étudiants selon l'affiche de la série.",
+       "sourceUrl": "https://www.instagram.com/p/DgpxhkBncbM/",
+       "category": "asso",
+       "tags": [
+        "musique"
+       ],
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "id": 2955
+      },
+      {
+       "date": "2026-12-07",
+       "title": "POST EXAMIN",
+       "host": "Cohorte 2031, Med UdeM (@med.udem.2031)",
+       "venue": "Reggie's Bar, 1455, boul. De Maisonneuve Ouest",
+       "startTime": "20:30",
+       "endTime": null,
+       "timeLabel": "20 h 30",
+       "price": null,
+       "note": "Soirée post-examen de la cohorte de médecine.",
+       "sourceUrl": "https://www.instagram.com/p/DgiJtmtPsQg/",
+       "category": "asso",
+       "tags": [
+        "party"
+       ],
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "id": 2956
       }
      ]
     },
