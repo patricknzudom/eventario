@@ -103,21 +103,9 @@
     0%{background:#FFF2F1}
     100%{background:transparent}
   }
-  .carte-head{position:relative;height:140px;border-radius:12px;overflow:hidden;margin-bottom:12px}
-  .carte-head img{width:100%;height:140px;object-fit:cover;display:block}
-  .carte-head .degrade{
-    height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:4px;color:#fff;text-align:center;padding:10px;
-  }
-  .monogramme{
-    font-size:30px;font-weight:700;line-height:1;
-    width:60px;height:60px;border:2px solid rgba(255,255,255,.75);border-radius:50%;
-    display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.18);
-  }
-  .degrade .hote{font-weight:600;font-size:15px;text-shadow:0 1px 3px rgba(0,0,0,.35)}
-  .degrade .catmot{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;opacity:.9}
+  .c-controles{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px}
   .case-zone{
-    position:absolute;top:4px;left:4px;width:44px;height:44px;
+    width:44px;height:44px;
     display:flex;align-items:center;justify-content:center;cursor:pointer;
     background:none;border:none;padding:0;
   }
@@ -126,22 +114,18 @@
     border:2.5px solid var(--bleu);background:#fff;
     display:flex;align-items:center;justify-content:center;
     font-size:16px;font-weight:700;color:#fff;line-height:1;
-    box-shadow:0 1px 4px rgba(0,0,0,.25);
   }
   .case.cochee::after{content:"✓"}
   .btn-x{
-    position:absolute;top:4px;right:4px;width:44px;height:44px;
+    width:44px;height:36px;
     display:flex;align-items:center;justify-content:center;cursor:pointer;
     background:none;border:none;padding:0;
   }
   .btn-x span{
-    width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;
-    display:flex;align-items:center;justify-content:center;font-size:16px;line-height:1;pointer-events:none;
+    width:24px;height:24px;border-radius:50%;background:var(--fond-doux);color:var(--gris);
+    display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;pointer-events:none;
   }
-  .deja{
-    position:absolute;bottom:10px;left:10px;background:rgba(0,0,0,.65);color:#fff;
-    font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;
-  }
+  .tag.deja{background:#E5F7EA;color:#1E7A34}
   .c-row{display:flex;gap:12px;align-items:stretch}
   .c-heure{
     flex:0 0 72px;font-size:13px;color:var(--gris);text-align:right;
@@ -282,15 +266,6 @@
 <script>
 "use strict";
 var LS_KEY = "evenements-site-v1";
-var UNI_COLORS = [
-  [/mcgill/i, "#8C1D40", "#C1272D"],
-  [/concordia/i, "#912338", "#5A1522"],
-  [/université de montréal|udem/i, "#005EB8", "#003DA5"],
-  [/polytechnique|poly/i, "#C8102E", "#7A0A1E"],
-  [/hec/i, "#003DA5", "#001F5C"],
-  [/éts|\bets\b/i, "#E31837", "#8F1024"],
-  [/uqam/i, "#00549F", "#002855"]
-];
 /* Types d'événements : là où Apple liste les calendriers/comptes
    synchronisés, on liste les types. Mêmes couleurs partout
    (pastilles de la feuille, barre des cartes, case à cocher). */
@@ -502,21 +477,6 @@ function fmtScan(iso){
   var mois = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
   return "Dernier scan : " + d.getDate() + " " + mois[d.getMonth()] + " " + d.getFullYear();
 }
-function uniGradient(e){
-  var hay = (e.host || "") + " " + (e.venue || "");
-  for(var i = 0; i < UNI_COLORS.length; i++){
-    if(UNI_COLORS[i][0].test(hay)) return [UNI_COLORS[i][1], UNI_COLORS[i][2]];
-  }
-  return ["#6C2A4A", "#E4572E"];
-}
-function monogram(host){
-  var words = String(host || "?").replace(/[()]/g," ").split(/\s+/).filter(function(w){ return w.length > 1; });
-  if(!words.length) return "?";
-  if(words.length === 1) return words[0].slice(0,2).toUpperCase();
-  return (words[0][0] + words[1][0]).toUpperCase();
-}
-function catWord(e){ return e.category === "groupe" ? "Groupe" : "Asso étudiante"; }
-
 function renderHeader(){
   var w = DATA.weeks[curWeek];
   var day = w.days[curDay];
@@ -608,32 +568,16 @@ function card(e){
   var picked = isPicked(e);
   var couleur = catColor(e);
   var c = el('<article class="carte" id="card-' + cssId(k) + '"></article>');
-  /* en-tête */
-  var head = el('<div class="carte-head"></div>');
-  if(e.imageUrl && e.imageUrl.indexOf("http") === 0){
-    var img = document.createElement("img");
-    img.src = e.imageUrl; img.alt = ""; img.loading = "lazy";
-    head.appendChild(img);
-  } else {
-    var g = uniGradient(e);
-    var deg = el(
-      '<div class="degrade" style="background-color:' + g[0] + ";background-image:linear-gradient(135deg," + g[0] + "," + g[1] + '),repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 10px,transparent 10px 20px)">' +
-      '<div class="monogramme">' + esc(monogram(e.host)) + "</div>" +
-      '<div class="hote">' + esc(e.host) + "</div>" +
-      '<div class="catmot">' + esc(catWord(e)) + "</div></div>"
-    );
-    head.appendChild(deg);
-  }
-  if(e.alreadyInCalendar){
-    head.appendChild(el('<span class="deja">Déjà au calendrier</span>'));
-  } else {
+  /* contrôles à droite : case à cocher (absente si déjà au calendrier), × */
+  var controles = el('<div class="c-controles"></div>');
+  if(!e.alreadyInCalendar){
     var zone = el('<button class="case-zone" aria-label="Cocher cet événement"><span class="case' + (picked ? " cochee" : "") + '" style="border-color:' + couleur + (picked ? ";background:" + couleur : "") + '"></span></button>');
     zone.addEventListener("click", function(){
       if(state.picks[k]) delete state.picks[k]; else state.picks[k] = true;
       markTouched(k);
       saveState(); rerenderKeepScroll();
     });
-    head.appendChild(zone);
+    controles.appendChild(zone);
   }
   var bx = el('<button class="btn-x" aria-label="Supprimer cet événement"><span>×</span></button>');
   bx.addEventListener("click", function(){
@@ -642,10 +586,10 @@ function card(e){
     markTouched(k);
     saveState(); rerenderKeepScroll();
   });
-  head.appendChild(bx);
-  c.appendChild(head);
+  controles.appendChild(bx);
   /* corps : heure à gauche, barre de couleur du type, contenu */
   var tags = "";
+  if(e.alreadyInCalendar) tags += '<span class="tag deja">Déjà au calendrier</span>';
   if(e.price) tags += '<span class="tag prix">' + esc(e.price) + "</span>";
   if(e.dance) tags += '<span class="tag danse">Danse</span>';
   if(picked && e.pickStatus === "ajoute") tags += '<span class="tag ajoute">Ajouté au calendrier</span>';
@@ -663,6 +607,7 @@ function card(e){
     (e.sourceUrl ? '<div class="c-tags"><a class="c-source" href="' + esc(e.sourceUrl) + '" target="_blank" rel="noopener">Voir la source ↗</a></div>' : "") +
     "</div></div>"
   );
+  corps.appendChild(controles);
   c.appendChild(corps);
   return c;
 }
