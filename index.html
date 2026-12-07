@@ -165,7 +165,7 @@
   .recap-row small{color:var(--gris);font-size:13px}
   .vide{color:var(--gris);font-size:15px;padding:18px 2px}
   .chargement{padding:30px 2px;color:var(--gris)}
-  /* ---------- Vue calendrier semaine façon Apple ---------- */
+  /* ---------- Vue calendrier 2 jours façon Apple ---------- */
   main.vue-calendrier{padding-left:0;padding-right:0;padding-top:0}
   .cal-vide{
     margin:0;padding:10px 16px;color:var(--gris);font-size:14px;
@@ -183,10 +183,10 @@
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
     min-width:0;
   }
-  .cal-entete-jour .initiale{font-size:11px;font-weight:600;color:var(--gris);text-transform:uppercase;line-height:1}
+  .cal-entete-jour .initiale{font-size:12px;font-weight:600;color:var(--gris);text-transform:uppercase;line-height:1}
   .cal-entete-jour .numero{
-    width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    font-size:16px;line-height:1;
+    width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:18px;line-height:1;
   }
   .cal-entete-jour.aujourdhui .initiale{color:var(--rouge)}
   .cal-entete-jour.aujourdhui .numero{background:var(--rouge);color:#fff;font-weight:600}
@@ -200,8 +200,8 @@
   }
   .cal-chip{
     border:none;border-left:3px solid;border-radius:4px;cursor:pointer;
-    min-width:0;min-height:22px;margin:0 1px;padding:2px 4px;text-align:left;
-    font-size:11px;font-weight:600;line-height:1.15;overflow:hidden;
+    min-width:0;min-height:24px;margin:0 1px;padding:3px 6px;text-align:left;
+    font-size:12px;font-weight:600;line-height:1.15;overflow:hidden;
     white-space:nowrap;text-overflow:ellipsis;
   }
   .cal-grille{touch-action:pan-y}
@@ -218,14 +218,14 @@
   }
   .cal-col.aujourdhui{background-color:rgba(255,59,48,.045)}
   .cal-bloc{
-    position:absolute;border:none;border-left:3px solid;border-radius:4px;cursor:pointer;
-    padding:2px 3px;text-align:left;overflow:hidden;min-width:0;
+    position:absolute;border:none;border-left:3px solid;border-radius:5px;cursor:pointer;
+    padding:3px 6px;text-align:left;overflow:hidden;min-width:0;
   }
   .cal-bloc .cal-titre{
-    display:block;font-size:11px;font-weight:600;line-height:1.15;
+    display:block;font-size:13px;font-weight:600;line-height:1.2;
     overflow:hidden;overflow-wrap:anywhere;
   }
-  .cal-bloc .cal-heure-bloc{display:block;font-size:10px;line-height:1.2;opacity:.85;margin-top:1px}
+  .cal-bloc .cal-heure-bloc{display:block;font-size:11px;line-height:1.25;opacity:.85;margin-top:1px}
   .cal-maintenant{
     position:absolute;left:0;right:0;height:0;border-top:2px solid var(--rouge);z-index:5;pointer-events:none;
   }
@@ -832,8 +832,15 @@ function recapView(){
   return wrap;
 }
 
-  /* ---------- Vue calendrier semaine façon Apple ---------- */
+  /* ---------- Vue calendrier 2 jours façon Apple ----------
+   Focus sur 2 jours côte à côte : curDay (premier jour affiché) et le
+   lendemain, borné pour toujours montrer 2 jours quand c'est possible. */
 var CAL_HAUTEUR_HEURE = 52;
+function calDebutMax(){ return Math.max(0, JOURS.length - 2); }
+function calJours(){
+  var debut = Math.min(curDay, calDebutMax());
+  return JOURS.slice(debut, debut + 2);
+}
 function minutesDe(t){
   if(!t) return null;
   var p = String(t).split(":");
@@ -898,8 +905,7 @@ function layoutJour(items){
   }
 }
 function calendrierView(){
-  var page = pageActuelle();
-  var jours = JOURS.slice(page * 7, page * 7 + 7);
+  var jours = calJours();
   var t = todayToronto();
   var colonnes = "44px repeat(" + jours.length + ",minmax(0,1fr))";
   var wrap = el('<div class="cal-wrap"></div>');
@@ -935,7 +941,9 @@ function calendrierView(){
   var total = chips.length;
   parJour.forEach(function(l){ total += l.length; });
   if(!total){
-    wrap.appendChild(el('<p class="cal-vide">Aucun événement accepté cette semaine — coche des événements dans la liste.</p>'));
+    wrap.appendChild(el('<p class="cal-vide">Aucun événement accepté ' +
+      (jours.length > 1 ? "ces deux jours" : "ce jour-là") +
+      ' — coche des événements dans la liste.</p>'));
   }
 
   /* En-têtes de jours, alignés sur les colonnes. */
@@ -945,7 +953,7 @@ function calendrierView(){
   jours.forEach(function(d){
     entetes.appendChild(el(
       '<div class="cal-entete-jour' + (d.date === t ? " aujourdhui" : "") + '">' +
-      '<span class="initiale">' + esc(d.dayName.charAt(0)) + "</span>" +
+      '<span class="initiale">' + esc(d.dayName) + "</span>" +
       '<span class="numero">' + parseInt(d.date.split("-")[2], 10) + "</span></div>"
     ));
   });
@@ -1047,8 +1055,7 @@ function defilerCalendrier(){
   requestAnimationFrame(function(){
     var grille = document.querySelector(".cal-grille");
     if(!grille) return;
-    var page = pageActuelle();
-    var jours = JOURS.slice(page * 7, page * 7 + 7);
+    var jours = calJours();
     var t = todayToronto();
     var minutes = 8 * 60;
     jours.forEach(function(d){
@@ -1180,14 +1187,19 @@ function goPage(p){
   if(!JOURS.length || p < 0 || p > dernierePage() || p === pageActuelle()) return;
   /* même position dans la page de 7 jours, comme le même jour de semaine chez Apple */
   curDay = Math.min(p * 7 + (curDay % 7), JOURS.length - 1);
-  if(vue === "calendrier"){
-    var y = window.scrollY;
-    render();
-    window.scrollTo(0, y);
-  } else {
-    render();
-    window.scrollTo(0, 0);
-  }
+  render();
+  window.scrollTo(0, 0);
+}
+function goCalJour(delta){
+  /* Vue calendrier 2 jours : swipe = décalage d'un jour en continu,
+     curDay reste le premier des 2 jours affichés, borné à la fourchette. */
+  if(!JOURS.length) return;
+  var cible = Math.max(0, Math.min(curDay + delta, calDebutMax()));
+  if(cible === curDay) return;
+  curDay = cible;
+  var y = window.scrollY;
+  render();
+  window.scrollTo(0, y);
 }
 function goDay(i){
   if(i < 0 || i >= JOURS.length) return;
@@ -1219,6 +1231,9 @@ document.getElementById("btnVue").addEventListener("click", function(){
     render();
     window.scrollTo(0, 0);
   } else {
+    /* Entrée en vue calendrier : focus curDay + lendemain, borné
+       pour toujours montrer 2 jours quand c'est possible. */
+    curDay = Math.min(curDay, calDebutMax());
     vue = "calendrier";
     render();
     defilerCalendrier();
@@ -1253,9 +1268,9 @@ document.getElementById("btnToutAfficher").addEventListener("click", function(){
 document.getElementById("voileDetail").addEventListener("click", fermerDetail);
 document.getElementById("btnDetailTermine").addEventListener("click", fermerDetail);
 /* Swipe horizontal, comme Calendrier iOS : sur les jours de la semaine
-   (bandeau) ou sur la grille calendrier = page de 7 jours
-   suivante/précédente ; sur le contenu de la liste = jour
-   suivant/précédent. Jamais depuis un contrôle ou un panneau. */
+   (bandeau) = page de 7 jours suivante/précédente ; sur la grille
+   calendrier = décalage d'un jour (focus 2 jours) ; sur le contenu de
+   la liste = jour suivant/précédent. Jamais depuis un contrôle ou un panneau. */
 (function(){
   var x0 = null, y0 = null, zone = null, swipePageAt = 0;
   document.addEventListener("touchstart", function(ev){
@@ -1264,7 +1279,7 @@ document.getElementById("btnDetailTermine").addEventListener("click", fermerDeta
     var t = ev.target;
     if(t.closest && t.closest(".feuille, .voile, .barre-bas")) return;
     if(vue === "calendrier"){
-      if(t.closest && t.closest("#main")) zone = "page";
+      if(t.closest && t.closest("#main")) zone = "caljour";
       else return;
     } else if(vue === "jour"){
       if(t.closest && t.closest("#bandeau")) zone = "page";
@@ -1284,6 +1299,9 @@ document.getElementById("btnDetailTermine").addEventListener("click", fermerDeta
     if(z === "page"){
       swipePageAt = Date.now();
       goPage(pageActuelle() + (dx < 0 ? 1 : -1));
+    } else if(z === "caljour"){
+      swipePageAt = Date.now();
+      goCalJour(dx < 0 ? 1 : -1);
     } else {
       if(Math.abs(dx) < 55) return;
       goDay(curDay + (dx < 0 ? 1 : -1));
