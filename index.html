@@ -421,9 +421,16 @@ function activiteParId(id){
   for(var i = 0; i < ACTIVITES.length; i++) if(ACTIVITES[i].id === id) return ACTIVITES[i];
   return null;
 }
-function tousFiltresActifs(){
-  return state.filtres.types.length === TYPES.length &&
-         state.filtres.tags.length === ACTIVITES.length;
+function tousFiltresActifs(filtres){
+  return filtres.types.length === TYPES.length &&
+         filtres.tags.length === ACTIVITES.length;
+}
+/* Deux états de filtres indépendants (demande de Patrick) : state.filtres
+   pour la liste, state.filtresCal pour le calendrier. Le bouton central
+   et la feuille agissent sur la vue courante (le Récap, non filtré,
+   retombe sur les filtres de la liste). */
+function filtresCourants(){
+  return vue === "calendrier" ? state.filtresCal : state.filtres;
 }
 var DATA = null;
 var JOURS = [];      // fourchette de 21 jours à partir d'aujourd'hui (jour présent inclus)
@@ -451,24 +458,34 @@ function normalize(s){
     Object.keys(s.picks || {}).forEach(function(k){ if(touched.indexOf(k) === -1) touched.push(k); });
     (s.dismissed || []).forEach(function(k){ if(touched.indexOf(k) === -1) touched.push(k); });
   }
-  /* Filtres à sélection multiple. Migration depuis l'ancien filtre
+  /* Filtres à sélection multiple, indépendants par vue : state.filtres
+     (liste) et state.filtresCal (calendrier). Migration douce : un état
+     existant garde ses filtres de liste tels quels, et les filtres du
+     calendrier démarrent tout actifs. Migration depuis l'ancien filtre
      unique state.filter ("tous"|"asso"|"groupe") : types correspondants,
-     toutes les activités actives. Les identifiants inconnus sont écartés. */
-  var filtres;
-  if(s.filtres && Array.isArray(s.filtres.types) && Array.isArray(s.filtres.tags)){
-    filtres = {
-      types: s.filtres.types.filter(function(id){
-        return TYPES.some(function(t){ return t.id === id; });
-      }),
-      tags: s.filtres.tags.filter(function(id){ return !!activiteParId(id); })
-    };
-  } else {
-    filtres = {
-      types: s.filter === "asso" ? ["asso"] :
-             s.filter === "groupe" ? ["groupe"] : ["asso", "groupe"],
-      tags: ACTIVITES.map(function(a){ return a.id; })
-    };
+     toutes les activités actives. Les identifiants inconnus sont écartés.
+     Chaque état a ses propres tableaux : modifier l'un ne touche jamais
+     l'autre. */
+  function normaliserFiltres(brut){
+    if(brut && Array.isArray(brut.types) && Array.isArray(brut.tags)){
+      return {
+        types: brut.types.filter(function(id){
+          return TYPES.some(function(t){ return t.id === id; });
+        }),
+        tags: brut.tags.filter(function(id){ return !!activiteParId(id); })
+      };
+    }
+    return null;
   }
+  var filtres = normaliserFiltres(s.filtres) || {
+    types: s.filter === "asso" ? ["asso"] :
+           s.filter === "groupe" ? ["groupe"] : ["asso", "groupe"],
+    tags: ACTIVITES.map(function(a){ return a.id; })
+  };
+  var filtresCal = normaliserFiltres(s.filtresCal) || {
+    types: TYPES.map(function(t){ return t.id; }),
+    tags: ACTIVITES.map(function(a){ return a.id; })
+  };
   return {
     seeded: !!s.seeded,
     picks: s.picks || {},
@@ -476,6 +493,7 @@ function normalize(s){
     touched: touched,
     localComments: s.localComments || {},
     filtres: filtres,
+    filtresCal: filtresCal,
     syncSentAt: s.syncSentAt || null,
     syncFingerprint: s.syncFingerprint || null
   };
@@ -557,10 +575,10 @@ function eachEvent(fn){
   });
 }
 function visibleEvents(list, spanEnd){ return (list || []).filter(function(e){ return !isDismissed(e) && !isPast(e, spanEnd); }); }
-function matchFilter(e){
-  if(state.filtres.types.indexOf(e.category) === -1) return false;
+function matchFilter(e, filtres){
+  if(filtres.types.indexOf(e.category) === -1) return false;
   var tags = (e.tags && e.tags.length) ? e.tags : ["social"];
-  return tags.some(function(t){ return state.filtres.tags.indexOf(t) !== -1; });
+  return tags.some(function(t){ return filtres.tags.indexOf(t) !== -1; });
 }
 function totalPicks(){
   var n = 0;
@@ -717,8 +735,10 @@ function renderHeader(){
 }
 function renderBarreBas(){
   var btnTypes = document.getElementById("btnTypes");
-  var libelle = tousFiltresActifs() ? "Tous" :
-    "Filtres (" + (state.filtres.types.length + state.filtres.tags.length) + ")";
+  /* Le libellé reflète les filtres de la vue courante. */
+  var f = filtresCourants();
+  var libelle = tousFiltresActifs(f) ? "Tous" :
+    "Filtres (" + (f.types.length + f.tags.length) + ")";
   btnTypes.innerHTML =
     '<span class="pastille" style="background:#8E8E93"></span>' +
     "<span>" + esc(libelle) + "</span>";
@@ -746,12 +766,12 @@ function render(){
   main.appendChild(tuYVas(day));
   /* « Toute la semaine » = les événements « toute la journée » d'Apple :
      en haut de chaque jour de la semaine concernée. */
-  var semaine = day.semaine ? visibleEvents(day.semaine.allWeek, day.semaine.weekEnd).filter(matchFilter) : [];
+  var semaine = day.semaine ? visibleEvents(day.semaine.allWeek, day.semaine.weekEnd).filter(function(e){ return matchFilter(e, state.filtres); }) : [];
   if(semaine.length){
     main.appendChild(el('<h2 class="section-titre">Toute la semaine</h2>'));
     semaine.forEach(function(e){ main.appendChild(card(e)); });
   }
-  var list = visibleEvents(day.events).filter(matchFilter);
+  var list = visibleEvents(day.events).filter(function(e){ return matchFilter(e, state.filtres); });
   if(!list.length && !semaine.length){
     main.appendChild(el('<p class="vide">Aucun événement à afficher pour ce jour avec ce filtre.</p>'));
   } else if(!list.length){
@@ -760,7 +780,7 @@ function render(){
   list.forEach(function(e){ main.appendChild(card(e)); });
 }
 function tuYVas(day){
-  var picks = visibleEvents(day.events).filter(function(e){ return isPicked(e) && matchFilter(e); });
+  var picks = visibleEvents(day.events).filter(function(e){ return isPicked(e) && matchFilter(e, state.filtres); });
   picks.sort(function(a, b){ return String(a.startTime || "99").localeCompare(String(b.startTime || "99")); });
   if(!picks.length) return document.createDocumentFragment();
   var box = el('<section class="tuyvas"><h2 class="section-titre">Tu y vas</h2></section>');
@@ -935,8 +955,9 @@ function fmtPlage(e){
   return formatMinutes(debut) + "–" + formatMinutes(fin);
 }
 function accepte(e, spanEnd){
-  /* Seulement les engagements de Patrick ; le filtre par type ne
-     s'applique pas dans la vue calendrier. */
+  /* Seulement les engagements de Patrick ; la grille applique ensuite
+     les filtres propres au calendrier (state.filtresCal), indépendants
+     de ceux de la liste. */
   return (isPicked(e) || !!e.alreadyInCalendar) && !isDismissed(e) && !isPast(e, spanEnd);
 }
 function fondType(e){
@@ -990,12 +1011,17 @@ function calendrierView(){
   var colonnes = "52px repeat(" + jours.length + ",minmax(0,1fr))";
   var wrap = el('<div class="cal-wrap"></div>');
 
-  /* Collecte : événements acceptés seulement. */
+  /* Collecte : événements acceptés seulement, puis filtres propres au
+     calendrier. totalAcceptes (avant filtres) sert au texte vide :
+     distinguer « rien d'accepté » de « masqué par les filtres ». */
   var parJour = jours.map(function(){ return []; });
   var chips = []; /* toute la journée : sans heure, ou « Toute la semaine » */
+  var totalAcceptes = 0;
   jours.forEach(function(d, idx){
     d.events.forEach(function(e){
       if(!accepte(e)) return;
+      totalAcceptes++;
+      if(!matchFilter(e, state.filtresCal)) return;
       var b = bornesBloc(e);
       if(!b) chips.push({e: e, debutCol: idx, finCol: idx, contexte: {jour: d}});
       else parJour[idx].push({e: e, debut: b.debut, fin: b.fin, finLayout: b.finLayout, jour: d});
@@ -1010,6 +1036,8 @@ function calendrierView(){
     jours.forEach(function(d, idx){ if(d.semaine === w) idxs.push(idx); });
     (w.allWeek || []).forEach(function(e){
       if(!accepte(e, w.weekEnd)) return;
+      totalAcceptes++;
+      if(!matchFilter(e, state.filtresCal)) return;
       chips.push({
         e: e,
         debutCol: Math.min.apply(null, idxs),
@@ -1021,9 +1049,15 @@ function calendrierView(){
   var total = chips.length;
   parJour.forEach(function(l){ total += l.length; });
   if(!total){
-    wrap.appendChild(el('<p class="cal-vide">Aucun événement accepté ' +
-      (jours.length > 1 ? "ces deux jours" : "ce jour-là") +
-      ' — coche des événements dans la liste.</p>'));
+    if(totalAcceptes){
+      wrap.appendChild(el('<p class="cal-vide">Tes événements acceptés sont ' +
+        'masqués par les filtres du calendrier — ouvre « Filtres » en bas ' +
+        'pour les réafficher.</p>'));
+    } else {
+      wrap.appendChild(el('<p class="cal-vide">Aucun événement accepté ' +
+        (jours.length > 1 ? "ces deux jours" : "ce jour-là") +
+        ' — coche des événements dans la liste.</p>'));
+    }
   }
 
   /* En-têtes de jours, alignés sur les colonnes. */
@@ -1238,18 +1272,20 @@ function basculerFiltre(liste, id){
   rerenderKeepScroll();
 }
 function renderFeuille(){
+  /* La feuille édite les filtres de la vue courante seulement. */
+  var f = filtresCourants();
   var listeTypes = document.getElementById("feuilleTypes");
   listeTypes.innerHTML = "";
   TYPES.forEach(function(t){
-    listeTypes.appendChild(ligneFiltre(t, state.filtres.types.indexOf(t.id) !== -1, function(){
-      basculerFiltre(state.filtres.types, t.id);
+    listeTypes.appendChild(ligneFiltre(t, f.types.indexOf(t.id) !== -1, function(){
+      basculerFiltre(f.types, t.id);
     }));
   });
   var listeActivites = document.getElementById("feuilleActivites");
   listeActivites.innerHTML = "";
   ACTIVITES.forEach(function(a){
-    listeActivites.appendChild(ligneFiltre(a, state.filtres.tags.indexOf(a.id) !== -1, function(){
-      basculerFiltre(state.filtres.tags, a.id);
+    listeActivites.appendChild(ligneFiltre(a, f.tags.indexOf(a.id) !== -1, function(){
+      basculerFiltre(f.tags, a.id);
     }));
   });
 }
@@ -1355,7 +1391,9 @@ document.getElementById("btnRecap").addEventListener("click", function(){
 document.getElementById("voile").addEventListener("click", fermerFeuille);
 document.getElementById("btnTermine").addEventListener("click", fermerFeuille);
 document.getElementById("btnToutAfficher").addEventListener("click", function(){
-  state.filtres = {
+  /* Réinitialise seulement les filtres de la vue courante. */
+  var cle = vue === "calendrier" ? "filtresCal" : "filtres";
+  state[cle] = {
     types: TYPES.map(function(t){ return t.id; }),
     tags: ACTIVITES.map(function(a){ return a.id; })
   };
