@@ -590,8 +590,9 @@ function fmtDateTime(iso){
   if(isNaN(d)) return "";
   var mois = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
   var mm = d.getMinutes();
+  var hh = d.getHours();
   return d.getDate() + " " + mois[d.getMonth()] + " " + d.getFullYear() + ", " +
-    d.getHours() + " h " + (mm < 10 ? "0" : "") + mm;
+    (hh % 12 || 12) + ":" + (mm < 10 ? "0" : "") + mm + " " + (hh < 12 ? "AM" : "PM");
 }
 
 /* ---------- Libellés de dates ---------- */
@@ -709,7 +710,7 @@ function tuYVas(day){
   var box = el('<section class="tuyvas"><h2 class="section-titre">Tu y vas</h2></section>');
   picks.forEach(function(e){
     var row = el(
-      '<button class="tyv-row"><span class="tyv-heure">' + esc(e.timeLabel || e.startTime || "") + "</span>" +
+      '<button class="tyv-row"><span class="tyv-heure">' + esc(fmtPlage(e)) + "</span>" +
       '<span class="tyv-titre">' + esc(e.title) + '</span><span class="tyv-chevron">›</span></button>'
     );
     row.addEventListener("click", function(){
@@ -761,7 +762,7 @@ function card(e){
   else if(picked) tags += '<span class="tag ajoute">Sélectionné</span>';
   var corps = el(
     '<div class="c-row">' +
-    '<div class="c-heure">' + esc(e.timeLabel || "") + "</div>" +
+    '<div class="c-heure">' + esc(fmtPlage(e)) + "</div>" +
     '<div class="c-barre" style="background:' + couleur + '"></div>' +
     '<div class="c-main">' +
     '<div class="c-titre">' + esc(e.title) + "</div>" +
@@ -822,7 +823,7 @@ function recapView(){
     var sec = el('<section class="recap-jour"><h2 class="section-titre">' + esc(label) + "</h2></section>");
     picks.forEach(function(e){
       sec.appendChild(el(
-        '<div class="recap-row"><span class="tyv-heure">' + esc(e.timeLabel || e.startTime || "") + "</span>" +
+        '<div class="recap-row"><span class="tyv-heure">' + esc(fmtPlage(e)) + "</span>" +
         '<span class="tyv-titre">' + esc(e.title) + "<br><small>" + esc(e.host) + "</small></span></div>"
       ));
     });
@@ -850,9 +851,29 @@ function minutesDe(t){
   return Math.min(1440, h * 60 + m);
 }
 function formatMinutes(min){
-  if(min >= 1440) return "24 h";
+  /* Heures en AM/PM (demande de Patrick) : 0 → 12:00 AM, 720 → 12:00 PM. */
+  if(min >= 1440) return "12:00 AM";
   var h = Math.floor(min / 60), m = min % 60;
-  return h + " h" + (m ? " " + (m < 10 ? "0" : "") + m : "");
+  var suffixe = h < 12 ? "AM" : "PM";
+  var h12 = h % 12 || 12;
+  return h12 + ":" + (m < 10 ? "0" : "") + m + " " + suffixe;
+}
+function fmtHeurePleine(h){
+  var suffixe = h < 12 ? "AM" : "PM";
+  return (h % 12 || 12) + " " + suffixe;
+}
+function fmtPlage(e){
+  /* Plage horaire affichée, dérivée de startTime/endTime en AM/PM ;
+     sans heure de début, on garde le libellé des données tel quel. */
+  var debut = minutesDe(e.startTime);
+  if(debut === null) return e.timeLabel || "";
+  var fin = minutesDe(e.endTime);
+  if(fin === null || fin === debut) return formatMinutes(debut);
+  var memeMoitie = (debut < 720) === (fin < 720) && fin > debut;
+  if(memeMoitie){
+    return formatMinutes(debut).replace(/ (AM|PM)$/, "") + "–" + formatMinutes(fin);
+  }
+  return formatMinutes(debut) + "–" + formatMinutes(fin);
 }
 function accepte(e, spanEnd){
   /* Seulement les engagements de Patrick ; le filtre par type ne
@@ -1001,7 +1022,7 @@ function calendrierView(){
   var heures = el('<div class="cal-heures"></div>');
   heures.style.height = (24 * CAL_HAUTEUR_HEURE) + "px";
   for(var h = 0; h < 24; h++){
-    var lab = el('<div class="cal-heure">' + h + " h</div>");
+    var lab = el('<div class="cal-heure">' + fmtHeurePleine(h) + "</div>");
     lab.style.top = (h === 0 ? 3 : h * CAL_HAUTEUR_HEURE) + "px";
     heures.appendChild(lab);
   }
@@ -1023,7 +1044,7 @@ function calendrierView(){
         '<span class="cal-titre">' + esc(it.e.title) + "</span>" +
         (hauteur >= 36
           ? '<span class="cal-heure-bloc">' +
-            esc(it.e.timeLabel || (formatMinutes(it.debut) + " – " + formatMinutes(it.fin))) +
+            esc(fmtPlage(it.e)) +
             "</span>"
           : "") +
         "</button>"
@@ -1077,15 +1098,12 @@ function ouvrirDetail(e, contexte){
   if(contexte.semaine){
     quand = "Toute la semaine" +
       (contexte.semaine.rangeLabel ? " · " + contexte.semaine.rangeLabel.toLowerCase() : "") +
-      (e.timeLabel ? " · " + e.timeLabel : "");
+      (fmtPlage(e) ? " · " + fmtPlage(e) : "");
   } else {
     var d = contexte.jour || {date: e.date, dayName: nomJour(e.date)};
     quand = fullDayLabel(d);
-    if(e.timeLabel) quand += " · " + e.timeLabel;
-    else if(e.startTime){
-      var b = bornesBloc(e);
-      quand += " · " + formatMinutes(b.debut) + " – " + formatMinutes(b.fin);
-    } else quand += " · Toute la journée";
+    if(fmtPlage(e)) quand += " · " + fmtPlage(e);
+    else quand += " · Toute la journée";
   }
   var lignes = "";
   function ligne(label, valeur){
