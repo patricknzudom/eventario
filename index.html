@@ -40,6 +40,11 @@
     padding:8px 16px 2px;max-width:760px;margin:0 auto;
   }
   .h-mois{font-size:28px;font-weight:700;letter-spacing:-.4px;margin:0}
+  .btn-vue{
+    border:none;background:none;cursor:pointer;padding:8px 0 8px 12px;
+    font-size:17px;color:var(--rouge);min-height:44px;flex:0 0 auto;
+  }
+  .btn-vue:active{opacity:.55}
   .bandeau{
     display:grid;grid-template-columns:repeat(7,1fr);
     padding:2px 8px 6px;max-width:760px;margin:0 auto;
@@ -161,6 +166,91 @@
   .recap-row small{color:var(--gris);font-size:13px}
   .vide{color:var(--gris);font-size:15px;padding:18px 2px}
   .chargement{padding:30px 2px;color:var(--gris)}
+  /* ---------- Vue calendrier semaine façon Apple ---------- */
+  main.vue-calendrier{padding-left:0;padding-right:0;padding-top:0}
+  .cal-vide{
+    margin:0;padding:10px 16px;color:var(--gris);font-size:14px;
+    border-bottom:1px solid var(--separateur);background:#fff;
+  }
+  .cal-entetes,.cal-toute-journee,.cal-grille{
+    display:grid;max-width:760px;margin:0 auto;
+  }
+  .cal-entetes{
+    position:sticky;top:calc(54px + env(safe-area-inset-top));z-index:40;
+    background:rgba(255,255,255,.96);height:54px;
+    border-bottom:1px solid var(--separateur);
+  }
+  .cal-entete-jour{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    min-width:0;
+  }
+  .cal-entete-jour .initiale{font-size:11px;font-weight:600;color:var(--gris);text-transform:uppercase;line-height:1}
+  .cal-entete-jour .numero{
+    width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:16px;line-height:1;
+  }
+  .cal-entete-jour.aujourdhui .initiale{color:var(--rouge)}
+  .cal-entete-jour.aujourdhui .numero{background:var(--rouge);color:#fff;font-weight:600}
+  .cal-toute-journee{
+    position:sticky;top:calc(108px + env(safe-area-inset-top));z-index:39;
+    background:rgba(255,255,255,.96);border-bottom:1px solid var(--separateur);
+    padding:3px 0;row-gap:3px;
+  }
+  .cal-tj-label{
+    font-size:9px;color:var(--gris);text-align:right;padding:4px 6px 0 0;line-height:1.15;
+  }
+  .cal-chip{
+    border:none;border-left:3px solid;border-radius:4px;cursor:pointer;
+    min-width:0;min-height:22px;margin:0 1px;padding:2px 4px;text-align:left;
+    font-size:11px;font-weight:600;line-height:1.15;overflow:hidden;
+    white-space:nowrap;text-overflow:ellipsis;
+  }
+  .cal-grille{touch-action:pan-y}
+  .cal-heures{position:relative}
+  .cal-heure{
+    position:absolute;right:6px;transform:translateY(-50%);
+    font-size:10px;color:var(--gris);line-height:1;white-space:nowrap;
+  }
+  .cal-heure:first-child{transform:none;top:3px}
+  .cal-jours{position:relative;display:grid}
+  .cal-col{
+    position:relative;min-width:0;border-left:1px solid var(--separateur);
+    background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 51px,var(--separateur) 51px,var(--separateur) 52px);
+  }
+  .cal-col.aujourdhui{background-color:rgba(255,59,48,.045)}
+  .cal-bloc{
+    position:absolute;border:none;border-left:3px solid;border-radius:4px;cursor:pointer;
+    padding:2px 3px;text-align:left;overflow:hidden;min-width:0;
+  }
+  .cal-bloc .cal-titre{
+    display:block;font-size:11px;font-weight:600;line-height:1.15;
+    overflow:hidden;overflow-wrap:anywhere;
+  }
+  .cal-bloc .cal-heure-bloc{display:block;font-size:10px;line-height:1.2;opacity:.85;margin-top:1px}
+  .cal-maintenant{
+    position:absolute;left:0;right:0;height:0;border-top:2px solid var(--rouge);z-index:5;pointer-events:none;
+  }
+  .cal-maintenant::before{
+    content:"";position:absolute;left:-4px;top:-5px;width:8px;height:8px;
+    border-radius:50%;background:var(--rouge);
+  }
+  /* ---------- Détail d'un événement (vue calendrier) ---------- */
+  .voile-detail{z-index:72}
+  .feuille-detail{z-index:73;max-height:86vh;overflow-y:auto}
+  .detail-corps{padding:0 16px 4px}
+  .detail-carte{background:#fff;border-radius:12px;padding:16px}
+  .detail-titre{font-size:21px;font-weight:700;letter-spacing:-.3px;line-height:1.2;margin:0 0 4px}
+  .detail-quand{font-size:15px;color:#3A3A3C;margin:0 0 12px}
+  .detail-ligne{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--separateur);font-size:15px}
+  .detail-ligne .detail-label{flex:0 0 76px;color:var(--gris)}
+  .detail-ligne .detail-valeur{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
+  .detail-note{margin-top:12px}
+  .btn-retirer{
+    width:100%;min-height:50px;margin-top:14px;padding:12px 18px;border-radius:12px;cursor:pointer;
+    border:none;background:#fff;color:var(--rouge);font-size:16px;font-weight:600;
+  }
+  .btn-retirer:active{opacity:.65}
+  .detail-info{color:var(--gris);font-size:14px;margin:14px 2px 0;text-align:center}
   /* ---------- Barre du bas façon iOS ---------- */
   .barre-bas{
     position:fixed;left:0;right:0;bottom:0;z-index:60;
@@ -186,7 +276,7 @@
     min-width:20px;height:20px;border-radius:999px;padding:0 6px;
     display:inline-flex;align-items:center;justify-content:center;
   }
-  /* ---------- Feuille des types d'événements ---------- */
+/* ---------- Feuille des types d'événements ---------- */
   .voile{
     position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.4);
     opacity:0;pointer-events:none;transition:opacity .25s ease;
@@ -228,6 +318,7 @@
 <header>
   <div class="h-top">
     <h1 class="h-mois" id="hMois"></h1>
+    <button class="btn-vue" id="btnVue">Calendrier</button>
   </div>
   <div class="bandeau" id="bandeau"></div>
   <div class="h-date" id="hDate"></div>
@@ -251,6 +342,15 @@
   <div class="feuille-liste" id="feuilleListe"></div>
 </section>
 
+<div class="voile voile-detail" id="voileDetail"></div>
+<section class="feuille feuille-detail" id="feuilleDetail" aria-label="Détail de l'événement">
+  <div class="feuille-top">
+    <h2>Événement</h2>
+    <button class="btn-termine" id="btnDetailTermine">Terminé</button>
+  </div>
+  <div class="detail-corps" id="detailCorps"></div>
+</section>
+
 <script>
 "use strict";
 var LS_KEY = "evenements-site-v1";
@@ -271,7 +371,8 @@ var DATA = null;
 var JOURS = [];      // fourchette de 14 jours à partir d'aujourd'hui (jour présent inclus)
 var state = loadState();
 var curDay = 0;      // index du jour choisi dans JOURS (0 = aujourd'hui)
-var vue = "jour";    // "jour" ou "recap"
+var vue = "jour";    // "jour" (liste), "calendrier" ou "recap"
+var vueAvantRecap = "jour";
 
 function keyOf(e){ return e.date + "|" + e.title + "|" + e.host; }
 function loadState(){
@@ -484,8 +585,11 @@ function renderHeader(){
   var day = JOURS[curDay];
   var page = pageActuelle();
   document.getElementById("hMois").textContent = moisAnneeLabel(day);
+  document.getElementById("btnVue").textContent = vue === "calendrier" ? "Liste" : "Calendrier";
   var t = todayToronto();
   var bandeau = document.getElementById("bandeau");
+  bandeau.style.display = vue === "calendrier" ? "none" : "";
+  document.getElementById("hDate").style.display = vue === "calendrier" ? "none" : "";
   bandeau.innerHTML = "";
   JOURS.slice(page * 7, page * 7 + 7).forEach(function(d, i){
     var idx = page * 7 + i;
@@ -519,7 +623,12 @@ function render(){
   renderHeader();
   renderBarreBas();
   var main = document.getElementById("main");
+  main.className = vue === "calendrier" ? "vue-calendrier" : "";
   main.innerHTML = "";
+  if(vue === "calendrier"){
+    main.appendChild(calendrierView());
+    return;
+  }
   if(vue === "recap"){
     main.appendChild(recapView());
     return;
@@ -668,6 +777,306 @@ function recapView(){
   return wrap;
 }
 
+  /* ---------- Vue calendrier semaine façon Apple ---------- */
+var CAL_HAUTEUR_HEURE = 52;
+function minutesDe(t){
+  if(!t) return null;
+  var p = String(t).split(":");
+  if(p.length < 2) return null;
+  var h = +p[0], m = +p[1];
+  if(isNaN(h) || isNaN(m) || h < 0 || h > 24 || m < 0 || m > 59) return null;
+  return Math.min(1440, h * 60 + m);
+}
+function formatMinutes(min){
+  if(min >= 1440) return "24 h";
+  var h = Math.floor(min / 60), m = min % 60;
+  return h + " h" + (m ? " " + (m < 10 ? "0" : "") + m : "");
+}
+function accepte(e, spanEnd){
+  /* Seulement les engagements de Patrick ; le filtre par type ne
+     s'applique pas dans la vue calendrier. */
+  return (isPicked(e) || !!e.alreadyInCalendar) && !isDismissed(e) && !isPast(e, spanEnd);
+}
+function fondType(e){
+  return e.category === "groupe" ? "rgba(52,199,89,.17)" : "rgba(0,122,255,.14)";
+}
+function bornesBloc(e){
+  var debut = minutesDe(e.startTime);
+  if(debut === null) return null;
+  if(debut >= 1440) debut = 1439;
+  var fin = minutesDe(e.endTime);
+  if(fin === null || fin === debut) fin = Math.min(1440, debut + 60);
+  else if(fin < debut) fin = 1440; /* finit après minuit : tronqué à 24 h */
+  return {
+    debut: debut,
+    fin: fin,
+    /* Au moins 30 minutes pour le calcul des chevauchements, pour
+       qu'un événement très court reste visible à côté des autres. */
+    finLayout: Math.max(fin, Math.min(1440, debut + 30))
+  };
+}
+function layoutJour(items){
+  /* Colonnes côte à côte comme Apple : clusters d'événements qui se
+     recouvrent transitivement, largeur égale selon le nombre maximal
+     d'événements simultanés dans le cluster. */
+  items.sort(function(a, b){
+    return a.debut - b.debut || b.finLayout - a.finLayout ||
+      String(a.e.title).localeCompare(String(b.e.title));
+  });
+  var i = 0;
+  while(i < items.length){
+    var j = i, maxFin = items[i].finLayout;
+    while(j + 1 < items.length && items[j + 1].debut < maxFin){
+      j++;
+      if(items[j].finLayout > maxFin) maxFin = items[j].finLayout;
+    }
+    var cols = [];
+    for(var k = i; k <= j; k++){
+      var c = 0;
+      while(c < cols.length && cols[c] > items[k].debut) c++;
+      if(c === cols.length) cols.push(items[k].finLayout);
+      else cols[c] = items[k].finLayout;
+      items[k].col = c;
+    }
+    for(var k2 = i; k2 <= j; k2++) items[k2].cols = cols.length;
+    i = j + 1;
+  }
+}
+function calendrierView(){
+  var page = pageActuelle();
+  var jours = JOURS.slice(page * 7, page * 7 + 7);
+  var t = todayToronto();
+  var colonnes = "44px repeat(" + jours.length + ",minmax(0,1fr))";
+  var wrap = el('<div class="cal-wrap"></div>');
+
+  /* Collecte : événements acceptés seulement. */
+  var parJour = jours.map(function(){ return []; });
+  var chips = []; /* toute la journée : sans heure, ou « Toute la semaine » */
+  jours.forEach(function(d, idx){
+    d.events.forEach(function(e){
+      if(!accepte(e)) return;
+      var b = bornesBloc(e);
+      if(!b) chips.push({e: e, debutCol: idx, finCol: idx, contexte: {jour: d}});
+      else parJour[idx].push({e: e, debut: b.debut, fin: b.fin, finLayout: b.finLayout, jour: d});
+    });
+  });
+  var semaines = [];
+  jours.forEach(function(d){
+    if(d.semaine && semaines.indexOf(d.semaine) === -1) semaines.push(d.semaine);
+  });
+  semaines.forEach(function(w){
+    var idxs = [];
+    jours.forEach(function(d, idx){ if(d.semaine === w) idxs.push(idx); });
+    (w.allWeek || []).forEach(function(e){
+      if(!accepte(e, w.weekEnd)) return;
+      chips.push({
+        e: e,
+        debutCol: Math.min.apply(null, idxs),
+        finCol: Math.max.apply(null, idxs),
+        contexte: {semaine: w}
+      });
+    });
+  });
+  var total = chips.length;
+  parJour.forEach(function(l){ total += l.length; });
+  if(!total){
+    wrap.appendChild(el('<p class="cal-vide">Aucun événement accepté cette semaine — coche des événements dans la liste.</p>'));
+  }
+
+  /* En-têtes de jours, alignés sur les colonnes. */
+  var entetes = el('<div class="cal-entetes"></div>');
+  entetes.style.gridTemplateColumns = colonnes;
+  entetes.appendChild(el("<div></div>"));
+  jours.forEach(function(d){
+    entetes.appendChild(el(
+      '<div class="cal-entete-jour' + (d.date === t ? " aujourdhui" : "") + '">' +
+      '<span class="initiale">' + esc(d.dayName.charAt(0)) + "</span>" +
+      '<span class="numero">' + parseInt(d.date.split("-")[2], 10) + "</span></div>"
+    ));
+  });
+  wrap.appendChild(entetes);
+
+  /* Rangée « toute la journée », seulement s'il y en a. */
+  if(chips.length){
+    chips.sort(function(a, b){
+      return a.debutCol - b.debutCol ||
+        (b.finCol - b.debutCol) - (a.finCol - a.debutCol) ||
+        String(a.e.title).localeCompare(String(b.e.title));
+    });
+    var rangees = [];
+    chips.forEach(function(ch){
+      var r = 0;
+      while(r < rangees.length && rangees[r].some(function(o){
+        return ch.debutCol <= o.finCol && o.debutCol <= ch.finCol;
+      })) r++;
+      if(r === rangees.length) rangees.push([]);
+      rangees[r].push(ch);
+      ch.rangee = r;
+    });
+    var tj = el('<div class="cal-toute-journee"></div>');
+    tj.style.gridTemplateColumns = colonnes;
+    var label = el('<div class="cal-tj-label">toute la journée</div>');
+    label.style.gridColumn = "1";
+    label.style.gridRow = "1 / span " + rangees.length;
+    tj.appendChild(label);
+    chips.forEach(function(ch){
+      var chip = el('<button class="cal-chip">' + esc(ch.e.title) + "</button>");
+      chip.style.gridColumn = (ch.debutCol + 2) + " / " + (ch.finCol + 3);
+      chip.style.gridRow = String(ch.rangee + 1);
+      chip.style.background = fondType(ch.e);
+      chip.style.color = catColor(ch.e);
+      chip.style.borderLeftColor = catColor(ch.e);
+      chip.addEventListener("click", function(){ ouvrirDetail(ch.e, ch.contexte); });
+      tj.appendChild(chip);
+    });
+    wrap.appendChild(tj);
+  }
+
+  /* Grille des heures, minuit à minuit. */
+  var grille = el('<div class="cal-grille"></div>');
+  grille.style.gridTemplateColumns = colonnes;
+  var heures = el('<div class="cal-heures"></div>');
+  heures.style.height = (24 * CAL_HAUTEUR_HEURE) + "px";
+  for(var h = 0; h < 24; h++){
+    var lab = el('<div class="cal-heure">' + h + " h</div>");
+    lab.style.top = (h === 0 ? 3 : h * CAL_HAUTEUR_HEURE) + "px";
+    heures.appendChild(lab);
+  }
+  grille.appendChild(heures);
+  var colsJours = el('<div class="cal-jours"></div>');
+  colsJours.style.gridColumn = "2 / -1";
+  colsJours.style.gridTemplateColumns = "repeat(" + jours.length + ",minmax(0,1fr))";
+  jours.forEach(function(d, idx){
+    var col = el('<div class="cal-col' + (d.date === t ? " aujourdhui" : "") + '"></div>');
+    col.style.height = (24 * CAL_HAUTEUR_HEURE) + "px";
+    var items = parJour[idx];
+    layoutJour(items);
+    items.forEach(function(it){
+      var top = it.debut / 60 * CAL_HAUTEUR_HEURE;
+      var hauteur = Math.max(22, (it.fin - it.debut) / 60 * CAL_HAUTEUR_HEURE - 2);
+      if(top + hauteur > 24 * CAL_HAUTEUR_HEURE) top = Math.max(0, 24 * CAL_HAUTEUR_HEURE - hauteur);
+      var bloc = el(
+        '<button class="cal-bloc" aria-label="' + esc(it.e.title) + '">' +
+        '<span class="cal-titre">' + esc(it.e.title) + "</span>" +
+        (hauteur >= 36
+          ? '<span class="cal-heure-bloc">' +
+            esc(it.e.timeLabel || (formatMinutes(it.debut) + " – " + formatMinutes(it.fin))) +
+            "</span>"
+          : "") +
+        "</button>"
+      );
+      bloc.style.top = top + "px";
+      bloc.style.height = hauteur + "px";
+      bloc.style.left = "calc(" + (it.col * 100 / it.cols) + "% + 1px)";
+      bloc.style.width = "calc(" + (100 / it.cols) + "% - 2px)";
+      bloc.style.background = fondType(it.e);
+      bloc.style.color = catColor(it.e);
+      bloc.style.borderLeftColor = catColor(it.e);
+      bloc.addEventListener("click", function(){ ouvrirDetail(it.e, {jour: d}); });
+      col.appendChild(bloc);
+    });
+    if(d.date === t){
+      var now = nowToronto();
+      var ligne = el('<div class="cal-maintenant"></div>');
+      ligne.style.top = ((now.getHours() * 60 + now.getMinutes()) / 60 * CAL_HAUTEUR_HEURE) + "px";
+      col.appendChild(ligne);
+    }
+    colsJours.appendChild(col);
+  });
+  grille.appendChild(colsJours);
+  wrap.appendChild(grille);
+  return wrap;
+}
+function defilerCalendrier(){
+  /* Comme Apple : à l'ouverture, l'heure actuelle (ou 8 h) près du haut. */
+  requestAnimationFrame(function(){
+    var grille = document.querySelector(".cal-grille");
+    if(!grille) return;
+    var page = pageActuelle();
+    var jours = JOURS.slice(page * 7, page * 7 + 7);
+    var t = todayToronto();
+    var minutes = 8 * 60;
+    jours.forEach(function(d){
+      if(d.date === t){
+        var now = nowToronto();
+        minutes = Math.max(0, now.getHours() * 60 + now.getMinutes() - 60);
+      }
+    });
+    var cible = grille.getBoundingClientRect().top + window.scrollY +
+      minutes / 60 * CAL_HAUTEUR_HEURE - 170;
+    window.scrollTo(0, Math.max(0, cible));
+  });
+}
+
+/* ---------- Détail d'un événement (tap sur un bloc) ---------- */
+function ouvrirDetail(e, contexte){
+  contexte = contexte || {};
+  var quand;
+  if(contexte.semaine){
+    quand = "Toute la semaine" +
+      (contexte.semaine.rangeLabel ? " · " + contexte.semaine.rangeLabel.toLowerCase() : "") +
+      (e.timeLabel ? " · " + e.timeLabel : "");
+  } else {
+    var d = contexte.jour || {date: e.date, dayName: nomJour(e.date)};
+    quand = fullDayLabel(d);
+    if(e.timeLabel) quand += " · " + e.timeLabel;
+    else if(e.startTime){
+      var b = bornesBloc(e);
+      quand += " · " + formatMinutes(b.debut) + " – " + formatMinutes(b.fin);
+    } else quand += " · Toute la journée";
+  }
+  var lignes = "";
+  function ligne(label, valeur){
+    if(!valeur) return;
+    lignes += '<div class="detail-ligne"><span class="detail-label">' + esc(label) +
+      '</span><span class="detail-valeur">' + esc(valeur) + "</span></div>";
+  }
+  ligne("Hôte", e.host);
+  ligne("Lieu", e.venue);
+  ligne("Prix", e.price);
+  var html =
+    '<div class="detail-carte">' +
+    '<h3 class="detail-titre">' + esc(e.title) + "</h3>" +
+    '<p class="detail-quand">' + esc(quand) + "</p>" +
+    lignes +
+    (e.note ? '<div class="detail-ligne detail-note"><span class="detail-label">Note</span>' +
+      '<span class="detail-valeur">' + esc(e.note) + "</span></div>" : "") +
+    (e.sourceUrl
+      ? '<div class="detail-ligne"><span class="detail-label">Source</span>' +
+        '<span class="detail-valeur"><a class="c-source" href="' + esc(e.sourceUrl) +
+        '" target="_blank" rel="noopener">Voir la source ↗</a></span></div>'
+      : "") +
+    "</div>";
+  if(isPicked(e)){
+    html += '<button class="btn-retirer" id="btnRetirer">Retirer de mes choix</button>';
+    if(e.alreadyInCalendar){
+      html += '<p class="detail-info">Déjà dans ton calendrier Apple ; le retrait s\u2019y appliquera à la prochaine sync.</p>';
+    }
+  } else if(e.alreadyInCalendar){
+    html += '<p class="detail-info">Déjà dans ton calendrier Apple — aucun retrait depuis ici.</p>';
+  }
+  var corps = document.getElementById("detailCorps");
+  corps.innerHTML = html;
+  var btn = document.getElementById("btnRetirer");
+  if(btn){
+    btn.addEventListener("click", function(){
+      var k = keyOf(e);
+      delete state.picks[k];
+      markTouched(k);
+      saveState();
+      fermerDetail();
+      rerenderKeepScroll(); /* reste en vue calendrier, même défilement */
+    });
+  }
+  document.getElementById("voileDetail").classList.add("ouvert");
+  document.getElementById("feuilleDetail").classList.add("ouverte");
+}
+function fermerDetail(){
+  document.getElementById("voileDetail").classList.remove("ouvert");
+  document.getElementById("feuilleDetail").classList.remove("ouverte");
+}
+
+
 /* ---------- Feuille des types d'événements ---------- */
 function renderFeuille(){
   var liste = document.getElementById("feuilleListe");
@@ -701,8 +1110,14 @@ function goPage(p){
   if(!JOURS.length || p < 0 || p > dernierePage() || p === pageActuelle()) return;
   /* même position dans la page de 7 jours, comme le même jour de semaine chez Apple */
   curDay = Math.min(p * 7 + (curDay % 7), JOURS.length - 1);
-  render();
-  window.scrollTo(0, 0);
+  if(vue === "calendrier"){
+    var y = window.scrollY;
+    render();
+    window.scrollTo(0, y);
+  } else {
+    render();
+    window.scrollTo(0, 0);
+  }
 }
 function goDay(i){
   if(i < 0 || i >= JOURS.length) return;
@@ -714,6 +1129,11 @@ function goDay(i){
 function goAujourdhui(){
   if(!JOURS.length) return;
   curDay = 0;
+  if(vue === "calendrier"){
+    render();
+    defilerCalendrier();
+    return;
+  }
   vue = "jour";
   render();
   window.scrollTo(0, 0);
@@ -723,27 +1143,55 @@ function rerenderKeepScroll(){
   render();
   window.scrollTo(0, y);
 }
+document.getElementById("btnVue").addEventListener("click", function(){
+  if(vue === "calendrier"){
+    vue = "jour";
+    render();
+    window.scrollTo(0, 0);
+  } else {
+    vue = "calendrier";
+    render();
+    defilerCalendrier();
+  }
+});
 document.getElementById("btnAujourdhui").addEventListener("click", goAujourdhui);
 document.getElementById("btnTypes").addEventListener("click", ouvrirFeuille);
 document.getElementById("btnRecap").addEventListener("click", function(){
-  vue = vue === "recap" ? "jour" : "recap";
-  render();
-  window.scrollTo(0, 0);
+  if(vue === "recap"){
+    vue = vueAvantRecap;
+    render();
+    if(vue === "calendrier") defilerCalendrier();
+    else window.scrollTo(0, 0);
+  } else {
+    vueAvantRecap = vue;
+    vue = "recap";
+    render();
+    window.scrollTo(0, 0);
+  }
 });
 document.getElementById("voile").addEventListener("click", fermerFeuille);
 document.getElementById("btnTermine").addEventListener("click", fermerFeuille);
+document.getElementById("voileDetail").addEventListener("click", fermerDetail);
+document.getElementById("btnDetailTermine").addEventListener("click", fermerDetail);
 /* Swipe horizontal, comme Calendrier iOS : sur les jours de la semaine
-   (bandeau) = page de 7 jours suivante/précédente ; sur le contenu =
-   jour suivant/précédent. Jamais depuis un contrôle ou la feuille. */
+   (bandeau) ou sur la grille calendrier = page de 7 jours
+   suivante/précédente ; sur le contenu de la liste = jour
+   suivant/précédent. Jamais depuis un contrôle ou un panneau. */
 (function(){
-  var x0 = null, y0 = null, zone = null, swipeBandeauAt = 0;
+  var x0 = null, y0 = null, zone = null, swipePageAt = 0;
   document.addEventListener("touchstart", function(ev){
     x0 = null; zone = null;
-    if(vue !== "jour" || ev.touches.length !== 1) return;
+    if(ev.touches.length !== 1) return;
     var t = ev.target;
-    if(t.closest && t.closest("#bandeau")) zone = "bandeau";
-    else if(t.closest && t.closest("button, a, input, textarea, select, .feuille, .voile, .barre-bas")) return;
-    else zone = "contenu";
+    if(t.closest && t.closest(".feuille, .voile, .barre-bas")) return;
+    if(vue === "calendrier"){
+      if(t.closest && t.closest("#main")) zone = "page";
+      else return;
+    } else if(vue === "jour"){
+      if(t.closest && t.closest("#bandeau")) zone = "page";
+      else if(t.closest && t.closest("button, a, input, textarea, select")) return;
+      else zone = "contenu";
+    } else return;
     x0 = ev.changedTouches[0].clientX;
     y0 = ev.changedTouches[0].clientY;
   }, {passive:true});
@@ -754,18 +1202,19 @@ document.getElementById("btnTermine").addEventListener("click", fermerFeuille);
     var z = zone;
     x0 = null; y0 = null; zone = null;
     if(Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-    if(z === "bandeau"){
-      swipeBandeauAt = Date.now();
+    if(z === "page"){
+      swipePageAt = Date.now();
       goPage(pageActuelle() + (dx < 0 ? 1 : -1));
     } else {
       if(Math.abs(dx) < 55) return;
       goDay(curDay + (dx < 0 ? 1 : -1));
     }
   }, {passive:true});
-  /* Après un swipe sur le bandeau, le clic qui suit ne doit pas
-     sélectionner le jour sous le doigt. */
-  document.getElementById("bandeau").addEventListener("click", function(ev){
-    if(Date.now() - swipeBandeauAt < 400){
+  /* Après un swipe de page, le clic qui suit ne doit ni sélectionner
+     le jour sous le doigt (bandeau) ni ouvrir un bloc (grille). */
+  document.addEventListener("click", function(ev){
+    if(Date.now() - swipePageAt < 400 &&
+       ev.target.closest && ev.target.closest("#bandeau, .cal-wrap")){
       ev.preventDefault();
       ev.stopPropagation();
     }
