@@ -113,13 +113,16 @@
     text-align:center;font-size:11px;font-weight:600;color:var(--gris);
     text-transform:uppercase;
   }
-  .mois-grille{display:grid;grid-template-columns:repeat(7,1fr);touch-action:pan-y}
+  .mois-grille{
+    display:grid;grid-template-columns:repeat(7,1fr);
+    grid-auto-rows:minmax(54px,auto);align-items:stretch;touch-action:pan-y;
+  }
   .mois-case{
-    border:none;background:none;padding:4px 0 6px;min-height:54px;
-    display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;
+    border:none;background:none;padding:4px 1px 6px;min-width:0;
+    display:flex;flex-direction:column;align-items:stretch;gap:2px;cursor:pointer;
   }
   .mois-case .numero{
-    width:34px;height:34px;border-radius:50%;
+    width:34px;height:34px;border-radius:50%;align-self:center;flex:none;
     display:flex;align-items:center;justify-content:center;
     font-size:17px;color:var(--texte);
   }
@@ -127,8 +130,17 @@
   .mois-case.hors{cursor:default}
   .mois-case.aujourdhui .numero{background:var(--rouge);color:#fff;font-weight:600}
   .mois-case.focus:not(.aujourdhui) .numero{background:#1C1C1E;color:#fff;font-weight:600}
-  .mois-point{width:5px;height:5px;border-radius:50%;background:var(--gris)}
-  .mois-point.vide{background:transparent}
+  /* Étiquettes façon Apple (mode Details) : titres des acceptés */
+  .mois-etiquettes{display:flex;flex-direction:column;gap:2px;width:100%;min-width:0}
+  .mois-etiq{
+    display:block;padding:1px 3px;border-radius:3px;
+    font-size:9.5px;font-weight:600;line-height:1.25;text-align:left;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .mois-plus{
+    padding-left:3px;font-size:9.5px;font-weight:600;line-height:1.25;
+    color:var(--gris);text-align:left;
+  }
   main{
     padding:8px 16px calc(108px + env(safe-area-inset-bottom));
     max-width:760px;margin:0 auto;
@@ -1309,18 +1321,41 @@ function grilleMois(annee, mois){
   }
   return cases;
 }
-function joursAvecAcceptes(){
-  /* Points façon Apple : seulement les engagements de Patrick
-     (cochés ou déjà au calendrier), pas les événements non cochés. */
-  var set = {};
+function acceptesParJour(){
+  /* Étiquettes façon Apple (mode Details) : seulement les engagements
+     de Patrick (cochés ou déjà au calendrier), pas les non cochés.
+     « Toute la semaine » et sans-heure d'abord, puis par heure. */
+  var parJour = {};
+  function ajouter(date, e, sansHeure){
+    (parJour[date] = parJour[date] || []).push({e: e, sansHeure: !!sansHeure});
+  }
   JOURS.forEach(function(d){
-    d.events.forEach(function(e){ if(accepte(e)) set[d.date] = true; });
+    d.events.forEach(function(e){
+      if(accepte(e)) ajouter(d.date, e, !e.startTime);
+    });
   });
   semainesFenetre().forEach(function(w){
-    var any = (w.allWeek || []).some(function(e){ return accepte(e, w.weekEnd); });
-    if(any) JOURS.forEach(function(d){ if(d.semaine === w) set[d.date] = true; });
+    (w.allWeek || []).forEach(function(e){
+      if(!accepte(e, w.weekEnd)) return;
+      JOURS.forEach(function(d){ if(d.semaine === w) ajouter(d.date, e, true); });
+    });
   });
-  return set;
+  Object.keys(parJour).forEach(function(date){
+    var vus = {}, liste = [];
+    parJour[date].forEach(function(it){
+      var k = keyOf(it.e);
+      if(vus[k]) return;
+      vus[k] = true;
+      liste.push(it);
+    });
+    liste.sort(function(a, b){
+      return (a.sansHeure ? 0 : 1) - (b.sansHeure ? 0 : 1) ||
+        String(a.e.startTime || "").localeCompare(String(b.e.startTime || "")) ||
+        String(a.e.title).localeCompare(String(b.e.title));
+    });
+    parJour[date] = liste.map(function(it){ return it.e; });
+  });
+  return parJour;
 }
 function mensuelView(){
   if(!moisAffiche){
@@ -1337,7 +1372,7 @@ function mensuelView(){
   var t = todayToronto();
   var debut = JOURS[0].date, fin = JOURS[JOURS.length - 1].date;
   var focus = JOURS[curDay].date;
-  var points = joursAvecAcceptes();
+  var acceptes = acceptesParJour();
   grilleMois(moisAffiche.annee, moisAffiche.mois).forEach(function(c){
     var dansFourchette = c.date >= debut && c.date <= fin;
     var cls = "mois-case";
@@ -1345,11 +1380,23 @@ function mensuelView(){
     if(!dansFourchette) cls += " hors";
     if(c.date === t) cls += " aujourdhui";
     if(c.date === focus) cls += " focus";
+    var evts = dansFourchette ? (acceptes[c.date] || []) : [];
+    var etiq = "";
+    if(evts.length){
+      etiq = '<span class="mois-etiquettes">' +
+        evts.slice(0, 3).map(function(e){
+          return '<span class="mois-etiq" style="background:' + fondType(e) +
+            ";color:" + catColor(e) + '">' + esc(e.title) + "</span>";
+        }).join("") +
+        (evts.length > 3
+          ? '<span class="mois-plus">+' + (evts.length - 3) + "</span>"
+          : "") +
+        "</span>";
+    }
     var b = el(
       '<button class="' + cls + '"' + (dansFourchette ? "" : " disabled") +
       ' aria-label="' + esc(c.date) + '"><span class="numero">' + c.jour +
-      '</span><span class="mois-point' + (points[c.date] ? "" : " vide") +
-      '"></span></button>'
+      "</span>" + etiq + "</button>"
     );
     if(dansFourchette){
       b.addEventListener("click", function(){ allerJourDepuisMensuel(c.date); });
