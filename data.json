@@ -33,7 +33,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "etudes"
+       ]
       },
       {
        "id": 2458,
@@ -52,7 +55,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2428,
@@ -71,7 +77,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "bouffe",
+        "social"
+       ]
       },
       {
        "id": 2297,
@@ -90,7 +100,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "etudes",
+        "social"
+       ]
       },
       {
        "id": 2359,
@@ -109,7 +123,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2618,
@@ -128,7 +145,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "etudes",
+        "social"
+       ]
       },
       {
        "id": 2451,
@@ -147,7 +168,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "social"
+       ]
       },
       {
        "id": 2595,
@@ -166,7 +190,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts",
+        "social"
+       ]
       },
       {
        "id": 2348,
@@ -185,7 +213,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "etudes"
+       ]
       },
       {
        "id": 2528,
@@ -204,7 +235,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique",
+        "party"
+       ]
       },
       {
        "id": 2350,
@@ -223,7 +258,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2349,
@@ -242,7 +280,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2647,
@@ -261,7 +302,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "social",
+        "arts"
+       ]
       },
       {
        "id": 2593,
@@ -280,7 +325,12 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "party",
+        "etudes",
+        "social"
+       ]
       },
       {
        "id": 2459,
@@ -299,7 +349,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2531,
@@ -318,7 +371,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "jeux"
+       ]
       },
       {
        "id": 2357,
@@ -337,7 +393,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "etudes"
+       ]
       },
       {
        "id": 2460,
@@ -356,7 +415,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2356,
@@ -375,7 +437,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2355,
@@ -394,7 +459,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2358,
@@ -413,7 +481,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2706,
@@ -432,7 +503,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2352,
@@ -451,7 +525,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2351,
@@ -470,7 +547,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse"
+       ]
       },
       {
        "id": 2353,
@@ -489,7 +569,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2461,
@@ -508,7 +591,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2530,
@@ -527,7 +613,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse"
+       ]
       },
       {
        "id": 2354,
@@ -546,7 +635,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2740,
@@ -565,7 +657,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       }
      ]
     },
@@ -591,7 +686,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "etudes"
+       ]
       },
       {
        "id": 2619,
@@ -610,7 +709,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "social"
+       ]
       },
       {
        "id": 2741,
@@ -629,7 +731,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "social"
+       ]
       },
       {
        "id": 2607,
@@ -648,7 +753,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2452,
@@ -667,7 +775,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2715,
@@ -686,7 +797,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "id": 2622,
@@ -705,7 +819,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "etudes"
+       ]
       },
       {
        "id": 2391,
@@ -724,7 +841,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "etudes"
+       ]
       },
       {
        "id": 2581,
@@ -743,7 +863,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2533,
@@ -762,7 +885,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport",
+        "plein-air"
+       ]
       },
       {
        "id": 2534,
@@ -781,7 +908,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "social"
+       ]
       },
       {
        "id": 2594,
@@ -800,7 +930,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "etudes",
+        "social"
+       ]
       },
       {
        "id": 2583,
@@ -819,7 +953,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2463,
@@ -838,7 +975,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique",
+        "etudes"
+       ]
       },
       {
        "id": 2361,
@@ -857,7 +998,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique",
+        "arts"
+       ]
       },
       {
        "id": 2582,
@@ -876,7 +1021,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2613,
@@ -895,7 +1043,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "party"
+       ]
       },
       {
        "id": 2360,
@@ -914,7 +1066,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse"
+       ]
       },
       {
        "id": 2298,
@@ -933,7 +1088,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse"
+       ]
       },
       {
        "id": 2648,
@@ -952,7 +1110,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "party"
+       ]
       },
       {
        "id": 2719,
@@ -971,7 +1133,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       }
      ]
     },
@@ -997,7 +1162,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "social"
+       ]
       },
       {
        "id": 2649,
@@ -1016,7 +1184,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "bouffe",
+        "social"
+       ]
       },
       {
        "id": 2299,
@@ -1035,7 +1207,10 @@
        "alreadyInCalendar": false,
        "pickStatus": "ajoute",
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "jeux"
+       ]
       },
       {
        "id": 2650,
@@ -1054,7 +1229,12 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "party",
+        "social"
+       ]
       },
       {
        "id": 2508,
@@ -1073,7 +1253,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2584,
@@ -1092,7 +1275,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2535,
@@ -1111,7 +1297,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "party"
+       ]
       },
       {
        "id": 2651,
@@ -1130,7 +1320,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2652,
@@ -1149,7 +1342,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2478,
@@ -1168,7 +1364,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "musique"
+       ]
       },
       {
        "id": 2362,
@@ -1187,7 +1387,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2464,
@@ -1206,7 +1409,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2586,
@@ -1225,7 +1431,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2585,
@@ -1244,7 +1453,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts",
+        "musique"
+       ]
       },
       {
        "id": 2587,
@@ -1263,7 +1476,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2620,
@@ -1282,7 +1498,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2525,
@@ -1301,7 +1520,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2363,
@@ -1320,7 +1542,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse"
+       ]
       },
       {
        "id": 2653,
@@ -1339,7 +1564,12 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "musique",
+        "party"
+       ]
       },
       {
        "id": 2742,
@@ -1358,7 +1588,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       }
      ]
     },
@@ -1384,7 +1617,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport",
+        "social"
+       ]
       },
       {
        "id": 2654,
@@ -1403,7 +1640,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "etudes",
+        "musique"
+       ]
       },
       {
        "id": 2588,
@@ -1422,7 +1663,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "etudes",
+        "social"
+       ]
       },
       {
        "id": 2484,
@@ -1441,7 +1686,12 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "bouffe",
+        "plein-air",
+        "social"
+       ]
       },
       {
        "id": 2397,
@@ -1460,7 +1710,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "bouffe",
+        "social"
+       ]
       },
       {
        "id": 2744,
@@ -1479,7 +1733,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "party",
+        "social"
+       ]
       },
       {
        "id": 2521,
@@ -1498,7 +1756,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "etudes",
+        "social"
+       ]
       },
       {
        "id": 2465,
@@ -1517,7 +1779,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2364,
@@ -1536,7 +1801,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2371,
@@ -1555,7 +1823,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "etudes",
+        "social"
+       ]
       },
       {
        "id": 2655,
@@ -1574,7 +1846,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2537,
@@ -1593,7 +1868,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "social"
+       ]
       },
       {
        "id": 2538,
@@ -1612,7 +1890,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "jeux"
+       ]
       },
       {
        "id": 2720,
@@ -1631,7 +1912,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2745,
@@ -1650,7 +1934,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "social"
+       ]
       },
       {
        "id": 2479,
@@ -1669,7 +1956,12 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "musique",
+        "arts"
+       ]
       },
       {
        "id": 2365,
@@ -1688,7 +1980,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2301,
@@ -1707,7 +2002,10 @@
        "alreadyInCalendar": false,
        "pickStatus": "ajoute",
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2367,
@@ -1726,7 +2024,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2366,
@@ -1745,7 +2046,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2657,
@@ -1764,7 +2068,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "arts"
+       ]
       },
       {
        "id": 2466,
@@ -1783,7 +2091,10 @@
        "alreadyInCalendar": false,
        "pickStatus": "ajoute",
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2656,
@@ -1802,7 +2113,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2368,
@@ -1821,7 +2135,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2370,
@@ -1840,7 +2157,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2743,
@@ -1859,7 +2179,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "id": 2707,
@@ -1878,7 +2201,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2589,
@@ -1897,7 +2223,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2489,
@@ -1916,7 +2245,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2721,
@@ -1935,7 +2267,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2369,
@@ -1954,7 +2289,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2540,
@@ -1973,7 +2311,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "id": 2658,
@@ -1992,7 +2333,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "party"
+       ]
       },
       {
        "id": 2429,
@@ -2011,7 +2356,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "party"
+       ]
       }
      ]
     },
@@ -2037,7 +2385,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "etudes"
+       ]
       },
       {
        "id": 2628,
@@ -2056,7 +2407,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "social"
+       ]
       },
       {
        "id": 2590,
@@ -2075,7 +2430,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "etudes"
+       ]
       },
       {
        "id": 2392,
@@ -2094,7 +2452,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "jeux",
+        "social"
+       ]
       },
       {
        "id": 2500,
@@ -2113,7 +2475,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "id": 2418,
@@ -2132,7 +2497,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "jeux"
+       ]
       },
       {
        "id": 2372,
@@ -2151,7 +2519,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2467,
@@ -2170,7 +2541,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2499,
@@ -2189,7 +2563,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "party",
+        "social"
+       ]
       },
       {
        "id": 2378,
@@ -2208,7 +2586,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "etudes"
+       ]
       },
       {
        "id": 2373,
@@ -2227,7 +2608,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2377,
@@ -2246,7 +2630,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts",
+        "etudes"
+       ]
       },
       {
        "id": 2722,
@@ -2265,7 +2653,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2527,
@@ -2284,7 +2675,12 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "musique",
+        "party"
+       ]
       },
       {
        "id": 2374,
@@ -2303,7 +2699,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2591,
@@ -2322,7 +2721,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2542,
@@ -2341,7 +2743,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "id": 2659,
@@ -2360,7 +2765,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "arts"
+       ]
       },
       {
        "id": 2660,
@@ -2379,7 +2788,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2375,
@@ -2403,6 +2815,9 @@
          "text": "pas de lien",
          "resolution": "Réglé ✓ — Lien ajouté : page McGill Channels de l'événement. Lieu ajouté : Elizabeth Wirth Music Building, Multimedia Room, 527 rue Sherbrooke Ouest. Prix ajouté : entrée gratuite avec réservation (billets en ligne ou à la billetterie 1 h avant)."
         }
+       ],
+       "tags": [
+        "musique"
        ]
       },
       {
@@ -2422,7 +2837,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "id": 2491,
@@ -2441,7 +2859,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2746,
@@ -2460,7 +2881,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2661,
@@ -2479,7 +2903,12 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "musique",
+        "party"
+       ]
       },
       {
        "id": 2376,
@@ -2498,7 +2927,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2490,
@@ -2517,7 +2949,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2626,
@@ -2536,7 +2971,12 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "musique",
+        "party"
+       ]
       },
       {
        "id": 2747,
@@ -2555,7 +2995,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "musique"
+       ]
       },
       {
        "id": 2629,
@@ -2574,7 +3018,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "party"
+       ]
       },
       {
        "id": 2748,
@@ -2593,7 +3041,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2438,
@@ -2612,7 +3063,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       }
      ]
     },
@@ -2638,7 +3092,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "social"
+       ]
       },
       {
        "id": 2597,
@@ -2657,7 +3114,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "jeux",
+        "etudes"
+       ]
       },
       {
        "id": 2381,
@@ -2676,7 +3137,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts",
+        "social"
+       ]
       },
       {
        "id": 2598,
@@ -2695,7 +3160,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "jeux"
+       ]
       },
       {
        "id": 2440,
@@ -2714,7 +3182,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2439,
@@ -2733,7 +3204,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2596,
@@ -2752,7 +3226,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "social"
+       ]
       },
       {
        "id": 2714,
@@ -2771,7 +3248,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "id": 2708,
@@ -2790,7 +3270,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse"
+       ]
       },
       {
        "id": 2543,
@@ -2809,7 +3292,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "id": 2544,
@@ -2828,7 +3314,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "id": 2749,
@@ -2847,7 +3336,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "arts"
+       ]
       },
       {
        "id": 2493,
@@ -2866,7 +3359,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts",
+        "musique"
+       ]
       },
       {
        "id": 2510,
@@ -2885,7 +3382,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2519,
@@ -2904,7 +3404,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport",
+        "etudes"
+       ]
       },
       {
        "id": 2545,
@@ -2923,7 +3427,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "id": 2509,
@@ -2942,7 +3449,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2662,
@@ -2961,7 +3471,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2382,
@@ -2980,7 +3493,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2547,
@@ -2999,7 +3515,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "id": 2379,
@@ -3018,7 +3537,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2616,
@@ -3037,7 +3559,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique",
+        "social"
+       ]
       },
       {
        "id": 2548,
@@ -3056,7 +3582,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "id": 2455,
@@ -3075,7 +3604,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2592,
@@ -3094,7 +3626,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2315,
@@ -3113,7 +3648,12 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "musique",
+        "party"
+       ]
       },
       {
        "id": 2511,
@@ -3132,7 +3672,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2549,
@@ -3151,7 +3694,12 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "party",
+        "social"
+       ]
       },
       {
        "id": 2513,
@@ -3170,7 +3718,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "party"
+       ]
       },
       {
        "id": 2663,
@@ -3189,7 +3741,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "arts"
+       ]
       },
       {
        "id": 2664,
@@ -3208,7 +3764,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2512,
@@ -3227,7 +3786,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2468,
@@ -3246,7 +3808,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2492,
@@ -3265,7 +3830,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2550,
@@ -3284,7 +3852,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "id": 2494,
@@ -3303,7 +3874,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2723,
@@ -3322,7 +3896,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2380,
@@ -3341,7 +3918,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2665,
@@ -3360,7 +3940,12 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "musique",
+        "party"
+       ]
       },
       {
        "id": 2666,
@@ -3379,7 +3964,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2526,
@@ -3398,7 +3986,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "party"
+       ]
       },
       {
        "id": 2495,
@@ -3417,7 +4009,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "party"
+       ]
       },
       {
        "id": 2724,
@@ -3436,7 +4032,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       }
      ]
     },
@@ -3462,7 +4061,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "bouffe",
+        "social"
+       ]
       },
       {
        "id": 2386,
@@ -3481,7 +4084,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts",
+        "social"
+       ]
       },
       {
        "id": 2316,
@@ -3500,7 +4107,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "plein-air",
+        "sport"
+       ]
       },
       {
        "id": 2552,
@@ -3519,7 +4130,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport",
+        "plein-air"
+       ]
       },
       {
        "id": 2441,
@@ -3538,7 +4153,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2317,
@@ -3557,7 +4175,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "bouffe",
+        "social"
+       ]
       },
       {
        "id": 2614,
@@ -3576,7 +4198,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "bouffe"
+       ]
       },
       {
        "id": 2456,
@@ -3595,7 +4220,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2553,
@@ -3614,7 +4242,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "id": 2667,
@@ -3633,7 +4264,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "arts"
+       ]
       },
       {
        "id": 2668,
@@ -3652,7 +4287,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2514,
@@ -3671,7 +4309,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport",
+        "social"
+       ]
       },
       {
        "id": 2389,
@@ -3690,7 +4332,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2554,
@@ -3709,7 +4354,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "id": 2515,
@@ -3728,7 +4376,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2385,
@@ -3747,7 +4398,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2496,
@@ -3766,7 +4420,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2555,
@@ -3785,7 +4442,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "id": 2383,
@@ -3804,7 +4464,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2725,
@@ -3823,7 +4486,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2556,
@@ -3842,7 +4508,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "id": 2394,
@@ -3861,7 +4530,12 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "jeux",
+        "bouffe",
+        "social"
+       ]
       },
       {
        "id": 2516,
@@ -3880,7 +4554,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2387,
@@ -3899,7 +4576,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2388,
@@ -3918,7 +4598,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse"
+       ]
       },
       {
        "id": 2469,
@@ -3937,7 +4620,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2384,
@@ -3956,7 +4642,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2390,
@@ -3975,7 +4664,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       }
      ]
     }
@@ -4013,7 +4705,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2751,
@@ -4032,7 +4727,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2752,
@@ -4051,7 +4749,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "id": 2753,
@@ -4070,7 +4771,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "social"
+       ]
       },
       {
        "id": 2754,
@@ -4089,7 +4793,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2755,
@@ -4108,7 +4815,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2756,
@@ -4127,7 +4837,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       }
      ]
     },
@@ -4153,7 +4866,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts",
+        "social"
+       ]
       },
       {
        "id": 2758,
@@ -4172,7 +4889,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "id": 2759,
@@ -4191,7 +4911,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport",
+        "plein-air"
+       ]
       },
       {
        "id": 2760,
@@ -4210,7 +4934,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "social"
+       ]
       },
       {
        "id": 2761,
@@ -4229,7 +4956,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2762,
@@ -4248,7 +4978,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2763,
@@ -4267,7 +5000,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique",
+        "arts"
+       ]
       },
       {
        "id": 2764,
@@ -4286,7 +5023,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts",
+        "musique"
+       ]
       },
       {
        "id": 2765,
@@ -4305,7 +5046,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "party"
+       ]
       },
       {
        "id": 2766,
@@ -4324,7 +5069,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       }
      ]
     },
@@ -4350,7 +5098,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "social"
+       ]
       },
       {
        "id": 2768,
@@ -4369,7 +5120,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2769,
@@ -4388,7 +5142,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "social"
+       ]
       },
       {
        "id": 2770,
@@ -4407,7 +5164,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2771,
@@ -4426,7 +5186,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique",
+        "arts"
+       ]
       },
       {
        "id": 2772,
@@ -4445,7 +5209,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "musique"
+       ]
       },
       {
        "id": 2773,
@@ -4464,7 +5232,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2774,
@@ -4483,7 +5254,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2775,
@@ -4502,7 +5276,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2776,
@@ -4521,7 +5298,12 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "musique",
+        "party"
+       ]
       }
      ]
     },
@@ -4547,7 +5329,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2778,
@@ -4566,7 +5351,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "jeux"
+       ]
       },
       {
        "id": 2779,
@@ -4585,7 +5373,12 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "party",
+        "social"
+       ]
       },
       {
        "id": 2780,
@@ -4604,7 +5397,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2781,
@@ -4623,7 +5419,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "party"
+       ]
       },
       {
        "id": 2782,
@@ -4642,7 +5442,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2783,
@@ -4661,7 +5464,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "party"
+       ]
       },
       {
        "id": 2784,
@@ -4680,7 +5487,12 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "musique",
+        "party"
+       ]
       }
      ]
     },
@@ -4706,7 +5518,12 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "plein-air",
+        "bouffe",
+        "social"
+       ]
       },
       {
        "id": 2786,
@@ -4725,7 +5542,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "party"
+       ]
       },
       {
        "id": 2787,
@@ -4744,7 +5565,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "jeux"
+       ]
       },
       {
        "id": 2788,
@@ -4763,7 +5587,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "bouffe",
+        "social"
+       ]
       },
       {
        "id": 2789,
@@ -4782,7 +5610,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "jeux",
+        "social"
+       ]
       },
       {
        "id": 2790,
@@ -4801,7 +5633,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2791,
@@ -4820,7 +5655,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2792,
@@ -4839,7 +5677,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "id": 2793,
@@ -4858,7 +5699,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2794,
@@ -4877,7 +5721,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "party"
+       ]
       },
       {
        "id": 2795,
@@ -4896,7 +5744,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "party"
+       ]
       },
       {
        "id": 2796,
@@ -4915,7 +5767,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "id": 2797,
@@ -4934,7 +5789,12 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "bouffe",
+        "plein-air",
+        "social"
+       ]
       }
      ]
     },
@@ -4960,7 +5820,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "id": 2799,
@@ -4979,7 +5842,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "id": 2800,
@@ -4998,7 +5864,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "jeux",
+        "social"
+       ]
       },
       {
        "id": 2801,
@@ -5017,7 +5887,12 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "bouffe",
+        "social"
+       ]
       },
       {
        "id": 2802,
@@ -5036,7 +5911,12 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "bouffe",
+        "danse",
+        "social"
+       ]
       },
       {
        "id": 2803,
@@ -5055,7 +5935,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2804,
@@ -5074,7 +5957,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "id": 2805,
@@ -5093,7 +5979,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "social"
+       ]
       },
       {
        "id": 2806,
@@ -5112,7 +6001,12 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "musique",
+        "party"
+       ]
       }
      ]
     },
@@ -5138,7 +6032,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "jeux"
+       ]
       },
       {
        "id": 2808,
@@ -5157,7 +6054,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "social"
+       ]
       },
       {
        "id": 2809,
@@ -5176,7 +6076,12 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "bouffe",
+        "party"
+       ]
       },
       {
        "id": 2810,
@@ -5195,7 +6100,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 2811,
@@ -5214,7 +6122,11 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "danse",
+        "arts"
+       ]
       },
       {
        "id": 2812,
@@ -5233,7 +6145,10 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       }
      ]
     }
