@@ -40,7 +40,8 @@
     display:flex;align-items:center;justify-content:space-between;
     padding:8px 16px 2px;max-width:760px;margin:0 auto;
   }
-  .h-mois{font-size:28px;font-weight:700;letter-spacing:-.4px;margin:0}
+  .h-mois{font-size:28px;font-weight:700;letter-spacing:-.4px;margin:0;
+    background:none;border:none;cursor:pointer;padding:0;color:var(--texte);text-align:left}
   .btn-vue{
     border:none;background:none;cursor:pointer;padding:8px 0 8px 12px;
     font-size:17px;color:var(--rouge);min-height:44px;flex:0 0 auto;
@@ -96,6 +97,30 @@
     padding:6px 16px;font-size:13px;color:var(--gris);
     max-width:760px;margin:0 auto;
   }
+  /* ---------- Vue mensuelle façon Apple ---------- */
+  .mois-jours-semaine{
+    display:grid;grid-template-columns:repeat(7,1fr);padding:6px 0 2px;
+  }
+  .mois-jours-semaine span{
+    text-align:center;font-size:11px;font-weight:600;color:var(--gris);
+    text-transform:uppercase;
+  }
+  .mois-grille{display:grid;grid-template-columns:repeat(7,1fr);touch-action:pan-y}
+  .mois-case{
+    border:none;background:none;padding:4px 0 6px;min-height:54px;
+    display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;
+  }
+  .mois-case .numero{
+    width:34px;height:34px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:17px;color:var(--texte);
+  }
+  .mois-case.voisin .numero,.mois-case.hors .numero{color:#C7C7CC}
+  .mois-case.hors{cursor:default}
+  .mois-case.aujourdhui .numero{background:var(--rouge);color:#fff;font-weight:600}
+  .mois-case.focus:not(.aujourdhui) .numero{background:#1C1C1E;color:#fff;font-weight:600}
+  .mois-point{width:5px;height:5px;border-radius:50%;background:var(--gris)}
+  .mois-point.vide{background:transparent}
   main{
     padding:8px 16px calc(84px + env(safe-area-inset-bottom));
     max-width:760px;margin:0 auto;
@@ -355,7 +380,7 @@
 <body>
 <header>
   <div class="h-top">
-    <h1 class="h-mois" id="hMois"></h1>
+    <button class="h-mois" id="hMois" aria-label="Vue mensuelle"></button>
     <button class="btn-vue" id="btnVue">Calendrier</button>
   </div>
   <div class="bandeau" id="bandeau"></div>
@@ -432,14 +457,18 @@ function tousFiltresActifs(filtres){
    et la feuille agissent sur la vue courante (le Récap, non filtré,
    retombe sur les filtres de la liste). */
 function filtresCourants(){
-  return vue === "calendrier" ? state.filtresCal : state.filtres;
+  var effective = vue === "mensuel" ? vueRetourMensuel() : vue;
+  return effective === "calendrier" ? state.filtresCal : state.filtres;
 }
 var DATA = null;
 var JOURS = [];      // fourchette de 21 jours à partir d'aujourd'hui (jour présent inclus)
 var state = loadState();
 var curDay = 0;      // index du jour choisi dans JOURS (0 = aujourd'hui)
-var vue = "jour";    // "jour" (liste), "calendrier" ou "recap"
+var vue = "jour";    // "jour" (liste), "calendrier", "recap" ou "mensuel"
 var vueAvantRecap = "jour";
+var vueAvantMensuel = "jour"; // vue d'où la mensuelle a été ouverte
+var moisAffiche = null;       // {annee, mois 0-11} en vue mensuelle
+var scrollAvantMensuel = 0;
 
 function keyOf(e){ return e.date + "|" + e.title + "|" + e.host; }
 function loadState(){
@@ -646,9 +675,9 @@ function fullDayLabel(d){
   var parts = d.date.split("-");
   return d.dayName + " " + parseInt(parts[2], 10) + " " + MOIS_FR[parseInt(parts[1], 10) - 1];
 }
-function moisAnneeLabel(d){
-  var parts = d.date.split("-");
-  return MOIS_FR[parseInt(parts[1], 10) - 1] + " " + parts[0];
+function moisNom(annee, mois){
+  var n = MOIS_FR[mois];
+  return n.charAt(0).toUpperCase() + n.slice(1);
 }
 
 /* ---------- Rendu ---------- */
@@ -701,16 +730,25 @@ function jourCourt(d){
 function renderHeader(){
   var day = JOURS[curDay];
   var page = pageActuelle();
-  document.getElementById("hMois").textContent = moisAnneeLabel(day);
-  document.getElementById("btnVue").textContent = vue === "calendrier" ? "Liste" : "Calendrier";
+  /* Juste le mois en haut, comme Apple ; taper dessus ouvre la
+     vue mensuelle. En mensuel, le titre suit le mois affiché. */
+  var pMois = day.date.split("-");
+  document.getElementById("hMois").textContent =
+    (vue === "mensuel" && moisAffiche)
+      ? moisNom(moisAffiche.annee, moisAffiche.mois)
+      : moisNom(+pMois[0], +pMois[1] - 1);
+  var vueEffective = vue === "mensuel" ? vueRetourMensuel() : vue;
+  document.getElementById("btnVue").textContent = vueEffective === "calendrier" ? "Liste" : "Calendrier";
   var t = todayToronto();
   var bandeau = document.getElementById("bandeau");
   /* Comme la capture Apple : le bandeau de la semaine reste visible en
      vue calendrier, capsule grise sur les 2 jours affichés. */
   bandeau.classList.toggle("mode-calendrier", vue === "calendrier");
-  document.getElementById("hDate").style.display = vue === "calendrier" ? "none" : "";
+  bandeau.style.display = vue === "mensuel" ? "none" : "";
+  document.getElementById("hDate").style.display =
+    (vue === "calendrier" || vue === "mensuel") ? "none" : "";
   bandeau.innerHTML = "";
-  JOURS.slice(page * 7, page * 7 + 7).forEach(function(d, i){
+  (vue === "mensuel" ? [] : JOURS.slice(page * 7, page * 7 + 7)).forEach(function(d, i){
     var idx = page * 7 + i;
     var cls = "jour";
     if(d.date === t) cls += " aujourdhui";
@@ -756,6 +794,10 @@ function render(){
   var main = document.getElementById("main");
   main.className = vue === "calendrier" ? "vue-calendrier" : "";
   main.innerHTML = "";
+  if(vue === "mensuel"){
+    main.appendChild(mensuelView());
+    return;
+  }
   if(vue === "calendrier"){
     main.appendChild(calendrierView());
     return;
@@ -1211,6 +1253,117 @@ function majLigneMaintenant(){
 }
 setInterval(majLigneMaintenant, 30000);
 
+/* ---------- Vue mensuelle façon Apple ---------- */
+function vueRetourMensuel(){
+  /* Vue où l'on atterrit en choisissant un jour (ou Aujourd'hui)
+     depuis la mensuelle : celle d'avant le mensuel, le Récap
+     retombant sur la vue d'avant lui. */
+  return vueAvantMensuel === "recap" ? vueAvantRecap : vueAvantMensuel;
+}
+function moisIndex(annee, mois){ return annee * 12 + mois; }
+function decalerMois(annee, mois, delta, minIdx, maxIdx){
+  var i = moisIndex(annee, mois) + delta;
+  if(i < minIdx || i > maxIdx) return null;
+  return {annee: Math.floor(i / 12), mois: i % 12};
+}
+function grilleMois(annee, mois){
+  /* Grille du mois, semaine commençant le lundi : cases du lundi
+     de la première semaine au dimanche de la dernière, jours des
+     mois voisins inclus. */
+  var decalage = (new Date(Date.UTC(annee, mois, 1)).getUTCDay() + 6) % 7;
+  var debut = Date.UTC(annee, mois, 1 - decalage);
+  var nbJours = new Date(Date.UTC(annee, mois + 1, 0)).getUTCDate();
+  var total = Math.ceil((decalage + nbJours) / 7) * 7;
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  var cases = [];
+  for(var i = 0; i < total; i++){
+    var d = new Date(debut + i * 86400000);
+    cases.push({
+      date: d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()),
+      jour: d.getUTCDate(),
+      dansMois: d.getUTCMonth() === mois
+    });
+  }
+  return cases;
+}
+function joursAvecAcceptes(){
+  /* Points façon Apple : seulement les engagements de Patrick
+     (cochés ou déjà au calendrier), pas les événements non cochés. */
+  var set = {};
+  JOURS.forEach(function(d){
+    d.events.forEach(function(e){ if(accepte(e)) set[d.date] = true; });
+  });
+  semainesFenetre().forEach(function(w){
+    var any = (w.allWeek || []).some(function(e){ return accepte(e, w.weekEnd); });
+    if(any) JOURS.forEach(function(d){ if(d.semaine === w) set[d.date] = true; });
+  });
+  return set;
+}
+function mensuelView(){
+  if(!moisAffiche){
+    var p = JOURS[curDay].date.split("-");
+    moisAffiche = {annee: +p[0], mois: +p[1] - 1};
+  }
+  var wrap = el('<div class="mois-wrap"></div>');
+  var entetes = el('<div class="mois-jours-semaine"></div>');
+  ["L","M","M","J","V","S","D"].forEach(function(l){
+    entetes.appendChild(el("<span>" + l + "</span>"));
+  });
+  wrap.appendChild(entetes);
+  var grille = el('<div class="mois-grille"></div>');
+  var t = todayToronto();
+  var debut = JOURS[0].date, fin = JOURS[JOURS.length - 1].date;
+  var focus = JOURS[curDay].date;
+  var points = joursAvecAcceptes();
+  grilleMois(moisAffiche.annee, moisAffiche.mois).forEach(function(c){
+    var dansFourchette = c.date >= debut && c.date <= fin;
+    var cls = "mois-case";
+    if(!c.dansMois) cls += " voisin";
+    if(!dansFourchette) cls += " hors";
+    if(c.date === t) cls += " aujourdhui";
+    if(c.date === focus) cls += " focus";
+    var b = el(
+      '<button class="' + cls + '"' + (dansFourchette ? "" : " disabled") +
+      ' aria-label="' + esc(c.date) + '"><span class="numero">' + c.jour +
+      '</span><span class="mois-point' + (points[c.date] ? "" : " vide") +
+      '"></span></button>'
+    );
+    if(dansFourchette){
+      b.addEventListener("click", function(){ allerJourDepuisMensuel(c.date); });
+    }
+    grille.appendChild(b);
+  });
+  wrap.appendChild(grille);
+  return wrap;
+}
+function allerJourDepuisMensuel(date){
+  var idx = -1;
+  JOURS.forEach(function(d, i){ if(d.date === date) idx = i; });
+  if(idx === -1) return;
+  if(vueRetourMensuel() === "calendrier"){
+    curDay = Math.min(idx, calDebutMax());
+    vue = "calendrier";
+    render();
+    defilerCalendrier();
+  } else {
+    curDay = idx;
+    vue = "jour";
+    render();
+    window.scrollTo(0, 0);
+  }
+}
+function goMois(delta){
+  /* Swipe sur la grille : mois ±1, du mois d'aujourd'hui au mois
+     du dernier jour de la fourchette. */
+  if(vue !== "mensuel" || !moisAffiche || !JOURS.length) return;
+  var a = JOURS[0].date.split("-"), b = JOURS[JOURS.length - 1].date.split("-");
+  var cible = decalerMois(moisAffiche.annee, moisAffiche.mois, delta,
+    moisIndex(+a[0], +a[1] - 1), moisIndex(+b[0], +b[1] - 1));
+  if(!cible) return;
+  moisAffiche = cible;
+  render();
+}
+
 /* ---------- Détail d'un événement (tap sur un bloc) ---------- */
 function ouvrirDetail(e, contexte){
   contexte = contexte || {};
@@ -1366,6 +1519,13 @@ function goDay(i){
 function goAujourdhui(){
   if(!JOURS.length) return;
   curDay = 0;
+  if(vue === "mensuel"){
+    vue = vueRetourMensuel();
+    render();
+    if(vue === "calendrier") defilerCalendrier();
+    else window.scrollTo(0, 0);
+    return;
+  }
   if(vue === "calendrier"){
     render();
     defilerCalendrier();
@@ -1380,8 +1540,27 @@ function rerenderKeepScroll(){
   render();
   window.scrollTo(0, y);
 }
+document.getElementById("hMois").addEventListener("click", function(){
+  if(!DATA || !JOURS.length) return;
+  if(vue === "mensuel"){
+    /* Retaper le mois ferme la mensuelle, sans changer de jour. */
+    vue = vueAvantMensuel;
+    render();
+    if(vue === "calendrier") defilerCalendrier();
+    else window.scrollTo(0, scrollAvantMensuel);
+  } else {
+    vueAvantMensuel = vue;
+    var p = JOURS[curDay].date.split("-");
+    moisAffiche = {annee: +p[0], mois: +p[1] - 1};
+    scrollAvantMensuel = window.scrollY;
+    vue = "mensuel";
+    render();
+    window.scrollTo(0, 0);
+  }
+});
 document.getElementById("btnVue").addEventListener("click", function(){
-  if(vue === "calendrier"){
+  var effective = vue === "mensuel" ? vueRetourMensuel() : vue;
+  if(effective === "calendrier"){
     vue = "jour";
     render();
     window.scrollTo(0, 0);
@@ -1403,7 +1582,7 @@ document.getElementById("btnRecap").addEventListener("click", function(){
     if(vue === "calendrier") defilerCalendrier();
     else window.scrollTo(0, 0);
   } else {
-    vueAvantRecap = vue;
+    vueAvantRecap = vue === "mensuel" ? vueRetourMensuel() : vue;
     vue = "recap";
     render();
     window.scrollTo(0, 0);
@@ -1413,7 +1592,7 @@ document.getElementById("voile").addEventListener("click", fermerFeuille);
 document.getElementById("btnTermine").addEventListener("click", fermerFeuille);
 document.getElementById("btnToutAfficher").addEventListener("click", function(){
   /* Réinitialise seulement les filtres de la vue courante. */
-  var cle = vue === "calendrier" ? "filtresCal" : "filtres";
+  var cle = filtresCourants() === state.filtresCal ? "filtresCal" : "filtres";
   state[cle] = {
     types: TYPES.map(function(t){ return t.id; }),
     tags: ACTIVITES.map(function(a){ return a.id; })
@@ -1439,6 +1618,9 @@ document.getElementById("btnDetailTermine").addEventListener("click", fermerDeta
       if(t.closest && t.closest("#bandeau")) zone = "page";
       else if(t.closest && t.closest("#main")) zone = "caljour";
       else return;
+    } else if(vue === "mensuel"){
+      if(t.closest && t.closest("#main")) zone = "mois";
+      else return;
     } else if(vue === "jour"){
       if(t.closest && t.closest("#bandeau")) zone = "page";
       else if(t.closest && t.closest("button, a, input, textarea, select")) return;
@@ -1460,6 +1642,9 @@ document.getElementById("btnDetailTermine").addEventListener("click", fermerDeta
     } else if(z === "caljour"){
       swipePageAt = Date.now();
       goCalJour(dx < 0 ? 1 : -1);
+    } else if(z === "mois"){
+      swipePageAt = Date.now();
+      goMois(dx < 0 ? 1 : -1);
     } else {
       if(Math.abs(dx) < 55) return;
       goDay(curDay + (dx < 0 ? 1 : -1));
@@ -1469,7 +1654,7 @@ document.getElementById("btnDetailTermine").addEventListener("click", fermerDeta
      le jour sous le doigt (bandeau) ni ouvrir un bloc (grille). */
   document.addEventListener("click", function(ev){
     if(Date.now() - swipePageAt < 400 &&
-       ev.target.closest && ev.target.closest("#bandeau, .cal-wrap")){
+       ev.target.closest && ev.target.closest("#bandeau, .cal-wrap, .mois-grille")){
       ev.preventDefault();
       ev.stopPropagation();
     }
