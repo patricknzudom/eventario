@@ -1739,7 +1739,7 @@ document.getElementById("btnDetailTermine").addEventListener("click", fermerDeta
     }
   }, true);
 })();
-
+  function pruneExpiredState(t0){ var keep = {}; eachEvent(function(e){ keep[keyOf(e)] = true; keep[legacyKeyOf(e)] = true; }); var changed = false; [state.picks, state.dismissed, state.exported, state.touched].forEach(function(obj){ if(!obj) return; Object.keys(obj).forEach(function(k){ if(/^\d{4}-\d{2}-\d{2}/.test(k)){ if(k.slice(0, 10) < t0){ delete obj[k]; changed = true; } } else if(!keep[k]){ delete obj[k]; changed = true; } }); }); if(changed) saveState(); }
 /* ---------- Démarrage ---------- */
 var JOURS_FR = ["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
 function nomJour(dateStr){
@@ -1794,6 +1794,7 @@ Promise.all([ fetch("data.json", {cache: "no-store"}).then(function(r){ if(!r.ok
     }
     migrateLegacyKeys(); seedPicks();
     adoptServerPicks();
+                      pruneExpiredState(t0);
     /* À l'ouverture, on atterrit sur le jour courant. */
     curDay = 0;
     render();
