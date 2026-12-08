@@ -15,7 +15,7 @@ Picks, suppressions (×) et commentaires écrits sont gardés dans le `localStor
 
 ## Canal commentaires — issues GitHub
 
-Sous chaque carte, la boîte de commentaire + le bouton « Envoyer à Muse » ouvrent une issue GitHub **préremplie** sur le dépôt `patricknzudom/evenements` (nouvel onglet, connexion GitHub requise) :
+Sous chaque carte, la boîte de commentaire + le bouton « Envoyer à Muse » ouvrent une issue GitHub **préremplie** sur le dépôt `patricknzudom/eventario` (nouvel onglet, connexion GitHub requise) :
 
 - titre : `Commentaire — <titre de l'événement>`
 - corps : première ligne `type: commentaire`, puis les références de l'événement (clé `date|titre|hôte`, date, titre, hôte, lieu, heure, lien source), puis `Commentaire de Patrick :` et le texte tapé.
@@ -24,7 +24,7 @@ Le commentaire est aussi enregistré localement et affiché dans la liste de la 
 
 ## Canal sync calendrier — issue « Sync calendrier » (route B, différée)
 
-En haut du Récap, le bouton « Synchroniser mon calendrier » ouvre une seule issue GitHub préremplie sur `patricknzudom/evenements` :
+En haut du Récap, le bouton « Synchroniser mon calendrier » ouvre une seule issue GitHub préremplie sur `patricknzudom/eventario` :
 
 - titre : `Sync calendrier`
 - corps : première ligne `type: sync-calendrier`, puis un bloc JSON (```json) contenant la liste **complète** des picks actuels (état désiré, pas un différentiel) : pour chaque pick, `key`, `date`, `title`, `host`, `venue`, `startTime`, `endTime`, `timeLabel`, `sourceUrl`.
