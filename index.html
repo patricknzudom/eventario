@@ -220,7 +220,7 @@
     border:none;background:var(--bleu);color:#fff;
     font-size:16px;font-weight:600;
   }
-  .btn-sync:active{opacity:.75}
+  .btn-sync:active{opacity:.75} .btn-sync-sec{background:#E5E5EA;color:var(--texte);margin-top:8px} .btn-sync:disabled{opacity:.45;cursor:default}
   .sync-note{font-size:13px;color:var(--gris);margin-top:10px}
   .sync-status{font-size:14px;margin-top:8px}
   .sync-pending{font-size:14px;font-weight:600;margin-top:4px;color:var(--rouge)}
@@ -483,7 +483,7 @@ function filtresCourants(){
   var effective = vue === "mensuel" ? vueRetourMensuel() : vue;
   return effective === "calendrier" ? state.filtresCal : state.filtres;
 }
-var DATA = null;
+var DATA = null; var SYNC_APPLIED = {}; var SYNC_UPDATED_AT = "";
 var JOURS = [];      // fourchette de 21 jours à partir d'aujourd'hui (jour présent inclus)
 var state = loadState();
 var curDay = 0;      // index du jour choisi dans JOURS (0 = aujourd'hui)
@@ -644,7 +644,7 @@ var ISSUES_NEW = "https://github.com/patricknzudom/evenements/issues/new";
 function issueUrl(title, body){
   return ISSUES_NEW + "?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
 }
-function currentPicksList(){
+function isEventSynced(e){ return !!(SYNC_APPLIED[legacyKeyOf(e)] || e.pickStatus === "ajoute"); } function unsyncedPicksCount(){ var n = 0; eachEvent(function(e, spanEnd){ if(!isPast(e, spanEnd) && !isDismissed(e) && isPicked(e) && !isEventSynced(e)) n++; }); return n; } function currentPicksList(){
   var list = [];
   eachEvent(function(e){
     if(isPicked(e) && !isDismissed(e)){
@@ -805,7 +805,7 @@ function renderBarreBas(){
   var actifs = !tousFiltresActifs(f);
   btnTypes.classList.toggle("filtres-actifs", actifs);
   btnTypes.setAttribute("aria-label", actifs ? "Filtres actifs" : "Filtres");
-  var n = totalPicks();
+  var n = unsyncedPicksCount();
   var btnRecap = document.getElementById("btnRecap");
   var badge = btnRecap.querySelector(".bb-badge");
   if(n){
@@ -924,29 +924,11 @@ function appleMapsUrl(e){var v=(e&&e.venue)||"";var h=(e&&e.host)||"";var ctx=(v
   c.appendChild(corps);
   return c;
 }
-function syncBlock(){
-  var bloc = el('<section class="sync-bloc"></section>');
-  var list = currentPicksList();
-  var html = "<h2>Calendrier « Domicile »</h2>";
-  html += '<button type="button" class="btn-sync">Synchroniser</button>';
-  html += '<div class="sync-note">Via GitHub · ~30 min</div>';
-  if(state.syncSentAt){
-    html += '<div class="sync-status">Envoyé : ' + esc(fmtDateTime(state.syncSentAt)) + "</div>";
-    if(state.syncFingerprint !== fingerprintOf(list)){
-      html += '<div class="sync-pending">Non synchronisé</div>';
-    }
-  }
-  bloc.innerHTML = html;
-  bloc.querySelector(".btn-sync").addEventListener("click", function(){
-    var l = currentPicksList();
-    var issue = syncIssue(l); if(issue.url.length > 7500){ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(issue.body).catch(function(){}); } window.open(ISSUES_NEW + "?title=" + encodeURIComponent(issue.title), "_blank"); }else{ window.open(issue.url, "_blank"); }
-    state.syncSentAt = new Date().toISOString();
-    state.syncFingerprint = fingerprintOf(l);
-    saveState();
-    rerenderKeepScroll();
-  });
-  return bloc;
-}
+function icsEsc(s){ return String(s || "").replace(/\/g, "\\").replace(/;/g, "\;").replace(/,/g, "\,").replace(/
+?
+/g, "\n"); } function icsNextDay(ymd){ var p = ymd.split("-"); var dt = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10) + 1); var y = dt.getFullYear(), m = dt.getMonth() + 1, d = dt.getDate(); return y + "-" + (m < 10 ? "0" + m : m) + "-" + (d < 10 ? "0" + d : d); } function exportIcs(list){ if(!list || !list.length) return; var now = new Date(); var pad = function(n){ return n < 10 ? "0" + n : "" + n; }; var stamp = now.getUTCFullYear() + pad(now.getUTCMonth() + 1) + pad(now.getUTCDate()) + "T" + pad(now.getUTCHours()) + pad(now.getUTCMinutes()) + pad(now.getUTCSeconds()) + "Z"; var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//evenements//FR", "CALSCALE:GREGORIAN"]; for(var i = 0; i < list.length; i++){ var item = list[i]; if(!item || !item.date) continue; var ymd = item.date.replace(/-/g, ""); lines.push("BEGIN:VEVENT"); lines.push("UID:" + icsEsc((item.key || ("evt-" + i)) + "@evenements")); lines.push("DTSTAMP:" + stamp); if(!item.startTime){ lines.push("DTSTART;VALUE=DATE:" + ymd); lines.push("DTEND;VALUE=DATE:" + icsNextDay(item.date).replace(/-/g, "")); }else{ var st = item.startTime.replace(/:/g, "") + "00"; var endDate = item.date; var et = ""; if(item.endTime){ if(item.endTime < item.startTime) endDate = icsNextDay(item.date); et = item.endTime.replace(/:/g, "") + "00"; }else{ var eh = parseInt(item.startTime.slice(0, 2), 10) + 1; var em = item.startTime.slice(3, 5); if(eh >= 24){ eh -= 24; endDate = icsNextDay(item.date); } et = pad(eh) + em + "00"; } lines.push("DTSTART;TZID=America/Toronto:" + ymd + "T" + st); lines.push("DTEND;TZID=America/Toronto:" + endDate.replace(/-/g, "") + "T" + et); } lines.push("SUMMARY:" + icsEsc(item.title || "")); if(item.venue) lines.push("LOCATION:" + icsEsc(item.venue)); var descParts = []; if(item.host) descParts.push(item.host); if(item.timeLabel) descParts.push(item.timeLabel); if(item.sourceUrl) descParts.push(item.sourceUrl); if(descParts.length) lines.push("DESCRIPTION:" + icsEsc(descParts.join(" — "))); if(item.sourceUrl) lines.push("URL:" + item.sourceUrl); lines.push("END:VEVENT"); } lines.push("END:VCALENDAR"); var ics = lines.join("
+") + "
+"; try{ var blob = new Blob([ics], {type: "text/calendar;charset=utf-8"}); var url = URL.createObjectURL(blob); var a = document.createElement("a"); a.href = url; a.download = "evenements.ics"; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function(){ URL.revokeObjectURL(url); }, 1000); }catch(_e){ var a2 = document.createElement("a"); a2.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics); a2.download = "evenements.ics"; document.body.appendChild(a2); a2.click(); document.body.removeChild(a2); } } function syncBlock(){ var bloc = el('<section class="sync-bloc"></section>'); var list = currentPicksList(); var unsyncedList = list.filter(function(item){ return !SYNC_APPLIED[item.key]; }); var unsynced = unsyncedPicksCount(); var html = "<h2>Calendrier « Domicile »</h2>"; html += '<button type="button" class="btn-sync" id="btn-export-ics"' + (!list.length ? " disabled" : "") + '>Ajouter au Calendrier (.ics)</button>'; html += '<button type="button" class="btn-sync btn-sync-sec" id="btn-sync-gh">Synchroniser via GitHub (~30 min)</button>'; if(list.length && unsynced === 0){ html += '<div class="sync-status">Synchronisé' + (SYNC_UPDATED_AT ? ' (' + esc(fmtDateTime(SYNC_UPDATED_AT)) + ')' : '') + '</div>'; }else if(unsynced > 0){ html += '<div class="sync-pending">' + unsynced + ' événement' + (unsynced > 1 ? 's' : '') + ' non synchronisé' + (unsynced > 1 ? 's' : '') + '</div>'; } if(state.syncSentAt){ html += '<div class="sync-status">Envoyé : ' + esc(fmtDateTime(state.syncSentAt)) + '</div>'; } bloc.innerHTML = html; bloc.querySelector("#btn-export-ics").addEventListener("click", function(){ var l = currentPicksList(); var u = l.filter(function(item){ return !SYNC_APPLIED[item.key]; }); exportIcs(u.length ? u : l); }); bloc.querySelector("#btn-sync-gh").addEventListener("click", function(){ var l = currentPicksList(); var issue = syncIssue(l); if(issue.url.length > 7500){ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(issue.body).catch(function(){}); } window.open(ISSUES_NEW + "?title=" + encodeURIComponent(issue.title), "_blank"); }else{ window.open(issue.url, "_blank"); } state.syncSentAt = new Date().toISOString(); state.syncFingerprint = fingerprintOf(l); saveState(); rerenderKeepScroll(); }); return bloc; }
 function recapView(){
   var wrap = el("<div></div>");
   var scan = "";
@@ -1739,9 +1721,9 @@ function jourSuivant(dateStr){
   function pad(n){ return (n < 10 ? "0" : "") + n; }
   return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
 }
-fetch("data.json", {cache: "no-store"})
-  .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-  .then(function(d){
+Promise.all([ fetch("data.json", {cache: "no-store"}).then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); }), fetch("sync-state.json", {cache: "no-store"}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }) ])
+ 
+  .then(function(res){ var d = res[0], syncData = res[1]; SYNC_APPLIED = {}; if(syncData && syncData.appliedPicks && syncData.appliedPicks.length){ syncData.appliedPicks.forEach(function(p){ if(p && p.key) SYNC_APPLIED[p.key] = p; }); } SYNC_UPDATED_AT = (syncData && syncData.updatedAt) ? syncData.updatedAt : "";
     DATA = d;
     /* Aucune date ni événement passé dans le site : avant tout affichage,
        on retire les semaines terminées, les jours passés et les
