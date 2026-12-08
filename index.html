@@ -876,6 +876,117 @@ function render(){
   }
   list.forEach(function(e){ main.appendChild(card(e)); });
 }
+function parseMin(hhmm){
+  if(!hhmm) return null;
+  var s = String(hhmm).trim().toUpperCase();
+  var p = s.split(":");
+  if(p.length < 2) return null;
+  var h = parseInt(p[0], 10);
+  var m = parseInt(p[1], 10);
+  if(isNaN(h) || isNaN(m)) return null;
+  if(s.indexOf("PM") !== -1 && h < 12) h += 12;
+  if(s.indexOf("AM") !== -1 && h === 12) h = 0;
+  return h * 60 + m;
+}
+function fmtMin(m){
+  var t = ((m % 1440) + 1440) % 1440;
+  var h24 = Math.floor(t / 60);
+  var min = t % 60;
+  var ampm = h24 >= 12 ? "PM" : "AM";
+  var h12 = h24 % 12;
+  if(h12 === 0) h12 = 12;
+  return h12 + ":" + (min < 10 ? "0" + min : min) + " " + ampm;
+}
+function eventFlexProfile(e){
+  if(!e) return "moyen";
+  if(e.dance) return "flexible";
+  var s = String((e.category || "") + " " + (e.type || "") + " " + (e.title || "") + " " + (e.tags && e.tags.join ? e.tags.join(" ") : (e.tags || "")) + " " + (e.note || "")).toLowerCase();
+  var flexKw = ["party","social","bouffe","milonga","neolonga","cocktail","apéro","apero","jeux","réseautage","reseautage","networking","marché","marche","expo"];
+  for(var i = 0; i < flexKw.length; i++){ if(s.indexOf(flexKw[i]) !== -1) return "flexible"; }
+  var strictKw = ["arts","concert","récital","recital","spectacle","film","cinéma","cinema","screening","conférence","conference","panel","atelier","workshop","cours","tournoi","match"];
+  for(var j = 0; j < strictKw.length; j++){ if(s.indexOf(strictKw[j]) !== -1) return "strict"; }
+  return "moyen";
+}
+function estEndMin(e, sMin){
+  if(sMin === null) return null;
+  var eMin = parseMin(e && e.endTime);
+  if(eMin !== null){
+    if(eMin < sMin) eMin += 1440;
+    return eMin;
+  }
+  return sMin + (eventFlexProfile(e) === "flexible" ? 180 : 120);
+}
+function trajetMinutes(a, b){
+  var va = (a && a.venue ? String(a.venue) : "").toLowerCase().trim();
+  var vb = (b && b.venue ? String(b.venue) : "").toLowerCase().trim();
+  if(va && vb && va === vb) return 0;
+  var sa = ((a && a.venue ? a.venue : "") + " " + (a && a.host ? a.host : "")).toLowerCase();
+  var sb = ((b && b.venue ? b.venue : "") + " " + (b && b.host ? b.host : "")).toLowerCase();
+  var groups = [
+    ["concordia","hall building","henry f. hall","jmsb","john molson","mb-","ev-","lb-","fg-"],
+    ["mcgill","leacock","bronfman","redpath","ssmu","shattner","new residence"],
+    ["uqam","place-des-arts","quartier des spectacles"],
+    ["udem","université de montréal","universite de montreal","polytechnique","hec"],
+    ["ets","griffintown"]
+  ];
+  for(var i = 0; i < groups.length; i++){
+    var hitA = false, hitB = false;
+    for(var k = 0; k < groups[i].length; k++){
+      if(sa.indexOf(groups[i][k]) !== -1) hitA = true;
+      if(sb.indexOf(groups[i][k]) !== -1) hitB = true;
+    }
+    if(hitA && hitB) return 10;
+  }
+  var ca = a ? montrealCoords(a) : null;
+  var cb = b ? montrealCoords(b) : null;
+  if(ca && cb){
+    var dx = ca.x - cb.x, dy = ca.y - cb.y;
+    if(dx * dx + dy * dy <= 225) return 10;
+  }
+  return 25;
+}
+function itineraireBloc(picks){
+  if(!picks || picks.length < 2) return null;
+  var html = "";
+  var count = 0;
+  for(var i = 0; i < picks.length - 1; i++){
+    var a = picks[i], b = picks[i + 1];
+    var sA = parseMin(a.startTime), sB = parseMin(b.startTime);
+    if(sA === null || sB === null) continue;
+    if(sB < sA) sB += 1440;
+    var eA = estEndMin(a, sA);
+    var t = trajetMinutes(a, b);
+    var strictA = eventFlexProfile(a) === "strict";
+    var strictB = eventFlexProfile(b) === "strict";
+    var action = "", detail = "";
+    if(strictA && strictB){
+      if(eA + t > sB){
+        action = "Chevauchement (" + fmtMin(eA) + " → " + fmtMin(sB) + ")";
+        detail = " — deux événements à horaire fixe (~" + t + " min de trajet).";
+      } else {
+        action = "Rester jusqu'à " + fmtMin(eA);
+        detail = ", puis partir pour " + esc(b.title) + " à " + fmtMin(sB) + " (~" + t + " min de trajet).";
+      }
+    } else if(strictA && !strictB){
+      action = "Rester jusqu'à " + fmtMin(eA);
+      detail = ", puis rejoindre " + esc(b.title) + " vers " + fmtMin(eA + t) + " (~" + t + " min de trajet).";
+    } else if(!strictA && strictB){
+      action = "Partir vers " + fmtMin(sB - t);
+      detail = " pour arriver à l'heure à " + esc(b.title) + " à " + fmtMin(sB) + " (~" + t + " min de trajet).";
+    } else {
+      var depFlex = Math.min(eA, sB - t);
+      if(depFlex < sA) depFlex = sA;
+      action = "Transition flexible vers " + fmtMin(depFlex);
+      detail = " vers " + esc(b.title) + " (~" + t + " min de trajet).";
+    }
+    var saddr = appleMapsQuery(a), daddr = appleMapsQuery(b);
+    var mapsLink = (t > 0 && saddr && daddr) ? ' <a class="itin-maps" href="https://maps.apple.com/?saddr=' + encodeURIComponent(saddr) + '&daddr=' + encodeURIComponent(daddr) + '" target="_blank" rel="noopener">Itinéraire ›</a>' : '';
+    html += '<div class="itin-item"><span class="itin-action">' + esc(action) + '</span>' + detail + mapsLink + '</div>';
+    count++;
+  }
+  if(!count) return null;
+  return el('<div class="itineraire-bloc"><div class="itin-titre">Itinéraire conseillé</div>' + html + '</div>');
+}
 function montrealCoords(e){
   var s = String((e.venue || "") + " " + (e.host || "") + " " + (e.title || "") + " " + (e.note || "")).toLowerCase();
   if(s.indexOf("jean-drapeau") !== -1 || s.indexOf("sainte-hélène") !== -1 || s.indexOf("sainte-helene") !== -1 || (s.indexOf("notre-dame") !== -1 && s.indexOf("île") !== -1)) return {x: 276, y: 204};
@@ -983,6 +1094,7 @@ function tuYVas(day){
     });
     box.appendChild(row);
   });
+  var itin = itineraireBloc(picks); if(itin) box.appendChild(itin);
   return box;
 }
 function cssId(k){ return k.replace(/[^a-zA-Z0-9]+/g, "-"); }
