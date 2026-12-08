@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T21:10:20.083046+00:00",
+ "generatedAt": "2026-12-08T12:35:24.849583+00:00",
  "weeks": [
   {
    "weekStart": "2026-12-07",
@@ -8,1043 +8,9 @@
    "rangeLabel": "Du lundi 7 décembre au dimanche 13 décembre",
    "shortLabel": "7 déc. – 13 déc.",
    "windowStart": "2026-12-07",
-   "lastRefreshAt": "2026-12-07T12:31:04.176053+00:00",
+   "lastRefreshAt": "2026-12-08T12:35:24.849583+00:00",
    "allWeek": [],
    "days": [
-    {
-     "date": "2026-12-07",
-     "dayName": "Lundi",
-     "isWeekend": false,
-     "events": [
-      {
-       "id": 2580,
-       "date": "2026-12-07",
-       "title": "Department of English PhD Colloquium",
-       "host": "Department of English (McGill)",
-       "venue": "McGill, Département d'anglais (lieu à confirmer)",
-       "startTime": "10:00",
-       "endTime": "14:00",
-       "timeLabel": "10 h – 14 h",
-       "price": null,
-       "note": "Colloque doctoral ; plus de détails à venir.",
-       "sourceUrl": "https://www.mcgill.ca/english/events",
-       "category": "asso",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "etudes"
-       ]
-      },
-      {
-       "id": 2458,
-       "date": "2026-12-07",
-       "title": "Concert de musique de chambre et de cor — Classe de Louis-Philippe Marsolais",
-       "host": "Faculté de musique de l'UdeM",
-       "venue": "Faculté de musique, UdeM",
-       "startTime": "11:30",
-       "endTime": "13:30",
-       "timeLabel": "11 h 30 – 13 h 30",
-       "price": null,
-       "note": "Concert de classe, lundi",
-       "sourceUrl": "https://musique.umontreal.ca/en/concerts-and-events/on-the-bill/unp/3/",
-       "category": "asso",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "musique"
-       ]
-      },
-      {
-       "id": 2428,
-       "date": "2026-12-07",
-       "title": "Kiosque de denrées + Friperie",
-       "host": "AECS HEC Montréal (@aecshecmtl)",
-       "venue": "HEC LGR — Salon Prague",
-       "startTime": "11:30",
-       "endTime": "13:30",
-       "timeLabel": "11 h 30 – 13 h 30",
-       "price": "Gratuit",
-       "note": "Kiosque de denrées et friperie ; inscription obligatoire pour le kiosque (lien en bio)",
-       "sourceUrl": "https://www.instagram.com/p/DgnIJNvkxgu/",
-       "category": "asso",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "bouffe",
-        "social"
-       ]
-      },
-      {
-       "id": 2297,
-       "date": "2026-12-07",
-       "title": "Study with Buddies",
-       "host": "CU Homeroom (Concordia)",
-       "venue": "H-655 Conference Room, Hall Building",
-       "startTime": "13:00",
-       "endTime": "16:00",
-       "timeLabel": "13 h – 16 h",
-       "price": "Gratuit",
-       "note": "Séance d'étude accompagnée : musique, collations, thé et chocolat chaud ; aucune inscription requise.",
-       "sourceUrl": "https://www.instagram.com/p/Df-vtQbHbgj/",
-       "category": "asso",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "etudes",
-        "social"
-       ]
-      },
-      {
-       "date": "2026-12-07",
-       "title": "Care packages des examens — ESA",
-       "host": "Economics Students' Association of McGill (@esamcgill)",
-       "venue": "Bureau de l'ESA, Leacock 324B, McGill",
-       "startTime": "13:30",
-       "endTime": "18:30",
-       "timeLabel": "13 h 30 – 18 h 30",
-       "price": "Gratuit",
-       "note": "Paquets cadeaux gratuits pour la période des examens, à récupérer au bureau de l'ESA.",
-       "sourceUrl": "https://www.instagram.com/p/DgnOgpdm7X7/",
-       "category": "asso",
-       "dance": false,
-       "tags": [
-        "social",
-        "etudes"
-       ],
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "id": 2898
-      },
-      {
-       "id": 2359,
-       "date": "2026-12-07",
-       "title": "Couper le cordon d'Émilie Porry",
-       "host": "Maison de la culture de Verdun",
-       "venue": "Quai 5160 — Maison de la culture de Verdun",
-       "startTime": "13:30",
-       "endTime": null,
-       "timeLabel": "13 h 30",
-       "price": "Gratuit",
-       "note": "Projection du film d'Émilie Porry, suivie d'une discussion.",
-       "sourceUrl": "https://roammontreal.com/events/events-in-verdun/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "arts"
-       ]
-      },
-      {
-       "id": 2618,
-       "date": "2026-12-07",
-       "title": "Get ready for winter!",
-       "host": "Bureau des étudiants internationaux (Concordia)",
-       "venue": "Université Concordia (campus SGW)",
-       "startTime": "14:00",
-       "endTime": "15:30",
-       "timeLabel": "14 h – 15 h 30",
-       "price": "Gratuit",
-       "note": "Atelier pour bien préparer son hiver à Montréal : comment s'habiller pour le froid et autres conseils pratiques.",
-       "sourceUrl": "https://www.concordia.ca/cuevents/offices/provost/iso/2026/12/07/get-ready-for-winter-.html",
-       "category": "asso",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "etudes",
-        "social"
-       ]
-      },
-      {
-       "id": 2451,
-       "date": "2026-12-07",
-       "title": "Café-rencontre : s'adapter à une nouvelle culture sans perdre son authenticité",
-       "host": "Services à la vie étudiante de l'UdeM",
-       "venue": "Pavillon 3200, Jean-Brillant, local B-2375 (mezzanine)",
-       "startTime": "16:00",
-       "endTime": "18:00",
-       "timeLabel": "16 h – 18 h",
-       "price": "Gratuit",
-       "note": "Café-rencontre pour étudiants internationaux, lundi",
-       "sourceUrl": "https://vieetudiante.umontreal.ca/?select-type=international",
-       "category": "asso",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "social"
-       ]
-      },
-      {
-       "id": 2595,
-       "date": "2026-12-07",
-       "title": "Conversation Cycle 26-27",
-       "host": "Studio 303",
-       "venue": "Salty le Studio (Studio 303)",
-       "startTime": "17:00",
-       "endTime": "19:00",
-       "timeLabel": "17 h – 19 h",
-       "price": "À confirmer",
-       "note": "Session de conversation de la série Conversation Cycle 26-27 : écoute, échanges et discussion.",
-       "sourceUrl": "https://mytours.company/en/conversation-cycle-26-27-salty-le-studio-7-december-2026",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "arts",
-        "social"
-       ]
-      },
-      {
-       "id": 2348,
-       "date": "2026-12-07",
-       "title": "Handicap et villes : vers des environnements accessibles et équitables",
-       "host": "ESPUM (UdeM)",
-       "venue": "Agora de l'École de santé publique, 7101 av. du Parc (3e étage)",
-       "startTime": "17:00",
-       "endTime": "19:00",
-       "timeLabel": "17 h – 19 h",
-       "price": null,
-       "note": "Conférence-panel à l'occasion de la Journée internationale des personnes handicapées.",
-       "sourceUrl": "https://calendrier.umontreal.ca/activite/handicap-et-villes-vers-des-environnements-accessibles-et-equitables",
-       "category": "asso",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "etudes"
-       ]
-      },
-      {
-       "id": 2528,
-       "date": "2026-12-07",
-       "title": "Karaoké réécrit — En non-mixité",
-       "host": "AESA CIRI UQAM",
-       "venue": "Café Philanthrope, N-81100, UQAM",
-       "startTime": "17:00",
-       "endTime": "19:00",
-       "timeLabel": "17 h – 19 h",
-       "price": null,
-       "note": "Karaoké en non-mixité, 5 à 7.",
-       "sourceUrl": "https://www.instagram.com/p/DgXxa5RRUCY/",
-       "category": "asso",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "musique",
-        "party"
-       ]
-      },
-      {
-       "id": 2350,
-       "date": "2026-12-07",
-       "title": "Master's Recital: Chunyu Yang, soprano",
-       "host": "Schulich School of Music (McGill)",
-       "venue": "",
-       "startTime": "17:00",
-       "endTime": "18:30",
-       "timeLabel": "17 h – 18 h 30",
-       "price": null,
-       "note": "Source : McGill Channels ; lieu et prix non indiqués.",
-       "sourceUrl": "",
-       "category": "asso",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "musique"
-       ]
-      },
-      {
-       "id": 2349,
-       "date": "2026-12-07",
-       "title": "Master's Recital: Tiffany Yeung, violin",
-       "host": "Schulich School of Music (McGill)",
-       "venue": "",
-       "startTime": "17:00",
-       "endTime": "19:30",
-       "timeLabel": "17 h – 19 h 30",
-       "price": null,
-       "note": "Source : McGill Channels ; lieu et prix non indiqués.",
-       "sourceUrl": "",
-       "category": "asso",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "musique"
-       ]
-      },
-      {
-       "id": 2647,
-       "date": "2026-12-07",
-       "title": "Westmount Chanukah Celebration",
-       "host": "Temple Emanu-El-Beth Sholom",
-       "venue": "Hôtel de ville de Westmount",
-       "startTime": "17:00",
-       "endTime": "18:00",
-       "timeLabel": "17 h – 18 h",
-       "price": "Gratuit",
-       "note": "Célébration publique de Hanoukka, ouverte à tous, avec les congrégations de Westmount.",
-       "sourceUrl": "https://templemontreal.ca/event/westmount-chanukah-celebration-2026/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "social",
-        "arts"
-       ]
-      },
-      {
-       "id": 2593,
-       "date": "2026-12-07",
-       "title": "End of Year Bash: Annual Recap & Hangout / Fête de fin d'année",
-       "host": "GDG Montreal",
-       "venue": "Tour TELUS, 12e étage, 630 boul. René-Lévesque Ouest",
-       "startTime": "17:30",
-       "endTime": "20:30",
-       "timeLabel": "17 h 30 – 20 h 30",
-       "price": "À confirmer",
-       "note": "Soirée de fin d'année GDG Montréal x Flutter Montréal x GDG Cloud Montréal x FlutterFlow x Women Techmakers : conférence IA, rétrospective 2026 des chapitres, puis afterparty sur place. RSVP via gdg.community.dev.",
-       "sourceUrl": "https://gdg.community.dev/events/details/google-gdg-montreal-presents-end-of-year-bash-annual-recap-amp-hangout-fete-de-fin-dannee-recap-annuel-amp-rencontres/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "party",
-        "etudes",
-        "social"
-       ]
-      },
-      {
-       "date": "2026-12-07",
-       "title": "Loi 21 : que peut-on faire ? — micro ouvert et discussion",
-       "host": "AFESPED UQAM (@afespeduqam)",
-       "venue": "UQAM, pavillon Aquin, local A-2855",
-       "startTime": "17:30",
-       "endTime": null,
-       "timeLabel": "17 h 30",
-       "price": null,
-       "note": "Micro ouvert et discussion stratégique sur la loi 21, ouvert à toute la communauté universitaire.",
-       "sourceUrl": "https://www.instagram.com/p/DgbMre8lgmi/",
-       "category": "asso",
-       "dance": false,
-       "tags": [
-        "social",
-        "etudes"
-       ],
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "id": 2899
-      },
-      {
-       "id": 2459,
-       "date": "2026-12-07",
-       "title": "Concert de violon — Classe de Guillaume Sutre",
-       "host": "Faculté de musique de l'UdeM",
-       "venue": "Faculté de musique, UdeM",
-       "startTime": "18:00",
-       "endTime": "21:00",
-       "timeLabel": "18 h – 21 h",
-       "price": null,
-       "note": "Concert de classe, lundi soir",
-       "sourceUrl": "https://musique.umontreal.ca/en/concerts-and-events/on-the-bill/unp/3/",
-       "category": "asso",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "musique"
-       ]
-      },
-      {
-       "id": 2531,
-       "date": "2026-12-07",
-       "title": "Face to Face: board games in Griffintown!",
-       "host": "Montréal Games Meetup",
-       "venue": "Face à Face (lieu temporaire), 1501 rue Barre, Montréal",
-       "startTime": "18:00",
-       "endTime": "21:00",
-       "timeLabel": "18 h – 21 h",
-       "price": "Gratuit",
-       "note": "Jeux libres ; le magasin ferme à 21 h précises",
-       "sourceUrl": "https://www.meetup.com/montreal-games-meetup/events/316192805/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "jeux"
-       ]
-      },
-      {
-       "id": 2357,
-       "date": "2026-12-07",
-       "title": "L'art de parler en public",
-       "host": "L'art de parler en public",
-       "venue": "Édifice CN, Montréal",
-       "startTime": "18:00",
-       "endTime": null,
-       "timeLabel": "18 h",
-       "price": null,
-       "note": "Séance de prise de parole en public ; ouverte aux invité·es.",
-       "sourceUrl": "https://www.eventbrite.ca/d/canada--quebec--136251273/december-7/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "etudes"
-       ]
-      },
-      {
-       "id": 2460,
-       "date": "2026-12-07",
-       "title": "Récital de flûte traversière (Fin Maîtrise) — Alice St-Onge Ricard",
-       "host": "Faculté de musique de l'UdeM",
-       "venue": "Faculté de musique, UdeM",
-       "startTime": "18:00",
-       "endTime": "19:15",
-       "timeLabel": "18 h – 19 h 15",
-       "price": null,
-       "note": "Récital de fin de maîtrise",
-       "sourceUrl": "https://musique.umontreal.ca/en/concerts-and-events/on-the-bill/unp/3/",
-       "category": "asso",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "musique"
-       ]
-      },
-      {
-       "id": 2356,
-       "date": "2026-12-07",
-       "title": "Life Drawing Montreal",
-       "host": "Life Drawing Montreal",
-       "venue": "48 Notre-Dame Ouest (Loft #201)",
-       "startTime": "18:30",
-       "endTime": null,
-       "timeLabel": "18 h 30",
-       "price": null,
-       "note": "Séance de modèle vivant ; apportez votre matériel.",
-       "sourceUrl": "https://www.eventbrite.ca/d/canada--quebec--136251273/december-7/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "arts"
-       ]
-      },
-      {
-       "id": 2355,
-       "date": "2026-12-07",
-       "title": "Ciné-Club Caserne 45 — « Un dernier pour la route »",
-       "host": "Ciné-Club Caserne 45",
-       "venue": "Maison de la culture Maisonneuve",
-       "startTime": "19:00",
-       "endTime": null,
-       "timeLabel": "19 h",
-       "price": null,
-       "note": "Projection + discussion.",
-       "sourceUrl": "https://lepointdevente.com/?release=544&page=9",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "arts"
-       ]
-      },
-      {
-       "id": 2358,
-       "date": "2026-12-07",
-       "title": "Kaïros de Jennifer Alleyn",
-       "host": "Maison de la culture de Verdun",
-       "venue": "Quai 5160 — Maison de la culture de Verdun",
-       "startTime": "19:00",
-       "endTime": null,
-       "timeLabel": "19 h",
-       "price": "Gratuit",
-       "note": "Projection du film « Kaïros », suivie d'une discussion avec un membre de l'équipe.",
-       "sourceUrl": "https://roammontreal.com/events/events-in-verdun/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "arts"
-       ]
-      },
-      {
-       "date": "2026-12-07",
-       "title": "Doctoral Recital: Xinyu Xiong, piano",
-       "host": "Schulich School of Music (McGill)",
-       "venue": "Schulich School of Music, 555, rue Sherbrooke Ouest, Montréal",
-       "startTime": "19:30",
-       "endTime": "21:00",
-       "timeLabel": "19 h 30 – 21 h",
-       "price": null,
-       "note": "Récital étudiant de la Schulich School of Music. Classe de Kyoko Hashimoto.",
-       "sourceUrl": "https://www.mcgill.ca/music/channels/event/doctoral-recital-xinyu-xiong-piano-375879",
-       "category": "asso",
-       "dance": false,
-       "tags": [
-        "musique"
-       ],
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "id": 2909
-      },
-      {
-       "id": 2706,
-       "date": "2026-12-07",
-       "title": "Withnail & I",
-       "host": "Peel Street Cinema",
-       "venue": "Peel Street Cinema, 3475 rue Peel",
-       "startTime": "19:45",
-       "endTime": null,
-       "timeLabel": "19 h 45",
-       "price": null,
-       "note": "Projection du programme des Fêtes du cinéma étudiant de McGill ; les portes ferment à 19 h 45.",
-       "sourceUrl": "https://www.instagram.com/p/Dgdcq5ZEtzm/",
-       "category": "asso",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "arts"
-       ]
-      },
-      {
-       "id": 2352,
-       "date": "2026-12-07",
-       "title": "CIA — Coalition des improvisateurs anonymes",
-       "host": "CIA — Coalition des improvisateurs anonymes",
-       "venue": "Petit Campus, 57 rue Prince-Arthur E",
-       "startTime": "20:00",
-       "endTime": null,
-       "timeLabel": "20 h",
-       "price": "7 $ – 10 $",
-       "note": "Soirée d'improvisation (anglais).",
-       "sourceUrl": "https://poudingchomeur.com/en/venue/cafe-campus",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "arts"
-       ]
-      },
-      {
-       "id": 2351,
-       "date": "2026-12-07",
-       "title": "La Milonguita — Neolonga",
-       "host": "La Milonguita",
-       "venue": "Espace Nuvola Circle, 3860A boul. Saint-Laurent",
-       "startTime": "20:00",
-       "endTime": "00:00",
-       "timeLabel": "20 h – 0 h",
-       "price": null,
-       "note": "Milonga du lundi (néo-tango) ; horaire hebdomadaire habituel.",
-       "sourceUrl": "https://www.buscatango.com/en/canada/milonga/",
-       "category": "groupe",
-       "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "danse"
-       ]
-      },
-      {
-       "id": 2353,
-       "date": "2026-12-07",
-       "title": "Les Lundis",
-       "host": "Théâtre Sainte-Catherine",
-       "venue": "Théâtre Sainte-Catherine",
-       "startTime": "20:00",
-       "endTime": null,
-       "timeLabel": "20 h",
-       "price": null,
-       "note": "Soirée d'improvisation du lundi.",
-       "sourceUrl": "https://lepointdevente.com/?release=544&page=9",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "arts"
-       ]
-      },
-      {
-       "id": 2461,
-       "date": "2026-12-07",
-       "title": "Récital de piano (Doctorat III) — Catherine Ma",
-       "host": "Faculté de musique de l'UdeM",
-       "venue": "Faculté de musique, UdeM",
-       "startTime": "20:00",
-       "endTime": "21:15",
-       "timeLabel": "20 h – 21 h 15",
-       "price": null,
-       "note": "Récital doctoral",
-       "sourceUrl": "https://musique.umontreal.ca/en/concerts-and-events/on-the-bill/unp/3/",
-       "category": "asso",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "musique"
-       ]
-      },
-      {
-       "id": 2530,
-       "date": "2026-12-07",
-       "title": "Dips, Drops, Tricks (WCS)",
-       "host": "Westie Montréal",
-       "venue": "Studio 88 Swing, 7243 rue St-Hubert",
-       "startTime": "20:30",
-       "endTime": "22:00",
-       "timeLabel": "20 h 30 – 22 h",
-       "price": "À confirmer",
-       "note": "Trois lundis (30 nov., 7 et 14 déc.) avec JC et Karine pour apprendre à demander les dips et les drops ; soirée Studio 88 Swing et Evolution Swing. Inscription via le lien en bio.",
-       "sourceUrl": "https://www.instagram.com/p/DgX0CWHm1w_/",
-       "category": "groupe",
-       "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "danse"
-       ]
-      },
-      {
-       "id": 2354,
-       "date": "2026-12-07",
-       "title": "Impro l'Originale — Rouges et Verts",
-       "host": "Impro l'Originale",
-       "venue": "Aux Angles Ronds",
-       "startTime": "20:30",
-       "endTime": null,
-       "timeLabel": "20 h 30",
-       "price": null,
-       "note": "Match d'improvisation (Rouges contre Verts).",
-       "sourceUrl": "https://lepointdevente.com/?release=544&page=9",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "arts"
-       ]
-      },
-      {
-       "id": 2740,
-       "date": "2026-12-07",
-       "title": "JFK St-Michel 🏐 INDOOR VOLLEYBALL - Monday 830 - 1030 PM LUNDI",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "John F. Kennedy High School, 3030 rue Villeray, Montréal (entrée bloc sportif/piscine, stationnement arrière, boul. Saint-Michel)",
-       "startTime": "20:30",
-       "endTime": "22:30",
-       "timeLabel": "20 h 30 – 22 h 30",
-       "price": "10 $",
-       "note": "Volleyball intérieur amical, tous niveaux ; série hebdomadaire jusqu'au 12 mars 2027.",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317476749/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
-       "date": "2026-12-07",
-       "title": "Salles réservées pour les révisions des examens finaux",
-       "host": "AEHEC (HEC Montréal)",
-       "venue": "Édifice LGR, salle Lima, HEC Montréal",
-       "startTime": "07:00",
-       "endTime": "22:30",
-       "timeLabel": "7 h – 22 h 30",
-       "price": null,
-       "note": "Salles de révision réservées du 4 au 17 déc. (aussi édifice Decelles, amphithéâtre Lévis).",
-       "sourceUrl": "https://www.instagram.com/p/DgVhXs_mz2J/",
-       "category": "asso",
-       "tags": [
-        "etudes"
-       ],
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "id": 2943
-      },
-      {
-       "date": "2026-12-07",
-       "title": "SciLearn Peer Collaboration — espace d'étude",
-       "host": "Office of Science Education (McGill)",
-       "venue": "2001, av. McGill College, lobby",
-       "startTime": "08:00",
-       "endTime": "20:00",
-       "timeLabel": "8 h – 20 h",
-       "price": null,
-       "note": "Espace d'étude en période d'examens ; boissons chaudes et collations.",
-       "sourceUrl": "https://www.mcgill.ca/ose/initiatives/undergraduate-student-initiatives/scilearn/scilearn-peer-collaboration",
-       "category": "asso",
-       "tags": [
-        "etudes"
-       ],
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "id": 2944
-      },
-      {
-       "date": "2026-12-07",
-       "title": "Fragmenta workshop with Misagh Azimi",
-       "host": "Milieux Institute, Machine Agencies (Concordia)",
-       "venue": "EV Building, salle 10.625, 1515, rue Sainte-Catherine O.",
-       "startTime": "10:00",
-       "endTime": "17:00",
-       "timeLabel": "10 h – 17 h",
-       "price": "Gratuit",
-       "note": "Atelier musique et IA générative ; inscription requise, places limitées.",
-       "sourceUrl": "https://www.concordia.ca/cuevents/main/2026/12/07/fragmenta-workshop-with-misagh-azimi.html",
-       "category": "asso",
-       "tags": [
-        "arts",
-        "etudes"
-       ],
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "id": 2945
-      },
-      {
-       "date": "2026-12-07",
-       "title": "PhD Oral Exam – Pouya Javanshirafshar (Business Administration)",
-       "host": "School of Graduate Studies (Concordia)",
-       "venue": "John Molson Building, 1450, rue Guy, salle 11.101/103",
-       "startTime": "15:00",
-       "endTime": "18:00",
-       "timeLabel": "15 h – 18 h",
-       "price": "Gratuit",
-       "note": "Soutenance publique : musique d'ambiance et perception du goût.",
-       "sourceUrl": "https://www.concordia.ca/cuevents/offices/vprgs/sgs/2026/12/07/phd-oral-exam-pouya-javanshirafshar-business-administration.html",
-       "category": "asso",
-       "tags": [
-        "etudes"
-       ],
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "id": 2946
-      },
-      {
-       "date": "2026-12-07",
-       "title": "Study Night",
-       "host": "Moroccan Students' Society at McGill (@mss.mcgill)",
-       "venue": "McGill Student Lounge, 4e étage, SSMU Building",
-       "startTime": "16:00",
-       "endTime": "21:00",
-       "timeLabel": "16 h – 21 h",
-       "price": null,
-       "note": "Soirée d'étude drop-in ; thé, biscuits, boissons énergisantes.",
-       "sourceUrl": "https://www.instagram.com/p/DggRYstR9Tl/",
-       "category": "asso",
-       "tags": [
-        "etudes",
-        "social"
-       ],
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "id": 2947
-      },
-      {
-       "date": "2026-12-07",
-       "title": "Concert de trombone — Classe de Charles Benaroya",
-       "host": "Faculté de musique de l'UdeM",
-       "venue": "",
-       "startTime": "16:00",
-       "endTime": "18:00",
-       "timeLabel": "16 h – 18 h",
-       "price": null,
-       "note": "Concert de classe ; lieu à confirmer.",
-       "sourceUrl": "https://musique.umontreal.ca/concerts-et-evenements/a-laffiche/news//Event/unm/6/uny/2025/",
-       "category": "asso",
-       "tags": [
-        "musique"
-       ],
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "id": 2948
-      },
-      {
-       "date": "2026-12-07",
-       "title": "Soirée cinéma féministe : « My Stolen Planet »",
-       "host": "Association féministe de l'AÉAUM (anthropologie UdeM)",
-       "venue": "Salle B-4310, pavillon Jean-Brillant, UdeM",
-       "startTime": "16:00",
-       "endTime": null,
-       "timeLabel": "16 h",
-       "price": null,
-       "note": "Projection de Farahnaz Sharifi ; collations et matériel artistique.",
-       "sourceUrl": "https://www.instagram.com/p/Dgc4xlYxOG1/",
-       "category": "asso",
-       "tags": [
-        "arts",
-        "social"
-       ],
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "id": 2949
-      },
-      {
-       "date": "2026-12-07",
-       "title": "Programme Startup 101",
-       "host": "Centre d'entrepreneuriat ESG UQAM",
-       "venue": "Local C-R140, 1250, rue Sanguinet",
-       "startTime": "17:05",
-       "endTime": "17:55",
-       "timeLabel": "17 h 05 – 17 h 55",
-       "price": "Gratuit",
-       "note": "Séance du lundi de la série de 9 séminaires ; sur inscription, places limitées.",
-       "sourceUrl": "https://evenements.uqam.ca/evenements/programme-startup-101/32497?date=2026-11-30_17-05-00",
-       "category": "asso",
-       "tags": [
-        "etudes"
-       ],
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "id": 2950
-      },
-      {
-       "date": "2026-12-07",
-       "title": "Quizz spécial droit international",
-       "host": "Comité Avocats sans frontières – UQAM",
-       "venue": "Salle Pierre-Bourgault J-1450, UQAM",
-       "startTime": "18:00",
-       "endTime": "19:00",
-       "timeLabel": "18 h – 19 h",
-       "price": "Gratuit",
-       "note": "Quiz de fin de session ; restauration sur place, prix à gagner.",
-       "sourceUrl": "https://www.zeffy.com/fr-CA/ticketing/quizz-special-droit-international-2",
-       "category": "asso",
-       "tags": [
-        "jeux",
-        "social"
-       ],
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "id": 2951
-      },
-      {
-       "date": "2026-12-07",
-       "title": "Concordia Toastmasters Club — rencontre hebdomadaire",
-       "host": "Concordia Toastmasters Club",
-       "venue": "John Molson School of Business, 1450, rue Guy, salle MB4.206",
-       "startTime": "18:30",
-       "endTime": "20:30",
-       "timeLabel": "18 h 30 – 20 h 30",
-       "price": null,
-       "note": "Art oratoire ; invités bienvenus, arrivée 18 h 15.",
-       "sourceUrl": "https://www.meetup.com/public_speaking_leadership_parler_en_public/events/nkfnztyjcnbhb/",
-       "category": "asso",
-       "tags": [
-        "social",
-        "etudes"
-       ],
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "id": 2952
-      },
-      {
-       "date": "2026-12-07",
-       "title": "FOC : Festival Òmnium de cinema a Montreal",
-       "host": "Pôle d'études catalanes de l'UdeM avec Òmnium Cultural",
-       "venue": "Carrefour des Arts et des sciences, salle de cinéma C-1017-02, pavillon Lionel-Groulx, 3150, rue Jean-Brillant",
-       "startTime": "19:00",
-       "endTime": "21:00",
-       "timeLabel": "19 h – 21 h",
-       "price": "Gratuit",
-       "note": "Courts-métrages catalans sous-titrés en français ; vote et discussion, entrée dès 18 h 30.",
-       "sourceUrl": "https://www.eventbrite.ca/e/billets-foc-festival-omnium-de-cinema-a-montreal-2005101829548",
-       "category": "asso",
-       "tags": [
-        "arts"
-       ],
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "id": 2953
-      },
-      {
-       "date": "2026-12-07",
-       "title": "Concert de l'harmonie",
-       "host": "Département de musique du Cégep Marie-Victorin",
-       "venue": "Salle Desjardins (H-017), Cégep Marie-Victorin",
-       "startTime": "19:00",
-       "endTime": null,
-       "timeLabel": "19 h",
-       "price": "Gratuit",
-       "note": "Concert de fin de session.",
-       "sourceUrl": "https://cegepmv.ca/a-propos/actualites/evenements/concert-de-lharmonie-3",
-       "category": "asso",
-       "tags": [
-        "musique"
-       ],
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "id": 2954
-      },
-      {
-       "date": "2026-12-07",
-       "title": "Chant Jazz/Pop",
-       "host": "Département de musique du Cégep de Saint-Laurent",
-       "venue": "Local E070, Cégep de Saint-Laurent",
-       "startTime": "19:30",
-       "endTime": null,
-       "timeLabel": "19 h 30",
-       "price": "10 $",
-       "note": "Concert de fin de session ; gratuit pour les étudiants selon l'affiche de la série.",
-       "sourceUrl": "https://www.instagram.com/p/DgpxhkBncbM/",
-       "category": "asso",
-       "tags": [
-        "musique"
-       ],
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "id": 2955
-      },
-      {
-       "date": "2026-12-07",
-       "title": "POST EXAMIN",
-       "host": "Cohorte 2031, Med UdeM (@med.udem.2031)",
-       "venue": "Reggie's Bar, 1455, boul. De Maisonneuve Ouest",
-       "startTime": "20:30",
-       "endTime": null,
-       "timeLabel": "20 h 30",
-       "price": null,
-       "note": "Soirée post-examen de la cohorte de médecine.",
-       "sourceUrl": "https://www.instagram.com/p/DgiJtmtPsQg/",
-       "category": "asso",
-       "tags": [
-        "party"
-       ],
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "id": 2956
-      }
-     ]
-    },
     {
      "date": "2026-12-08",
      "dayName": "Mardi",
@@ -1160,6 +126,28 @@
        "imageUrl": null,
        "comments": [],
        "id": 2900
+      },
+      {
+       "id": 2949,
+       "date": "2026-12-08",
+       "title": "Quelles perspectives après des études en affaires internationales?",
+       "host": "IEIM-UQAM / CIMTL",
+       "venue": "UQAM (salle à confirmer)",
+       "startTime": "17:15",
+       "endTime": null,
+       "timeLabel": "17 h 15",
+       "price": null,
+       "note": "Conférence carrières en affaires internationales, en personne à l'UQAM.",
+       "sourceUrl": "https://ieim.uqam.ca/activites/seminaires-et-conferences/",
+       "category": "asso",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "etudes"
+       ]
       },
       {
        "id": 2741,
@@ -2568,6 +1556,28 @@
        ]
       },
       {
+       "id": 2950,
+       "date": "2026-12-10",
+       "title": "Ma première Place des Arts — Demi-finale",
+       "host": "Société pour l'avancement de la chanson d'expression française",
+       "venue": "Cinquième Salle, Place des Arts",
+       "startTime": "19:00",
+       "endTime": null,
+       "timeLabel": "19 h",
+       "price": null,
+       "note": "Huit artistes de la 33e édition présentent deux chansons; quatre finalistes choisis le soir même.",
+       "sourceUrl": "https://www.placedesarts.com/evenement/ma-premiere-place-des-arts-demi-finale",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
+      },
+      {
        "id": 2366,
        "date": "2026-12-10",
        "title": "Allegra Chamber Music Concert",
@@ -2852,6 +1862,29 @@
        "comments": [],
        "tags": [
         "arts"
+       ]
+      },
+      {
+       "id": 2995,
+       "date": "2026-12-10",
+       "title": "Soirée bowling 2026",
+       "host": "RÉA — Architecture (UdeM)",
+       "venue": "Darling Bowling, rue Ontario Est, Montréal",
+       "startTime": "20:30",
+       "endTime": "22:30",
+       "timeLabel": "20 h 30 – 22 h 30",
+       "price": "8 $",
+       "note": "Soirée bowling de l'association d'architecture de l'UdeM (Evelya).",
+       "sourceUrl": "https://evelya.co/en/universite-de-montreal/architecture/soiree-bowling-2026-6825",
+       "category": "asso",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "sport",
+        "social"
        ]
       },
       {
@@ -3421,6 +2454,28 @@
        ]
       },
       {
+       "id": 2951,
+       "date": "2026-12-11",
+       "title": "Le Messie de Haendel — Ensemble Caprice",
+       "host": "Ensemble Caprice",
+       "venue": "Maison symphonique, Place des Arts",
+       "startTime": "19:30",
+       "endTime": "21:30",
+       "timeLabel": "19 h 30 – 21 h 30",
+       "price": "39,95 $ à 125 $",
+       "note": "Messie de Haendel avec l'Ensemble ArtChoral, dir. Matthias Maute; tarif étudiant disponible; 2 h avec entracte.",
+       "sourceUrl": "https://www.placedesarts.com/evenement/le-messie-de-haendel",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
+      },
+      {
        "id": 2375,
        "date": "2026-12-11",
        "title": "live@CIRMMT | Rigour + Play",
@@ -3467,6 +2522,29 @@
        "comments": [],
        "tags": [
         "sport"
+       ]
+      },
+      {
+       "id": 2952,
+       "date": "2026-12-11",
+       "title": "Claude Meunier et La Famille Denuy — C'est Noël",
+       "host": "Place des Arts",
+       "venue": "Cinquième Salle, Place des Arts",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": null,
+       "note": "Spectacle des Fêtes de Claude Meunier et La Famille Denuy.",
+       "sourceUrl": "https://www.placedesarts.com/programmation",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "musique",
+        "arts"
        ]
       },
       {
@@ -3992,6 +3070,28 @@
        ]
       },
       {
+       "id": 2953,
+       "date": "2026-12-12",
+       "title": "HEREDIS, un spectacle Assassin's Creed",
+       "host": "Les 7 Doigts",
+       "venue": "Théâtre Maisonneuve, Place des Arts",
+       "startTime": "14:00",
+       "endTime": null,
+       "timeLabel": "14 h",
+       "price": "dès 180,56 $",
+       "note": "Cirque et parkour inspirés d'Assassin's Creed, 17 artistes; aussi en soirée et d'autres dates jusqu'au 31 déc. (pas de représentation le 28 déc.).",
+       "sourceUrl": "https://www.placedesarts.com/evenement/heredis-spectacle-assassins-creed",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
+      },
+      {
        "id": 2493,
        "date": "2026-12-12",
        "title": "La Petite Taverne",
@@ -4167,6 +3267,28 @@
        "comments": [],
        "tags": [
         "sport"
+       ]
+      },
+      {
+       "id": 2954,
+       "date": "2026-12-12",
+       "title": "Bachelor's Recital: Jessica Dubuc Palumbi, voice",
+       "host": "École de musique Schulich (McGill)",
+       "venue": "École de musique Schulich, McGill",
+       "startTime": "17:00",
+       "endTime": "18:30",
+       "timeLabel": "17 h – 18 h 30",
+       "price": null,
+       "note": "Récital de fin de baccalauréat, classe d'Aline Kutan.",
+       "sourceUrl": "https://www.mcgill.ca/music/channels_item/4?page=1",
+       "category": "asso",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "musique"
        ]
       },
       {
@@ -4397,6 +3519,28 @@
        ]
       },
       {
+       "id": 2955,
+       "date": "2026-12-12",
+       "title": "Dumas — Piano voix diapos",
+       "host": "Place des Arts",
+       "venue": "Cinquième Salle, Place des Arts",
+       "startTime": "19:30",
+       "endTime": null,
+       "timeLabel": "19 h 30",
+       "price": null,
+       "note": "Concert piano-voix de Dumas avec diapositives.",
+       "sourceUrl": "https://www.placedesarts.com/programmation",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
+      },
+      {
        "id": 2664,
        "date": "2026-12-12",
        "title": "Décembre — Québec Issime",
@@ -4408,6 +3552,28 @@
        "price": "40,50 $",
        "note": "Grande fresque musicale du temps des Fêtes, 2 h 30 avec entracte.",
        "sourceUrl": "https://pierre-mercure.uqam.ca/evenement/decembre/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
+      },
+      {
+       "id": 2956,
+       "date": "2026-12-12",
+       "title": "Requiem de Brahms",
+       "host": "Place des Arts",
+       "venue": "Maison symphonique, Place des Arts",
+       "startTime": "19:30",
+       "endTime": null,
+       "timeLabel": "19 h 30",
+       "price": null,
+       "note": "Requiem allemand de Brahms à la Maison symphonique.",
+       "sourceUrl": "https://www.placedesarts.com/programmation",
        "category": "groupe",
        "dance": false,
        "alreadyInCalendar": false,
@@ -4593,6 +3759,29 @@
        "tags": [
         "danse",
         "musique",
+        "party"
+       ]
+      },
+      {
+       "id": 2943,
+       "date": "2026-12-12",
+       "title": "Montreal – Mix N Mingle! Meet New People",
+       "host": "National Social Networking Group - Montreal (20s and 30s)",
+       "venue": "Downstairs Terrace - Winston Churchill Pub, 1455 Rue Crescent, Montréal",
+       "startTime": "20:30",
+       "endTime": "23:00",
+       "timeLabel": "8:30 PM – 11:00 PM",
+       "price": "15 $ +",
+       "note": "Mixer social 20s et 30s (pas un événement de dating) ; billets en ligne.",
+       "sourceUrl": "https://tickets.nationalsocialnetworking.com/events/tommehra/2559535",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "social",
         "party"
        ]
       },
@@ -4966,6 +4155,28 @@
        ]
       },
       {
+       "id": 2957,
+       "date": "2026-12-13",
+       "title": "HEREDIS, un spectacle Assassin's Creed",
+       "host": "Les 7 Doigts",
+       "venue": "Théâtre Maisonneuve, Place des Arts",
+       "startTime": "14:00",
+       "endTime": null,
+       "timeLabel": "14 h",
+       "price": "dès 180,56 $",
+       "note": "Cirque et parkour inspirés d'Assassin's Creed, 17 artistes; autres dates jusqu'au 31 déc. (pas de représentation le 28 déc.).",
+       "sourceUrl": "https://www.placedesarts.com/evenement/heredis-spectacle-assassins-creed",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
+      },
+      {
        "id": 2514,
        "date": "2026-12-13",
        "title": "Les Hiboux — Vivre le Sport Autrement",
@@ -5033,6 +4244,28 @@
        ]
       },
       {
+       "id": 2958,
+       "date": "2026-12-13",
+       "title": "Entre givre et lumière — Les Chantres Musiciens",
+       "host": "Chapelle historique du Bon-Pasteur",
+       "venue": "Salle Paul-Desmarais, Centre Canadien d'Architecture, 1920 rue Baile",
+       "startTime": "15:00",
+       "endTime": "16:15",
+       "timeLabel": "15 h – 16 h 15",
+       "price": null,
+       "note": "Concert choral des traditions de Noël, dir. Jacqueline Woodley.",
+       "sourceUrl": "https://lepointdevente.com:443/billets/dwv261213001",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
+      },
+      {
        "date": "2026-12-13",
        "title": "Introvert-friendly under 35 hangout",
        "host": "Introvert-Friendly Group under 35 Montréal",
@@ -5054,6 +4287,28 @@
        "imageUrl": null,
        "comments": [],
        "id": 2932
+      },
+      {
+       "id": 2959,
+       "date": "2026-12-13",
+       "title": "Jubilate Deo omnis terra!",
+       "host": "Place des Arts",
+       "venue": "Maison symphonique, Place des Arts",
+       "startTime": "15:00",
+       "endTime": null,
+       "timeLabel": "15 h",
+       "price": null,
+       "note": "Concert choral des Fêtes à la Maison symphonique.",
+       "sourceUrl": "https://www.placedesarts.com/programmation",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "date": "2026-12-13",
@@ -5207,6 +4462,29 @@
        "comments": [],
        "tags": [
         "musique"
+       ]
+      },
+      {
+       "id": 2960,
+       "date": "2026-12-13",
+       "title": "Martha & Rufus Wainwright et leurs invités — Harmonies d'hiver",
+       "host": "Académie Centennial",
+       "venue": "Salle Ludger-Duvernay, Monument-National",
+       "startTime": "18:00",
+       "endTime": "19:30",
+       "timeLabel": "18 h – 19 h 30",
+       "price": "127,47 $ à 254,95 $",
+       "note": "Concert-bénéfice des Fêtes au profit de l'Académie Centennial, animé par Martin Petit; 1 h 30 sans entracte.",
+       "sourceUrl": "https://www.placedesarts.com/evenement/martha-rufus-wainwright-et-leurs-invites-harmonies-dhiver",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "musique",
+        "social"
        ]
       },
       {
@@ -5398,7 +4676,7 @@
    "rangeLabel": "Du lundi 14 décembre au dimanche 20 décembre",
    "shortLabel": "14 déc. – 20 déc.",
    "windowStart": "2026-12-14",
-   "lastRefreshAt": "2026-12-07T12:31:04.176053+00:00",
+   "lastRefreshAt": "2026-12-08T12:35:24.849583+00:00",
    "allWeek": [],
    "days": [
     {
@@ -5426,6 +4704,28 @@
        "comments": [],
        "tags": [
         "arts"
+       ]
+      },
+      {
+       "id": 2961,
+       "date": "2026-12-14",
+       "title": "Bachelor's Recital: Samuel Fortin, jazz piano",
+       "host": "École de musique Schulich (McGill)",
+       "venue": "École de musique Schulich, McGill",
+       "startTime": "17:00",
+       "endTime": "18:30",
+       "timeLabel": "17 h – 18 h 30",
+       "price": null,
+       "note": "Récital de fin de baccalauréat en piano jazz.",
+       "sourceUrl": "https://www.mcgill.ca/music/channels_item/4?page=1",
+       "category": "asso",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "musique"
        ]
       },
       {
@@ -5562,6 +4862,29 @@
        ]
       },
       {
+       "id": 2944,
+       "date": "2026-12-14",
+       "title": "Lundi Salsa Loma",
+       "host": "Latin Dance Montreal",
+       "venue": "Salsa Loma, 5320 Chemin de la Côte-des-Neiges, Montréal",
+       "startTime": "19:10",
+       "endTime": "22:15",
+       "timeLabel": "7:10 PM – 10:15 PM",
+       "price": "8 $ (cours +12 $)",
+       "note": "Cours 7:10–8:40 PM, social 8:40–10:15 PM ; débutants bienvenus, stationnement gratuit, argent comptant.",
+       "sourceUrl": "https://latindancemtl.ca/series/lundi-salsa-loma-2/",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "danse",
+        "party"
+       ]
+      },
+      {
        "date": "2026-12-14",
        "title": "Eight Hours Don't Make a Day — marathon Fassbinder (1/3)",
        "host": "Peel Street Cinema",
@@ -5626,6 +4949,28 @@
        "tags": [
         "arts"
        ]
+      },
+      {
+       "id": 2979,
+       "date": "2026-12-14",
+       "title": "JFK St-Michel 🏐 INDOOR VOLLEYBALL - Monday 830 - 1030 PM LUNDI",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "John F. Kennedy High School, 3030 Rue Villeray, Montréal",
+       "startTime": "20:30",
+       "endTime": "22:30",
+       "timeLabel": "20 h 30 – 22 h 30",
+       "price": "10 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317574570/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       }
      ]
     },
@@ -5634,6 +4979,28 @@
      "dayName": "Mardi",
      "isWeekend": false,
      "events": [
+      {
+       "id": 2962,
+       "date": "2026-12-15",
+       "title": "Action humanitaire : le crépuscule des dieux?",
+       "host": "IEIM-UQAM",
+       "venue": "Salle R-3750, UQAM",
+       "startTime": "16:00",
+       "endTime": null,
+       "timeLabel": "16 h",
+       "price": null,
+       "note": "Conférence sur l'action humanitaire à l'UQAM.",
+       "sourceUrl": "https://ieim.uqam.ca/activites/seminaires-et-conferences/",
+       "category": "asso",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "etudes"
+       ]
+      },
       {
        "date": "2026-12-15",
        "title": "Master's Recital: Annis Lee, violin",
@@ -6023,6 +5390,29 @@
        ]
       },
       {
+       "id": 2963,
+       "date": "2026-12-16",
+       "title": "The Diamond Showdown: A Variety Show",
+       "host": "Cabaret de Curiosités",
+       "venue": "Cabaret de Curiosités, 4264 rue Sainte-Catherine Est",
+       "startTime": "19:00",
+       "endTime": "22:30",
+       "timeLabel": "19 h – 22 h 30",
+       "price": "25 $",
+       "note": "Spectacle de variétés: portes 19 h, spectacle 20 h à 22 h 30; admission générale.",
+       "sourceUrl": "https://www.eventbrite.ca/e/the-diamond-showdown-a-variety-show-tickets-2004929305524",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "arts",
+        "party"
+       ]
+      },
+      {
        "id": 2770,
        "date": "2026-12-16",
        "title": "Chamber Ensembles Concert",
@@ -6154,6 +5544,28 @@
        "comments": [],
        "tags": [
         "arts"
+       ]
+      },
+      {
+       "id": 2980,
+       "date": "2026-12-16",
+       "title": "⚽️ SOCCER FUTSAL - JFK St Michel WEDNESDAY 8:30 - 10:30PM - Mercredi $13",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "John F. Kennedy High School, 3030 Rue Villeray, Montréal",
+       "startTime": "20:30",
+       "endTime": "22:30",
+       "timeLabel": "20 h 30 – 22 h 30",
+       "price": "13 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317601452/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "sport"
        ]
       },
       {
@@ -6324,6 +5736,28 @@
        "id": 2920
       },
       {
+       "id": 2981,
+       "date": "2026-12-17",
+       "title": "🏐2 COURTS VOLLEYBALL - Thursday 730 - 930 PM Jeudi - ECOLE DES METIERS $13",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
+       "startTime": "19:30",
+       "endTime": "21:30",
+       "timeLabel": "19 h 30 – 21 h 30",
+       "price": "13 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317197031/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
+      },
+      {
        "date": "2026-12-17",
        "title": "Eight Hours Don't Make a Day — marathon Fassbinder (2/3)",
        "host": "Peel Street Cinema",
@@ -6410,6 +5844,28 @@
        "comments": [],
        "tags": [
         "arts"
+       ]
+      },
+      {
+       "id": 2982,
+       "date": "2026-12-17",
+       "title": "⚽️ SOCCER FUTSAL - JFK St Michel JEUDI 8:30 - 10:30 PM - THURSDAY 5 VS 5 $13",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "John F. Kennedy High School, 3030 Rue Villeray, Montréal",
+       "startTime": "20:30",
+       "endTime": "22:30",
+       "timeLabel": "20 h 30 – 22 h 30",
+       "price": "13 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317613554/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "sport"
        ]
       },
       {
@@ -6741,6 +6197,28 @@
        "id": 2924
       },
       {
+       "id": 2983,
+       "date": "2026-12-18",
+       "title": "🏐2 COURTS VOLLEYBALL - Friday 730 - 930 PM VENDREDI - ECOLE DES METIERS $13",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
+       "startTime": "19:30",
+       "endTime": "21:30",
+       "timeLabel": "19 h 30 – 21 h 30",
+       "price": "13 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317623138/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
+      },
+      {
        "date": "2026-12-18",
        "title": "Eight Hours Don't Make a Day — marathon Fassbinder (3/3)",
        "host": "Peel Street Cinema",
@@ -6761,6 +6239,30 @@
        "imageUrl": null,
        "comments": [],
        "id": 2908
+      },
+      {
+       "id": 2976,
+       "date": "2026-12-18",
+       "title": "El Encuentro · Vol. 1 — soirée salsa avec orchestre live",
+       "host": "El Encuentro (@el_encuentro.mtl)",
+       "venue": "Cabaret Jazz L'Entracte, 1112 rue Sainte-Catherine Ouest, Montréal",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h (portes) · cours 20 h 30",
+       "price": null,
+       "note": "Première édition : cours de musicalité salsa débutant avec Laura Lelièvre et Victor Alexis à 20 h 30, puis Elmito & His Salsa Big Band, DJ Sab Russo et descarga. Billets via le lien en bio (prix non indiqué dans la publication).",
+       "sourceUrl": "https://www.instagram.com/p/DgIajCqRMC_/",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "danse",
+        "musique",
+        "party"
+       ]
       },
       {
        "id": 2791,
@@ -7042,6 +6544,52 @@
        ]
       },
       {
+       "id": 2984,
+       "date": "2026-12-19",
+       "title": "🏐 INDOOR VOLLEYBALL - SAMEDI 4-6 PM SATURDAY St-Henri FIRE STATION",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "Centre Saint-Henri (Fire Station), 530 Rue du Couvent, Montréal",
+       "startTime": "16:00",
+       "endTime": "18:00",
+       "timeLabel": "16 h – 18 h",
+       "price": "10 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317634091/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
+      },
+      {
+       "id": 2977,
+       "date": "2026-12-19",
+       "title": "AKCSE YG × YP Christmas Party",
+       "host": "McGill AKCSE (@akcse_mcgill) × AKCSE YP Québec",
+       "venue": "3285, boul. Cavendish, bureau 200, Montréal",
+       "startTime": "17:00",
+       "endTime": null,
+       "timeLabel": "17 h",
+       "price": "10 $ membres / 15 $ non-membres",
+       "note": "Party de Noël des étudiants et jeunes professionnels coréens de Montréal ; nourriture et boissons fournies (BYOB), tenue de Noël optionnelle. Inscription via le lien en bio avant le 17 décembre.",
+       "sourceUrl": "https://www.instagram.com/p/DgqMmcuJ193/",
+       "category": "asso",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "party",
+        "bouffe",
+        "social"
+       ]
+      },
+      {
        "id": 2801,
        "date": "2026-12-19",
        "title": "Latin Groove Montréal Christmas Potluck",
@@ -7090,6 +6638,28 @@
        ]
       },
       {
+       "id": 2985,
+       "date": "2026-12-19",
+       "title": "🏐 SEMI COMPETITIVE VOLLEYBALL - Saturday 6-8 PM - St Henri FIRE STATION",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "Centre Saint-Henri (Fire Station), 530 Rue du Couvent, Montréal",
+       "startTime": "18:00",
+       "endTime": "20:00",
+       "timeLabel": "18 h – 20 h",
+       "price": "10 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/316955489/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
+      },
+      {
        "date": "2026-12-19",
        "title": "Christmas 2026",
        "host": "Communauté du renouveau en l'Esprit-Saint (LSMF)",
@@ -7112,6 +6682,30 @@
        "imageUrl": null,
        "comments": [],
        "id": 2926
+      },
+      {
+       "id": 2964,
+       "date": "2026-12-19",
+       "title": "Christmas 2026 — Communauté du renouveau en l'Esprit-Saint",
+       "host": "Communauté du renouveau en l'Esprit-Saint (LSMF)",
+       "venue": "École Augustin Roscelli, 11960 boul. de l'Acadie",
+       "startTime": "18:30",
+       "endTime": "22:30",
+       "timeLabel": "18 h 30 – 22 h 30",
+       "price": "37 $",
+       "note": "Soirée de Noël communautaire: louange, théâtre, concert, souper et activités familiales.",
+       "sourceUrl": "https://www.zeffy.com/fr-CA/ticketing/lsmf-community-christmas-celebration--2026",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "bouffe",
+        "musique",
+        "social"
+       ]
       },
       {
        "id": 2803,
@@ -7256,6 +6850,28 @@
        ]
       },
       {
+       "id": 2986,
+       "date": "2026-12-20",
+       "title": "🏐 VOLLEYBALL - Sunday 2-4 PM DIMANCHE - Ecole Des Metiers",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
+       "startTime": "14:00",
+       "endTime": "16:00",
+       "timeLabel": "14 h – 16 h",
+       "price": "10 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317648644/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
+      },
+      {
        "date": "2026-12-20",
        "title": "Introvert-friendly under 35 hangout",
        "host": "Introvert-Friendly Group under 35 Montréal",
@@ -7298,6 +6914,28 @@
        "comments": [],
        "tags": [
         "social"
+       ]
+      },
+      {
+       "id": 2987,
+       "date": "2026-12-20",
+       "title": "🏐 VOLLEYBALL - Sunday 4-6 PM DIMANCHE - Ecole Des Metiers",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
+       "startTime": "16:00",
+       "endTime": "18:00",
+       "timeLabel": "16 h – 18 h",
+       "price": "10 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317650140/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "sport"
        ]
       },
       {
@@ -7368,6 +7006,28 @@
        "imageUrl": null,
        "comments": [],
        "id": 2938
+      },
+      {
+       "id": 2988,
+       "date": "2026-12-20",
+       "title": "🏐2 COURTS VOLLEYBALL - Sunday 6-8 PM DIMANCHE - ECOLE DES METIERS $13",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
+       "startTime": "18:00",
+       "endTime": "20:00",
+       "timeLabel": "18 h – 20 h",
+       "price": "13 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317338615/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "date": "2026-12-20",
@@ -7448,7 +7108,7 @@
    "rangeLabel": "Du lundi 21 décembre au dimanche 27 décembre",
    "shortLabel": "21 déc. – 27 déc.",
    "windowStart": "2026-12-21",
-   "lastRefreshAt": "2026-12-07T12:31:04.176053+00:00",
+   "lastRefreshAt": "2026-12-08T12:35:24.849583+00:00",
    "allWeek": [],
    "days": [
     {
@@ -7618,6 +7278,29 @@
        "imageUrl": null,
        "comments": [],
        "id": 2818
+      },
+      {
+       "id": 2945,
+       "date": "2026-12-21",
+       "title": "Lundi Salsa Loma",
+       "host": "Latin Dance Montreal",
+       "venue": "Salsa Loma, 5320 Chemin de la Côte-des-Neiges, Montréal",
+       "startTime": "19:10",
+       "endTime": "22:15",
+       "timeLabel": "7:10 PM – 10:15 PM",
+       "price": "8 $ (cours +12 $)",
+       "note": "Cours 7:10–8:40 PM, social 8:40–10:15 PM ; débutants bienvenus, stationnement gratuit, argent comptant.",
+       "sourceUrl": "https://latindancemtl.ca/series/lundi-salsa-loma-2/",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "danse",
+        "party"
+       ]
       },
       {
        "date": "2026-12-21",
@@ -8496,6 +8179,28 @@
        "id": 2856
       },
       {
+       "id": 2946,
+       "date": "2026-12-24",
+       "title": "🏐2 COURTS VOLLEYBALL - Thursday 730 - 930 PM Jeudi - ECOLE DES METIERS $13",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
+       "startTime": "19:30",
+       "endTime": "21:30",
+       "timeLabel": "7:30 PM – 9:30 PM",
+       "price": "13 $",
+       "note": "Volleyball amical, tout le monde bienvenu ; inscriptions ouvrent le 17 déc. à 12:05 PM.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317601971/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
+      },
+      {
        "date": "2026-12-24",
        "title": "CHRISTMAS EVE — party de la veille de Noël",
        "host": "Cavally's",
@@ -8518,6 +8223,30 @@
        "imageUrl": null,
        "comments": [],
        "id": 2857
+      },
+      {
+       "id": 2978,
+       "date": "2026-12-24",
+       "title": "Navidad Latina — All I Want for Christmas Is Rumba (Changó)",
+       "host": "Changó (@mtlchango)",
+       "venue": "Changó, 410 rue Rachel Est, Montréal",
+       "startTime": "22:00",
+       "endTime": null,
+       "timeLabel": "22 h",
+       "price": "15 $ (prévente en ligne seulement)",
+       "note": "Veille de Noël latine : salsa, reggaetón et bachata avec DJ Carlos ; toast au champagne inclus. Billets en prévente en ligne seulement, aucun à la porte.",
+       "sourceUrl": "https://www.instagram.com/p/Dgi1g9plgQ2/",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "party",
+        "danse",
+        "musique"
+       ]
       }
      ]
     },
@@ -8643,6 +8372,28 @@
        "imageUrl": null,
        "comments": [],
        "id": 2862
+      },
+      {
+       "id": 2989,
+       "date": "2026-12-25",
+       "title": "🏐2 COURTS VOLLEYBALL - Friday 730 - 930 PM VENDREDI - ECOLE DES METIERS $13",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
+       "startTime": "19:30",
+       "endTime": "21:30",
+       "timeLabel": "19 h 30 – 21 h 30",
+       "price": "13 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317718942/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "date": "2026-12-25",
@@ -8793,6 +8544,28 @@
        "id": 2868
       },
       {
+       "id": 2965,
+       "date": "2026-12-26",
+       "title": "HEREDIS, un spectacle Assassin's Creed",
+       "host": "Les 7 Doigts",
+       "venue": "Théâtre Maisonneuve, Place des Arts",
+       "startTime": "14:00",
+       "endTime": null,
+       "timeLabel": "14 h",
+       "price": "dès 180,56 $",
+       "note": "Cirque et parkour inspirés d'Assassin's Creed, 17 artistes; aussi les 27, 29, 30 et 31 déc. (pas le 28).",
+       "sourceUrl": "https://www.placedesarts.com/evenement/heredis-spectacle-assassins-creed",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
+      },
+      {
        "date": "2026-12-26",
        "title": "Grease — la comédie musicale",
        "host": "Espace St-Denis",
@@ -8858,6 +8631,50 @@
        "imageUrl": null,
        "comments": [],
        "id": 2871
+      },
+      {
+       "id": 2990,
+       "date": "2026-12-26",
+       "title": "🏐 INDOOR VOLLEYBALL - SAMEDI 4-6 PM SATURDAY St-Henri FIRE STATION",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "Centre Saint-Henri (Fire Station), 530 Rue du Couvent, Montréal",
+       "startTime": "16:00",
+       "endTime": "18:00",
+       "timeLabel": "16 h – 18 h",
+       "price": "10 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317728430/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
+      },
+      {
+       "id": 2991,
+       "date": "2026-12-26",
+       "title": "🏐 SEMI COMPETITIVE VOLLEYBALL - Saturday 6-8 PM - St Henri FIRE STATION",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "Centre Saint-Henri (Fire Station), 530 Rue du Couvent, Montréal",
+       "startTime": "18:00",
+       "endTime": "20:00",
+       "timeLabel": "18 h – 20 h",
+       "price": "10 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317197038/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "date": "2026-12-26",
@@ -9240,6 +9057,28 @@
        "id": 2887
       },
       {
+       "id": 2966,
+       "date": "2026-12-27",
+       "title": "HEREDIS, un spectacle Assassin's Creed",
+       "host": "Les 7 Doigts",
+       "venue": "Théâtre Maisonneuve, Place des Arts",
+       "startTime": "14:00",
+       "endTime": null,
+       "timeLabel": "14 h",
+       "price": "dès 180,56 $",
+       "note": "Cirque et parkour inspirés d'Assassin's Creed, 17 artistes; aussi les 29, 30 et 31 déc. (pas le 28).",
+       "sourceUrl": "https://www.placedesarts.com/evenement/heredis-spectacle-assassins-creed",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
+      },
+      {
        "date": "2026-12-27",
        "title": "Parapapam : le spectacle de Noël",
        "host": "Agents Doubles Productions",
@@ -9260,6 +9099,28 @@
        "imageUrl": null,
        "comments": [],
        "id": 2888
+      },
+      {
+       "id": 2992,
+       "date": "2026-12-27",
+       "title": "🏐 VOLLEYBALL - Sunday 2-4 PM DIMANCHE - Ecole Des Metiers",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
+       "startTime": "14:00",
+       "endTime": "16:00",
+       "timeLabel": "14 h – 16 h",
+       "price": "10 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317739627/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "date": "2026-12-27",
@@ -9353,6 +9214,28 @@
        "id": 2890
       },
       {
+       "id": 2993,
+       "date": "2026-12-27",
+       "title": "🏐 VOLLEYBALL - Sunday 4-6 PM DIMANCHE - Ecole Des Metiers",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
+       "startTime": "16:00",
+       "endTime": "18:00",
+       "timeLabel": "16 h – 18 h",
+       "price": "10 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317740731/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
+      },
+      {
        "date": "2026-12-27",
        "title": "NOËL DES AUTRES — Anas Hassouna et Oussama Fares",
        "host": "L'Olympia",
@@ -9374,6 +9257,28 @@
        "imageUrl": null,
        "comments": [],
        "id": 2892
+      },
+      {
+       "id": 2994,
+       "date": "2026-12-27",
+       "title": "🏐2 COURTS VOLLEYBALL - Sunday 6-8 PM DIMANCHE - ECOLE DES METIERS $13",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
+       "startTime": "18:00",
+       "endTime": "20:00",
+       "timeLabel": "18 h – 20 h",
+       "price": "13 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317338616/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "date": "2026-12-27",
@@ -9513,6 +9418,278 @@
        "imageUrl": null,
        "comments": [],
        "id": 2897
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "weekStart": "2026-12-28",
+   "weekEnd": "2027-01-03",
+   "weekLabel": "Semaine du 28 décembre au 3 janvier",
+   "rangeLabel": "Du lundi 28 décembre au dimanche 3 janvier",
+   "shortLabel": "28 déc. – 3 janv.",
+   "windowStart": "2026-12-28",
+   "lastRefreshAt": "2026-12-08T12:35:24.849583+00:00",
+   "allWeek": [],
+   "days": [
+    {
+     "date": "2026-12-28",
+     "dayName": "Lundi",
+     "isWeekend": false,
+     "events": [
+      {
+       "id": 2967,
+       "date": "2026-12-28",
+       "title": "Clara et Casse-Noisette — film immersif à la SAT",
+       "host": "Société des arts technologiques",
+       "venue": "SAT (dôme), 1201 boul. Saint-Laurent",
+       "startTime": "11:00",
+       "endTime": null,
+       "timeLabel": "11 h",
+       "price": "23 $",
+       "note": "Film 360° dans le dôme, présenté du 26 au 30 déc.; séances dès 11 h, horaire exact du jour à confirmer à la billetterie.",
+       "sourceUrl": "https://www.tixr.com/groups/sat/events/clara-et-casse-noisette-215486",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "arts",
+        "danse",
+        "musique"
+       ]
+      },
+      {
+       "id": 2968,
+       "date": "2026-12-28",
+       "title": "Le Petit Prince d'Antoine de Saint-Exupéry",
+       "host": "Place des Arts",
+       "venue": "Salle Ludger-Duvernay, Monument-National",
+       "startTime": "11:00",
+       "endTime": "12:00",
+       "timeLabel": "11 h – 12 h",
+       "price": "89,83 $",
+       "note": "Théâtre, arts visuels et magie augmentée, environ 1 h; deux représentations ce jour-là, 11 h et 15 h.",
+       "sourceUrl": "https://www.placedesarts.com/en/event/le-petit-prince-antoine-de-saint-exupery",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
+      },
+      {
+       "id": 2969,
+       "date": "2026-12-28",
+       "title": "Casse-Noisette — Les Grands Ballets",
+       "host": "Les Grands Ballets",
+       "venue": "Salle Wilfrid-Pelletier, Place des Arts",
+       "startTime": "14:00",
+       "endTime": "16:10",
+       "timeLabel": "14 h – 16 h 10",
+       "price": "79 $ à 194 $",
+       "note": "Ballet de Fernand Nault sur Tchaïkovski, 2 h 10 avec entracte; représentation en après-midi.",
+       "sourceUrl": "https://www.placedesarts.com/evenement/casse-noisette-grands-ballets",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "danse",
+        "musique"
+       ]
+      },
+      {
+       "id": 2970,
+       "date": "2026-12-28",
+       "title": "Décembre — Québec Issime",
+       "host": "Québec Issime",
+       "venue": "Salle Pierre-Mercure, Centre Pierre-Péladeau",
+       "startTime": "14:00",
+       "endTime": "16:30",
+       "timeLabel": "14 h – 16 h 30",
+       "price": "40,50 $ à 127,50 $",
+       "note": "Grande fresque musicale du temps des Fêtes, 2 h 30 avec entracte; représentation en après-midi.",
+       "sourceUrl": "https://pierre-mercure.uqam.ca/evenement/decembre/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "musique",
+        "arts"
+       ]
+      },
+      {
+       "id": 2971,
+       "date": "2026-12-28",
+       "title": "Le Magicien d'Oz",
+       "host": "Théâtre Advienne que pourra",
+       "venue": "TOHU, 2345 rue Jarry Est",
+       "startTime": "14:00",
+       "endTime": "15:15",
+       "timeLabel": "14 h – 15 h 15",
+       "price": "dès 38,50 $",
+       "note": "Adaptation circassienne et musicale du conte, 75 minutes sans entracte, tout public.",
+       "sourceUrl": "https://tohu.ca/fr/programmation/le-magicien-doz",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "arts",
+        "musique"
+       ]
+      },
+      {
+       "id": 2972,
+       "date": "2026-12-28",
+       "title": "Grand Marché de Noël de Montréal",
+       "host": "Grand Marché de Noël (La Lutinerie)",
+       "venue": "Place des Festivals, 1499 rue Jeanne-Mance",
+       "startTime": "15:00",
+       "endTime": "22:00",
+       "timeLabel": "15 h – 22 h",
+       "price": "Gratuit",
+       "note": "Chalets d'artisans, animations et vin chaud à la place des Festivals; entrée gratuite, ouvert tous les jours du 21 déc. au 3 janv.",
+       "sourceUrl": "https://noelmontreal.ca/grandmarchedenoel/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "plein-air",
+        "bouffe",
+        "social"
+       ]
+      },
+      {
+       "id": 2974,
+       "date": "2026-12-28",
+       "title": "Grease — la comédie musicale",
+       "host": "Espace St-Denis",
+       "venue": "Théâtre St-Denis, 1594 rue Saint-Denis",
+       "startTime": "15:00",
+       "endTime": null,
+       "timeLabel": "15 h",
+       "price": "dès 79,50 $",
+       "note": "Comédie musicale en après-midi; dialogues en français, chansons en anglais.",
+       "sourceUrl": "https://espacestdenis.com/en/events/grease-la-comedie-musicale/",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "arts",
+        "musique",
+        "danse"
+       ]
+      },
+      {
+       "id": 2973,
+       "date": "2026-12-28",
+       "title": "Nicolas Noël — Entre deux mondes",
+       "host": "Gregg Productions",
+       "venue": "Théâtre Jean-Duceppe, Place des Arts",
+       "startTime": "15:00",
+       "endTime": "16:00",
+       "timeLabel": "15 h – 16 h",
+       "price": "28,92 $",
+       "note": "Spectacle musical familial d'1 h avec les lutins Pamalin et Trémaline.",
+       "sourceUrl": "https://www.placedesarts.com/en/event/nicolas-noel-entre-deux-mondes",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "musique",
+        "arts"
+       ]
+      },
+      {
+       "id": 2975,
+       "date": "2026-12-28",
+       "title": "NOËL DES AUTRES — Anas Hassouna et Oussama Fares",
+       "host": "L'Olympia",
+       "venue": "L'Olympia, 1004 rue Sainte-Catherine Est",
+       "startTime": "18:00",
+       "endTime": null,
+       "timeLabel": "18 h",
+       "price": "dès 41,50 $",
+       "note": "Spectacle d'humour du temps des Fêtes en soirée.",
+       "sourceUrl": "https://www.olympiamontreal.com/programmation/?tag=Humour",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
+      },
+      {
+       "id": 2947,
+       "date": "2026-12-28",
+       "title": "Lundi Salsa Loma",
+       "host": "Latin Dance Montreal",
+       "venue": "Salsa Loma, 5320 Chemin de la Côte-des-Neiges, Montréal",
+       "startTime": "19:10",
+       "endTime": "22:15",
+       "timeLabel": "7:10 PM – 10:15 PM",
+       "price": "8 $ (cours +12 $)",
+       "note": "Cours 7:10–8:40 PM, social 8:40–10:15 PM ; débutants bienvenus, stationnement gratuit, argent comptant.",
+       "sourceUrl": "https://latindancemtl.ca/series/lundi-salsa-loma-2/",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "danse",
+        "party"
+       ]
+      },
+      {
+       "id": 2948,
+       "date": "2026-12-28",
+       "title": "La revue humoristique du Lion d'Or",
+       "host": "Cabaret Lion d'Or",
+       "venue": "Cabaret Lion d'Or, 1676 rue Ontario Est, Montréal",
+       "startTime": "20:00",
+       "endTime": "22:30",
+       "timeLabel": "8:00 PM – 10:30 PM",
+       "price": null,
+       "note": "Revue humoristique de fin d'année, représentations les 27, 28 et 29 décembre.",
+       "sourceUrl": "https://cabaretliondor.com/evenement/la-revue-humoristique-du-lion-dor/?id=3642",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       }
      ]
     }
