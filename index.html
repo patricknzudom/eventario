@@ -14,26 +14,24 @@
     --rouge:#FF3B30;
     --bleu:#007AFF;
     --vert:#34C759;
-    --gris:#8E8E93;
-    --separateur:#E5E5EA;
+    --gris:rgba(60,60,67,.6);
+    --separateur:rgba(60,60,67,.1);
     --fond:#FFFFFF;
     --fond-doux:#F2F2F7;
-    --texte:#000000;
+    --texte:#000000;--glass-bg:rgba(255,255,255,.75);--glass-border:rgba(255,255,255,.85);--glass-shadow:0 6px 24px rgba(0,0,0,.08),0 1px 4px rgba(0,0,0,.05),inset 0 1px 0 rgba(255,255,255,.92);
     --entete-h:116px; /* mesurée en JS à chaque rendu */
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html{scroll-behavior:auto}
   body{
     margin:0;background:var(--fond);color:var(--texte);
-    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     font-size:16px;line-height:1.4;
   }
-  button{font-family:inherit}
+  button{font-family:inherit}.mois-titre,.detail-titre,.feuille-top h2,.sync-bloc h2{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
   /* ---------- En-tête façon Calendrier iOS ---------- */
   header{
-    position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);
-    -webkit-backdrop-filter:saturate(180%) blur(20px);
-    backdrop-filter:saturate(180%) blur(20px);
+    position:sticky;top:0;z-index:50;background:linear-gradient(to bottom,rgba(255,255,255,.92) 0%,rgba(255,255,255,.65) 70%,rgba(255,255,255,0) 100%);
     padding-top:env(safe-area-inset-top);
   }
   .h-top{
@@ -43,16 +41,16 @@
   /* Pilules flottantes façon iOS (verre clair, fond blanc demandé) */
   .pilule{
     display:inline-flex;align-items:center;gap:5px;
-    background:rgba(242,242,247,.82);
-    -webkit-backdrop-filter:saturate(180%) blur(20px);
-    backdrop-filter:saturate(180%) blur(20px);
-    border:1px solid rgba(0,0,0,.05);border-radius:999px;
-    box-shadow:0 4px 18px rgba(0,0,0,.13);
-    color:var(--texte);min-height:48px;padding:0 18px;cursor:pointer;
+    background:var(--glass-bg);
+    -webkit-backdrop-filter:blur(22px) saturate(180%);
+    backdrop-filter:blur(22px) saturate(180%);
+    border:1px solid var(--glass-border);border-radius:999px;
+    box-shadow:var(--glass-shadow);
+    color:var(--texte);min-height:44px;padding:0 18px;cursor:pointer;
     font-size:17px;
   }
   .pilule:active{opacity:.65}
-  .h-mois{font-size:20px;font-weight:600;letter-spacing:-.3px;margin:0;padding:0 20px 0 14px}
+  .h-mois{font-size:17px;font-weight:600;letter-spacing:-.3px;margin:0;padding:0 20px 0 14px}
   .btn-vue{padding:0 16px;flex:0 0 auto}
   .btn-vue svg{display:block}
   .bandeau{
@@ -96,7 +94,7 @@
   .bandeau.mode-calendrier .jour.aujourdhui .numero{background:none;color:var(--rouge);font-weight:600}
   .bandeau.mode-calendrier .jour.premier .numero{background:#1C1C1E;color:#fff;font-weight:600}
   .bandeau.mode-calendrier .jour.premier.aujourdhui .numero{background:var(--rouge);color:#fff}
-  .jour.aujourdhui .numero{background:var(--rouge);color:#fff;font-weight:600}
+  .jour.aujourdhui .numero{background:#FF3B30;color:#FFFFFF;font-weight:700}
   .jour.aujourdhui .initiale{color:var(--rouge)}
   .jour.choisi:not(.aujourdhui) .numero{background:#1C1C1E;color:#fff;font-weight:600}
   .h-date{
@@ -106,19 +104,19 @@
     max-width:760px;margin:0 auto;
   }
   /* ---------- Vue mensuelle façon Apple ---------- */
-  .mois-jours-semaine{
+  .mois-wrap{background:#FFFFFF}.mois-titre{font-size:34px;font-weight:700;text-align:left;margin:2px 16px 10px}.mois-jours-semaine{border-bottom:1px solid rgba(60,60,67,.1);
     display:grid;grid-template-columns:repeat(7,1fr);padding:6px 0 2px;
   }
   .mois-jours-semaine span{
     text-align:center;font-size:11px;font-weight:600;color:var(--gris);
     text-transform:uppercase;
   }
-  .mois-grille{
+  .mois-grille{background:#FFFFFF;
     display:grid;grid-template-columns:repeat(7,1fr);
     grid-auto-rows:minmax(54px,auto);align-items:stretch;touch-action:pan-y;
   }
   .mois-case{
-    border:none;background:none;padding:4px 1px 6px;min-width:0;
+    border:none;border-bottom:1px solid rgba(60,60,67,.1);background:none;padding:4px 1px 6px;min-width:0;
     display:flex;flex-direction:column;align-items:stretch;gap:2px;cursor:pointer;
   }
   .mois-case .numero{
@@ -128,17 +126,17 @@
   }
   .mois-case.voisin .numero,.mois-case.hors .numero{color:#C7C7CC}
   .mois-case.hors{cursor:default}
-  .mois-case.aujourdhui .numero{background:var(--rouge);color:#fff;font-weight:600}
+  .mois-case.aujourdhui .numero{background:#FF3B30;color:#FFFFFF;font-weight:700}
   .mois-case.focus:not(.aujourdhui) .numero{background:#1C1C1E;color:#fff;font-weight:600}
   /* Étiquettes façon Apple (mode Details) : titres des acceptés */
   .mois-etiquettes{display:flex;flex-direction:column;gap:2px;width:100%;min-width:0}
   .mois-etiq{
-    display:block;padding:1px 3px;border-radius:3px;
-    font-size:9.5px;font-weight:600;line-height:1.25;text-align:left;
+    display:block;border-left:2.5px solid currentColor;border-radius:4px;padding:1.5px 4px;
+    font-size:10px;font-weight:600;line-height:1.25;text-align:left;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
   .mois-plus{
-    padding-left:3px;font-size:9.5px;font-weight:600;line-height:1.25;
+    padding-left:3px;font-size:10px;font-weight:600;line-height:1.25;
     color:var(--gris);text-align:left;
   }
   main{
@@ -163,7 +161,7 @@
   .tyv-chevron{color:#C7C7CC;font-size:18px;flex:0 0 auto}
   /* ---------- Cartes ---------- */
   .carte{
-    background:var(--fond-doux);border-radius:14px;
+    background:#FFFFFF;border:1px solid rgba(60,60,67,.12);border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.03);backdrop-filter:none;-webkit-backdrop-filter:none;
     padding:14px;margin-bottom:10px;scroll-margin-top:172px;
   }
   .carte.flash{animation:flash 1.6s ease-out}
@@ -199,7 +197,7 @@
     flex:0 0 72px;font-size:13px;color:var(--gris);text-align:right;
     padding-top:2px;line-height:1.35;
   }
-  .c-barre{flex:0 0 3px;border-radius:2px}
+  .c-barre{flex:0 0 3.5px;border-radius:999px}
   .c-main{flex:1;min-width:0}
   .c-titre{font-size:17px;font-weight:600;margin:0 0 2px;letter-spacing:-.2px}
   .c-hote{font-size:15px}
@@ -218,7 +216,7 @@
   .sync-bloc{padding:6px 0 18px;border-bottom:1px solid var(--separateur);margin-bottom:6px}
   .sync-bloc h2{margin:8px 0 12px;font-size:20px;font-weight:700;letter-spacing:-.3px}
   .btn-sync{
-    width:100%;min-height:50px;padding:12px 18px;border-radius:12px;cursor:pointer;
+    width:100%;min-height:50px;padding:12px 18px;border-radius:14px;cursor:pointer;
     border:none;background:var(--bleu);color:#fff;
     font-size:16px;font-weight:600;
   }
@@ -310,7 +308,7 @@
   .voile-detail{z-index:72}
   .feuille-detail{z-index:73;max-height:86vh;overflow-y:auto}
   .detail-corps{padding:0 16px 4px}
-  .detail-carte{background:#fff;border-radius:12px;padding:16px}
+  .detail-carte{background:#fff;border-radius:14px;padding:16px}
   .detail-titre{font-size:21px;font-weight:700;letter-spacing:-.3px;line-height:1.2;margin:0 0 4px}
   .detail-quand{font-size:15px;color:#3A3A3C;margin:0 0 12px}
   .detail-ligne{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--separateur);font-size:15px}
@@ -318,7 +316,7 @@
   .detail-ligne .detail-valeur{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
   .detail-note{margin-top:12px}
   .btn-retirer{
-    width:100%;min-height:50px;margin-top:14px;padding:12px 18px;border-radius:12px;cursor:pointer;
+    width:100%;min-height:50px;margin-top:14px;padding:12px 18px;border-radius:14px;cursor:pointer;
     border:none;background:#fff;color:var(--rouge);font-size:16px;font-weight:600;
   }
   .btn-retirer:active{opacity:.65}
@@ -328,19 +326,19 @@
     position:fixed;left:0;right:0;bottom:0;z-index:60;
     display:flex;align-items:center;justify-content:space-between;
     max-width:760px;margin:0 auto;
-    padding:0 16px calc(12px + env(safe-area-inset-bottom));
+    padding:0 18px calc(14px + env(safe-area-inset-bottom));
     pointer-events:none;
   }
   .barre-bas > *{pointer-events:auto}
-  .bb-aujourdhui{min-height:52px;padding:0 22px;font-size:17px}
-  .bb-icones{padding:4px;gap:2px;min-height:52px}
+  .bb-aujourdhui{min-height:48px;padding:0 20px;font-size:16px;font-weight:600;}
+  .bb-icones{padding:4px;gap:4px;min-height:48px;}
   .bb-icone{
     position:relative;width:54px;height:44px;border:none;background:none;
     color:var(--texte);cursor:pointer;border-radius:999px;
     display:flex;align-items:center;justify-content:center;padding:0;
   }
   .bb-icone:active{opacity:.55}
-  .bb-icone.actif{background:rgba(0,0,0,.08)}
+  .bb-icone.actif{background:rgba(120,120,128,.14);color:var(--rouge);}
   .bb-icone.filtres-actifs{color:var(--bleu)}
   .bb-badge{
     position:absolute;top:1px;right:3px;
@@ -356,15 +354,15 @@
   .voile.ouvert{opacity:1;pointer-events:auto}
   .feuille{
     position:fixed;left:0;right:0;bottom:0;z-index:71;
-    background:var(--fond-doux);border-radius:14px 14px 0 0;
+    background:var(--fond-doux);border-radius:28px 28px 0 0;box-shadow:0 -8px 32px rgba(0,0,0,.12);
     padding-bottom:calc(14px + env(safe-area-inset-bottom));
     transform:translateY(105%);transition:transform .3s ease;
     max-width:760px;margin:0 auto;
     max-height:86vh;display:flex;flex-direction:column;
   }
   .feuille::before{
-    content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);
-    width:36px;height:5px;border-radius:3px;background:#C7C7CC;z-index:1;
+    content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);
+    width:38px;height:5px;border-radius:999px;background:rgba(60,60,67,.28);z-index:1;
   }
   .feuille-corps{overflow-y:auto;-webkit-overflow-scrolling:touch}
   .feuille-section-titre{
@@ -373,7 +371,7 @@
   }
   .btn-tout-afficher{
     display:block;width:calc(100% - 32px);margin:16px 16px 2px;
-    background:#fff;border:none;border-radius:12px;cursor:pointer;
+    background:#fff;border:none;border-radius:14px;cursor:pointer;
     padding:13px 16px;min-height:50px;font-size:16px;font-weight:600;color:var(--bleu);
   }
   .btn-tout-afficher:active{opacity:.6}
@@ -388,7 +386,7 @@
     font-size:16px;font-weight:600;color:var(--bleu);min-height:44px;
   }
   .feuille-liste{
-    background:#fff;border-radius:12px;margin:0 16px;overflow:hidden;
+    background:#fff;border-radius:14px;margin:0 16px;overflow:hidden;
   }
   .feuille-row{
     display:flex;align-items:center;gap:12px;width:100%;text-align:left;
@@ -1360,6 +1358,7 @@ function mensuelView(){
     moisAffiche = {annee: +p[0], mois: +p[1] - 1};
   }
   var wrap = el('<div class="mois-wrap"></div>');
+  wrap.appendChild(el('<h1 class="mois-titre">' + esc(moisNom(moisAffiche.annee, moisAffiche.mois)) + '</h1>'));
   var entetes = el('<div class="mois-jours-semaine"></div>');
   ["L","M","M","J","V","S","D"].forEach(function(l){
     entetes.appendChild(el("<span>" + l + "</span>"));
