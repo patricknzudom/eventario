@@ -8,8 +8,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Eventario">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png.webp">
+<link rel="icon" type="image/png" href="apple-touch-icon.png.webp">
 <meta name="theme-color" content="#FFFFFF">
 <style>
   :root{
@@ -162,7 +162,7 @@
   }
   .tyv-heure{color:var(--gris);flex:0 0 auto;min-width:86px;font-size:14px}
   .tyv-titre{flex:1}
-  .tyv-chevron{color:#C7C7CC;font-size:18px;flex:0 0 auto}
+  .tyv-chevron{color:#C7C7CC;font-size:18px;flex:0 0 auto} .itineraire-bloc{background:#F2F2F7;border:1px solid rgba(60,60,67,.1);border-radius:14px;padding:10px 12px;margin:8px 0 4px} .itin-titre{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--gris);margin:0 0 6px} .itin-item{font-size:14px;line-height:1.4;color:var(--texte);padding:4px 0} .itin-item+.itin-item{border-top:1px solid var(--separateur);margin-top:4px;padding-top:8px} .itin-action{font-weight:600;color:var(--rouge)} .itin-maps{display:inline-block;margin-left:6px;font-size:13px;font-weight:600;color:var(--bleu);text-decoration:none} .itin-maps:active{opacity:.6}
   /* ---------- Cartes ---------- */
   .carte{
     background:var(--fond-doux);border-radius:14px;
@@ -205,7 +205,7 @@
   .c-main{flex:1;min-width:0}
   .c-titre{font-size:17px;font-weight:600;margin:0 0 2px;letter-spacing:-.2px}
   .c-hote{font-size:15px}
-  .c-lieu{font-size:15px;color:var(--gris)}
+  .c-lieu{font-size:15px;color:var(--gris)} .c-lieu-lien{color:var(--bleu);text-decoration:none} .c-lieu-lien:active{opacity:.6}
   .c-note{font-size:15px;color:#3A3A3C;margin-top:6px}
   .c-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
   .tag{
@@ -224,7 +224,7 @@
     border:none;background:var(--bleu);color:#fff;
     font-size:16px;font-weight:600;
   }
-  .btn-sync:active{opacity:.75}
+  .btn-sync:active{opacity:.75} .btn-sync:disabled{opacity:.45;cursor:default}
   .sync-note{font-size:13px;color:var(--gris);margin-top:10px}
   .sync-status{font-size:14px;margin-top:8px}
   .sync-pending{font-size:14px;font-weight:600;margin-top:4px;color:var(--rouge)}
@@ -232,7 +232,7 @@
   /* ---------- Récap ---------- */
   .recap-jour{margin-bottom:8px}
   .recap-row{
-    display:flex;gap:12px;align-items:baseline;
+    display:flex;gap:12px;align-items:center;cursor:pointer;
     border-bottom:1px solid var(--separateur);padding:11px 2px;font-size:15px;
   }
   .recap-row small{color:var(--gris);font-size:13px}
@@ -505,7 +505,7 @@ function filtresCourants(){
   var effective = vue === "mensuel" ? vueRetourMensuel() : vue;
   return effective === "calendrier" ? state.filtresCal : state.filtres;
 }
-var DATA = null;
+var DATA = null; var SYNC_APPLIED = {}; var SYNC_UPDATED_AT = "";
 var JOURS = [];      // fourchette de 21 jours à partir d'aujourd'hui (jour présent inclus)
 var state = loadState();
 var curDay = 0;      // index du jour choisi dans JOURS (0 = aujourd'hui)
@@ -1840,7 +1840,8 @@ document.getElementById("btnCarteTermine").addEventListener("click", fermerCarte
     }
   }, true);
 })();
-
+function pruneExpiredState(t0){ var keep = {}; eachEvent(function(e){ keep[keyOf(e)] = true; }); var changed = false; [state.picks, state.dismissed, state.exported, state.touched].forEach(function(obj){ if(!obj) return; Object.keys(obj).forEach(function(k){ var m = k.match(/^(\d{4}-\d{2}-\d{2})/); if((m && m[1] < t0) || !keep[k]){ delete obj[k]; changed = true; } }); }); if(changed) saveState(); }
+  
 /* ---------- Démarrage ---------- */
 var JOURS_FR = ["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
 function nomJour(dateStr){
@@ -1853,9 +1854,9 @@ function jourSuivant(dateStr){
   function pad(n){ return (n < 10 ? "0" : "") + n; }
   return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
 }
-fetch("data.json", {cache: "no-store"})
-  .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-  .then(function(d){
+Promise.all([fetch("data.json", {cache: "no-store"}).then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); }), fetch("sync-state.json", {cache: "no-store"}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })])
+ 
+  .then(function(res){ var d = res[0], syncData = res[1]; SYNC_APPLIED = {}; if(syncData && Array.isArray(syncData.appliedPicks)){ syncData.appliedPicks.forEach(function(p){ if(p && p.key) SYNC_APPLIED[p.key] = true; }); } SYNC_UPDATED_AT = (syncData && syncData.updatedAt) ? syncData.updatedAt : "";
     DATA = d;
     /* Aucune date ni événement passé dans le site : avant tout affichage,
        on retire les semaines terminées, les jours passés et les
@@ -1882,7 +1883,7 @@ fetch("data.json", {cache: "no-store"})
     JOURS = [];
     if(dates.length){
       var curseur = t0, derniere = dates[dates.length - 1];
-      while(curseur <= derniere && JOURS.length < 21){
+      while(JOURS.length < 35){
         JOURS.push(parDate[curseur] ||
           {date: curseur, dayName: nomJour(curseur), events: [], semaine: null});
         curseur = jourSuivant(curseur);
@@ -1894,7 +1895,7 @@ fetch("data.json", {cache: "no-store"})
       return;
     }
     seedPicks();
-    adoptServerPicks();
+    adoptServerPicks(); pruneExpiredState(t0);
     /* À l'ouverture, on atterrit sur le jour courant. */
     curDay = 0;
     render();
