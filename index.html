@@ -669,7 +669,8 @@ var ISSUES_NEW = "https://github.com/patricknzudom/eventario/issues/new";
 function issueUrl(title, body){
   return ISSUES_NEW + "?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
 }
-function isEventSynced(e){ return !!(SYNC_APPLIED[legacyKeyOf(e)] || e.pickStatus === "ajoute" || (state.exported && (state.exported[keyOf(e)] || state.exported[legacyKeyOf(e)]))); } function unsyncedPicksCount(){ var n = 0; eachEvent(function(e, spanEnd){ if(isPicked(e) && !isDismissed(e) && !isPast(e, spanEnd) && !isEventSynced(e)) n++; }); return n; } function currentPicksList(){
+function legacyKeyOf(e){ return e.date + "|" + e.title + "|" + (e.host || ""); }
+  function isEventSynced(e){ return !!(SYNC_APPLIED[legacyKeyOf(e)] || e.pickStatus === "ajoute" || (state.exported && (state.exported[keyOf(e)] || state.exported[legacyKeyOf(e)]))); } function unsyncedPicksCount(){ var n = 0; eachEvent(function(e, spanEnd){ if(isPicked(e) && !isDismissed(e) && !isPast(e, spanEnd) && !isEventSynced(e)) n++; }); return n; } function currentPicksList(){
   var list = [];
   eachEvent(function(e){
     if(isPicked(e) && !isDismissed(e)){
