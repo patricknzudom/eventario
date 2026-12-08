@@ -876,7 +876,7 @@ function render(){
   }
   list.forEach(function(e){ main.appendChild(card(e)); });
 }
-function parseMin(hhmm){
+function appleMapsQuery(e){if(!e||!e.venue)return "";var raw=String(e.venue).trim();if(!raw)return "";var ctx=(raw+" "+(e.host?String(e.host):"")).toLowerCase();if(/\bh-\d+/i.test(raw)||/hall\s+building|pavillon\s+hall/.test(ctx))return "1455 Boul. de Maisonneuve O., Montréal, QC";if(/\bmb-\d+/i.test(raw)||/\bjmsb\b|john\s+molson/.test(ctx))return "1450 Rue Guy, Montréal, QC";if(/\bev-\d+/i.test(raw)||/pavillon\s+ev\b/.test(ctx))return "1515 Rue Sainte-Catherine O., Montréal, QC";if(/\blb-\d+/i.test(raw)||(/mcconnell/.test(ctx)&&/concordia/.test(ctx)))return "1400 Boul. de Maisonneuve O., Montréal, QC";if(/loyola/.test(ctx)&&/concordia/.test(ctx))return "7141 Rue Sherbrooke O., Montréal, QC";if(/\ba-\d+/i.test(raw)||/hubert-aquin|pavillon\s+aquin/.test(ctx))return "400 Rue Sainte-Catherine E., Montréal, QC";if(/\bj-\d+/i.test(raw)||/judith-jasmin|pavillon\s+jasmin/.test(ctx))return "405 Rue Sainte-Catherine E., Montréal, QC";if(/\bpk-\d+/i.test(raw)||/pr[eé]sident-kennedy/.test(ctx))return "201 Av. du Président-Kennedy, Montréal, QC";if(/\bsb-\d+/i.test(raw)||/sciences\s+biologiques/.test(ctx))return "141 Av. du Président-Kennedy, Montréal, QC";if(/\bds-\d+/i.test(raw)||/de\s*s[eè]ve/.test(ctx))return "320 Rue Sainte-Catherine E., Montréal, QC";if(/\bsh-\d+/i.test(raw)||/pavillon\s+sherbrooke/.test(ctx)||(/sherbrooke/.test(ctx)&&/uqam/.test(ctx)))return "200 Rue Sherbrooke O., Montréal, QC";if(/jean-brillant|jean\s+brillant/.test(ctx))return "3200 Rue Jean-Brillant, Montréal, QC";if(/roger-gaudry|roger\s+gaudry/.test(ctx))return "2900 Boul. Édouard-Montpetit, Montréal, QC";if(/marie-victorin|marie\s+victorin/.test(ctx))return "90 Av. Vincent-d'Indy, Montréal, QC";if(/facult[eé]\s+de\s+musique/.test(ctx))return "200 Av. Vincent-d'Indy, Montréal, QC";if(/lionel-groulx|lionel\s+groulx/.test(ctx)&&/pavillon|udem|montr[eé]al/.test(ctx))return "3150 Rue Jean-Brillant, Montréal, QC";if(/campus\s+mil\b/.test(ctx)||(/\bmil\b/.test(ctx)&&/udem|montr[eé]al/.test(ctx)))return "1375 Av. Thérèse-Lavoie-Roux, Montréal, QC";if(/\bcepsum\b/.test(ctx))return "2100 Boul. Édouard-Montpetit, Montréal, QC";if(/racanelli|c[oô]te-sainte-cath|\blgr\b/.test(ctx))return "3000 Ch. de la Côte-Sainte-Catherine, Montréal, QC";if(/decelles/.test(ctx))return "5255 Av. Decelles, Montréal, QC";if(/h[eé]l[eè]ne-desmarais/.test(ctx))return "501 Rue de la Gauchetière O., Montréal, QC";if(/leacock/.test(ctx))return "855 Rue Sherbrooke O., Montréal, QC";if(/arts\s+building/.test(ctx))return "853 Rue Sherbrooke O., Montréal, QC";if(/mcconnell/.test(ctx))return "3480 Rue University, Montréal, QC";if(/trottier/.test(ctx))return "3630 Rue University, Montréal, QC";if(/burnside/.test(ctx))return "805 Rue Sherbrooke O., Montréal, QC";if(/bronfman/.test(ctx))return "1001 Rue Sherbrooke O., Montréal, QC";if(/redpath/.test(ctx))return "3459 Rue McTavish, Montréal, QC";if(/\bssmu\b/.test(ctx))return "3480 Rue McTavish, Montréal, QC";if(/lassonde/.test(ctx))return "2700 Ch. de la Tour, Montréal, QC";if(/polytechnique/.test(ctx))return "2500 Ch. de Polytechnique, Montréal, QC";if(/\b[eé]ts\b|[eé]cole\s+de\s+technologie\s+sup[eé]rieure/.test(ctx))return "1100 Rue Notre-Dame O., Montréal, QC";var c=raw.replace(/\([^)]*\)/g," ").replace(/,?\s*(?:local|salle|[eé]tage|bureau|suite|porte|room|floor)\s*[:#]?\s*[a-z0-9-]+/gi,"").replace(/,?\s*\d+(?:e|er|[eè]me)?\s*(?:[eé]tage)\b/gi,"").replace(/\s+/g," ").replace(/^[,;\s]+|[,;\s]+$/g,"");if(!c)c=raw;return /montr[eé]al/i.test(c)?c:c+", Montréal, QC";} function appleMapsUrl(e){var q=appleMapsQuery(e);return q?"https://maps.apple.com/?q="+encodeURIComponent(q):"";} function parseMin(hhmm){
   if(!hhmm) return null;
   var s = String(hhmm).trim().toUpperCase();
   var p = s.split(":");
@@ -1125,13 +1125,13 @@ function card(e){
   controles.appendChild(bx);
   /* corps : heure à gauche, barre de couleur du type, contenu */
   var tags = "";
-  if(e.alreadyInCalendar) tags += '<span class="tag deja">Au calendrier</span>';
+  if(e.alreadyInCalendar) tags += '<span class="tag deja">✓ Au calendrier</span>';
   if(e.price) tags += '<span class="tag prix">' + esc(e.price) + "</span>";
   ((e.tags && e.tags.length) ? e.tags : ["social"]).forEach(function(id){
     var a = activiteParId(id);
     if(a) tags += '<span class="tag" style="background:' + a.fond + ';color:' + a.texte + '">' + esc(a.court) + "</span>";
   });
-  if(picked && e.pickStatus === "ajoute" && !e.alreadyInCalendar) tags += '<span class="tag ajoute">Au calendrier</span>';
+  if(picked && (typeof isEventSynced === "function" ? isEventSynced(e) : e.pickStatus === "ajoute") && !e.alreadyInCalendar) tags += '<span class="tag ajoute">✓ Au calendrier</span>';
   var corps = el(
     '<div class="c-row">' +
     '<div class="c-heure">' + esc(fmtPlage(e)) + "</div>" +
@@ -1139,7 +1139,7 @@ function card(e){
     '<div class="c-main">' +
     '<div class="c-titre">' + esc(e.title) + "</div>" +
     '<div class="c-hote">' + esc(e.host) + "</div>" +
-    (e.venue ? '<div class="c-lieu">' + esc(e.venue) + "</div>" : "") +
+    (e.venue ? '<div class="c-lieu"><a class="c-lieu-lien" href="' + esc(appleMapsUrl(e)) + '" target="_blank" rel="noopener">' + esc(e.venue) + "</a></div>" : "") +
     (e.note ? '<div class="c-note">' + esc(e.note) + "</div>" : "") +
     (tags ? '<div class="c-tags">' + tags + "</div>" : "") +
     (e.sourceUrl ? '<div class="c-tags"><a class="c-source" href="' + esc(e.sourceUrl) + '" target="_blank" rel="noopener">Source ↗</a></div>' : "") +
@@ -1667,13 +1667,13 @@ function ouvrirDetail(e, contexte){
     else quand += " · Toute la journée";
   }
   var lignes = "";
-  function ligne(label, valeur){
+  function ligne(label, valeur, href){
     if(!valeur) return;
     lignes += '<div class="detail-ligne"><span class="detail-label">' + esc(label) +
-      '</span><span class="detail-valeur">' + esc(valeur) + "</span></div>";
+      '</span><span class="detail-valeur">' + (href ? '<a class="c-lieu-lien" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(valeur) + "</a>" : esc(valeur)) + "</span></div>";
   }
   ligne("Hôte", e.host);
-  ligne("Lieu", e.venue);
+  ligne("Lieu", e.venue, appleMapsUrl(e));
   ligne("Prix", e.price);
   var html =
     '<div class="detail-carte">' +
