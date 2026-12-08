@@ -201,7 +201,7 @@
   .c-main{flex:1;min-width:0}
   .c-titre{font-size:17px;font-weight:600;margin:0 0 2px;letter-spacing:-.2px}
   .c-hote{font-size:15px}
-  .c-lieu{font-size:15px;color:var(--gris)}
+  .c-lieu{font-size:15px;color:var(--gris)} .c-lieu-lien{color:var(--bleu);text-decoration:none} .c-lieu-lien:active{opacity:.6}
   .c-note{font-size:15px;color:#3A3A3C;margin-top:6px}
   .c-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
   .tag{
@@ -874,7 +874,7 @@ function tuYVas(day){
 }
 function cssId(k){ return k.replace(/[^a-zA-Z0-9]+/g, "-"); }
 
-function card(e){
+function appleMapsUrl(e){var v=(e&&e.venue)||"";var h=(e&&e.host)||"";var ctx=(v+" "+h).toLowerCase();var q="";if(ctx.indexOf("hall building")!==-1||/\bh-\d+/i.test(ctx)){q="Henry F. Hall Building, 1455 Boulevard de Maisonneuve Ouest, Montréal, QC";}else if(ctx.indexOf("john molson")!==-1||ctx.indexOf("jmsb")!==-1||/\bmb[- ]?\d+/i.test(ctx)){q="John Molson Building, 1450 Rue Guy, Montréal, QC";}else if(/\bev[- ]?\d+/i.test(ctx)){q="EV Building, 1515 Rue Sainte-Catherine Ouest, Montréal, QC";}else if(ctx.indexOf("loyola")!==-1){q="Concordia University Loyola Campus, 7141 Rue Sherbrooke Ouest, Montréal, QC";}else if(ctx.indexOf("concordia")!==-1){q="Université Concordia, 1455 Boulevard de Maisonneuve Ouest, Montréal, QC";}else if(ctx.indexOf("aquin")!==-1||(ctx.indexOf("uqam")!==-1&&/\ba-\d+/i.test(ctx))){q="Pavillon Hubert-Aquin UQAM, 400 Rue Sainte-Catherine Est, Montréal, QC";}else if(ctx.indexOf("judith-jasmin")!==-1||(ctx.indexOf("uqam")!==-1&&/\bj-\d+/i.test(ctx))){q="Pavillon Judith-Jasmin UQAM, 405 Rue Sainte-Catherine Est, Montréal, QC";}else if(ctx.indexOf("président-kennedy")!==-1||/\bpk-\d+/i.test(ctx)){q="Pavillon Président-Kennedy UQAM, 201 Avenue du Président-Kennedy, Montréal, QC";}else if(ctx.indexOf("sciences biologiques")!==-1||/\bsb-\d+/i.test(ctx)){q="Pavillon des sciences biologiques UQAM, 141 Avenue du Président-Kennedy, Montréal, QC";}else if(ctx.indexOf("desève")!==-1||ctx.indexOf("deseve")!==-1||/\bds-\d+/i.test(ctx)){q="Pavillon J.-A.-DeSève UQAM, 320 Rue Sainte-Catherine Est, Montréal, QC";}else if(ctx.indexOf("pavillon sherbrooke")!==-1||/\bsh-\d+/i.test(ctx)){q="Pavillon Sherbrooke UQAM, 200 Rue Sherbrooke Ouest, Montréal, QC";}else if(ctx.indexOf("uqam")!==-1){q="UQAM, 405 Rue Sainte-Catherine Est, Montréal, QC";}else if(ctx.indexOf("jean-brillant")!==-1){q="Pavillon Jean-Brillant, 3200 Rue Jean-Brillant, Montréal, QC";}else if(ctx.indexOf("roger-gaudry")!==-1){q="Pavillon Roger-Gaudry, 2900 Boulevard Édouard-Montpetit, Montréal, QC";}else if(ctx.indexOf("marie-victorin")!==-1){q="Pavillon Marie-Victorin, 90 Avenue Vincent-d'Indy, Outremont, QC";}else if(ctx.indexOf("faculté de musique")!==-1||ctx.indexOf("vincent-d'indy")!==-1){q="Faculté de musique UdeM, 200 Avenue Vincent-d'Indy, Outremont, QC";}else if(ctx.indexOf("lionel-groulx")!==-1){q="Pavillon Lionel-Groulx, 3150 Rue Jean-Brillant, Montréal, QC";}else if(ctx.indexOf("campus mil")!==-1){q="Campus MIL UdeM, 1375 Avenue Thérèse-Lavoie-Roux, Outremont, QC";}else if(ctx.indexOf("cepsum")!==-1){q="CEPSUM, 2100 Boulevard Édouard-Montpetit, Montréal, QC";}else if(ctx.indexOf("udem")!==-1||ctx.indexOf("université de montréal")!==-1){q="Université de Montréal, 2900 Boulevard Édouard-Montpetit, Montréal, QC";}else if(ctx.indexOf("hélène-desmarais")!==-1){q="HEC Montréal Édifice Hélène-Desmarais, 501 Rue de la Gauchetière Ouest, Montréal, QC";}else if(ctx.indexOf("decelles")!==-1){q="HEC Montréal, 5255 Avenue Decelles, Montréal, QC";}else if(ctx.indexOf("lgr")!==-1||ctx.indexOf("racanelli")!==-1||ctx.indexOf("côte-sainte-catherine")!==-1||/\bhec\b/i.test(ctx)){q="HEC Montréal, 3000 Chemin de la Côte-Sainte-Catherine, Montréal, QC";}else if(ctx.indexOf("leacock")!==-1){q="Leacock Building McGill, 855 Rue Sherbrooke Ouest, Montréal, QC";}else if(ctx.indexOf("arts building")!==-1||(ctx.indexOf("mcgill")!==-1&&ctx.indexOf("anglais")!==-1)){q="Arts Building McGill, 855 Rue Sherbrooke Ouest, Montréal, QC";}else if(ctx.indexOf("mcconnell")!==-1){q=ctx.indexOf("mcgill")!==-1?"McConnell Engineering Building McGill, 3480 Rue University, Montréal, QC":"J.W. McConnell Building, 1400 Boulevard de Maisonneuve Ouest, Montréal, QC";}else if(ctx.indexOf("trottier")!==-1){q="Trottier Building McGill, 3630 Rue University, Montréal, QC";}else if(ctx.indexOf("burnside")!==-1){q="Burnside Hall McGill, 805 Rue Sherbrooke Ouest, Montréal, QC";}else if(ctx.indexOf("bronfman")!==-1){q="Bronfman Building McGill, 1001 Rue Sherbrooke Ouest, Montréal, QC";}else if(ctx.indexOf("redpath")!==-1){q="Redpath Hall McGill, 3459 Rue McTavish, Montréal, QC";}else if(ctx.indexOf("shatner")!==-1||ctx.indexOf("ssmu")!==-1){q="SSMU University Centre McGill, 3480 Rue McTavish, Montréal, QC";}else if(ctx.indexOf("mcgill")!==-1){q="McGill University, 845 Rue Sherbrooke Ouest, Montréal, QC";}else if(ctx.indexOf("polytechnique")!==-1||ctx.indexOf("lassonde")!==-1){q="Polytechnique Montréal, 2500 Chemin de Polytechnique, Montréal, QC";}else if(/\b(éts|ets)\b/i.test(ctx)){q="École de technologie supérieure, 1100 Rue Notre-Dame Ouest, Montréal, QC";}else{q=v.replace(/\([^)]*\)/g,"").replace(/\b(salle|local|étage|etage|niveau|porte|bureau|suite|pièce|piece)\b[^,]*/gi,"").replace(/\s*,\s*,+/g,",").replace(/^[,\s-]+|[,\s-]+$/g,"").replace(/\s{2,}/g," ");if(!q){q=v;}if(!/montr[ée]al/i.test(q)&&!/\bqc\b/i.test(q)){q+=", Montréal, QC";}}return "https://maps.apple.com/?q="+encodeURIComponent(q);} function card(e){
   var k = keyOf(e);
   var picked = isPicked(e);
   var couleur = catColor(e);
@@ -914,7 +914,7 @@ function card(e){
     '<div class="c-main">' +
     '<div class="c-titre">' + esc(e.title) + "</div>" +
     '<div class="c-hote">' + esc(e.host) + "</div>" +
-    (e.venue ? '<div class="c-lieu">' + esc(e.venue) + "</div>" : "") +
+    (e.venue ? '<div class="c-lieu"><a class="c-lieu-lien" href="' + esc(appleMapsUrl(e)) + '" target="_blank" rel="noopener">' + esc(e.venue) + "</a></div>" : "") +
     (e.note ? '<div class="c-note">' + esc(e.note) + "</div>" : "") +
     (tags ? '<div class="c-tags">' + tags + "</div>" : "") +
     (e.sourceUrl ? '<div class="c-tags"><a class="c-source" href="' + esc(e.sourceUrl) + '" target="_blank" rel="noopener">Source ↗</a></div>' : "") +
@@ -1443,13 +1443,13 @@ function ouvrirDetail(e, contexte){
     else quand += " · Toute la journée";
   }
   var lignes = "";
-  function ligne(label, valeur){
+  function ligne(label, valeur, href){
     if(!valeur) return;
     lignes += '<div class="detail-ligne"><span class="detail-label">' + esc(label) +
-      '</span><span class="detail-valeur">' + esc(valeur) + "</span></div>";
+      '</span><span class="detail-valeur">' + (href ? '<a class="c-lieu-lien" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(valeur) + "</a>" : esc(valeur)) + "</span></div>";
   }
   ligne("Hôte", e.host);
-  ligne("Lieu", e.venue);
+  ligne("Lieu", e.venue, appleMapsUrl(e));
   ligne("Prix", e.price);
   var html =
     '<div class="detail-carte">' +
