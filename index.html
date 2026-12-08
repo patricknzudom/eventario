@@ -495,8 +495,9 @@ var vueAvantMensuel = "jour"; // vue d'où la mensuelle a été ouverte
 var moisAffiche = null;       // {annee, mois 0-11} en vue mensuelle
 var scrollAvantMensuel = 0;
 
-function keyOf(e){ return e.date + "|" + e.title + "|" + e.host; }
-function loadState(){
+function legacyKeyOf(e){ return e.date + "|" + e.title + "|" + e.host; }
+  function keyOf(e){ return (e && e.id != null) ? String(e.id) : legacyKeyOf(e); }
+  function loadState(){
   try{
     var s = JSON.parse(localStorage.getItem(LS_KEY) || "null");
     if(s && typeof s === "object") return normalize(s);
@@ -547,7 +548,6 @@ function normalize(s){
     picks: s.picks || {},
     dismissed: s.dismissed || [],
     touched: touched,
-    localComments: s.localComments || {},
     filtres: filtres,
     filtresCal: filtresCal,
     syncSentAt: s.syncSentAt || null,
@@ -557,18 +557,15 @@ function normalize(s){
 function markTouched(k){
   if(state.touched.indexOf(k) === -1) state.touched.push(k);
 }
-function saveState(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(err){} }
+function saveState(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(err){ if(window.console && console.warn) console.warn("Impossible de sauvegarder l'état local:", err); } }
 function isDismissed(e){ return state.dismissed.indexOf(keyOf(e)) !== -1; }
 function isPicked(e){ return !!state.picks[keyOf(e)]; }
 
 /* ---------- Événements passés : jamais affichés ---------- */
-function nowToronto(){
-  return new Date(new Date().toLocaleString("en-US", {timeZone:"America/Toronto"}));
+function torontoParts(){ var parts = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).formatToParts(new Date()); var map = {}; for(var i = 0; i < parts.length; i++){ map[parts[i].type] = parts[i].value; } if(map.hour === "24") map.hour = "00"; return map; } function nowToronto(){ var m = torontoParts(); return new Date(Number(m.year), Number(m.month) - 1, Number(m.day), Number(m.hour), Number(m.minute), Number(m.second));
 }
 function todayToronto(){
-  var d = nowToronto();
-  function p(n){ return (n < 10 ? "0" : "") + n; }
-  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  var m = torontoParts(); return m.year + "-" + m.month + "-" + m.day;
 }
 function eventEnd(e, spanEnd){
   /* Fin de l'événement en heure murale de Montréal. spanEnd (événements
@@ -590,7 +587,7 @@ function eventEnd(e, spanEnd){
 }
 function isPast(e, spanEnd){ return eventEnd(e, spanEnd) < nowToronto(); }
 
-function seedPicks(){
+function migrateLegacyKeys(){ var changed = false; eachEvent(function(e){ var lk = legacyKeyOf(e), k = keyOf(e); if(lk === k) return; var maps = [state.picks, state.dismissed, state.touched]; for(var i = 0; i < maps.length; i++){ var m = maps[i]; if(m && Object.prototype.hasOwnProperty.call(m, lk)){ if(!Object.prototype.hasOwnProperty.call(m, k)) m[k] = m[lk]; delete m[lk]; changed = true; } } }); if(changed) saveState(); } function seedPicks(){
   if(state.seeded) return;
   eachEvent(function(e){
     if(e.pickStatus === "ajoute" || e.pickStatus === "choisi") state.picks[keyOf(e)] = true;
@@ -654,7 +651,7 @@ function currentPicksList(){
   eachEvent(function(e){
     if(isPicked(e) && !isDismissed(e)){
       list.push({
-        key: keyOf(e),
+        key: legacyKeyOf(e),
         date: e.date,
         title: e.title,
         host: e.host,
@@ -944,7 +941,7 @@ function syncBlock(){
   bloc.innerHTML = html;
   bloc.querySelector(".btn-sync").addEventListener("click", function(){
     var l = currentPicksList();
-    window.open(syncIssue(l).url, "_blank");
+    var issue = syncIssue(l); if(issue.url.length > 7500){ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(issue.body).catch(function(){}); } window.open(ISSUES_NEW + "?title=" + encodeURIComponent(issue.title), "_blank"); }else{ window.open(issue.url, "_blank"); }
     state.syncSentAt = new Date().toISOString();
     state.syncFingerprint = fingerprintOf(l);
     saveState();
@@ -1783,7 +1780,7 @@ fetch("data.json", {cache: "no-store"})
         '<p class="vide">Aucun événement</p>';
       return;
     }
-    seedPicks();
+    migrateLegacyKeys(); seedPicks();
     adoptServerPicks();
     /* À l'ouverture, on atterrit sur le jour courant. */
     curDay = 0;
@@ -1793,6 +1790,6 @@ fetch("data.json", {cache: "no-store"})
     document.getElementById("main").innerHTML =
       '<p class="vide">Erreur · ' + esc(err.message) + "</p>";
   });
-</script>
+  if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(function(){}); } </script>
 </body>
 </html>
