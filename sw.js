@@ -1,4 +1,4 @@
-const CACHE_NAME = 'eventario-v1';
+const CACHE_NAME = 'eventario-v2';
 const ASSETS = ['./', './index.html', './data.json'];
 
 self.addEventListener('install', (event) => {
