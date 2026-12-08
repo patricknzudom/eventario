@@ -1768,7 +1768,7 @@ Promise.all([ fetch("data.json", {cache: "no-store"}).then(function(r){ if(!r.ok
       });
       w.allWeek = (w.allWeek || []).filter(function(e){ return !isPast(e, w.weekEnd); });
     });
-    /* Fourchette de 21 jours à partir d'aujourd'hui, jour présent inclus :
+    /* Fourchette de 35 jours à partir d'aujourd'hui, jour présent inclus :
        jours consécutifs, trous comblés par des jours vides, jamais au-delà
        du dernier jour couvert par les données. */
     var parDate = {};
@@ -1781,7 +1781,7 @@ Promise.all([ fetch("data.json", {cache: "no-store"}).then(function(r){ if(!r.ok
     JOURS = [];
     if(dates.length){
       var curseur = t0, derniere = dates[dates.length - 1];
-      while(JOURS.length < 21){
+      while(JOURS.length < 35){
         JOURS.push(parDate[curseur] ||
           {date: curseur, dayName: nomJour(curseur), events: [], semaine: null});
         curseur = jourSuivant(curseur);
