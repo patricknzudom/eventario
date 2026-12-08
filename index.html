@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Événements</title>
+<title>Eventario</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Événements">
+<meta name="apple-mobile-web-app-title" content="Eventario">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
 <meta name="theme-color" content="#FFFFFF">
 <style>
   :root{
@@ -400,6 +402,15 @@
   .feuille-row .nom{flex:1}
   .feuille-row .coche{color:var(--rouge);font-weight:700;font-size:17px;visibility:hidden}
   .feuille-row.actif .coche{visibility:visible}
+.tuyvas-entete{display:flex;align-items:center;justify-content:space-between;margin:18px 0 6px}
+.tuyvas-entete .section-titre{margin:0}
+.btn-carte-jour{background:#F2F2F7;border:1px solid rgba(60,60,67,.1);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--bleu);cursor:pointer}
+.carte-svg-wrap{background:#FFFFFF;border:1px solid rgba(60,60,67,.1);border-radius:16px;padding:8px;overflow:hidden;margin-bottom:12px}
+.carte-svg{display:block;width:100%;height:auto}
+.carte-etapes{background:#FFFFFF;border-radius:14px;overflow:hidden}
+.carte-etape{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border-bottom:1px solid var(--separateur);font-size:14px}
+.carte-etape:last-child{border-bottom:none}
+.carte-num{width:22px;height:22px;border-radius:50%;background:var(--rouge);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-top:1px}
 </style>
 </head>
 <body>
@@ -443,6 +454,15 @@
     <button class="btn-termine" id="btnDetailTermine">Terminé</button>
   </div>
   <div class="detail-corps" id="detailCorps"></div>
+</section>
+
+<div class="voile voile-detail" id="voileCarte"></div>
+<section class="feuille feuille-detail" id="feuilleCarte" aria-label="Carte du jour">
+  <div class="feuille-top">
+    <h2>Carte du jour</h2>
+    <button class="btn-termine" id="btnCarteTermine">Terminé</button>
+  </div>
+  <div class="detail-corps" id="carteCorps"></div>
 </section>
 
 <script>
@@ -856,11 +876,99 @@ function render(){
   }
   list.forEach(function(e){ main.appendChild(card(e)); });
 }
+function montrealCoords(e){
+  var s = String((e.venue || "") + " " + (e.host || "") + " " + (e.title || "") + " " + (e.note || "")).toLowerCase();
+  if(s.indexOf("jean-drapeau") !== -1 || s.indexOf("sainte-hélène") !== -1 || s.indexOf("sainte-helene") !== -1 || (s.indexOf("notre-dame") !== -1 && s.indexOf("île") !== -1)) return {x: 276, y: 204};
+  if(s.indexOf("vieux-montréal") !== -1 || s.indexOf("vieux-montreal") !== -1 || s.indexOf("vieux-port") !== -1 || s.indexOf("old port") !== -1 || s.indexOf("saint-paul") !== -1 || s.indexOf("place d'armes") !== -1) return {x: 216, y: 188};
+  if(s.indexOf("griffintown") !== -1 || s.indexOf("lachine") !== -1 || s.indexOf("wellington") !== -1) return {x: 172, y: 196};
+  if(s.indexOf("verdun") !== -1 || s.indexOf("saint-henri") !== -1 || s.indexOf("petite-bourgogne") !== -1 || s.indexOf("sud-ouest") !== -1) return {x: 118, y: 204};
+  if(s.indexOf("hochelaga") !== -1 || s.indexOf("maisonneuve") !== -1 || s.indexOf("olympique") !== -1 || s.indexOf("botanique") !== -1 || s.indexOf("pie-ix") !== -1) return {x: 278, y: 95};
+  if(s.indexOf("rosemont") !== -1 || s.indexOf("beaubien") !== -1 || s.indexOf("jean-talon") !== -1 || s.indexOf("villeray") !== -1 || s.indexOf("petite-patrie") !== -1 || s.indexOf("masson") !== -1 || s.indexOf("jarry") !== -1) return {x: 206, y: 68};
+  if(s.indexOf("mile end") !== -1 || s.indexOf("mile-end") !== -1 || s.indexOf("viateur") !== -1 || s.indexOf("fairmount") !== -1 || s.indexOf("bernard") !== -1 || s.indexOf("laurier") !== -1) return {x: 168, y: 92};
+  if(s.indexOf("outremont") !== -1 || s.indexOf("van horne") !== -1) return {x: 122, y: 108};
+  if(s.indexOf("plateau") !== -1 || s.indexOf("mont-royal") !== -1 || s.indexOf("lafontaine") !== -1 || s.indexOf("la fontaine") !== -1 || s.indexOf("duluth") !== -1 || s.indexOf("rachel") !== -1 || s.indexOf("saint-laurent") !== -1) return {x: 196, y: 118};
+  if(s.indexOf("village") !== -1 || s.indexOf("beaudry") !== -1 || s.indexOf("berri") !== -1 || s.indexOf("quartier latin") !== -1 || s.indexOf("uqam") !== -1) return {x: 232, y: 152};
+  if(s.indexOf("place des arts") !== -1 || s.indexOf("quartier des spectacles") !== -1 || s.indexOf("festivals") !== -1 || s.indexOf("mtelus") !== -1 || s.indexOf("club soda") !== -1 || s.indexOf("sainte-catherine") !== -1 || s.indexOf("desjardins") !== -1) return {x: 204, y: 158};
+  if(s.indexOf("ndg") !== -1 || s.indexOf("côte-des-neiges") !== -1 || s.indexOf("cote-des-neiges") !== -1 || s.indexOf("westmount") !== -1 || s.indexOf("snowdon") !== -1) return {x: 88, y: 152};
+  if(s.indexOf("centre-ville") !== -1 || s.indexOf("downtown") !== -1 || s.indexOf("mcgill") !== -1 || s.indexOf("concordia") !== -1 || s.indexOf("peel") !== -1 || s.indexOf("crescent") !== -1 || s.indexOf("bell") !== -1) return {x: 156, y: 168};
+  var key = String(e.venue || e.title || "mtl");
+  var h = 0;
+  for(var i = 0; i < key.length; i++){ h = (h * 31 + key.charCodeAt(i)) % 997; }
+  return {x: 135 + (h % 110), y: 100 + ((h >> 3) % 80)};
+}
+function renderCarteJourSvg(picks){
+  var seen = {};
+  var pts = [];
+  for(var i = 0; i < picks.length; i++){
+    var base = montrealCoords(picks[i]);
+    var key = base.x + "," + base.y;
+    var count = seen[key] || 0;
+    seen[key] = count + 1;
+    var ang = count * 1.4;
+    var rad = count === 0 ? 0 : 14;
+    pts.push({x: Math.round(base.x + Math.cos(ang) * rad), y: Math.round(base.y + Math.sin(ang) * rad)});
+  }
+  var d = "";
+  for(var j = 0; j < pts.length; j++){
+    if(j === 0){
+      d += "M " + pts[j].x + " " + pts[j].y;
+    } else {
+      var prev = pts[j - 1];
+      var curr = pts[j];
+      var mx = Math.round((prev.x + curr.x) / 2 + (j % 2 === 0 ? 10 : -10));
+      var my = Math.round((prev.y + curr.y) / 2 + (j % 2 === 0 ? -12 : 12));
+      d += " Q " + mx + " " + my + " " + curr.x + " " + curr.y;
+    }
+  }
+  var svg = '<svg class="carte-svg" viewBox="0 0 360 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Carte de Montréal">';
+  svg += '<rect x="0" y="0" width="360" height="250" rx="12" fill="#F7F7F4"/>';
+  svg += '<path d="M0 218 Q90 212 180 202 T360 185 L360 250 L0 250 Z" fill="#D8ECFA"/>';
+  svg += '<ellipse cx="276" cy="204" rx="22" ry="9" fill="#DCEBD8"/>';
+  svg += '<ellipse cx="146" cy="134" rx="34" ry="22" fill="#D9ECD6"/>';
+  svg += '<text x="146" y="137" text-anchor="middle" font-size="9" fill="#5B7857" font-family="system-ui,sans-serif">Mont-Royal</text>';
+  svg += '<text x="206" y="58" text-anchor="middle" font-size="8.5" fill="#8E8E93" font-family="system-ui,sans-serif">Rosemont</text>';
+  svg += '<text x="166" y="84" text-anchor="middle" font-size="8.5" fill="#8E8E93" font-family="system-ui,sans-serif">Mile End</text>';
+  svg += '<text x="200" y="110" text-anchor="middle" font-size="8.5" fill="#8E8E93" font-family="system-ui,sans-serif">Plateau</text>';
+  svg += '<text x="280" y="86" text-anchor="middle" font-size="8.5" fill="#8E8E93" font-family="system-ui,sans-serif">Hochelaga</text>';
+  svg += '<text x="155" y="160" text-anchor="middle" font-size="8.5" fill="#8E8E93" font-family="system-ui,sans-serif">Centre-ville</text>';
+  svg += '<text x="220" y="180" text-anchor="middle" font-size="8.5" fill="#8E8E93" font-family="system-ui,sans-serif">Vieux-Montréal</text>';
+  svg += '<text x="180" y="236" text-anchor="middle" font-size="8.5" fill="#5B88A8" font-family="system-ui,sans-serif">Fleuve Saint-Laurent</text>';
+  if(pts.length >= 2){
+    svg += '<path d="' + d + '" fill="none" stroke="#FF3B30" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/>';
+  }
+  for(var k = 0; k < pts.length; k++){
+    svg += '<circle cx="' + pts[k].x + '" cy="' + pts[k].y + '" r="10.5" fill="#FF3B30" stroke="#FFFFFF" stroke-width="2"/>';
+    svg += '<text x="' + pts[k].x + '" y="' + (pts[k].y + 3.5) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF" font-family="system-ui,sans-serif">' + (k + 1) + '</text>';
+  }
+  svg += '</svg>';
+  return svg;
+}
+function ouvrirCarteJour(day, picks){
+  var html = '<div class="carte-svg-wrap">' + renderCarteJourSvg(picks) + '</div>';
+  html += '<div class="carte-etapes">';
+  for(var i = 0; i < picks.length; i++){
+    var e = picks[i];
+    var meta = fmtPlage(e) + (e.venue ? " · " + e.venue : "");
+    html += '<div class="carte-etape"><span class="carte-num">' + (i + 1) + '</span><div><strong>' + esc(e.title) + '</strong>';
+    if(meta) html += '<div style="color:var(--gris);font-size:13px;margin-top:2px">' + esc(meta) + '</div>';
+    html += '</div></div>';
+  }
+  html += '</div>';
+  document.getElementById("carteCorps").innerHTML = html;
+  document.getElementById("voileCarte").classList.add("ouvert");
+  document.getElementById("feuilleCarte").classList.add("ouverte");
+}
+function fermerCarteJour(){
+  document.getElementById("voileCarte").classList.remove("ouvert");
+  document.getElementById("feuilleCarte").classList.remove("ouverte");
+}
 function tuYVas(day){
   var picks = visibleEvents(day.events).filter(function(e){ return isPicked(e) && matchFilter(e, state.filtres); });
   picks.sort(function(a, b){ return String(a.startTime || "99").localeCompare(String(b.startTime || "99")); });
   if(!picks.length) return document.createDocumentFragment();
-  var box = el('<section class="tuyvas"><h2 class="section-titre">Tu y vas</h2></section>');
+  var box = el('<section class="tuyvas"><div class="tuyvas-entete"><h2 class="section-titre">Tu y vas</h2>' + (picks.length >= 2 ? '<button type="button" class="btn-carte-jour">Carte du jour</button>' : '') + '</div></section>');
+  var btnCarte = box.querySelector(".btn-carte-jour");
+  if(btnCarte){ btnCarte.addEventListener("click", function(){ ouvrirCarteJour(day, picks); }); }
   picks.forEach(function(e){
     var row = el(
       '<button class="tyv-row"><span class="tyv-heure">' + esc(fmtPlage(e)) + "</span>" +
@@ -1673,6 +1781,8 @@ document.getElementById("btnToutAfficher").addEventListener("click", function(){
 });
 document.getElementById("voileDetail").addEventListener("click", fermerDetail);
 document.getElementById("btnDetailTermine").addEventListener("click", fermerDetail);
+document.getElementById("voileCarte").addEventListener("click", fermerCarteJour);
+document.getElementById("btnCarteTermine").addEventListener("click", fermerCarteJour);
 /* Swipe horizontal, comme Calendrier iOS : sur les jours de la semaine
    (bandeau) = page de 7 jours suivante/précédente ; sur la grille
    calendrier = décalage d'un jour (focus 2 jours) ; sur le contenu de
