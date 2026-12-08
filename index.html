@@ -228,7 +228,7 @@
   /* ---------- Récap ---------- */
   .recap-jour{margin-bottom:8px}
   .recap-row{
-    display:flex;gap:12px;align-items:baseline;
+    display:flex;gap:12px;align-items:center;cursor:pointer;
     border-bottom:1px solid var(--separateur);padding:11px 2px;font-size:15px;
   }
   .recap-row small{color:var(--gris);font-size:13px}
@@ -953,10 +953,39 @@ function recapView(){
     var label = g.day ? fullDayLabel(g.day) : "Toute la semaine";
     var sec = el('<section class="recap-jour"><h2 class="section-titre">' + esc(label) + "</h2></section>");
     picks.forEach(function(e){
-      sec.appendChild(el(
-        '<div class="recap-row"><span class="tyv-heure">' + esc(fmtPlage(e)) + "</span>" +
-        '<span class="tyv-titre">' + esc(e.title) + "<br><small>" + esc(e.host) + "</small></span>" + ((e.alreadyInCalendar || isEventSynced(e)) ? '<span class="tag ajoute">✓ Au calendrier</span>' : "") + "</div>"
-      ));
+      var row = el(
+          '<div class="recap-row"><span class="tyv-heure">' + esc(fmtPlage(e)) + "</span>" +
+            '<span class="tyv-titre">' + esc(e.title) + "<br><small>" + esc(e.host) + "</small></span>" +
+            ((e.alreadyInCalendar || isEventSynced(e)) ? '<span class="tag ajoute">✓ Au calendrier</span>' : "") +
+            (!e.alreadyInCalendar ? '<button type="button" class="btn-x" aria-label="Retirer"><span>×</span></button>' : "") +
+          "</div>"
+        );
+        var btnX = row.querySelector(".btn-x");
+        if(btnX){
+          btnX.addEventListener("click", function(ev){
+            ev.stopPropagation();
+            var k = keyOf(e), lk = legacyKeyOf(e);
+            delete state.picks[k];
+            delete state.picks[lk];
+            if(state.exported){ delete state.exported[k]; delete state.exported[lk]; }
+            markTouched(k);
+            saveState();
+            rerenderKeepScroll();
+          });
+        }
+        row.addEventListener("click", function(){
+          var idx = g.day ? JOURS.indexOf(g.day) : 0;
+          if(idx < 0) idx = 0;
+          vue = "jour";
+          curDay = idx;
+          render();
+          var c = document.getElementById("card-" + cssId(keyOf(e)));
+          if(c){
+            c.scrollIntoView({behavior:"smooth", block:"start"});
+            c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash");
+          }
+        });
+        sec.appendChild(row);
     });
     wrap.appendChild(sec);
   });
