@@ -8,6 +8,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Eventario">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <meta name="theme-color" content="#FFFFFF">
 <style>
   :root{
@@ -1765,7 +1767,9 @@ document.getElementById("btnToutAfficher").addEventListener("click", function(){
   rerenderKeepScroll();
 });
 document.getElementById("voileDetail").addEventListener("click", fermerDetail);
-document.getElementById("fermerDetail").addEventListener("click", fermerDetail);
+document.getElementById("btnDetailTermine".addEventListener("click", fermerDetail);
+document.getElementById("voileCarte").addEventListener("click", fermerCarteJour);
+document.getElementById("btnCarteTermine").addEventListener("click", fermerCarteJour);  
 /* Swipe horizontal, comme Calendrier iOS : sur les jours de la semaine
    (bandeau) = page de 7 jours suivante/précédente ; sur la grille
    calendrier = décalage d'un jour (focus 2 jours) ; sur le contenu de
