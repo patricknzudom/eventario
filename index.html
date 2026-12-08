@@ -1768,7 +1768,7 @@ fetch("data.json", {cache: "no-store"})
     JOURS = [];
     if(dates.length){
       var curseur = t0, derniere = dates[dates.length - 1];
-      while(curseur <= derniere && JOURS.length < 21){
+      while(JOURS.length < 21){
         JOURS.push(parDate[curseur] ||
           {date: curseur, dayName: nomJour(curseur), events: [], semaine: null});
         curseur = jourSuivant(curseur);
