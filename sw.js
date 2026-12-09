@@ -1,5 +1,5 @@
-const CACHE_NAME = 'eventario-v2';
-const ASSETS = ['./', './index.html', './data.json'];
+const CACHE_NAME = 'eventario-v3';
+const ASSETS = ['./', './index.html', './data.json', './lieux.json', './manifest.json', './sw.js'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -31,7 +31,9 @@ self.addEventListener('fetch', (event) => {
     event.request.mode === 'navigate' ||
     url.pathname.endsWith('/') ||
     url.pathname.endsWith('/index.html') ||
-    url.pathname.endsWith('/data.json');
+    url.pathname.endsWith('/data.json') ||
+    url.pathname.endsWith('/lieux.json') ||
+    url.pathname.endsWith('/manifest.json');
 
   if (!isTarget) return;
 

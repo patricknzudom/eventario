@@ -1482,6 +1482,7 @@ function planJourHtml(day, picks){
   if(navigator.share || (navigator.clipboard && navigator.clipboard.writeText)){
     html += '<button class="plan-route plan-partager" type="button">Partager le plan<span aria-hidden="true">›</span></button>';
   }
+  html += '<button class="plan-route plan-effacer" type="button">Tout retirer du plan<span aria-hidden="true">›</span></button>';
   return html;
 }
 function ouvrirCarteJour(day, picks){
@@ -1501,6 +1502,20 @@ function ouvrirCarteJour(day, picks){
   if(btnPartagerPlan){
     btnPartagerPlan.addEventListener("click", function(){
       partager(textePartagePlan(day, picks), "Plan du jour");
+    });
+  }
+  var btnEffacerPlan = document.querySelector("#carteCorps .plan-effacer");
+  if(btnEffacerPlan){
+    btnEffacerPlan.addEventListener("click", function(){
+      day.events.forEach(function(e){
+        var k = keyOf(e), lk = legacyKeyOf(e);
+        delete state.picks[k]; delete state.picks[lk];
+        if(state.exported){ delete state.exported[k]; delete state.exported[lk]; }
+      });
+      saveState();
+      fermerCarteJour();
+      rerenderKeepScroll();
+      toastSimple("Plan vidé");
     });
   }
   document.getElementById("voileCarte").classList.add("ouvert");
@@ -1614,7 +1629,6 @@ function card(e, day){
     '<div class="c-titre">' + esc(e.title) + "</div>" +
     '<div class="c-hote">' + esc(e.host) + "</div>" +
     (e.venue ? '<div class="c-lieu"><a class="c-lieu-lien" href="' + esc(appleMapsUrl(e)) + '" target="_blank" rel="noopener">' + esc(e.venue) + "</a></div>" : "") +
-    (e.note ? '<div class="c-note">' + esc(e.note) + "</div>" : "") +
     (tags ? '<div class="c-tags">' + tags + "</div>" : "") +
     (e.sourceUrl ? '<div class="c-tags"><a class="c-source" href="' + esc(e.sourceUrl) + '" target="_blank" rel="noopener">Source ↗</a></div>' : "") +
     "</div></div>"
@@ -1790,14 +1804,7 @@ function syncBlock(){
   var toAdd = list.filter(function(e){ return !e.alreadyInCalendar; });
   var html = "<h2>Calendrier « Domicile »</h2>";
   html += '<button type="button" class="btn-sync"' + (list.length ? "" : " disabled") + '>Ajouter au Calendrier (.ics)</button>';
-  if(list.length){
-    if(!toAdd.length){
-      html += '<div class="sync-status">✓ Tout est au calendrier</div>';
-    } else {
-      html += '<div class="sync-pending">' + toAdd.length +
-        (toAdd.length > 1 ? " événements à ajouter" : " événement à ajouter") + "</div>";
-    }
-  }
+
   bloc.innerHTML = html;
   bloc.querySelector(".btn-sync").addEventListener("click", function(){
     if(!list.length) return;
@@ -1815,12 +1822,6 @@ function syncBlock(){
 }
 function recapView(){
   var wrap = el("<div></div>");
-  var scan = "";
-  semainesFenetre().forEach(function(w){
-    var s = fmtScan(w.lastRefreshAt);
-    if(s) scan = s;
-  });
-  if(scan) wrap.appendChild(el('<p class="recap-meta">' + esc(scan) + "</p>"));
   wrap.appendChild(syncBlock());
   var any = false;
   var groups = JOURS.map(function(d){ return {day: d, list: visibleEvents(d.events)}; });
