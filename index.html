@@ -253,7 +253,7 @@
   }
   .tyv-heure{color:var(--gris-texte);flex:0 0 auto;min-width:86px;font-size:13px}
   .tyv-titre{flex:1}
-  .tyv-chevron{color:var(--numero-voisin);font-size:18px;flex:0 0 auto} .itineraire-bloc{background:var(--fond-doux);border:1px solid rgba(60,60,67,.1);border-radius:14px;padding:10px 12px;margin:8px 0 4px} .itin-titre{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--gris);margin:0 0 6px} .itin-item{font-size:14px;line-height:1.4;color:var(--texte);padding:4px 0} .itin-item+.itin-item{border-top:1px solid var(--separateur);margin-top:4px;padding-top:8px} .itin-action{font-weight:600;color:var(--rouge)} .itin-maps{display:inline-block;margin-left:6px;font-size:13px;font-weight:600;color:var(--bleu);text-decoration:none} .itin-maps:active{opacity:.6}
+  .tyv-chevron{color:var(--numero-voisin);font-size:18px;flex:0 0 auto}
   /* ---------- Cartes ---------- */
   .carte{
     background:var(--fond-doux);border-radius:14px;
@@ -513,8 +513,6 @@
 }
 .btn-carte-jour:active{opacity:.6}
 .btn-carte-jour svg{flex:0 0 auto}
-.carte-svg-wrap{background:var(--carte);border:1px solid rgba(60,60,67,.1);border-radius:16px;padding:8px;overflow:hidden;margin-bottom:12px}
-.carte-svg{display:block;width:100%;height:auto}
 /* ---------- Plan du jour (feuille) ---------- */
 .plan-resume{background:var(--carte);border-radius:14px;padding:14px 16px;margin-bottom:16px}
 .plan-date{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--gris)}
@@ -544,15 +542,13 @@
 .plan-trajet-txt .plan-lien{color:var(--bleu-texte);font-weight:600;text-decoration:none;white-space:nowrap}
 .plan-alerte{color:var(--rouge);font-weight:600}
 .plan-libre{color:var(--texte-doux)}
-.plan-carte-bloc{background:var(--carte);border-radius:14px;overflow:hidden}
-.plan-carte-bloc summary{
-  display:flex;align-items:center;min-height:44px;padding:12px 16px;
-  font-size:15px;font-weight:600;color:var(--bleu-texte);cursor:pointer;list-style:none;
+.plan-route{
+  display:flex;align-items:center;min-height:46px;padding:12px 16px;margin-top:6px;
+  background:var(--carte);border-radius:14px;font-size:15px;font-weight:600;
+  color:var(--bleu-texte);text-decoration:none;
 }
-.plan-carte-bloc summary::-webkit-details-marker{display:none}
-.plan-carte-bloc summary::after{content:"›";margin-left:auto;font-size:18px;color:var(--gris);transition:transform .2s}
-.plan-carte-bloc[open] summary::after{transform:rotate(90deg)}
-.plan-carte-bloc .carte-svg-wrap{border:none;border-radius:0;margin:0;padding:0 8px 10px}
+.plan-route span{margin-left:auto;font-size:18px;color:var(--gris)}
+.plan-route:active{opacity:.6}
 .plan-note{font-size:12.5px;color:var(--gris-texte);margin:14px 2px 0;text-align:center}
 /* ---------- Bandeau d'annulation ---------- */
 .toast{
@@ -591,10 +587,8 @@
 @media (prefers-color-scheme: dark){
   .tag.prix{background:#3A2E14;color:#FFD08A}
   .tag.deja,.tag.ajoute{background:#14351F;color:#7BE39A}
-  /* La carte dessinée est une image claire : on l'inverse pour le fond noir. */
-  .carte-svg{filter:invert(.9) hue-rotate(180deg)}
   /* La feuille est à #1C1C1E : les blocs du plan prennent un ton plus clair. */
-  .plan-resume,.plan-carte,.plan-carte-bloc{background:#2C2C2E}
+  .plan-resume,.plan-carte,.plan-route{background:#2C2C2E}
 }
 </style>
 </head>
@@ -1218,64 +1212,6 @@ function trajetMinutes(a, b){
   }
   return 25;
 }
-function itineraireBloc(picks){
-  if(!picks || picks.length < 2) return null;
-  var html = "";
-  var count = 0;
-  for(var i = 0; i < picks.length - 1; i++){
-    var a = picks[i], b = picks[i + 1];
-    var sA = parseMin(a.startTime), sB = parseMin(b.startTime);
-    if(sA === null || sB === null) continue;
-    if(sB < sA) sB += 1440;
-    var eA = estEndMin(a, sA);
-    var t = trajetMinutes(a, b);
-    var strictA = eventFlexProfile(a) === "strict";
-    var strictB = eventFlexProfile(b) === "strict";
-    var action = "", detail = "";
-    if(strictA && strictB){
-      if(eA + t > sB){
-        action = "Chevauchement";
-        detail = " — " + esc(a.title) + " finit vers " + fmtMin(eA) + ", " + esc(b.title) +
-          " commence à " + fmtMin(sB) + " (~" + t + " min de trajet).";
-      } else {
-        action = "Rester jusqu'à " + fmtMin(eA);
-        detail = ", puis partir pour " + esc(b.title) + " à " + fmtMin(sB) + " (~" + t + " min de trajet).";
-      }
-    } else if(strictA && !strictB){
-      action = "Rester jusqu'à " + fmtMin(eA);
-      detail = ", puis rejoindre " + esc(b.title) + " vers " + fmtMin(eA + t) + " (~" + t + " min de trajet).";
-    } else if(!strictA && strictB){
-      action = "Partir vers " + fmtMin(sB - t);
-      detail = " pour arriver à l'heure à " + esc(b.title) + " à " + fmtMin(sB) + " (~" + t + " min de trajet).";
-    } else {
-      /* Les deux événements sont souples : donner une plage de départ. */
-      var bEnd = estEndMin(b, sB);
-      var depFlex = Math.min(eA, sB - t);
-      if(depFlex < sA) depFlex = sA;
-      var depDernier = depFlex;
-      if(bEnd - sB >= 60){
-        depDernier = Math.min(eA, bEnd - 30 - t);
-        if(depDernier < depFlex) depDernier = depFlex;
-      }
-      if(depDernier - depFlex >= 20){
-        action = "Partir entre " + fmtMin(depFlex) + " et " + fmtMin(depDernier);
-        detail = " pour " + esc(b.title) + " (~" + t + " min de trajet).";
-      } else if(depFlex <= sA){
-        action = "Partir tout de suite";
-        detail = " pour " + esc(b.title) + " (~" + t + " min de trajet).";
-      } else {
-        action = "Partir vers " + fmtMin(depFlex);
-        detail = " pour " + esc(b.title) + " (~" + t + " min de trajet).";
-      }
-    }
-    var saddr = appleMapsQuery(a), daddr = appleMapsQuery(b);
-    var mapsLink = (t > 0 && saddr && daddr) ? ' <a class="itin-maps" href="https://maps.apple.com/?saddr=' + encodeURIComponent(saddr) + '&daddr=' + encodeURIComponent(daddr) + '" target="_blank" rel="noopener">Itinéraire ›</a>' : '';
-    html += '<div class="itin-item"><span class="itin-action">' + esc(action) + '</span>' + detail + mapsLink + '</div>';
-    count++;
-  }
-  if(!count) return null;
-  return el('<div class="itineraire-bloc"><div class="itin-titre">Itinéraire conseillé</div>' + html + '</div>');
-}
 function montrealCoords(e){
   var s = String((e.venue || "") + " " + (e.host || "") + " " + (e.title || "") + " " + (e.note || "")).toLowerCase();
   if(s.indexOf("jean-drapeau") !== -1 || s.indexOf("sainte-hélène") !== -1 || s.indexOf("sainte-helene") !== -1 || (s.indexOf("notre-dame") !== -1 && s.indexOf("île") !== -1)) return {x: 276, y: 204};
@@ -1296,52 +1232,19 @@ function montrealCoords(e){
   for(var i = 0; i < key.length; i++){ h = (h * 31 + key.charCodeAt(i)) % 997; }
   return {x: 135 + (h % 110), y: 100 + ((h >> 3) % 80)};
 }
-function renderCarteJourSvg(picks){
-  var seen = {};
-  var pts = [];
+function lienItineraireComplet(picks){
+  /* Un seul lien : tous les arrêts, dans l'ordre. Google Maps accepte
+     plusieurs arrêts, Apple Maps non. */
+  var q = [];
   for(var i = 0; i < picks.length; i++){
-    var base = montrealCoords(picks[i]);
-    var key = base.x + "," + base.y;
-    var count = seen[key] || 0;
-    seen[key] = count + 1;
-    var ang = count * 1.4;
-    var rad = count === 0 ? 0 : 14;
-    pts.push({x: Math.round(base.x + Math.cos(ang) * rad), y: Math.round(base.y + Math.sin(ang) * rad)});
+    var a = appleMapsQuery(picks[i]);
+    if(a) q.push(encodeURIComponent(a));
   }
-  var d = "";
-  for(var j = 0; j < pts.length; j++){
-    if(j === 0){
-      d += "M " + pts[j].x + " " + pts[j].y;
-    } else {
-      var prev = pts[j - 1];
-      var curr = pts[j];
-      var mx = Math.round((prev.x + curr.x) / 2 + (j % 2 === 0 ? 10 : -10));
-      var my = Math.round((prev.y + curr.y) / 2 + (j % 2 === 0 ? -12 : 12));
-      d += " Q " + mx + " " + my + " " + curr.x + " " + curr.y;
-    }
-  }
-  var svg = '<svg class="carte-svg" viewBox="0 0 360 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Carte de Montréal">';
-  svg += '<rect x="0" y="0" width="360" height="250" rx="12" fill="#F7F7F4"/>';
-  svg += '<path d="M0 218 Q90 212 180 202 T360 185 L360 250 L0 250 Z" fill="#D8ECFA"/>';
-  svg += '<ellipse cx="276" cy="204" rx="22" ry="9" fill="#DCEBD8"/>';
-  svg += '<ellipse cx="146" cy="134" rx="34" ry="22" fill="#D9ECD6"/>';
-  svg += '<text x="146" y="137" text-anchor="middle" font-size="9" fill="#5B7857" font-family="system-ui,sans-serif">Mont-Royal</text>';
-  svg += '<text x="206" y="58" text-anchor="middle" font-size="8.5" fill="#8E8E93" font-family="system-ui,sans-serif">Rosemont</text>';
-  svg += '<text x="166" y="84" text-anchor="middle" font-size="8.5" fill="#8E8E93" font-family="system-ui,sans-serif">Mile End</text>';
-  svg += '<text x="200" y="110" text-anchor="middle" font-size="8.5" fill="#8E8E93" font-family="system-ui,sans-serif">Plateau</text>';
-  svg += '<text x="280" y="86" text-anchor="middle" font-size="8.5" fill="#8E8E93" font-family="system-ui,sans-serif">Hochelaga</text>';
-  svg += '<text x="155" y="160" text-anchor="middle" font-size="8.5" fill="#8E8E93" font-family="system-ui,sans-serif">Centre-ville</text>';
-  svg += '<text x="220" y="180" text-anchor="middle" font-size="8.5" fill="#8E8E93" font-family="system-ui,sans-serif">Vieux-Montréal</text>';
-  svg += '<text x="180" y="236" text-anchor="middle" font-size="8.5" fill="#5B88A8" font-family="system-ui,sans-serif">Fleuve Saint-Laurent</text>';
-  if(pts.length >= 2){
-    svg += '<path d="' + d + '" fill="none" stroke="#FF3B30" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/>';
-  }
-  for(var k = 0; k < pts.length; k++){
-    svg += '<circle cx="' + pts[k].x + '" cy="' + pts[k].y + '" r="10.5" fill="#FF3B30" stroke="#FFFFFF" stroke-width="2"/>';
-    svg += '<text x="' + pts[k].x + '" y="' + (pts[k].y + 3.5) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF" font-family="system-ui,sans-serif">' + (k + 1) + '</text>';
-  }
-  svg += '</svg>';
-  return svg;
+  if(q.length < 2) return "";
+  var url = "https://www.google.com/maps/dir/?api=1&travelmode=transit&origin=" + q[0] +
+    "&destination=" + q[q.length - 1];
+  if(q.length > 2) url += "&waypoints=" + q.slice(1, q.length - 1).join("%7C");
+  return url;
 }
 function dureeTexte(m){
   /* 95 → « 1 h 35 », 30 → « 30 min ». */
@@ -1427,8 +1330,9 @@ function planJourHtml(day, picks){
     }
   }
   html += '</ol>';
-  html += '<details class="plan-carte-bloc"><summary>Voir la carte des arrêts</summary>' +
-    '<div class="carte-svg-wrap">' + renderCarteJourSvg(picks) + '</div></details>';
+  var route = lienItineraireComplet(picks);
+  if(route) html += '<a class="plan-route" href="' + route + '" target="_blank" rel="noopener">' +
+    'Itinéraire complet dans Google Maps<span aria-hidden="true">›</span></a>';
   html += '<p class="plan-note">Les temps de trajet sont des estimations.</p>';
   return html;
 }
@@ -1471,7 +1375,6 @@ function tuYVas(day){
     });
     box.appendChild(row);
   });
-  var itin = itineraireBloc(picks); if(itin) box.appendChild(itin);
   return box;
 }
 function cssId(k){ return k.replace(/[^a-zA-Z0-9]+/g, "-"); }
