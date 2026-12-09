@@ -632,6 +632,8 @@
     box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;
   }
   .vcl-fermer:active{opacity:.6}
+  .maplibregl-popup-content{background:var(--carte)!important;color:var(--texte)!important;border-radius:12px!important;box-shadow:0 2px 12px rgba(0,0,0,.25)!important}
+  .maplibregl-popup-tip{border-top-color:var(--carte)!important;border-bottom-color:var(--carte)!important}
 .plan-carte-legende{font-size:12.5px;color:var(--gris-texte);margin:0 2px 16px;text-align:center}
 .tag.dist{background:rgba(0,122,255,.12);color:var(--bleu-texte)}
 /* ---------- Bandeau d'annulation ---------- */
@@ -1552,7 +1554,7 @@ function initCarteMap(containerId, events, mapVar){
   if(mapVar === "plan" && PLAN_MAP){ try{ PLAN_MAP.remove(); }catch(e){} PLAN_MAP = null; }
   if(mapVar === "lieux" && LIEUX_MAP){ try{ LIEUX_MAP.remove(); }catch(e){} LIEUX_MAP = null; }
   var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  var styleUrl = dark ? "https://tiles.openfreemap.org/styles/positron" : "https://tiles.openfreemap.org/styles/liberty";
+  var styleUrl = dark ? "https://tiles.openfreemap.org/styles/dark" : "https://tiles.openfreemap.org/styles/liberty";
   var map = new maplibregl.Map({
     container: containerId,
     style: styleUrl,
