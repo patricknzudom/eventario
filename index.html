@@ -8,8 +8,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Eventario">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png.webp">
-<link rel="icon" type="image/png" href="apple-touch-icon.png.webp">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
 <meta name="theme-color" content="#FFFFFF">
 <style>
   :root{
@@ -17,6 +17,8 @@
     --bleu:#007AFF;
     --vert:#34C759;
     --gris:#8E8E93;
+    --gris-texte:#6C6C70;   /* texte secondaire <= 13 px, contraste 5,2:1 */
+    --bleu-texte:#0062CC;   /* liens texte, contraste 5,2:1 sur #F2F2F7 */
     --separateur:#E5E5EA;
     --fond:#FFFFFF;
     --fond-doux:#F2F2F7;
@@ -49,7 +51,7 @@
     -webkit-backdrop-filter:saturate(180%) blur(20px);
     backdrop-filter:saturate(180%) blur(20px);
     border:1px solid rgba(0,0,0,.05);border-radius:999px;
-    box-shadow:0 4px 18px rgba(0,0,0,.13);
+    box-shadow:0 2px 10px rgba(0,0,0,.10);
     color:var(--texte);min-height:48px;padding:0 18px;cursor:pointer;
     font-size:17px;
   }
@@ -104,7 +106,7 @@
   .h-date{
     border-top:1px solid var(--separateur);
     border-bottom:1px solid var(--separateur);
-    padding:6px 16px;font-size:13px;color:var(--gris);
+    padding:6px 16px;font-size:13px;color:var(--gris-texte);
     max-width:760px;margin:0 auto;
   }
   /* ---------- Vue mensuelle façon Apple ---------- */
@@ -117,12 +119,13 @@
   }
   .mois-grille{
     display:grid;grid-template-columns:repeat(7,1fr);
-    grid-auto-rows:minmax(54px,auto);align-items:stretch;touch-action:pan-y;
+    grid-auto-rows:86px;align-items:stretch;touch-action:pan-y;
   }
   .mois-case{
-    border:none;background:none;padding:4px 1px 6px;min-width:0;
+    border:none;background:none;padding:3px 1px 4px;min-width:0;overflow:hidden;
     display:flex;flex-direction:column;align-items:stretch;gap:2px;cursor:pointer;
   }
+  .jour:active,.mois-case:active,.recap-row:active,.tyv-row:active{opacity:.55}
   .mois-case .numero{
     width:34px;height:34px;border-radius:50%;align-self:center;flex:none;
     display:flex;align-items:center;justify-content:center;
@@ -135,35 +138,54 @@
   /* Étiquettes façon Apple (mode Details) : titres des acceptés */
   .mois-etiquettes{display:flex;flex-direction:column;gap:2px;width:100%;min-width:0}
   .mois-etiq{
-    display:block;padding:1px 3px;border-radius:3px;
-    font-size:9.5px;font-weight:600;line-height:1.25;text-align:left;
+    display:block;padding:1px 4px;border-radius:4px;
+    font-size:11px;font-weight:600;line-height:1.15;text-align:left;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
   .mois-plus{
-    padding-left:3px;font-size:9.5px;font-weight:600;line-height:1.25;
-    color:var(--gris);text-align:left;
+    padding-left:4px;font-size:11px;font-weight:600;line-height:1.25;
+    color:var(--gris-texte);text-align:left;
   }
+  .mois-legende{margin:0 0 4px;padding:0 2px;font-size:12px;color:var(--gris-texte)}
   /* ---------- Vue annuelle façon Apple (12 mini-mois) ---------- */
-  .annee-wrap{padding:2px 0 10px}
+  .annee-wrap{padding:2px 0 16vh}
+  .annee-nav{
+    position:sticky;top:var(--entete-h);z-index:30;
+    display:flex;justify-content:space-between;gap:8px;
+    padding:8px 2px;margin:0 0 2px;
+    background:rgba(255,255,255,.96);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);
+    backdrop-filter:saturate(180%) blur(20px);
+  }
+  .annee-fleche{
+    border:none;background:#F2F2F7;border-radius:999px;padding:8px 14px;min-height:36px;
+    font-size:14px;font-weight:600;color:var(--bleu-texte);cursor:pointer;
+  }
+  .annee-fleche:disabled{opacity:.4;cursor:default}
   .annee-mois{
     display:block;width:100%;text-align:left;cursor:pointer;
-    border:none;background:none;padding:12px 2px 6px;
-    border-bottom:1px solid var(--separateur);
+    border:none;background:none;padding:12px 2px 6px;margin:0 0 10px;
+    scroll-margin-top:calc(var(--entete-h) + 8px);
   }
-  .annee-mois:last-child{border-bottom:none}
+  .annee-mois:active{background:#F2F2F7}
   .annee-nom{
     display:block;margin:0 0 6px;padding:0 2px;
-    font-size:17px;font-weight:700;letter-spacing:-.2px;color:var(--rouge);
+    font-size:15px;font-weight:600;letter-spacing:0;color:#D70015;
   }
   .annee-grille{display:grid;grid-template-columns:repeat(7,1fr);padding:0 0 2px}
   .annee-lettre{
-    text-align:center;font-size:9px;font-weight:600;color:var(--gris);
+    text-align:center;font-size:10px;font-weight:600;color:var(--gris-texte);
     text-transform:uppercase;padding:0 0 3px;
   }
   .annee-case{
-    justify-self:center;display:flex;align-items:center;justify-content:center;
+    position:relative;justify-self:center;display:flex;align-items:center;justify-content:center;
     width:27px;height:27px;font-size:12.5px;color:var(--texte);border-radius:50%;
   }
+  .annee-case.point::after{
+    content:"";position:absolute;bottom:1px;left:50%;transform:translateX(-50%);
+    width:3px;height:3px;border-radius:50%;background:var(--rouge);
+  }
+  .annee-case.aujourdhui.point::after{background:#fff}
   .annee-case.voisin{color:#C7C7CC}
   .annee-case.aujourdhui{background:var(--rouge);color:#fff;font-weight:700}
   .annee-case.focus:not(.aujourdhui){background:#1C1C1E;color:#fff;font-weight:700}
@@ -184,7 +206,7 @@
     background:none;border:none;border-bottom:1px solid var(--separateur);
     padding:11px 2px;min-height:44px;cursor:pointer;font-size:15px;color:var(--texte);
   }
-  .tyv-heure{color:var(--gris);flex:0 0 auto;min-width:86px;font-size:14px}
+  .tyv-heure{color:var(--gris-texte);flex:0 0 auto;min-width:86px;font-size:14px}
   .tyv-titre{flex:1}
   .tyv-chevron{color:#C7C7CC;font-size:18px;flex:0 0 auto} .itineraire-bloc{background:#F2F2F7;border:1px solid rgba(60,60,67,.1);border-radius:14px;padding:10px 12px;margin:8px 0 4px} .itin-titre{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--gris);margin:0 0 6px} .itin-item{font-size:14px;line-height:1.4;color:var(--texte);padding:4px 0} .itin-item+.itin-item{border-top:1px solid var(--separateur);margin-top:4px;padding-top:8px} .itin-action{font-weight:600;color:var(--rouge)} .itin-maps{display:inline-block;margin-left:6px;font-size:13px;font-weight:600;color:var(--bleu);text-decoration:none} .itin-maps:active{opacity:.6}
   /* ---------- Cartes ---------- */
@@ -211,7 +233,7 @@
   }
   .case.cochee::after{content:"✓"}
   .btn-x{
-    width:44px;height:36px;
+    width:44px;height:44px;
     display:flex;align-items:center;justify-content:center;cursor:pointer;
     background:none;border:none;padding:0;
   }
@@ -222,23 +244,25 @@
   .tag.deja{background:#E5F7EA;color:#1E7A34}
   .c-row{display:flex;gap:12px;align-items:stretch}
   .c-heure{
-    flex:0 0 72px;font-size:13px;color:var(--gris);text-align:right;
-    padding-top:2px;line-height:1.35;
+    flex:0 0 80px;font-size:13px;color:var(--gris);text-align:right;
+    padding-top:2px;line-height:1.35;font-variant-numeric:tabular-nums;
   }
-  .c-barre{flex:0 0 3px;border-radius:2px}
-  .c-main{flex:1;min-width:0}
+  .c-barre{flex:0 0 3px;border-radius:2px;margin:2px 0}
+  .c-main{flex:1;min-width:0;cursor:pointer}
   .c-titre{font-size:17px;font-weight:600;margin:0 0 2px;letter-spacing:-.2px}
   .c-hote{font-size:15px}
-  .c-lieu{font-size:15px;color:var(--gris)} .c-lieu-lien{color:var(--bleu);text-decoration:none} .c-lieu-lien:active{opacity:.6}
+  .c-lieu{font-size:15px;color:var(--gris)} .c-lieu-lien{color:var(--bleu-texte);text-decoration:none} .c-lieu-lien:active{opacity:.6}
   .c-note{font-size:15px;color:#3A3A3C;margin-top:6px}
   .c-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
   .tag{
-    font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;
-    background:#FFFFFF;color:#3A3A3C;
+    font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;
+    background:#FFFFFF;color:#3A3A3C;max-width:100%;overflow-wrap:anywhere;
   }
+  /* Les étiquettes d'état ne se coupent pas sur deux lignes. */
+  .tag.deja,.tag.ajoute{white-space:nowrap}
   .tag.prix{background:#FFF4E0;color:#9A6200}
   .tag.ajoute{background:#E5F7EA;color:#1E7A34}
-  .c-source{font-size:15px;color:var(--bleu);text-decoration:none}
+  .c-source{font-size:15px;color:var(--bleu-texte);text-decoration:none}
   .c-source:active{opacity:.6}
   /* ---------- Sync calendrier ---------- */
   .sync-bloc{padding:6px 0 18px;border-bottom:1px solid var(--separateur);margin-bottom:6px}
@@ -249,17 +273,17 @@
     font-size:16px;font-weight:600;
   }
   .btn-sync:active{opacity:.75} .btn-sync:disabled{opacity:.45;cursor:default}
-  .sync-note{font-size:13px;color:var(--gris);margin-top:10px}
+  .sync-note{font-size:13px;color:var(--gris-texte);margin-top:10px}
   .sync-status{font-size:14px;margin-top:8px}
   .sync-pending{font-size:14px;font-weight:600;margin-top:4px;color:var(--rouge)}
-  .recap-meta{font-size:13px;color:var(--gris);margin:10px 0 2px}
+  .recap-meta{font-size:13px;color:var(--gris-texte);margin:10px 0 2px}
   /* ---------- Récap ---------- */
   .recap-jour{margin-bottom:8px}
   .recap-row{
     display:flex;gap:12px;align-items:center;cursor:pointer;
     border-bottom:1px solid var(--separateur);padding:11px 2px;font-size:15px;
   }
-  .recap-row small{color:var(--gris);font-size:13px}
+  .recap-row small{color:var(--gris-texte);font-size:13px}
   .vide{color:var(--gris);font-size:15px;padding:18px 2px}
   .chargement{padding:30px 2px;color:var(--gris)}
   /* ---------- Vue calendrier 2 jours façon Apple ---------- */
@@ -348,7 +372,7 @@
     border:none;background:#fff;color:var(--rouge);font-size:16px;font-weight:600;
   }
   .btn-retirer:active{opacity:.65}
-  .detail-info{color:var(--gris);font-size:14px;margin:14px 2px 0;text-align:center}
+  .detail-info{color:var(--gris-texte);font-size:14px;margin:14px 2px 0;text-align:center}
   /* ---------- Pilules flottantes du bas façon iOS ---------- */
   .barre-bas{
     position:fixed;left:0;right:0;bottom:0;z-index:60;
@@ -435,6 +459,23 @@
 .carte-etape{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border-bottom:1px solid var(--separateur);font-size:14px}
 .carte-etape:last-child{border-bottom:none}
 .carte-num{width:22px;height:22px;border-radius:50%;background:var(--rouge);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-top:1px}
+/* ---------- Bandeau d'annulation ---------- */
+.toast{
+  position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));
+  z-index:80;max-width:728px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:#1C1C1E;color:#fff;border-radius:14px;padding:12px 16px;
+  font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.25);
+}
+.toast-annuler{
+  border:none;background:none;color:#64B5FF;font-size:15px;font-weight:600;
+  cursor:pointer;padding:6px 0;min-height:32px;
+}
+/* ---------- Clavier et mouvement réduit ---------- */
+:focus-visible{outline:2px solid var(--bleu);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -457,7 +498,7 @@
 </nav>
 
 <div class="voile" id="voile"></div>
-<section class="feuille" id="feuille" aria-label="Filtres">
+<section class="feuille" id="feuille" role="dialog" aria-modal="true" aria-label="Filtres">
   <div class="feuille-top">
     <h2>Filtres</h2>
     <button class="btn-termine" id="btnTermine">Terminé</button>
@@ -472,7 +513,7 @@
 </section>
 
 <div class="voile voile-detail" id="voileDetail"></div>
-<section class="feuille feuille-detail" id="feuilleDetail" aria-label="Détail de l'événement">
+<section class="feuille feuille-detail" id="feuilleDetail" role="dialog" aria-modal="true" aria-label="Détail de l'événement">
   <div class="feuille-top">
     <h2></h2>
     <button class="btn-termine" id="btnDetailTermine">Terminé</button>
@@ -481,7 +522,7 @@
 </section>
 
 <div class="voile voile-detail" id="voileCarte"></div>
-<section class="feuille feuille-detail" id="feuilleCarte" aria-label="Carte du jour">
+<section class="feuille feuille-detail" id="feuilleCarte" role="dialog" aria-modal="true" aria-label="Carte du jour">
   <div class="feuille-top">
     <h2>Carte du jour</h2>
     <button class="btn-termine" id="btnCarteTermine">Terminé</button>
@@ -593,6 +634,7 @@ function normalize(s){
     picks: s.picks || {},
     dismissed: s.dismissed || [],
     touched: touched,
+    exported: s.exported || {},
     localComments: s.localComments || {},
     filtres: filtres,
     filtresCal: filtresCal,
@@ -608,8 +650,16 @@ function isDismissed(e){ return state.dismissed.indexOf(keyOf(e)) !== -1; }
 function isPicked(e){ return !!state.picks[keyOf(e)]; }
 
 /* ---------- Événements passés : jamais affichés ---------- */
+var _nowCache = null, _nowCacheAt = 0;
 function nowToronto(){
-  return new Date(new Date().toLocaleString("en-US", {timeZone:"America/Toronto"}));
+  /* Mémoïsé 1 s : isPast() l'appelle des centaines de fois par rendu
+     (une passe complète passait de ~19 ms à ~3 ms). */
+  var t = Date.now();
+  if(!_nowCache || t - _nowCacheAt > 1000){
+    _nowCache = new Date(new Date().toLocaleString("en-US", {timeZone:"America/Toronto"}));
+    _nowCacheAt = t;
+  }
+  return new Date(_nowCache.getTime());
 }
 function todayToronto(){
   var d = nowToronto();
@@ -904,13 +954,21 @@ function render(){
   var semaine = day.semaine ? visibleEvents(day.semaine.allWeek, day.semaine.weekEnd).filter(function(e){ return matchFilter(e, state.filtres); }) : [];
   if(semaine.length){
     main.appendChild(el('<h2 class="section-titre">Toute la semaine</h2>'));
-    semaine.forEach(function(e){ main.appendChild(card(e)); });
+    semaine.forEach(function(e){ main.appendChild(card(e, day)); });
   }
   var list = visibleEvents(day.events).filter(function(e){ return matchFilter(e, state.filtres); });
   if(!list.length && !semaine.length){
-    main.appendChild(el('<p class="vide">Aucun événement</p>'));
+    if(visibleEvents(day.events).length){
+      /* Le jour a des événements, ce sont les filtres qui les cachent. */
+      main.appendChild(el('<p class="vide">Aucun événement avec ces filtres</p>'));
+      var btnTout = el('<button type="button" class="btn-tout-afficher">Tout afficher</button>');
+      btnTout.addEventListener("click", toutAfficherFiltres);
+      main.appendChild(btnTout);
+    } else {
+      main.appendChild(el('<p class="vide">Aucun événement</p>'));
+    }
   }
-  list.forEach(function(e){ main.appendChild(card(e)); });
+  list.forEach(function(e){ main.appendChild(card(e, day)); });
 }
 function appleMapsQuery(e){if(!e||!e.venue)return "";var raw=String(e.venue).trim();if(!raw)return "";var ctx=(raw+" "+(e.host?String(e.host):"")).toLowerCase();if(/\bh-\d+/i.test(raw)||/hall\s+building|pavillon\s+hall/.test(ctx))return "1455 Boul. de Maisonneuve O., Montréal, QC";if(/\bmb-\d+/i.test(raw)||/\bjmsb\b|john\s+molson/.test(ctx))return "1450 Rue Guy, Montréal, QC";if(/\bev-\d+/i.test(raw)||/pavillon\s+ev\b/.test(ctx))return "1515 Rue Sainte-Catherine O., Montréal, QC";if(/\blb-\d+/i.test(raw)||(/mcconnell/.test(ctx)&&/concordia/.test(ctx)))return "1400 Boul. de Maisonneuve O., Montréal, QC";if(/loyola/.test(ctx)&&/concordia/.test(ctx))return "7141 Rue Sherbrooke O., Montréal, QC";if(/\ba-\d+/i.test(raw)||/hubert-aquin|pavillon\s+aquin/.test(ctx))return "400 Rue Sainte-Catherine E., Montréal, QC";if(/\bj-\d+/i.test(raw)||/judith-jasmin|pavillon\s+jasmin/.test(ctx))return "405 Rue Sainte-Catherine E., Montréal, QC";if(/\bpk-\d+/i.test(raw)||/pr[eé]sident-kennedy/.test(ctx))return "201 Av. du Président-Kennedy, Montréal, QC";if(/\bsb-\d+/i.test(raw)||/sciences\s+biologiques/.test(ctx))return "141 Av. du Président-Kennedy, Montréal, QC";if(/\bds-\d+/i.test(raw)||/de\s*s[eè]ve/.test(ctx))return "320 Rue Sainte-Catherine E., Montréal, QC";if(/\bsh-\d+/i.test(raw)||/pavillon\s+sherbrooke/.test(ctx)||(/sherbrooke/.test(ctx)&&/uqam/.test(ctx)))return "200 Rue Sherbrooke O., Montréal, QC";if(/jean-brillant|jean\s+brillant/.test(ctx))return "3200 Rue Jean-Brillant, Montréal, QC";if(/roger-gaudry|roger\s+gaudry/.test(ctx))return "2900 Boul. Édouard-Montpetit, Montréal, QC";if(/marie-victorin|marie\s+victorin/.test(ctx))return "90 Av. Vincent-d'Indy, Montréal, QC";if(/facult[eé]\s+de\s+musique/.test(ctx))return "200 Av. Vincent-d'Indy, Montréal, QC";if(/lionel-groulx|lionel\s+groulx/.test(ctx)&&/pavillon|udem|montr[eé]al/.test(ctx))return "3150 Rue Jean-Brillant, Montréal, QC";if(/campus\s+mil\b/.test(ctx)||(/\bmil\b/.test(ctx)&&/udem|montr[eé]al/.test(ctx)))return "1375 Av. Thérèse-Lavoie-Roux, Montréal, QC";if(/\bcepsum\b/.test(ctx))return "2100 Boul. Édouard-Montpetit, Montréal, QC";if(/racanelli|c[oô]te-sainte-cath|\blgr\b/.test(ctx))return "3000 Ch. de la Côte-Sainte-Catherine, Montréal, QC";if(/decelles/.test(ctx))return "5255 Av. Decelles, Montréal, QC";if(/h[eé]l[eè]ne-desmarais/.test(ctx))return "501 Rue de la Gauchetière O., Montréal, QC";if(/leacock/.test(ctx))return "855 Rue Sherbrooke O., Montréal, QC";if(/arts\s+building/.test(ctx))return "853 Rue Sherbrooke O., Montréal, QC";if(/mcconnell/.test(ctx))return "3480 Rue University, Montréal, QC";if(/trottier/.test(ctx))return "3630 Rue University, Montréal, QC";if(/burnside/.test(ctx))return "805 Rue Sherbrooke O., Montréal, QC";if(/bronfman/.test(ctx))return "1001 Rue Sherbrooke O., Montréal, QC";if(/redpath/.test(ctx))return "3459 Rue McTavish, Montréal, QC";if(/\bssmu\b/.test(ctx))return "3480 Rue McTavish, Montréal, QC";if(/lassonde/.test(ctx))return "2700 Ch. de la Tour, Montréal, QC";if(/polytechnique/.test(ctx))return "2500 Ch. de Polytechnique, Montréal, QC";if(/\b[eé]ts\b|[eé]cole\s+de\s+technologie\s+sup[eé]rieure/.test(ctx))return "1100 Rue Notre-Dame O., Montréal, QC";var c=raw.replace(/\([^)]*\)/g," ").replace(/,?\s*(?:local|salle|[eé]tage|bureau|suite|porte|room|floor)\s*[:#]?\s*[a-z0-9-]+/gi,"").replace(/,?\s*\d+(?:e|er|[eè]me)?\s*(?:[eé]tage)\b/gi,"").replace(/\s+/g," ").replace(/^[,;\s]+|[,;\s]+$/g,"");if(!c)c=raw;return /montr[eé]al/i.test(c)?c:c+", Montréal, QC";} function appleMapsUrl(e){var q=appleMapsQuery(e);return q?"https://maps.apple.com/?q="+encodeURIComponent(q):"";} function parseMin(hhmm){
   if(!hhmm) return null;
@@ -1135,7 +1193,28 @@ function tuYVas(day){
 }
 function cssId(k){ return k.replace(/[^a-zA-Z0-9]+/g, "-"); }
 
-function card(e){
+/* ---------- Bandeau d'annulation (retrait d'un événement) ---------- */
+var toastTimer = null;
+function toastRetrait(k, etaitCoche){
+  var ancien = document.getElementById("toast");
+  if(ancien) ancien.remove();
+  var t = el('<div class="toast" id="toast" role="status">' +
+    '<span>Événement retiré</span>' +
+    '<button type="button" class="toast-annuler">Annuler</button></div>');
+  t.querySelector(".toast-annuler").addEventListener("click", function(){
+    var i = state.dismissed.indexOf(k);
+    if(i !== -1) state.dismissed.splice(i, 1);
+    if(etaitCoche) state.picks[k] = true;
+    saveState();
+    clearTimeout(toastTimer);
+    t.remove();
+    rerenderKeepScroll();
+  });
+  document.body.appendChild(t);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.remove(); }, 5000);
+}
+function card(e, day){
   var k = keyOf(e);
   var picked = isPicked(e);
   var couleur = catColor(e);
@@ -1143,7 +1222,9 @@ function card(e){
   /* contrôles à droite : case à cocher (absente si déjà au calendrier), × */
   var controles = el('<div class="c-controles"></div>');
   if(!e.alreadyInCalendar){
-    var zone = el('<button class="case-zone" aria-label="Cocher cet événement"><span class="case' + (picked ? " cochee" : "") + '" style="border-color:' + couleur + (picked ? ";background:" + couleur : "") + '"></span></button>');
+    var zone = el('<button class="case-zone" aria-pressed="' + (picked ? "true" : "false") +
+      '" aria-label="' + (picked ? "Décocher cet événement" : "Cocher cet événement") +
+      '"><span class="case' + (picked ? " cochee" : "") + '" style="border-color:' + couleur + (picked ? ";background:" + couleur : "") + '"></span></button>');
     zone.addEventListener("click", function(){
       if(state.picks[k]) delete state.picks[k]; else state.picks[k] = true;
       markTouched(k);
@@ -1152,11 +1233,14 @@ function card(e){
     controles.appendChild(zone);
   }
   var bx = el('<button class="btn-x" aria-label="Supprimer cet événement"><span>×</span></button>');
-  bx.addEventListener("click", function(){
+    bx.addEventListener("click", function(){
+    var etaitCoche = !!state.picks[k];
     delete state.picks[k];
     state.dismissed.push(k);
     markTouched(k);
-    saveState(); rerenderKeepScroll();
+    saveState();
+    rerenderKeepScroll();
+    toastRetrait(k, etaitCoche);
   });
   controles.appendChild(bx);
   /* corps : heure à gauche, barre de couleur du type, contenu */
@@ -1182,6 +1266,11 @@ function card(e){
     "</div></div>"
   );
   corps.appendChild(controles);
+  /* Taper la carte ouvre le détail, comme dans la vue calendrier. */
+  corps.addEventListener("click", function(ev){
+    if(ev.target.closest && ev.target.closest("button, a")) return;
+    ouvrirDetail(e, day ? {jour: day} : {});
+  });
   c.appendChild(corps);
   return c;
 }
@@ -1208,7 +1297,7 @@ function recapView(){
     var label = g.day ? fullDayLabel(g.day) : "Toute la semaine";
     var sec = el('<section class="recap-jour"><h2 class="section-titre">' + esc(label) + "</h2></section>");
     picks.forEach(function(e){
-      var k = keyOf(e), lk = legacyKeyOf(e); var inCal = !!(e.alreadyInCalendar || isEventSynced(e)); var row = el('<div class="recap-row"><span class="tyv-heure">' + esc(fmtPlage(e)) + "</span>" + '<span class="tyv-titre">' + esc(e.title) + "<br><small>" + esc(e.host) + "</small>" + (inCal ? ' <span class="tag ajoute">✓ Au calendrier</span>' : "") + "</span>" + (!e.alreadyInCalendar ? '<button type="button" class="btn-x" aria-label="Retirer"><span>×</span></button>' : "") + "</div>"); if(!e.alreadyInCalendar){ var bx = row.querySelector(".btn-x"); if(bx){ bx.addEventListener("click", function(ev){ ev.stopPropagation(); delete state.picks[k]; delete state.picks[lk]; if(state.exported){ delete state.exported[k]; delete state.exported[lk]; } markTouched(k); saveState(); rerenderKeepScroll(); }); } } row.addEventListener("click", function(){ var idx = -1; JOURS.forEach(function(d, i){ if(d.date === e.date) idx = i; }); if(idx !== -1){ curDay = idx; vue = "jour"; render(); var c = document.getElementById("card-" + cssId(k)); if(c){ c.scrollIntoView({behavior:"smooth", block:"start"}); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); } } }); sec.appendChild(row);
+      var k = keyOf(e), lk = legacyKeyOf(e); var inCal = !!(e.alreadyInCalendar || isEventSynced(e)); var row = el('<div class="recap-row"><span class="tyv-heure">' + esc(fmtPlage(e)) + "</span>" + '<span class="tyv-titre">' + esc(e.title) + "<br><small>" + esc(e.host) + "</small>" + (inCal ? ' <span class="tag ajoute">✓ Au calendrier</span>' : "") + "</span>" + (!e.alreadyInCalendar ? '<button type="button" class="btn-x" aria-label="Retirer"><span>×</span></button>' : "") + "</div>"); if(!e.alreadyInCalendar){ var bx = row.querySelector(".btn-x"); if(bx){ bx.addEventListener("click", function(ev){ ev.stopPropagation(); var etaitCoche = !!state.picks[k]; delete state.picks[k]; delete state.picks[lk]; if(state.exported){ delete state.exported[k]; delete state.exported[lk]; } markTouched(k); saveState(); rerenderKeepScroll(); toastRetrait(k, etaitCoche); }); } } row.addEventListener("click", function(){ var idx = -1; JOURS.forEach(function(d, i){ if(d.date === e.date) idx = i; }); if(idx !== -1){ curDay = idx; vue = "jour"; render(); var c = document.getElementById("card-" + cssId(k)); if(c){ c.scrollIntoView({behavior:"smooth", block:"start"}); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); } } }); sec.appendChild(row);
     });
     wrap.appendChild(sec);
   });
@@ -1269,6 +1358,10 @@ function accepte(e, spanEnd){
 }
 function fondType(e){
   return e.category === "groupe" ? "rgba(52,199,89,.17)" : "rgba(0,122,255,.14)";
+}
+function texteType(e){
+  /* Texte des étiquettes du mois : assez sombre pour 4,5:1 sur la teinte. */
+  return e.category === "groupe" ? "#1E7A34" : "#0057B8";
 }
 function bornesBloc(e){
   var debut = minutesDe(e.startTime);
@@ -1541,8 +1634,9 @@ function ouvrirAnnee(){
   render();
   var bloc = document.querySelectorAll(".annee-mois")[moisCible];
   if(bloc){
+    var nav = document.querySelector(".annee-nav");
     var haut = bloc.getBoundingClientRect().top + window.scrollY -
-      document.querySelector("header").offsetHeight - 8;
+      document.querySelector("header").offsetHeight - (nav ? nav.offsetHeight : 0) - 8;
     window.scrollTo(0, Math.max(0, haut));
   } else {
     window.scrollTo(0, 0);
@@ -1572,6 +1666,22 @@ function anneeView(){
   var wrap = el('<div class="annee-wrap"></div>');
   var t = todayToronto();
   var focus = JOURS[curDay].date;
+  var acceptes = acceptesParJour();
+  /* Flèches d'année : le balayage ne suffit pas à la souris ni au clavier. */
+  var anneeMin = +JOURS[0].date.split("-")[0];
+  var anneeMax = +JOURS[JOURS.length - 1].date.split("-")[0];
+  var nav = el('<div class="annee-nav"></div>');
+  var prec = el('<button type="button" class="annee-fleche" aria-label="Année précédente">‹ ' +
+    (anneeAffichee - 1) + "</button>");
+  prec.disabled = anneeAffichee - 1 < anneeMin;
+  prec.addEventListener("click", function(){ goAnnee(-1); });
+  var suiv = el('<button type="button" class="annee-fleche" aria-label="Année suivante">' +
+    (anneeAffichee + 1) + " ›</button>");
+  suiv.disabled = anneeAffichee + 1 > anneeMax;
+  suiv.addEventListener("click", function(){ goAnnee(1); });
+  nav.appendChild(prec);
+  nav.appendChild(suiv);
+  wrap.appendChild(nav);
   for(var m = 0; m < 12; m++){
     var nom = moisNom(anneeAffichee, m);
     var bloc = el('<button type="button" class="annee-mois" aria-label="' +
@@ -1586,6 +1696,7 @@ function anneeView(){
       if(!c.dansMois) cls += " voisin";
       if(c.date === t) cls += " aujourdhui";
       if(c.date === focus) cls += " focus";
+      if(acceptes[c.date] && acceptes[c.date].length) cls += " point";
       grille.appendChild(el('<span class="' + cls + '">' + c.jour + "</span>"));
     });
     bloc.appendChild(grille);
@@ -1684,6 +1795,7 @@ function mensuelView(){
     entetes.appendChild(el("<span>" + l + "</span>"));
   });
   wrap.appendChild(entetes);
+  wrap.appendChild(el('<p class="mois-legende">Seuls tes événements cochés apparaissent.</p>'));
   var grille = el('<div class="mois-grille"></div>');
   var t = todayToronto();
   var debut = JOURS[0].date, fin = JOURS[JOURS.length - 1].date;
@@ -1703,18 +1815,19 @@ function mensuelView(){
     var etiq = "";
     if(evts.length){
       etiq = '<span class="mois-etiquettes">' +
-        evts.slice(0, 3).map(function(e){
+        evts.slice(0, 2).map(function(e){
           return '<span class="mois-etiq" style="background:' + fondType(e) +
-            ";color:" + catColor(e) + '">' + esc(e.title) + "</span>";
+            ";color:" + texteType(e) + '">' + esc(e.title) + "</span>";
         }).join("") +
-        (evts.length > 3
-          ? '<span class="mois-plus">+' + (evts.length - 3) + "</span>"
+        (evts.length > 2
+          ? '<span class="mois-plus">+' + (evts.length - 2) + "</span>"
           : "") +
         "</span>";
     }
     var b = el(
       '<button class="' + cls + '"' + (dansFourchette ? "" : " disabled") +
-      ' aria-label="' + esc(c.date) + '"><span class="numero">' + c.jour +
+      ' aria-label="' + esc(fullDayLabel({date: c.date, dayName: nomJour(c.date)})) +
+      '"><span class="numero">' + c.jour +
       "</span>" + etiq + "</button>"
     );
     if(dansFourchette){
@@ -1975,7 +2088,7 @@ document.getElementById("btnRecap").addEventListener("click", function(){
 });
 document.getElementById("voile").addEventListener("click", fermerFeuille);
 document.getElementById("btnTermine").addEventListener("click", fermerFeuille);
-document.getElementById("btnToutAfficher").addEventListener("click", function(){
+function toutAfficherFiltres(){
   /* Réinitialise seulement les filtres de la vue courante. */
   var cle = filtresCourants() === state.filtresCal ? "filtresCal" : "filtres";
   state[cle] = {
@@ -1985,11 +2098,25 @@ document.getElementById("btnToutAfficher").addEventListener("click", function(){
   saveState();
   renderFeuille();
   rerenderKeepScroll();
-});
+}
+document.getElementById("btnToutAfficher").addEventListener("click", toutAfficherFiltres);
 document.getElementById("voileDetail").addEventListener("click", fermerDetail);
 document.getElementById("btnDetailTermine").addEventListener("click", fermerDetail);
 document.getElementById("voileCarte").addEventListener("click", fermerCarteJour);
 document.getElementById("btnCarteTermine").addEventListener("click", fermerCarteJour);
+/* Échap ferme la feuille ouverte ; les flèches changent d'année. */
+document.addEventListener("keydown", function(ev){
+  if(ev.key === "Escape"){
+    if(document.getElementById("feuilleDetail").classList.contains("ouverte")){ fermerDetail(); return; }
+    if(document.getElementById("feuilleCarte").classList.contains("ouverte")){ fermerCarteJour(); return; }
+    if(document.getElementById("feuille").classList.contains("ouverte")){ fermerFeuille(); return; }
+    if(vue === "annee") fermerAnnee();
+    return;
+  }
+  if(vue === "annee" && (ev.key === "ArrowLeft" || ev.key === "ArrowRight")){
+    goAnnee(ev.key === "ArrowLeft" ? -1 : 1);
+  }
+});
 /* Swipe horizontal, comme Calendrier iOS : sur les jours de la semaine
    (bandeau) = page de 7 jours suivante/précédente ; sur la grille
    calendrier = décalage d'un jour (focus 2 jours) ; sur le contenu de
@@ -2067,8 +2194,28 @@ function jourSuivant(dateStr){
   function pad(n){ return (n < 10 ? "0" : "") + n; }
   return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
 }
-Promise.all([fetch("data.json", {cache: "no-store"}).then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); }), fetch("sync-state.json", {cache: "no-store"}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })])
- 
+function chargerDonnees(){
+  /* Délai maximum de 15 s : sans réponse, message clair et bouton
+     Réessayer au lieu de rester sur « Chargement… ». */
+  var ctrl = (typeof AbortController === "function") ? new AbortController() : null;
+  var minuteur = ctrl ? setTimeout(function(){ ctrl.abort(); }, 15000) : null;
+  function options(){ return ctrl ? {cache: "no-store", signal: ctrl.signal} : {cache: "no-store"}; }
+  return Promise.all([
+    fetch("data.json", options()).then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); }),
+    fetch("sync-state.json", options()).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
+  ]).then(function(res){ if(minuteur) clearTimeout(minuteur); return res; });
+}
+function erreurChargement(){
+  var main = document.getElementById("main");
+  main.innerHTML = '<p class="vide">Impossible de charger les événements.<br>' +
+    "Vérifie ta connexion, puis réessaie.</p>";
+  var b = el('<button type="button" class="btn-sync">Réessayer</button>');
+  b.addEventListener("click", demarrer);
+  main.appendChild(b);
+}
+function demarrer(){
+  document.getElementById("main").innerHTML = '<p class="chargement">Chargement…</p>';
+  chargerDonnees()
   .then(function(res){ var d = res[0], syncData = res[1]; SYNC_APPLIED = {}; if(syncData && Array.isArray(syncData.appliedPicks)){ syncData.appliedPicks.forEach(function(p){ if(p && p.key) SYNC_APPLIED[p.key] = true; }); } SYNC_UPDATED_AT = (syncData && syncData.updatedAt) ? syncData.updatedAt : "";
     DATA = d;
     /* Aucune date ni événement passé dans le site : avant tout affichage,
@@ -2114,9 +2261,17 @@ Promise.all([fetch("data.json", {cache: "no-store"}).then(function(r){ if(!r.ok)
     render();
   })
   .catch(function(err){
-    document.getElementById("main").innerHTML =
-      '<p class="vide">Erreur · ' + esc(err.message) + "</p>";
+    console.error(err);
+    erreurChargement();
   });
+}
+demarrer();
+/* Service worker : cache réseau d'abord, pour un démarrage hors ligne. */
+if("serviceWorker" in navigator){
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  });
+}
 </script>
 </body>
 </html>
