@@ -1545,29 +1545,66 @@ function planJourHtml(day, picks){
   html += '<button class="plan-route plan-effacer" type="button">Tout retirer du plan<span aria-hidden="true">›</span></button>';
   return html;
 }
-function initLeafletMap(containerId, events, mapVar){
-  if(typeof L === "undefined") return;
+function initCarteMap(containerId, events, mapVar){
+  if(typeof maplibregl === "undefined") return;
   var elc = document.getElementById(containerId);
   if(!elc) return;
   if(mapVar === "plan" && PLAN_MAP){ try{ PLAN_MAP.remove(); }catch(e){} PLAN_MAP = null; }
   if(mapVar === "lieux" && LIEUX_MAP){ try{ LIEUX_MAP.remove(); }catch(e){} LIEUX_MAP = null; }
-  var map = L.map(containerId, {zoomControl: true, attributionControl: false}).setView([45.5017, -73.5673], 12);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 18}).addTo(map);
-  var pts = [];
-  events.forEach(function(e, i){
+  var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var styleUrl = dark ? "https://tiles.openfreemap.org/styles/positron" : "https://tiles.openfreemap.org/styles/liberty";
+  var map = new maplibregl.Map({
+    container: containerId,
+    style: styleUrl,
+    center: [-73.5673, 45.5017],
+    zoom: 12,
+    attributionControl: mapVar !== "plan"
+  });
+  if(mapVar === "plan") PLAN_MAP = map; else LIEUX_MAP = map;
+  var bounds = null;
+  (events || []).forEach(function(e){
     var c = coordLieu(e);
     if(!c) return;
-    var m = L.marker([c[0], c[1]]).addTo(map);
-    m.bindPopup(esc(e.title) + (e.venue ? "<br>" + esc(e.venue) : ""));
-    pts.push([c[0], c[1]]);
+    var marker = new maplibregl.Marker().setLngLat([c[1], c[0]]).addTo(map);
+    try{ marker.getElement().setAttribute("title", e.title); }catch(err){}
+    var popup = new maplibregl.Popup({offset: 25, maxWidth: "280px"}).setHTML(cartePopupHtml(e, mapVar));
+    marker.setPopup(popup);
+    if(mapVar === "lieux"){
+      popup.on("open", function(){
+        setTimeout(function(){
+          var btn = document.querySelector(".maplibregl-popup button[data-carte-lieu]");
+          if(btn){ btn.onclick = function(){ fermerCarteLieux(); ouvrirDetail(e, {jour: JOURS[curDay]}); }; }
+        }, 0);
+      });
+    }
+    if(!bounds) bounds = new maplibregl.LngLatBounds([c[1], c[0]], [c[1], c[0]]);
+    else bounds.extend([c[1], c[0]]);
   });
-  if(pts.length > 1){
-    map.fitBounds(pts, {padding: [20, 20]});
-  } else if(pts.length === 1){
-    map.setView(pts[0], 14);
+  map.on("load", function(){
+    if(bounds){
+      var n = (events || []).filter(function(e){ return coordLieu(e); }).length;
+      if(n > 1) map.fitBounds(bounds, {padding: mapVar === "plan" ? 20 : 40});
+      else map.setCenter(bounds.getCenter());
+    }
+    try{ map.resize(); }catch(err){}
+  });
+  setTimeout(function(){ try{ map.resize(); }catch(err){} }, 100);
+}
+function cartePopupHtml(e, mapVar){
+  var html = "<div style='min-width:200px;padding:2px 0'>";
+  html += "<div style='font-size:15px;font-weight:700;margin-bottom:2px;line-height:1.25'>" + esc(e.title) + "</div>";
+  var plage = fmtPlage(e);
+  if(plage) html += "<div style='font-size:12px;color:#555;margin-bottom:2px'>" + esc(plage) + "</div>";
+  if(e.venue) html += "<div style='font-size:12px;color:#555;margin-bottom:6px'>" + esc(e.venue) + "</div>";
+  var tags = "";
+  if(e.price) tags += "<span style='background:#FFF4E0;color:#9A6200;border-radius:999px;padding:2px 7px;font-size:11px;font-weight:600;margin-right:4px'>" + esc(e.price) + "</span>";
+  if(dejaAuCalendrier(e)) tags += "<span style='background:#E5F7EA;color:#1E7A34;border-radius:999px;padding:2px 7px;font-size:11px;font-weight:600'>✓ Au calendrier</span>";
+  if(tags) html += "<div style='margin-bottom:8px'>" + tags + "</div>";
+  if(mapVar === "lieux"){
+    html += "<button type='button' data-carte-lieu='1' style='border:none;background:#007AFF;color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer;width:100%'>Voir l'événement</button>";
   }
-  if(mapVar === "plan") PLAN_MAP = map;
-  else LIEUX_MAP = map;
+  html += "</div>";
+  return html;
 }
 
 function ouvrirCarteJour(day, picks){
@@ -1609,7 +1646,7 @@ function ouvrirCarteJour(day, picks){
   }
   document.getElementById("voileCarte").classList.add("ouvert");
   document.getElementById("feuilleCarte").classList.add("ouverte");
-  if(document.getElementById("planCarteMap")) setTimeout(function(){ initLeafletMap("planCarteMap", picks, "plan"); }, 50);
+  if(document.getElementById("planCarteMap")) setTimeout(function(){ initCarteMap("planCarteMap", picks, "plan"); }, 50);
 }
 function ouvrirCarteLieux(){
   var day = JOURS[curDay];
@@ -1617,43 +1654,7 @@ function ouvrirCarteLieux(){
   var vue = document.getElementById("vueCarteLieux");
   vue.hidden = false;
   vue.classList.add("ouvert");
-  if(LIEUX_MAP){ try{ LIEUX_MAP.remove(); }catch(e){} LIEUX_MAP = null; }
-  var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  var styleUrl = dark ? "https://tiles.openfreemap.org/styles/positron" : "https://tiles.openfreemap.org/styles/liberty";
-  var map = new maplibregl.Map({
-    container: "carteLieuxMap",
-    style: styleUrl,
-    center: [-73.5673, 45.5017],
-    zoom: 12,
-    attributionControl: true
-  });
-  LIEUX_MAP = map;
-  var bounds = null;
-  list.forEach(function(e){
-    var c = coordLieu(e);
-    if(!c) return;
-    var marker = new maplibregl.Marker().setLngLat([c[1], c[0]]).addTo(map);
-    var popup = new maplibregl.Popup({offset: 25}).setHTML(
-      "<div style='font-size:14px;font-weight:600;margin-bottom:2px'>" + esc(e.title) + "</div>" +
-      (e.venue ? "<div style='font-size:12px;color:#555;margin-bottom:6px'>" + esc(e.venue) + "</div>" : "") +
-      "<button type='button' data-carte-lieu='1' style='border:none;background:#007AFF;color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer'>Voir</button>"
-    );
-    marker.setPopup(popup);
-    popup.on("open", function(){
-      setTimeout(function(){
-        var btn = document.querySelector(".maplibregl-popup button[data-carte-lieu]");
-        if(btn){ btn.onclick = function(){ fermerCarteLieux(); ouvrirDetail(e, {jour: day}); }; }
-      }, 0);
-    });
-    if(!bounds) bounds = new maplibregl.LngLatBounds([c[1], c[0]], [c[1], c[0]]);
-    else bounds.extend([c[1], c[0]]);
-  });
-  if(bounds){
-    map.on("load", function(){
-      if(list.filter(function(e){return coordLieu(e);}).length > 1) map.fitBounds(bounds, {padding: 40});
-      else map.setCenter(bounds.getCenter());
-    });
-  }
+  setTimeout(function(){ initCarteMap("carteLieuxMap", list, "lieux"); }, 50);
 }
 
 function fermerCarteLieux(){
