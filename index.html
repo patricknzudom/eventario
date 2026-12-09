@@ -222,7 +222,7 @@
   }
   .annee-case{
     position:relative;justify-self:center;display:flex;align-items:center;justify-content:center;
-    width:27px;height:27px;font-size:12.5px;color:var(--texte);border-radius:50%;
+    width:27px;height:27px;font-size:12px;color:var(--texte);border-radius:50%;
   }
   .annee-case.point::after{
     content:"";position:absolute;bottom:1px;left:50%;transform:translateX(-50%);
@@ -249,7 +249,7 @@
     background:none;border:none;border-bottom:1px solid var(--separateur);
     padding:11px 2px;min-height:44px;cursor:pointer;font-size:15px;color:var(--texte);
   }
-  .tyv-heure{color:var(--gris-texte);flex:0 0 auto;min-width:86px;font-size:14px}
+  .tyv-heure{color:var(--gris-texte);flex:0 0 auto;min-width:86px;font-size:13px}
   .tyv-titre{flex:1}
   .tyv-chevron{color:var(--numero-voisin);font-size:18px;flex:0 0 auto} .itineraire-bloc{background:var(--fond-doux);border:1px solid rgba(60,60,67,.1);border-radius:14px;padding:10px 12px;margin:8px 0 4px} .itin-titre{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--gris);margin:0 0 6px} .itin-item{font-size:14px;line-height:1.4;color:var(--texte);padding:4px 0} .itin-item+.itin-item{border-top:1px solid var(--separateur);margin-top:4px;padding-top:8px} .itin-action{font-weight:600;color:var(--rouge)} .itin-maps{display:inline-block;margin-left:6px;font-size:13px;font-weight:600;color:var(--bleu);text-decoration:none} .itin-maps:active{opacity:.6}
   /* ---------- Cartes ---------- */
@@ -344,11 +344,17 @@
     border-bottom:1px solid var(--separateur);
   }
   .cal-entete-jour{
-    display:flex;align-items:center;justify-content:center;min-width:0;
-    border-left:1px solid var(--separateur);
-    font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;
+    border-left:1px solid var(--separateur);line-height:1.1;
+    white-space:nowrap;overflow:hidden;
   }
-  .cal-entete-jour.aujourdhui{color:var(--rouge)}
+  .cal-entete-nom{
+    font-size:11px;font-weight:600;color:var(--gris-texte);
+    text-transform:uppercase;letter-spacing:.3px;
+  }
+  .cal-entete-date{font-size:13px;font-weight:600}
+  .cal-entete-jour.aujourdhui{color:var(--rouge-texte)}
+  .cal-entete-jour.aujourdhui .cal-entete-nom{color:var(--rouge-texte)}
   .cal-toute-journee{
     position:sticky;top:calc(var(--entete-h) + 36px);z-index:39;
     background:var(--entete-fond-fort);border-bottom:1px solid var(--separateur);
@@ -393,7 +399,10 @@
   .cal-maintenant{
     position:absolute;left:0;right:0;height:0;border-top:2px solid var(--rouge);z-index:5;pointer-events:none;
   }
-  .cal-maintenant.pale{opacity:.18}
+  .cal-maintenant::after{
+    content:"";position:absolute;left:-3px;top:-5px;width:8px;height:8px;
+    border-radius:50%;background:var(--rouge);
+  }
   .cal-maintenant-pilule{
     position:absolute;right:0;transform:translateY(-50%);z-index:6;pointer-events:none;
     background:var(--rouge);color:#fff;border-radius:999px;padding:1px 6px;
@@ -415,7 +424,7 @@
     border:none;background:var(--carte);color:var(--rouge);font-size:16px;font-weight:600;
   }
   .btn-retirer:active{opacity:.65}
-  .detail-info{color:var(--gris-texte);font-size:14px;margin:14px 2px 0;text-align:center}
+  .detail-info{color:var(--gris-texte);font-size:13px;margin:14px 2px 0;text-align:center}
   /* ---------- Pilules flottantes du bas façon iOS ---------- */
   .barre-bas{
     position:fixed;left:0;right:0;bottom:0;z-index:60;
@@ -519,9 +528,13 @@
 @media (prefers-reduced-motion: reduce){
   *{animation:none!important;transition:none!important}
 }
-/* ---------- Petits écrans ---------- */
+/* ---------- Petits écrans : l'heure passe au-dessus du titre ---------- */
 @media (max-width:360px){
-  .c-heure{flex-basis:64px;font-size:12px}
+  .c-row{flex-wrap:wrap;row-gap:2px}
+  .c-heure{flex:0 0 100%;order:1;text-align:left;font-size:12px;padding:0}
+  .c-barre{order:2}
+  .c-main{order:3;flex:1 1 0;min-width:0}
+  .c-controles{order:4}
   .c-titre{font-size:16px}
   .tyv-heure{min-width:70px}
 }
@@ -535,6 +548,8 @@
 @media (prefers-color-scheme: dark){
   .tag.prix{background:#3A2E14;color:#FFD08A}
   .tag.deja,.tag.ajoute{background:#14351F;color:#7BE39A}
+  /* La carte dessinée est une image claire : on l'inverse pour le fond noir. */
+  .carte-svg{filter:invert(.9) hue-rotate(180deg)}
 }
 </style>
 </head>
@@ -629,7 +644,9 @@ function tousFiltresActifs(filtres){
    et la feuille agissent sur la vue courante (le Récap, non filtré,
    retombe sur les filtres de la liste). */
 function filtresCourants(){
-  var effective = vue === "mensuel" ? vueRetourMensuel() : vue;
+  /* L'annuelle montre les mêmes événements que le calendrier : elle
+     édite donc les filtres du calendrier. */
+  var effective = vue === "mensuel" ? vueRetourMensuel() : (vue === "annee" ? "calendrier" : vue);
   return effective === "calendrier" ? state.filtresCal : state.filtres;
 }
 var DATA = null; var SYNC_APPLIED = {}; var SYNC_UPDATED_AT = "";
@@ -705,7 +722,22 @@ function normalize(s){
 function markTouched(k){
   if(state.touched.indexOf(k) === -1) state.touched.push(k);
 }
-function saveState(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(err){} }
+var quotaSignale = false;
+function saveState(){
+  try{
+    localStorage.setItem(LS_KEY, JSON.stringify(state));
+    return true;
+  }catch(err){
+    /* Stockage plein ou navigation privée : on le dit une fois. */
+    if(!quotaSignale){
+      quotaSignale = true;
+      var t = el('<div class="toast" role="status"><span>Enregistrement impossible sur cet appareil.</span></div>');
+      document.body.appendChild(t);
+      setTimeout(function(){ t.remove(); }, 6000);
+    }
+    return false;
+  }
+}
 function isDismissed(e){ return state.dismissed.indexOf(keyOf(e)) !== -1; }
 function isPicked(e){ return !!state.picks[keyOf(e)]; }
 
@@ -937,10 +969,6 @@ function renderHeader(){
     });
     bandeau.appendChild(b);
   });
-  /* Hauteur réelle de l'en-tête sticky, pour coller les en-têtes de
-     colonnes et la rangée toute la journée juste en dessous. */
-  document.documentElement.style.setProperty(
-    "--entete-h", document.querySelector("header").offsetHeight + "px");
   document.getElementById("hDate").textContent =
     vue === "recap" ? ("Récap · " + fenetreLabel()) : fullDayLabel(day);
 }
@@ -1562,7 +1590,7 @@ function recapView(){
     });
     wrap.appendChild(sec);
   });
-  if(!any) wrap.appendChild(el('<p class="vide">Rien de coché</p>'));
+  if(!any) wrap.appendChild(el('<p class="vide">Aucun événement coché</p>'));
   return wrap;
 }
 
@@ -1711,7 +1739,7 @@ function calendrierView(){
   parJour.forEach(function(l){ total += l.length; });
   if(!total){
     if(totalAcceptes){
-      wrap.appendChild(el('<p class="cal-vide">Filtres actifs</p>'));
+      wrap.appendChild(el('<p class="cal-vide">Aucun événement avec ces filtres</p>'));
     } else {
       wrap.appendChild(el('<p class="cal-vide">Aucun événement</p>'));
     }
@@ -1722,8 +1750,12 @@ function calendrierView(){
   entetes.style.gridTemplateColumns = colonnes;
   entetes.appendChild(el("<div></div>"));
   jours.forEach(function(d){
+    var p = d.date.split("-");
+    var nom = (JOUR_COURT[d.dayName] || String(d.dayName).slice(0, 3).toLowerCase() + ".").replace(".", "");
     entetes.appendChild(el(
-      '<div class="cal-entete-jour' + (d.date === t ? " aujourdhui" : "") + '">' + esc(jourCourt(d)) + "</div>"
+      '<div class="cal-entete-jour' + (d.date === t ? " aujourdhui" : "") + '">' +
+      '<span class="cal-entete-nom">' + esc(nom) + "</span>" +
+      '<span class="cal-entete-date">' + parseInt(p[2], 10) + " " + MOIS_COURT[parseInt(p[1], 10) - 1] + "</span></div>"
     ));
   });
   wrap.appendChild(entetes);
@@ -1747,7 +1779,7 @@ function calendrierView(){
     });
     var tj = el('<div class="cal-toute-journee"></div>');
     tj.style.gridTemplateColumns = colonnes;
-    var label = el('<div class="cal-tj-label">toute la journée</div>');
+    var label = el('<div class="cal-tj-label">Toute la journée</div>');
     label.style.gridColumn = "1";
     label.style.gridRow = "1 / span " + rangees.length;
     tj.appendChild(label);
@@ -1820,15 +1852,15 @@ function calendrierView(){
       bloc.addEventListener("click", function(){ ouvrirDetail(it.e, {jour: d}); });
       col.appendChild(bloc);
     });
-    if(jours.some(function(j){ return j.date === t; })){
-      var now = nowToronto();
-      var ligne = el('<div class="cal-maintenant' +
-        (d.date === t ? "" : " pale") + '"></div>');
-      ligne.style.top = ((now.getHours() * 60 + now.getMinutes()) / 60 * CAL_HAUTEUR_HEURE) + "px";
-      col.appendChild(ligne);
-    }
     colsJours.appendChild(col);
   });
+  /* Ligne « maintenant » : un seul trait continu sur les deux jours. */
+  if(jours.some(function(j){ return j.date === t; })){
+    var now = nowToronto();
+    var ligne = el('<div class="cal-maintenant"></div>');
+    ligne.style.top = ((now.getHours() * 60 + now.getMinutes()) / 60 * CAL_HAUTEUR_HEURE) + "px";
+    colsJours.appendChild(ligne);
+  }
   grille.appendChild(colsJours);
   wrap.appendChild(grille);
   return wrap;
@@ -1957,7 +1989,7 @@ function anneeView(){
       if(!c.dansMois) cls += " voisin";
       if(c.date === t) cls += " aujourdhui";
       if(c.date === focus) cls += " focus";
-      if(acceptes[c.date] && acceptes[c.date].length) cls += " point";
+      if(acceptes[c.date] && acceptes[c.date].some(function(e){ return matchFilter(e, state.filtresCal); })) cls += " point";
       grille.appendChild(el('<span class="' + cls + '">' + c.jour + "</span>"));
     });
     bloc.appendChild(grille);
@@ -2490,6 +2522,16 @@ function erreurChargement(){
   b.addEventListener("click", demarrer);
   main.appendChild(b);
 }
+/* Hauteur réelle de l'en-tête sticky : une mesure, puis suivi par
+   ResizeObserver (plus de reflow forcé à chaque rendu). */
+function majHauteurEntete(){
+  var h = document.querySelector("header");
+  if(h) document.documentElement.style.setProperty("--entete-h", h.offsetHeight + "px");
+}
+majHauteurEntete();
+if("ResizeObserver" in window){
+  new ResizeObserver(majHauteurEntete).observe(document.querySelector("header"));
+}
 function demarrer(){
   document.getElementById("main").innerHTML = '<p class="chargement">Chargement…</p>';
   chargerDonnees()
@@ -2507,9 +2549,8 @@ function demarrer(){
       });
       w.allWeek = (w.allWeek || []).filter(function(e){ return !isPast(e, w.weekEnd); });
     });
-    /* Fourchette de 21 jours à partir d'aujourd'hui, jour présent inclus :
-       jours consécutifs, trous comblés par des jours vides, jamais au-delà
-       du dernier jour couvert par les données. */
+    /* Fenêtre de 35 jours à partir d'aujourd'hui, jour présent inclus :
+       jours consécutifs, trous comblés par des jours vides. */
     var parDate = {};
     DATA.weeks.forEach(function(w){
       w.days.forEach(function(dd){
