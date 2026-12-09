@@ -506,13 +506,54 @@
   .feuille-row.actif .coche{visibility:visible}
 .tuyvas-entete{display:flex;align-items:center;justify-content:space-between;margin:18px 0 6px}
 .tuyvas-entete .section-titre{margin:0}
-.btn-carte-jour{background:var(--fond-doux);border:1px solid rgba(60,60,67,.1);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--bleu-texte);cursor:pointer}
+.btn-carte-jour{
+  display:inline-flex;align-items:center;gap:5px;min-height:32px;
+  background:rgba(0,122,255,.1);border:none;border-radius:999px;padding:6px 12px;
+  font-size:13px;font-weight:600;color:var(--bleu-texte);cursor:pointer;
+}
+.btn-carte-jour:active{opacity:.6}
+.btn-carte-jour svg{flex:0 0 auto}
 .carte-svg-wrap{background:var(--carte);border:1px solid rgba(60,60,67,.1);border-radius:16px;padding:8px;overflow:hidden;margin-bottom:12px}
 .carte-svg{display:block;width:100%;height:auto}
-.carte-etapes{background:var(--carte);border-radius:14px;overflow:hidden}
-.carte-etape{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border-bottom:1px solid var(--separateur);font-size:14px}
-.carte-etape:last-child{border-bottom:none}
-.carte-num{width:22px;height:22px;border-radius:50%;background:var(--rouge);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-top:1px}
+/* ---------- Plan du jour (feuille) ---------- */
+.plan-resume{background:var(--carte);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.plan-date{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--gris)}
+.plan-stats{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:14px;color:var(--texte-doux)}
+.plan-stats strong{color:var(--texte);font-weight:600}
+.plan-liste{list-style:none;margin:0;padding:0}
+.plan-item{display:flex;gap:10px}
+.plan-heure{
+  flex:0 0 58px;text-align:right;padding-top:14px;line-height:1.3;
+  font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--texte);
+}
+.plan-heure small{display:block;font-weight:400;font-size:11.5px;color:var(--gris);text-transform:uppercase;letter-spacing:.3px}
+.plan-rail{flex:0 0 12px;display:flex;flex-direction:column;align-items:center;padding-top:16px}
+.plan-dot{width:10px;height:10px;border-radius:50%;background:var(--rouge);flex:0 0 auto}
+.plan-ligne{flex:1;width:2px;min-height:12px;background:var(--separateur);margin:3px 0;border-radius:1px}
+.plan-contenu{flex:1;min-width:0;padding:8px 0 12px}
+.plan-carte{
+  display:block;width:100%;text-align:left;font:inherit;color:var(--texte);
+  background:var(--carte);border:none;border-radius:12px;padding:12px 14px;cursor:pointer;
+}
+.plan-carte:active{opacity:.6}
+.plan-titre{display:block;font-size:16px;font-weight:600;line-height:1.25}
+.plan-lieu{display:block;font-size:13px;color:var(--gris-texte);margin-top:3px}
+.plan-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.plan-trajet .plan-contenu{padding:2px 0 14px}
+.plan-trajet-txt{font-size:13px;line-height:1.5;color:var(--gris-texte)}
+.plan-trajet-txt .plan-lien{color:var(--bleu-texte);font-weight:600;text-decoration:none;white-space:nowrap}
+.plan-alerte{color:var(--rouge);font-weight:600}
+.plan-libre{color:var(--texte-doux)}
+.plan-carte-bloc{background:var(--carte);border-radius:14px;overflow:hidden}
+.plan-carte-bloc summary{
+  display:flex;align-items:center;min-height:44px;padding:12px 16px;
+  font-size:15px;font-weight:600;color:var(--bleu-texte);cursor:pointer;list-style:none;
+}
+.plan-carte-bloc summary::-webkit-details-marker{display:none}
+.plan-carte-bloc summary::after{content:"›";margin-left:auto;font-size:18px;color:var(--gris);transition:transform .2s}
+.plan-carte-bloc[open] summary::after{transform:rotate(90deg)}
+.plan-carte-bloc .carte-svg-wrap{border:none;border-radius:0;margin:0;padding:0 8px 10px}
+.plan-note{font-size:12.5px;color:var(--gris-texte);margin:14px 2px 0;text-align:center}
 /* ---------- Bandeau d'annulation ---------- */
 .toast{
   position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));
@@ -552,6 +593,8 @@
   .tag.deja,.tag.ajoute{background:#14351F;color:#7BE39A}
   /* La carte dessinée est une image claire : on l'inverse pour le fond noir. */
   .carte-svg{filter:invert(.9) hue-rotate(180deg)}
+  /* La feuille est à #1C1C1E : les blocs du plan prennent un ton plus clair. */
+  .plan-resume,.plan-carte,.plan-carte-bloc{background:#2C2C2E}
 }
 </style>
 </head>
@@ -601,9 +644,9 @@
 </section>
 
 <div class="voile voile-detail" id="voileCarte"></div>
-<section class="feuille feuille-detail" id="feuilleCarte" role="dialog" aria-modal="true" aria-label="Carte du jour">
+<section class="feuille feuille-detail" id="feuilleCarte" role="dialog" aria-modal="true" aria-label="Plan du jour">
   <div class="feuille-top">
-    <h2>Carte du jour</h2>
+    <h2>Plan du jour</h2>
     <button class="btn-termine" id="btnCarteTermine">Terminé</button>
   </div>
   <div class="detail-corps" id="carteCorps"></div>
@@ -1284,18 +1327,105 @@ function renderCarteJourSvg(picks){
   svg += '</svg>';
   return svg;
 }
-function ouvrirCarteJour(day, picks){
-  var html = '<div class="carte-svg-wrap">' + renderCarteJourSvg(picks) + '</div>';
-  html += '<div class="carte-etapes">';
+function dureeTexte(m){
+  /* 95 → « 1 h 35 », 30 → « 30 min ». */
+  m = Math.round(m);
+  if(m <= 0) return "0 min";
+  var h = Math.floor(m / 60), r = m % 60;
+  if(h && r) return h + " h " + (r < 10 ? "0" + r : r);
+  if(h) return h + " h";
+  return r + " min";
+}
+function lienItineraire(a, b){
+  var s = appleMapsQuery(a), d = appleMapsQuery(b);
+  if(!s || !d) return "";
+  return ' <a class="plan-lien" href="https://maps.apple.com/?saddr=' + encodeURIComponent(s) +
+    '&daddr=' + encodeURIComponent(d) + '" target="_blank" rel="noopener">Itinéraire ›</a>';
+}
+function planJourHtml(day, picks){
+  /* Plan de la journée : heure de chaque arrêt, trajet entre deux arrêts,
+     temps libre, alerte de chevauchement. */
+  var etapes = [], legs = [], premier = null, dernier = null;
+  var totalTrajet = 0, chevauchements = 0;
   for(var i = 0; i < picks.length; i++){
-    var e = picks[i];
-    var meta = fmtPlage(e) + (e.venue ? " · " + e.venue : "");
-    html += '<div class="carte-etape"><span class="carte-num">' + (i + 1) + '</span><div><strong>' + esc(e.title) + '</strong>';
-    if(meta) html += '<div style="color:var(--gris);font-size:13px;margin-top:2px">' + esc(meta) + '</div>';
-    html += '</div></div>';
+    var e = picks[i], s = parseMin(e.startTime), fin = s === null ? null : estEndMin(e, s);
+    if(s !== null && (premier === null || s < premier)) premier = s;
+    if(fin !== null && (dernier === null || fin > dernier)) dernier = fin;
+    etapes.push({e: e, s: s, fin: fin});
   }
+  for(var j = 0; j < etapes.length - 1; j++){
+    var a = etapes[j], b = etapes[j + 1];
+    if(a.s === null || b.s === null){ legs.push(null); continue; }
+    var t = trajetMinutes(a.e, b.e);
+    var depart = b.s - t;
+    var libre = depart - a.fin;
+    var tard = a.fin + t > b.s;
+    totalTrajet += t;
+    if(tard) chevauchements++;
+    legs.push({t: t, depart: depart, libre: libre, tard: tard});
+  }
+  var html = '<div class="plan-resume"><div class="plan-date">' + esc(fullDayLabel(day)) + '</div><div class="plan-stats">';
+  html += '<span><strong>' + picks.length + '</strong> arrêt' + (picks.length > 1 ? 's' : '') + '</span>';
+  if(premier !== null && dernier !== null && dernier > premier){
+    html += '<span><strong>' + fmtMin(premier) + '</strong> → <strong>' + fmtMin(dernier) + '</strong></span>';
+  }
+  if(totalTrajet > 0) html += '<span><strong>~' + dureeTexte(totalTrajet) + '</strong> de trajet</span>';
   html += '</div>';
-  document.getElementById("carteCorps").innerHTML = html;
+  if(chevauchements){
+    html += '<p class="plan-alerte" style="margin:8px 0 0;font-size:13px">' + chevauchements +
+      ' chevauchement' + (chevauchements > 1 ? 's' : '') + ' dans la journée.</p>';
+  }
+  html += '</div><ol class="plan-liste">';
+  for(var k = 0; k < etapes.length; k++){
+    var st = etapes[k], ev = st.e;
+    html += '<li class="plan-item plan-etape">';
+    html += '<div class="plan-heure">' + (st.s !== null ? fmtMin(st.s) : '') +
+      (st.s !== null && st.fin !== null && st.fin > st.s ? '<small>' + fmtMin(st.fin) + '</small>' : '') + '</div>';
+    html += '<div class="plan-rail"><span class="plan-dot"></span>' +
+      (k < etapes.length - 1 ? '<span class="plan-ligne"></span>' : '') + '</div>';
+    html += '<div class="plan-contenu"><button type="button" class="plan-carte" data-etape="' + k + '">' +
+      '<span class="plan-titre">' + esc(ev.title) + '</span>';
+    if(ev.venue) html += '<span class="plan-lieu">' + esc(ev.venue) + '</span>';
+    var tags = '';
+    if(ev.price) tags += '<span class="tag prix">' + esc(ev.price) + '</span>';
+    if(ev.alreadyInCalendar) tags += '<span class="tag ajoute">✓ Au calendrier</span>';
+    if(tags) html += '<span class="plan-tags">' + tags + '</span>';
+    html += '</button></div></li>';
+    if(k < etapes.length - 1){
+      var leg = legs[k];
+      html += '<li class="plan-item plan-trajet">';
+      html += '<div class="plan-heure">' + (leg && !leg.tard ? fmtMin(leg.depart) + '<small>partir</small>' : '') + '</div>';
+      html += '<div class="plan-rail"><span class="plan-ligne"></span></div>';
+      html += '<div class="plan-contenu"><div class="plan-trajet-txt">';
+      if(!leg){
+        html += '<span>Heure à confirmer</span>';
+      } else if(leg.tard){
+        html += '<span class="plan-alerte">Chevauchement : tu arrives après le début</span>' +
+          lienItineraire(etapes[k].e, etapes[k + 1].e);
+      } else {
+        html += '<span>' + dureeTexte(leg.t) + ' de trajet</span>' + lienItineraire(etapes[k].e, etapes[k + 1].e);
+        if(leg.libre >= 20) html += ' · <span class="plan-libre">' + dureeTexte(leg.libre) + ' libre</span>';
+      }
+      html += '</div></div></li>';
+    }
+  }
+  html += '</ol>';
+  html += '<details class="plan-carte-bloc"><summary>Voir la carte des arrêts</summary>' +
+    '<div class="carte-svg-wrap">' + renderCarteJourSvg(picks) + '</div></details>';
+  html += '<p class="plan-note">Les temps de trajet sont des estimations.</p>';
+  return html;
+}
+function ouvrirCarteJour(day, picks){
+  document.getElementById("carteCorps").innerHTML = planJourHtml(day, picks);
+  var boutons = document.querySelectorAll("#carteCorps .plan-carte");
+  for(var i = 0; i < boutons.length; i++){
+    boutons[i].addEventListener("click", function(){
+      var e = picks[parseInt(this.getAttribute("data-etape"), 10)];
+      if(!e) return;
+      fermerCarteJour();
+      ouvrirDetail(e, {jour: day});
+    });
+  }
   document.getElementById("voileCarte").classList.add("ouvert");
   document.getElementById("feuilleCarte").classList.add("ouverte");
 }
@@ -1307,7 +1437,7 @@ function tuYVas(day){
   var picks = visibleEvents(day.events).filter(function(e){ return isPicked(e) && matchFilter(e, state.filtres); });
   picks.sort(function(a, b){ return String(a.startTime || "99").localeCompare(String(b.startTime || "99")); });
   if(!picks.length) return document.createDocumentFragment();
-  var box = el('<section class="tuyvas"><div class="tuyvas-entete"><h2 class="section-titre">Tu y vas</h2>' + (picks.length >= 2 ? '<button type="button" class="btn-carte-jour">Carte du jour</button>' : '') + '</div></section>');
+  var box = el('<section class="tuyvas"><div class="tuyvas-entete"><h2 class="section-titre">Tu y vas</h2>' + (picks.length >= 2 ? '<button type="button" class="btn-carte-jour" aria-label="Ouvrir le plan du jour"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="18" r="2.6" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.6" stroke="currentColor" stroke-width="2"/><path d="M18 8.6c0 5.2-12 2.6-12 7.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Plan du jour</button>' : '') + '</div></section>');
   var btnCarte = box.querySelector(".btn-carte-jour");
   if(btnCarte){ btnCarte.addEventListener("click", function(){ ouvrirCarteJour(day, picks); }); }
   picks.forEach(function(e){
