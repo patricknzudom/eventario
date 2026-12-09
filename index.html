@@ -1560,7 +1560,7 @@ function initCarteMap(containerId, events, mapVar){
     style: styleUrl,
     center: [-73.5673, 45.5017],
     zoom: 12,
-    attributionControl: mapVar !== "plan"
+    attributionControl: mapVar === "plan" ? false : {compact: true}
   });
   if(mapVar === "plan") PLAN_MAP = map; else LIEUX_MAP = map;
   var bounds = null;
