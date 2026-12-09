@@ -24,7 +24,7 @@ Site statique (GitHub Pages) : les événements étudiants et de groupes à Mont
 
 En-tête : mois/année à gauche, filtres et recherche à droite. Barre du bas : « Aujourd'hui », bascule liste/calendrier et Récap.
 
-Navigation : taper le mois ouvre l'année, retaper le referme ; « Aujourd'hui » revient au jour présent ; Échap ferme les feuilles ; les flèches changent d'année dans la vue annuelle.
+Navigation : pincer avec deux doigts change le zoom, comme Calendrier iOS. Doigts écartés = plus de détail (année → mois → 2 jours → jour) ; doigts rapprochés = vue plus large. Sur ordinateur : Ctrl + molette, ou pincement du trackpad. Taper le mois ouvre l'année, retaper le referme ; « Aujourd'hui » revient au jour présent ; Échap ferme les feuilles ; les flèches changent d'année dans la vue annuelle.
 
 ## État local (sur l'appareil)
 
