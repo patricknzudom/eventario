@@ -1564,10 +1564,12 @@ function initCarteMap(containerId, events, mapVar){
   });
   if(mapVar === "plan") PLAN_MAP = map; else LIEUX_MAP = map;
   var bounds = null;
+  var ptsLngLat = [];
   (events || []).forEach(function(e){
     var c = coordLieu(e);
     if(!c) return;
     var marker = new maplibregl.Marker().setLngLat([c[1], c[0]]).addTo(map);
+    ptsLngLat.push([c[1], c[0]]);
     try{ marker.getElement().setAttribute("title", e.title); }catch(err){}
     var popup = new maplibregl.Popup({offset: 25, maxWidth: "280px"}).setHTML(cartePopupHtml(e, mapVar));
     marker.setPopup(popup);
@@ -1587,6 +1589,12 @@ function initCarteMap(containerId, events, mapVar){
       var n = (events || []).filter(function(e){ return coordLieu(e); }).length;
       if(n > 1) map.fitBounds(bounds, {padding: mapVar === "plan" ? 20 : 40});
       else map.setCenter(bounds.getCenter());
+    }
+    if(mapVar === "plan" && ptsLngLat.length > 1){
+      try{
+        map.addSource("plan-route", {type:"geojson", data:{type:"Feature", properties:{}, geometry:{type:"LineString", coordinates: ptsLngLat}}});
+        map.addLayer({id:"plan-route", type:"line", source:"plan-route", layout:{}, paint:{"line-color":"#007AFF","line-width":2,"line-dasharray":[2,2]}});
+      }catch(err){}
     }
     try{ map.resize(); }catch(err){}
   });
