@@ -1,6 +1,6 @@
 # Eventario — événements de la semaine à Montréal
 
-Site statique (GitHub Pages) : les événements étudiants et de groupes à Montréal, semaine par semaine, avec sélection (« Tu y vas »), filtres, commentaires et export vers le calendrier.
+Site statique (GitHub Pages) : les événements étudiants et de groupes à Montréal, semaine par semaine, avec sélection (« Tu y vas »), filtres, recherche, partage et export vers le calendrier.
 
 ## Fichiers
 
@@ -25,16 +25,7 @@ Navigation : taper le mois ouvre l'année, retaper le referme ; « Aujourd'hui �
 
 ## État local (sur l'appareil)
 
-Picks, suppressions (×), commentaires écrits, filtres et préférences sont gardés dans le `localStorage` (namespace `evenements-site-v1`). Au premier chargement, les picks sont initialisés depuis `data.json` (`pickStatus` « ajoute » / « choisi » = coché) ; ensuite, le localStorage fait foi. Les clés hors de la fenêtre de 35 jours sont purgées à chaque chargement.
-
-## Canal commentaires — issues GitHub
-
-Sous chaque carte, la boîte de commentaire + le bouton « Envoyer à Muse » ouvrent une issue GitHub **préremplie** sur le dépôt `patricknzudom/eventario` (nouvel onglet, connexion GitHub requise) :
-
-- titre : `Commentaire — <titre de l'événement>`
-- corps : première ligne `type: commentaire`, puis les références de l'événement, puis `Commentaire de Patrick :` et le texte tapé.
-
-Le commentaire est aussi enregistré localement et affiché dans la liste de la carte.
+Picks, suppressions (×), filtres et préférences sont gardés dans le `localStorage` (namespace `evenements-site-v1`). Au premier chargement, les picks sont initialisés depuis `data.json` (`pickStatus` « ajoute » / « choisi » = coché) ; ensuite, le localStorage fait foi. Les clés hors de la fenêtre de 35 jours sont purgées à chaque chargement.
 
 ## Refresh quotidien
 

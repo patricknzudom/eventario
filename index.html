@@ -99,7 +99,10 @@
     font-size:17px;
   }
   .pilule:active{opacity:.65}
-  .h-mois{font-size:20px;font-weight:600;letter-spacing:-.3px;margin:0;padding:0 20px 0 14px}
+  .h-mois{font-size:20px;font-weight:600;letter-spacing:-.3px;margin:0;padding:0 20px 0 14px;min-width:0;overflow:hidden}
+  .h-droite{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+  .btn-chercher{padding:0 15px;flex:0 0 auto}
+  .btn-chercher svg{display:block}
   .h-mois svg{transition:transform .2s ease}
   .h-mois svg.ouvrir{transform:rotate(-90deg)}
   .btn-vue{padding:0 16px;flex:0 0 auto}
@@ -330,6 +333,29 @@
   }
   .recap-row small{color:var(--gris-texte);font-size:13px}
   .vide{color:var(--gris);font-size:15px;padding:18px 2px}
+  /* ---------- Recherche ---------- */
+  .recherche-champ{
+    width:100%;margin:2px 0 12px;padding:10px 12px;min-height:44px;
+    border:none;border-radius:10px;background:var(--carte);color:var(--texte);
+    font-size:16px;font-family:inherit;-webkit-appearance:none;appearance:none;
+  }
+  .recherche-row{
+    display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;
+    background:var(--carte);border:none;border-bottom:1px solid var(--separateur);
+    padding:11px 14px;cursor:pointer;font-family:inherit;
+  }
+  .recherche-row:first-child{border-radius:12px 12px 0 0}
+  .recherche-row:last-child{border-bottom:none;border-radius:0 0 12px 12px}
+  .recherche-row:active{opacity:.6}
+  .recherche-quand{font-size:12px;font-weight:600;color:var(--gris);text-transform:capitalize}
+  .recherche-titre{font-size:15px;font-weight:600;color:var(--texte)}
+  .recherche-meta{font-size:13px;color:var(--gris-texte)}
+  .btn-partager{
+    width:100%;min-height:50px;margin-top:10px;padding:12px 18px;border-radius:12px;
+    cursor:pointer;border:none;background:var(--carte);color:var(--bleu-texte);
+    font-size:16px;font-weight:600;
+  }
+  .btn-partager:active{opacity:.65}
   .chargement{padding:30px 2px;color:var(--gris)}
   /* ---------- Vue calendrier 2 jours façon Apple ---------- */
   main.vue-calendrier{padding-left:0;padding-right:0;padding-top:0}
@@ -547,8 +573,24 @@
   background:var(--carte);border-radius:14px;font-size:15px;font-weight:600;
   color:var(--bleu-texte);text-decoration:none;
 }
-.plan-route span{margin-left:auto;font-size:18px;color:var(--gris)}
-.plan-route:active{opacity:.6}
+  .plan-route span{margin-left:auto;font-size:18px;color:var(--gris)}
+  .plan-route:active{opacity:.6}
+  .plan-partager{width:100%;border:none;cursor:pointer;font-family:inherit;text-align:left;margin-top:8px}
+  .plan-maintenant{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px;
+    padding:12px 14px;background:var(--carte);border-radius:14px;
+    border-left:4px solid var(--rouge);
+  }
+  .plan-maintenant > div{flex:1 1 55%;min-width:0}
+  .plan-mtn-label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--rouge)}
+  .plan-mtn-titre{display:block;font-size:15px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+  .plan-mtn-quand{display:block;font-size:13px;color:var(--gris-texte)}
+  .plan-mtn-btn{
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+    min-height:44px;padding:8px 14px;border-radius:999px;
+    background:var(--bleu);color:#fff;font-size:14px;font-weight:600;text-decoration:none;
+  }
+  .plan-mtn-btn:active{opacity:.7}
 .plan-note{font-size:12.5px;color:var(--gris-texte);margin:14px 2px 0;text-align:center}
 /* ---------- Bandeau d'annulation ---------- */
 .toast{
@@ -588,7 +630,7 @@
   .tag.prix{background:#3A2E14;color:#FFD08A}
   .tag.deja,.tag.ajoute{background:#14351F;color:#7BE39A}
   /* La feuille est à #1C1C1E : les blocs du plan prennent un ton plus clair. */
-  .plan-resume,.plan-carte,.plan-route{background:#2C2C2E}
+  .plan-resume,.plan-carte,.plan-route,.plan-maintenant{background:#2C2C2E}
 }
 </style>
 </head>
@@ -598,7 +640,10 @@
 <header>
   <div class="h-top">
     <button class="pilule h-mois" id="hMois" aria-label="Vue annuelle"><svg class="chevron-mois" width="13" height="20" viewBox="0 0 15 22" fill="none" aria-hidden="true"><path d="M12 2.5 3.5 11 12 19.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="hMoisTexte"></span></button>
-    <button class="pilule btn-vue" id="btnVue" aria-label="Calendrier"></button>
+    <div class="h-droite">
+      <button class="pilule btn-chercher" id="btnChercher" aria-label="Chercher un événement"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button class="pilule btn-vue" id="btnVue" aria-label="Calendrier"></button>
+    </div>
   </div>
   <div class="bandeau" id="bandeau"></div>
   <div class="h-date" id="hDate"></div>
@@ -620,11 +665,25 @@
     <button class="btn-termine" id="btnTermine">Terminé</button>
   </div>
   <div class="feuille-corps">
+    <h3 class="feuille-section-titre">Raccourcis</h3>
+    <div class="feuille-liste" id="feuilleRapides"></div>
     <h3 class="feuille-section-titre">Types</h3>
     <div class="feuille-liste" id="feuilleTypes"></div>
     <h3 class="feuille-section-titre">Activités</h3>
     <div class="feuille-liste" id="feuilleActivites"></div>
     <button class="btn-tout-afficher" id="btnToutAfficher">Tout afficher</button>
+  </div>
+</section>
+
+<div class="voile voile-detail" id="voileRecherche"></div>
+<section class="feuille feuille-detail" id="feuilleRecherche" role="dialog" aria-modal="true" aria-label="Chercher un événement">
+  <div class="feuille-top">
+    <h2>Chercher</h2>
+    <button class="btn-termine" id="btnRechercheTermine">Terminé</button>
+  </div>
+  <div class="detail-corps">
+    <input class="recherche-champ" id="rechercheChamp" type="search" inputmode="search" autocomplete="off" placeholder="Titre, lieu, groupe…" aria-label="Chercher un événement">
+    <div id="rechercheResultats"></div>
   </div>
 </section>
 
@@ -746,15 +805,19 @@ function normalize(s){
     types: TYPES.map(function(t){ return t.id; }),
     tags: ACTIVITES.map(function(a){ return a.id; })
   };
+  var rapides = {
+    gratuit: !!(s.rapides && s.rapides.gratuit),
+    soir: !!(s.rapides && s.rapides.soir)
+  };
   return {
     seeded: !!s.seeded,
     picks: s.picks || {},
     dismissed: s.dismissed || [],
     touched: touched,
     exported: s.exported || {},
-    localComments: s.localComments || {},
     filtres: filtres,
     filtresCal: filtresCal,
+    rapides: rapides,
     hintSwipe: !!s.hintSwipe
   };
 }
@@ -858,10 +921,27 @@ function eachEvent(fn){
   });
 }
 function visibleEvents(list, spanEnd){ return (list || []).filter(function(e){ return !isDismissed(e) && !isPast(e, spanEnd); }); }
+/* Raccourcis : « Gratuit » et « Ce soir ». Communs aux vues (liste et
+   calendrier). Un prix inconnu compte comme gratuit : mieux vaut montrer
+   un événement sans frais connus que le cacher. */
+function estGratuit(e){
+  var p = String(e.price == null ? "" : e.price).toLowerCase().trim();
+  if(!p || p === "à confirmer" || p === "a confirmer") return true;
+  if(p.indexOf("gratuit") !== -1 || p.indexOf("free") !== -1) return true;
+  return /^0+\s*\$/.test(p);
+}
+function estCeSoir(e){
+  var s = parseMin(e.startTime);
+  return s !== null && s >= 17 * 60;
+}
 function matchFilter(e, filtres){
   if(filtres.types.indexOf(e.category) === -1) return false;
   var tags = (e.tags && e.tags.length) ? e.tags : ["social"];
-  return tags.some(function(t){ return filtres.tags.indexOf(t) !== -1; });
+  if(!tags.some(function(t){ return filtres.tags.indexOf(t) !== -1; })) return false;
+  var r = state.rapides || {};
+  if(r.gratuit && !estGratuit(e)) return false;
+  if(r.soir && !estCeSoir(e)) return false;
+  return true;
 }
 function legacyKeyOf(e){ return e.date + "|" + e.title + "|" + (e.host || ""); }
 function isEventSynced(e){
@@ -1015,7 +1095,7 @@ function renderBarreBas(){
   var btnTypes = document.getElementById("btnTypes");
   /* Icône teintée quand des filtres sont actifs dans la vue courante. */
   var f = filtresCourants();
-  var actifs = !tousFiltresActifs(f);
+  var actifs = !tousFiltresActifs(f) || state.rapides.gratuit || state.rapides.soir;
   btnTypes.classList.toggle("filtres-actifs", actifs);
   btnTypes.setAttribute("aria-label", actifs ? "Filtres actifs" : "Filtres");
   var n = unsyncedPicksCount();
@@ -1232,6 +1312,11 @@ function montrealCoords(e){
   for(var i = 0; i < key.length; i++){ h = (h * 31 + key.charCodeAt(i)) % 997; }
   return {x: 135 + (h % 110), y: 100 + ((h >> 3) % 80)};
 }
+function lienPartirMaintenant(e){
+  var q = appleMapsQuery(e);
+  if(!q) return "";
+  return "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=" + encodeURIComponent(q);
+}
 function lienItineraireComplet(picks){
   /* Un seul lien : tous les arrêts, dans l'ordre. Google Maps accepte
      plusieurs arrêts, Apple Maps non. */
@@ -1295,7 +1380,29 @@ function planJourHtml(day, picks){
     html += '<p class="plan-alerte" style="margin:8px 0 0;font-size:13px">' + chevauchements +
       ' chevauchement' + (chevauchements > 1 ? 's' : '') + ' dans la journée.</p>';
   }
-  html += '</div><ol class="plan-liste">';
+  html += '</div>';
+  /* Sur le jour même : le prochain arrêt et un lien « partir maintenant ».
+     Sans origine, Google Maps part de la position du téléphone. */
+  if(day.date === todayToronto()){
+    var mt = nowToronto(), mtn = mt.getHours() * 60 + mt.getMinutes(), prochain = null;
+    for(var p = 0; p < etapes.length; p++){
+      var stp = etapes[p];
+      if(stp.s === null) continue;
+      if(stp.fin === null || stp.fin > mtn){ prochain = stp; break; }
+    }
+    if(prochain){
+      var dans = prochain.s - mtn;
+      var lienMtn = lienPartirMaintenant(prochain.e);
+      html += '<div class="plan-maintenant"><div>' +
+        '<span class="plan-mtn-label">Maintenant</span>' +
+        '<span class="plan-mtn-titre">' + esc(prochain.e.title) + '</span>' +
+        '<span class="plan-mtn-quand">' + fmtMin(prochain.s) +
+          (dans > 0 ? ' · dans ' + dureeTexte(dans) : ' · commencé') + '</span></div>' +
+        (lienMtn ? '<a class="plan-mtn-btn" href="' + lienMtn + '" target="_blank" rel="noopener">Partir maintenant</a>' : '') +
+        '</div>';
+    }
+  }
+  html += '<ol class="plan-liste">';
   for(var k = 0; k < etapes.length; k++){
     var st = etapes[k], ev = st.e;
     html += '<li class="plan-item plan-etape">';
@@ -1333,6 +1440,9 @@ function planJourHtml(day, picks){
   var route = lienItineraireComplet(picks);
   if(route) html += '<a class="plan-route" href="' + route + '" target="_blank" rel="noopener">' +
     'Itinéraire complet dans Google Maps<span aria-hidden="true">›</span></a>';
+  if(navigator.share || (navigator.clipboard && navigator.clipboard.writeText)){
+    html += '<button class="plan-route plan-partager" type="button">Partager le plan<span aria-hidden="true">›</span></button>';
+  }
   html += '<p class="plan-note">Les temps de trajet sont des estimations.</p>';
   return html;
 }
@@ -1345,6 +1455,12 @@ function ouvrirCarteJour(day, picks){
       if(!e) return;
       fermerCarteJour();
       ouvrirDetail(e, {jour: day});
+    });
+  }
+  var btnPartagerPlan = document.querySelector("#carteCorps .plan-partager");
+  if(btnPartagerPlan){
+    btnPartagerPlan.addEventListener("click", function(){
+      partager(textePartagePlan(day, picks), "Plan du jour");
     });
   }
   document.getElementById("voileCarte").classList.add("ouvert");
@@ -2266,8 +2382,17 @@ function ouvrirDetail(e, contexte){
   } else if(e.alreadyInCalendar){
     html += '<p class="detail-info">Au calendrier</p>';
   }
+  if(navigator.share || (navigator.clipboard && navigator.clipboard.writeText)){
+    html += '<button class="btn-partager" id="btnPartager">Partager</button>';
+  }
   var corps = document.getElementById("detailCorps");
   corps.innerHTML = html;
+  var btnPartage = document.getElementById("btnPartager");
+  if(btnPartage){
+    btnPartage.addEventListener("click", function(){
+      partager(textePartageEvenement(e, quand), e.title);
+    });
+  }
   var btn = document.getElementById("btnRetirer");
   if(btn){
     btn.addEventListener("click", function(){
@@ -2289,6 +2414,16 @@ function fermerDetail(){
 
 
 /* ---------- Feuille des filtres (types + activités, sélection multiple) ---------- */
+var RAPIDES = [
+  {id:"gratuit", nom:"Gratuit", court:"Gratuit", couleur:"#34C759"},
+  {id:"soir", nom:"Ce soir (17 h et après)", court:"Ce soir", couleur:"#FF9500"}
+];
+function basculerRapide(id){
+  state.rapides[id] = !state.rapides[id];
+  saveState();
+  renderFeuille();
+  rerenderKeepScroll();
+}
 function ligneFiltre(item, actif, onToggle){
   var row = el(
     '<button class="feuille-row' + (actif ? " actif" : "") + '" aria-pressed="' + (actif ? "true" : "false") + '">' +
@@ -2308,6 +2443,13 @@ function basculerFiltre(liste, id){
 function renderFeuille(){
   /* La feuille édite les filtres de la vue courante seulement. */
   var f = filtresCourants();
+  var listeRapides = document.getElementById("feuilleRapides");
+  listeRapides.innerHTML = "";
+  RAPIDES.forEach(function(r){
+    listeRapides.appendChild(ligneFiltre(r, !!state.rapides[r.id], function(){
+      basculerRapide(r.id);
+    }));
+  });
   var listeTypes = document.getElementById("feuilleTypes");
   listeTypes.innerHTML = "";
   TYPES.forEach(function(t){
@@ -2333,6 +2475,116 @@ function fermerFeuille(){
   document.getElementById("btnTypes").setAttribute("aria-expanded", "false");
   document.getElementById("voile").classList.remove("ouvert");
   document.getElementById("feuille").classList.remove("ouverte");
+}
+
+/* ---------- Partage (feuille iOS, sinon copie) ---------- */
+function toastSimple(msg){
+  var ancien = document.getElementById("toast");
+  if(ancien) ancien.remove();
+  var t = el('<div class="toast" id="toast" role="status"><span>' + esc(msg) + "</span></div>");
+  document.body.appendChild(t);
+  setTimeout(function(){ t.remove(); }, 2500);
+}
+function partager(texte, titre){
+  if(navigator.share){
+    navigator.share({title: titre, text: texte}).catch(function(){});
+    return;
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(texte).then(function(){ toastSimple("Copié"); },
+      function(){ toastSimple("Copie impossible"); });
+  }
+}
+function textePartageEvenement(e, quand){
+  var l = [e.title, quand];
+  if(e.venue) l.push(e.venue);
+  if(e.price) l.push(e.price);
+  if(e.sourceUrl) l.push(e.sourceUrl);
+  return l.join("\n");
+}
+function textePartagePlan(day, picks){
+  var l = ["Plan du jour — " + fullDayLabel(day)];
+  picks.forEach(function(e){
+    l.push((fmtPlage(e) || "Toute la journée") + " · " + e.title +
+      (e.venue ? " — " + e.venue : ""));
+  });
+  return l.join("\n");
+}
+
+/* ---------- Recherche dans la fourchette ---------- */
+function sansAccents(s){
+  s = String(s == null ? "" : s).toLowerCase();
+  return s.normalize ? s.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : s;
+}
+function chercherEvenements(q){
+  var mots = sansAccents(q).trim().split(/\s+/).filter(Boolean);
+  if(!mots.length) return [];
+  var vus = {}, out = [];
+  function ajouter(e, spanEnd){
+    if(out.length >= 40) return;
+    var k = keyOf(e);
+    if(vus[k] || isDismissed(e) || isPast(e, spanEnd)) return;
+    var t = sansAccents([e.title, e.host, e.venue, e.note, e.price,
+      (e.tags || []).join(" "), e.category].join(" "));
+    for(var i = 0; i < mots.length; i++){ if(t.indexOf(mots[i]) === -1) return; }
+    vus[k] = true;
+    out.push(e);
+  }
+  JOURS.forEach(function(d){ d.events.forEach(function(e){ ajouter(e); }); });
+  semainesFenetre().forEach(function(w){
+    (w.allWeek || []).forEach(function(e){ ajouter(e, w.weekEnd); });
+  });
+  out.sort(function(a, b){
+    return String(a.date + " " + (a.startTime || "99"))
+      .localeCompare(String(b.date + " " + (b.startTime || "99")));
+  });
+  return out;
+}
+function renderRecherche(){
+  var box = document.getElementById("rechercheResultats");
+  var q = sansAccents(document.getElementById("rechercheChamp").value).trim();
+  box.innerHTML = "";
+  if(q.length < 2){
+    box.appendChild(el('<p class="vide">Tape au moins 2 lettres.</p>'));
+    return;
+  }
+  var res = chercherEvenements(q);
+  if(!res.length){
+    box.appendChild(el('<p class="vide">Aucun résultat</p>'));
+    return;
+  }
+  res.forEach(function(e){
+    var meta = [fmtPlage(e), e.venue].filter(Boolean).join(" · ");
+    var row = el('<button class="recherche-row">' +
+      '<span class="recherche-quand">' + esc(jourCourt({date: e.date, dayName: nomJour(e.date)})) + '</span>' +
+      '<span class="recherche-titre">' + esc(e.title) + '</span>' +
+      (meta ? '<span class="recherche-meta">' + esc(meta) + '</span>' : '') + '</button>');
+    row.addEventListener("click", function(){ allerVersEvenement(e); });
+    box.appendChild(row);
+  });
+}
+function ouvrirRecherche(){
+  document.getElementById("voileRecherche").classList.add("ouvert");
+  document.getElementById("feuilleRecherche").classList.add("ouverte");
+  renderRecherche();
+  var ch = document.getElementById("rechercheChamp");
+  setTimeout(function(){ try{ ch.focus(); }catch(err){} }, 150);
+}
+function fermerRecherche(){
+  document.getElementById("voileRecherche").classList.remove("ouvert");
+  document.getElementById("feuilleRecherche").classList.remove("ouverte");
+}
+function allerVersEvenement(e){
+  fermerRecherche();
+  var idx = -1;
+  JOURS.forEach(function(d, i){ if(d.date === e.date) idx = i; });
+  if(idx === -1) idx = 0;
+  curDay = idx;
+  vue = "jour";
+  render();
+  window.scrollTo(0, 0);
+  var c = document.getElementById("card-" + cssId(keyOf(e)));
+  if(c){ defilerVers(c); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); }
 }
 
 /* ---------- Navigation ---------- */
@@ -2433,6 +2685,10 @@ document.getElementById("btnVue").addEventListener("click", function(){
 });
 document.getElementById("btnAujourdhui").addEventListener("click", goAujourdhui);
 document.getElementById("btnTypes").addEventListener("click", ouvrirFeuille);
+document.getElementById("btnChercher").addEventListener("click", ouvrirRecherche);
+document.getElementById("btnRechercheTermine").addEventListener("click", fermerRecherche);
+document.getElementById("voileRecherche").addEventListener("click", fermerRecherche);
+document.getElementById("rechercheChamp").addEventListener("input", renderRecherche);
 document.getElementById("btnRecap").addEventListener("click", function(){
   if(vue === "recap"){
     vue = vueAvantRecap;
@@ -2455,6 +2711,7 @@ function toutAfficherFiltres(){
     types: TYPES.map(function(t){ return t.id; }),
     tags: ACTIVITES.map(function(a){ return a.id; })
   };
+  state.rapides = {gratuit:false, soir:false};
   saveState();
   renderFeuille();
   rerenderKeepScroll();
@@ -2467,6 +2724,7 @@ document.getElementById("btnCarteTermine").addEventListener("click", fermerCarte
 /* Échap ferme la feuille ouverte ; les flèches changent d'année. */
 document.addEventListener("keydown", function(ev){
   if(ev.key === "Escape"){
+    if(document.getElementById("feuilleRecherche").classList.contains("ouverte")){ fermerRecherche(); return; }
     if(document.getElementById("feuilleDetail").classList.contains("ouverte")){ fermerDetail(); return; }
     if(document.getElementById("feuilleCarte").classList.contains("ouverte")){ fermerCarteJour(); return; }
     if(document.getElementById("feuille").classList.contains("ouverte")){ fermerFeuille(); return; }
