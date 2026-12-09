@@ -20,6 +20,9 @@ Site statique (GitHub Pages) : les événements étudiants et de groupes à Mont
 - **Mois** : taper le mois de l'en-tête ouvre l'année ; taper un mois ouvre sa grille. Seuls les événements cochés y apparaissent (légende affichée).
 - **Année** : 12 mini-mois, aujourd'hui en rouge, point sous les jours qui ont un événement, flèches `‹ année` / `année ›` et balayage horizontal.
 - **Récap** : liste des picks et export `.ics` (avec `VTIMEZONE` de Montréal).
+- **Détail d'un événement** : actions groupées comme dans Calendrier iOS — « Ajouter au calendrier » (fichier `.ics` avec rappel 30 min), « Ouvrir dans Plans », « Partager », « Retirer ».
+
+En-tête : mois/année à gauche, filtres et recherche à droite. Barre du bas : « Aujourd'hui », bascule liste/calendrier et Récap.
 
 Navigation : taper le mois ouvre l'année, retaper le referme ; « Aujourd'hui » revient au jour présent ; Échap ferme les feuilles ; les flèches changent d'année dans la vue annuelle.
 

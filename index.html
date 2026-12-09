@@ -74,6 +74,7 @@
     margin:0;background:var(--fond);color:var(--texte);
     font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     font-size:16px;line-height:1.4;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   }
   button{font-family:inherit}
   /* ---------- En-tête façon Calendrier iOS ---------- */
@@ -100,13 +101,18 @@
   }
   .pilule:active{opacity:.65}
   .h-mois{font-size:20px;font-weight:600;letter-spacing:-.3px;margin:0;padding:0 20px 0 14px;min-width:0;overflow:hidden}
-  .h-droite{display:flex;align-items:center;gap:8px;flex:0 0 auto}
-  .btn-chercher{padding:0 15px;flex:0 0 auto}
-  .btn-chercher svg{display:block}
+  /* Groupe de pilules comme Calendrier iOS : filtres + recherche à droite. */
+  .h-groupe{display:flex;align-items:center;gap:2px;flex:0 0 auto;padding:4px;min-height:52px}
+  .h-icone{
+    width:48px;height:44px;border:none;background:none;color:var(--texte);
+    border-radius:999px;display:flex;align-items:center;justify-content:center;
+    padding:0;cursor:pointer;
+  }
+  .h-icone:active{opacity:.55}
+  .h-icone.filtres-actifs{color:var(--bleu)}
+  .h-icone svg{display:block}
   .h-mois svg{transition:transform .2s ease}
   .h-mois svg.ouvrir{transform:rotate(-90deg)}
-  .btn-vue{padding:0 16px;flex:0 0 auto}
-  .btn-vue svg{display:block}
   .bandeau{
     display:grid;grid-template-columns:repeat(7,1fr);
     padding:2px 8px 6px;max-width:760px;margin:0 auto;
@@ -452,6 +458,22 @@
     border:none;background:var(--carte);color:var(--rouge);font-size:16px;font-weight:600;
   }
   .btn-retirer:active{opacity:.65}
+  /* ---------- Actions du détail, façon feuille iOS ---------- */
+  .detail-actions{
+    background:var(--carte);border-radius:12px;margin-top:14px;overflow:hidden;
+  }
+  .detail-action{
+    display:flex;align-items:center;gap:12px;width:100%;min-height:50px;
+    padding:12px 16px;border:none;border-bottom:1px solid var(--separateur);
+    background:none;cursor:pointer;font-family:inherit;font-size:16px;
+    color:var(--bleu);text-align:left;text-decoration:none;
+  }
+  .detail-action:last-child{border-bottom:none}
+  .detail-action:active{background:var(--fond-doux)}
+  .detail-action .da-icone{flex:0 0 24px;display:flex;align-items:center}
+  .detail-action .da-label{flex:1;min-width:0}
+  .detail-action .da-chevron{color:var(--numero-voisin);font-size:18px;flex:0 0 auto}
+  .detail-action.danger{color:var(--rouge)}
   .detail-info{color:var(--gris-texte);font-size:13px;margin:14px 2px 0;text-align:center}
   /* ---------- Pilules flottantes du bas façon iOS ---------- */
   .barre-bas{
@@ -640,9 +662,9 @@
 <header>
   <div class="h-top">
     <button class="pilule h-mois" id="hMois" aria-label="Vue annuelle"><svg class="chevron-mois" width="13" height="20" viewBox="0 0 15 22" fill="none" aria-hidden="true"><path d="M12 2.5 3.5 11 12 19.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="hMoisTexte"></span></button>
-    <div class="h-droite">
-      <button class="pilule btn-chercher" id="btnChercher" aria-label="Chercher un événement"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-      <button class="pilule btn-vue" id="btnVue" aria-label="Calendrier"></button>
+    <div class="pilule h-groupe">
+      <button class="h-icone" id="btnTypes" aria-label="Filtres" aria-haspopup="true" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h9M17.5 7H21M3 12h3.5M12 12h9M3 17h11M19.5 17H21" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="14.75" cy="7" r="2.4" stroke="currentColor" stroke-width="1.9"/><circle cx="9.25" cy="12" r="2.4" stroke="currentColor" stroke-width="1.9"/><circle cx="16.75" cy="17" r="2.4" stroke="currentColor" stroke-width="1.9"/></svg></button>
+      <button class="h-icone" id="btnChercher" aria-label="Chercher un événement"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </div>
   </div>
   <div class="bandeau" id="bandeau"></div>
@@ -651,7 +673,7 @@
 <nav class="barre-bas" aria-label="Barre d'outils">
   <button class="pilule bb-aujourdhui" id="btnAujourdhui">Aujourd'hui</button>
   <div class="pilule bb-icones">
-    <button class="bb-icone" id="btnTypes" aria-label="Filtres" aria-haspopup="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h9M17.5 7H21M3 12h3.5M12 12h9M3 17h11M19.5 17H21" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="14.75" cy="7" r="2.4" stroke="currentColor" stroke-width="1.9"/><circle cx="9.25" cy="12" r="2.4" stroke="currentColor" stroke-width="1.9"/><circle cx="16.75" cy="17" r="2.4" stroke="currentColor" stroke-width="1.9"/></svg></button>
+    <button class="bb-icone" id="btnVue" aria-label="Calendrier"></button>
     <button class="bb-icone" id="btnRecap" aria-label="Récap"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 13.5 6 5.5h12l2.5 8H15l-1.4 2h-3.2L9 13.5H3.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M3.5 13.5V18a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-4.5" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></button>
   </div>
 </nav>
@@ -1032,6 +1054,9 @@ var MOIS_COURT = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","s
 var JOUR_COURT = {"Lundi":"lun.","Mardi":"mar.","Mercredi":"mer.","Jeudi":"jeu.",
   "Vendredi":"ven.","Samedi":"sam.","Dimanche":"dim."};
 var ICONE_CALENDRIER = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3.5" stroke="currentColor" stroke-width="1.9"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="8" cy="14.5" r="1.3" fill="currentColor"/><circle cx="12" cy="14.5" r="1.3" fill="currentColor"/><circle cx="16" cy="14.5" r="1.3" fill="currentColor"/></svg>';
+var ICONE_ACTION_CAL = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3.5" stroke="currentColor" stroke-width="1.9"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
+var ICONE_ACTION_PIN = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.9"/></svg>';
+var ICONE_ACTION_PARTAGE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 12H4.5v8.5h15V12H18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 var ICONE_LISTE = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="4.5" cy="6.5" r="1.7" fill="currentColor"/><circle cx="4.5" cy="12" r="1.7" fill="currentColor"/><circle cx="4.5" cy="17.5" r="1.7" fill="currentColor"/><path d="M9 6.5h11.5M9 12h11.5M9 17.5h11.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
 function jourCourt(d){
   var p = d.date.split("-");
@@ -1650,7 +1675,7 @@ function icsHeures(e){
     fin: "DTEND;TZID=America/Toronto:" + endD + "T" + p(h2) + p(m2) + "00"
   };
 }
-function icsTexte(list){
+function icsTexte(list, avecRappel){
   var crlf = String.fromCharCode(13, 10);
   var stamp = icsHorodatage();
   var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Eventario//FR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"]
@@ -1671,9 +1696,18 @@ function icsTexte(list){
     }
     lines.push("SUMMARY:" + icsEsc(e.title));
     if(e.venue) lines.push("LOCATION:" + icsEsc(e.venue));
-    if(e.sourceUrl){
-      lines.push("DESCRIPTION:" + icsEsc(e.sourceUrl));
-      lines.push("URL:" + String(e.sourceUrl));
+    var desc = [];
+    if(e.note) desc.push(e.note);
+    if(e.sourceUrl) desc.push(e.sourceUrl);
+    if(desc.length) lines.push("DESCRIPTION:" + icsEsc(desc.join(" ")));
+    if(e.sourceUrl) lines.push("URL:" + String(e.sourceUrl));
+    /* Rappel 30 minutes avant, comme le réglage par défaut d'iOS. */
+    if(avecRappel && e.startTime){
+      lines.push("BEGIN:VALARM");
+      lines.push("ACTION:DISPLAY");
+      lines.push("DESCRIPTION:" + icsEsc(e.title));
+      lines.push("TRIGGER:-PT30M");
+      lines.push("END:VALARM");
     }
     lines.push("END:VEVENT");
   });
@@ -2374,16 +2408,35 @@ function ouvrirDetail(e, contexte){
         '" target="_blank" rel="noopener">Ouvrir ↗</a></span></div>'
       : "") +
     "</div>";
-  if(isPicked(e)){
-    html += '<button class="btn-retirer" id="btnRetirer">Retirer</button>';
-    if(e.alreadyInCalendar){
-      html += '<p class="detail-info">Retrait à la prochaine sync.</p>';
-    }
-  } else if(e.alreadyInCalendar){
-    html += '<p class="detail-info">Au calendrier</p>';
+  /* Actions groupées, comme la feuille d'un événement iOS. */
+  var actions = "";
+  if(!e.alreadyInCalendar){
+    actions += '<button type="button" class="detail-action" id="btnCalendrier">' +
+      '<span class="da-icone">' + ICONE_ACTION_CAL + '</span>' +
+      '<span class="da-label">Ajouter au calendrier</span>' +
+      '<span class="da-chevron" aria-hidden="true">›</span></button>';
+  }
+  if(e.venue){
+    actions += '<a class="detail-action" href="' + esc(appleMapsUrl(e)) + '" target="_blank" rel="noopener">' +
+      '<span class="da-icone">' + ICONE_ACTION_PIN + '</span>' +
+      '<span class="da-label">Ouvrir dans Plans</span>' +
+      '<span class="da-chevron" aria-hidden="true">↗</span></a>';
   }
   if(navigator.share || (navigator.clipboard && navigator.clipboard.writeText)){
-    html += '<button class="btn-partager" id="btnPartager">Partager</button>';
+    actions += '<button type="button" class="detail-action" id="btnPartager">' +
+      '<span class="da-icone">' + ICONE_ACTION_PARTAGE + '</span>' +
+      '<span class="da-label">Partager</span>' +
+      '<span class="da-chevron" aria-hidden="true">›</span></button>';
+  }
+  if(isPicked(e)){
+    actions += '<button type="button" class="detail-action danger" id="btnRetirer">' +
+      '<span class="da-icone"></span><span class="da-label">Retirer</span></button>';
+  }
+  if(actions) html += '<div class="detail-actions">' + actions + '</div>';
+  if(isPicked(e) && e.alreadyInCalendar){
+    html += '<p class="detail-info">Retrait à la prochaine sync.</p>';
+  } else if(!isPicked(e) && e.alreadyInCalendar){
+    html += '<p class="detail-info">Au calendrier</p>';
   }
   var corps = document.getElementById("detailCorps");
   corps.innerHTML = html;
@@ -2391,6 +2444,21 @@ function ouvrirDetail(e, contexte){
   if(btnPartage){
     btnPartage.addEventListener("click", function(){
       partager(textePartageEvenement(e, quand), e.title);
+    });
+  }
+  var btnCalendrier = document.getElementById("btnCalendrier");
+  if(btnCalendrier){
+    btnCalendrier.addEventListener("click", function(){
+      var nom = (String(e.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48) || "evenement") + ".ics";
+      telecharger(nom, icsTexte([e], true), "text/calendar;charset=utf-8");
+      if(!state.exported) state.exported = {};
+      state.exported[e.key] = true;
+      if(e.uidKey) state.exported[e.uidKey] = true;
+      saveState();
+      var label = btnCalendrier.querySelector(".da-label");
+      if(label) label.textContent = "Ajouté au calendrier";
+      toastSimple("Ajouté au calendrier");
+      rerenderKeepScroll();
     });
   }
   var btn = document.getElementById("btnRetirer");
