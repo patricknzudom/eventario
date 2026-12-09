@@ -632,6 +632,18 @@
     box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;
   }
   .vcl-filtres:active{opacity:.6}
+  .vcl-menu{
+    position:absolute;top:calc(64px + env(safe-area-inset-top));left:12px;z-index:11;
+    width:260px;max-height:60vh;overflow-y:auto;
+    background:var(--carte);border-radius:12px;padding:8px 0;
+    box-shadow:0 4px 16px rgba(0,0,0,.25);
+  }
+  .vcl-menu[hidden]{display:none}
+  .vcl-section{
+    margin:8px 16px 4px;font-size:11px;font-weight:700;text-transform:uppercase;
+    letter-spacing:.5px;color:var(--gris);
+  }
+  .vcl-menu .feuille-row{background:none}
   .vcl-fermer{
     position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:10;
     width:44px;height:44px;border:none;border-radius:999px;
@@ -772,6 +784,11 @@ button, a { min-height: 44px; }
 
 <div class="vue-carte-lieux" id="vueCarteLieux" role="dialog" aria-modal="true" aria-label="Carte des lieux" hidden>
   <button class="vcl-filtres" id="btnCarteLieuxFiltres" aria-label="Filtres">Filtres</button>
+  <div class="vcl-menu" id="vclFiltresMenu" hidden>
+    <div id="vclRapides"></div>
+    <div id="vclTypes"></div>
+    <div id="vclActivites"></div>
+  </div>
   <button class="vcl-fermer" id="btnCarteLieuxFermer" aria-label="Fermer la carte">✕</button>
   <div id="carteLieuxMap" class="vcl-map"></div>
 </div>
@@ -1677,6 +1694,8 @@ function ouvrirCarteLieux(){
 
 function fermerCarteLieux(){
   var vue = document.getElementById("vueCarteLieux");
+  var menu = document.getElementById("vclFiltresMenu");
+  if(menu) menu.setAttribute("hidden", "");
   vue.classList.remove("ouvert");
   vue.hidden = true;
   if(LIEUX_MAP){ try{ LIEUX_MAP.remove(); }catch(e){} LIEUX_MAP = null; }
@@ -2793,7 +2812,9 @@ function basculerRapide(id){
   state.rapides[id] = !state.rapides[id];
   saveState();
   renderFeuille();
+  renderCarteFiltres();
   rerenderKeepScroll();
+  refreshCarteSiOuverte();
 }
 /* « Près de moi » ne cache rien : il trie la liste du jour par distance.
    La position reste sur l'appareil, elle n'est jamais envoyée. */
@@ -2802,7 +2823,9 @@ function basculerProche(){
     state.rapides.proche = false;
     saveState();
     renderFeuille();
+    renderCarteFiltres();
     rerenderKeepScroll();
+    refreshCarteSiOuverte();
     return;
   }
   demanderPosition(false);
@@ -2821,7 +2844,9 @@ function basculerFiltre(liste, id){
   if(i === -1) liste.push(id); else liste.splice(i, 1);
   saveState();
   renderFeuille();
+  renderCarteFiltres();
   rerenderKeepScroll();
+  refreshCarteSiOuverte();
 }
 function renderFeuille(){
   /* La feuille édite les filtres de la vue courante seulement. */
@@ -2847,6 +2872,39 @@ function renderFeuille(){
       basculerFiltre(f.tags, a.id);
     }));
   });
+}
+function renderCarteFiltres(){
+  var f = state.filtres;
+  var rapides = document.getElementById("vclRapides");
+  if(!rapides) return;
+  rapides.innerHTML = '<div class="vcl-section">Raccourcis</div>';
+  RAPIDES.forEach(function(r){
+    rapides.appendChild(ligneFiltre(r, !!state.rapides[r.id], function(){
+      if(r.id === "proche") basculerProche(); else basculerRapide(r.id);
+    }));
+  });
+  var types = document.getElementById("vclTypes");
+  types.innerHTML = '<div class="vcl-section">Types</div>';
+  TYPES.forEach(function(t){
+    types.appendChild(ligneFiltre(t, f.types.indexOf(t.id) !== -1, function(){
+      basculerFiltre(f.types, t.id);
+    }));
+  });
+  var activites = document.getElementById("vclActivites");
+  activites.innerHTML = '<div class="vcl-section">Activités</div>';
+  ACTIVITES.forEach(function(a){
+    activites.appendChild(ligneFiltre(a, f.tags.indexOf(a.id) !== -1, function(){
+      basculerFiltre(f.tags, a.id);
+    }));
+  });
+}
+function refreshCarteSiOuverte(){
+  var vueCarte = document.getElementById("vueCarteLieux");
+  if(!vueCarte || !vueCarte.classList.contains("ouverte")) return;
+  var day = JOURS[curDay];
+  var list = visibleEvents(day.events).filter(function(e){ return matchFilter(e, state.filtres); });
+  if(LIEUX_MAP){ try{ LIEUX_MAP.remove(); }catch(err){} LIEUX_MAP = null; }
+  setTimeout(function(){ initCarteMap("carteLieuxMap", list, "lieux"); }, 50);
 }
 function ouvrirFeuille(){
   renderFeuille();
@@ -3113,13 +3171,17 @@ function demanderPosition(silencieux){
     MA_POSITION = {lat: p.coords.latitude, lng: p.coords.longitude};
     if(!state.rapides.proche){ state.rapides.proche = true; saveState(); }
     renderFeuille();
+    renderCarteFiltres();
     rerenderKeepScroll();
+    refreshCarteSiOuverte();
   }, function(){
     state.rapides.proche = false;
     MA_POSITION = null;
     saveState();
     renderFeuille();
+    renderCarteFiltres();
     rerenderKeepScroll();
+    refreshCarteSiOuverte();
     if(!silencieux) toastSimple("Position refusée");
   }, {enableHighAccuracy: false, timeout: 12000, maximumAge: 300000});
 }
@@ -3382,11 +3444,19 @@ document.getElementById("btnTypes").addEventListener("click", ouvrirFeuille);
 document.getElementById("btnChercher").addEventListener("click", ouvrirRecherche);
 document.getElementById("btnCarteLieux").addEventListener("click", ouvrirCarteLieux);
 document.getElementById("btnCarteLieuxFermer").addEventListener("click", fermerCarteLieux);
-document.getElementById("btnCarteLieuxFiltres").addEventListener("click", function(){
-  /* Ouvre la feuille de filtres ; la carte se rafraîchit à la fermeture. */
-  ouvrirFeuille();
+document.getElementById("btnCarteLieuxFiltres").addEventListener("click", function(ev){
+  ev.stopPropagation();
+  var menu = document.getElementById("vclFiltresMenu");
+  if(menu.hasAttribute("hidden")){ renderCarteFiltres(); menu.removeAttribute("hidden"); }
+  else { menu.setAttribute("hidden", ""); }
 });
-document.getElementById("vueCarteLieux").addEventListener("click", function(ev){ if(ev.target === this) fermerCarteLieux(); });
+document.getElementById("vueCarteLieux").addEventListener("click", function(ev){
+  var menu = document.getElementById("vclFiltresMenu");
+  if(!menu.hasAttribute("hidden") && !ev.target.closest("#vclFiltresMenu, #btnCarteLieuxFiltres")){
+    menu.setAttribute("hidden", "");
+  }
+  if(ev.target === this) fermerCarteLieux();
+});
 document.getElementById("btnRechercheTermine").addEventListener("click", fermerRecherche);
 document.getElementById("voileRecherche").addEventListener("click", fermerRecherche);
 document.getElementById("rechercheChamp").addEventListener("input", renderRecherche);
