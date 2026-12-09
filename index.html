@@ -682,7 +682,7 @@ button, a { min-height: 44px; }
       <button class="h-icone" id="btnTypes" aria-label="Filtres" aria-haspopup="true" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h9M17.5 7H21M3 12h3.5M12 12h9M3 17h11M19.5 17H21" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="14.75" cy="7" r="2.4" stroke="currentColor" stroke-width="1.9"/><circle cx="9.25" cy="12" r="2.4" stroke="currentColor" stroke-width="1.9"/><circle cx="16.75" cy="17" r="2.4" stroke="currentColor" stroke-width="1.9"/></svg></button>
       <button class="h-icone" id="btnChercher" aria-label="Chercher un événement"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <button class="h-icone" id="btnCarteLieux" aria-label="Carte des lieux"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3V7z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 4v13M15 7v13" stroke="currentColor" stroke-width="1.9"/></svg></button>
-      <button class="h-icone" id="btnRecharger" aria-label="Recharger les données"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M21 3v6h-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      
     </div>
   </div>
   <div class="bandeau" id="bandeau"></div>
@@ -3284,11 +3284,6 @@ document.getElementById("btnAujourdhui").addEventListener("click", goAujourdhui)
 document.getElementById("btnTypes").addEventListener("click", ouvrirFeuille);
 document.getElementById("btnChercher").addEventListener("click", ouvrirRecherche);
 document.getElementById("btnCarteLieux").addEventListener("click", ouvrirCarteLieux);
-document.getElementById("btnRecharger").addEventListener("click", rechargerDonnees);
-
-function rechargerDonnees(){
-  demarrer();
-}
 document.getElementById("btnRechercheTermine").addEventListener("click", fermerRecherche);
 document.getElementById("voileRecherche").addEventListener("click", fermerRecherche);
 document.getElementById("rechercheChamp").addEventListener("input", renderRecherche);
