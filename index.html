@@ -810,7 +810,7 @@ function filtresCourants(){
   var effective = vue === "mensuel" ? vueRetourMensuel() : (vue === "annee" ? "calendrier" : vue);
   return effective === "calendrier" ? state.filtresCal : state.filtres;
 }
-var DATA = null; var SYNC_APPLIED = {}; var SYNC_UPDATED_AT = "";
+var DATA = null;
 var METEO = null; // tableau {date, temp, code}
 var PLAN_MAP = null, LIEUX_MAP = null;
 var JOURS = [];      // fourchette de 21 jours à partir d'aujourd'hui (jour présent inclus)
@@ -1033,9 +1033,9 @@ function matchFilter(e, filtres){
 }
 function legacyKeyOf(e){ return e.date + "|" + e.title + "|" + (e.host || ""); }
 function isEventSynced(e){
-  return !!(SYNC_APPLIED[legacyKeyOf(e)] ||
-    e.pickStatus === "ajoute" ||
-    (state.exported && (state.exported[keyOf(e)] || state.exported[legacyKeyOf(e)])));
+  /* Chaque appareil gère son propre calendrier : on ne tient compte
+     que des exports faits sur cet appareil, pas des données serveur. */
+  return !!(state.exported && (state.exported[keyOf(e)] || state.exported[legacyKeyOf(e)]));
 }
 function unsyncedPicksCount(){
   var n = 0;
@@ -1741,17 +1741,17 @@ function card(e, day){
   var c = el('<article class="carte" id="card-' + cssId(k) + '"></article>');
   /* contrôles à droite : case à cocher (absente si déjà au calendrier), × */
   var controles = el('<div class="c-controles"></div>');
-  if(!dejaAuCalendrier(e)){
-    var zone = el('<button class="case-zone" data-focus="case-' + esc(k) + '" aria-pressed="' + (picked ? "true" : "false") +
-      '" aria-label="' + (picked ? "Décocher cet événement" : "Cocher cet événement") +
-      '"><span class="case' + (picked ? " cochee" : "") + '" style="border-color:' + couleur + (picked ? ";background:" + couleur : "") + '"></span></button>');
-    zone.addEventListener("click", function(){
-      if(state.picks[k]) delete state.picks[k]; else state.picks[k] = true;
-      markTouched(k);
-      saveState(); rerenderKeepScroll();
-    });
-    controles.appendChild(zone);
-  }
+  /* La case est toujours affichée : on peut décocher même un événement
+     déjà dans le calendrier. */
+  var zone = el('<button class="case-zone" data-focus="case-' + esc(k) + '" aria-pressed="' + (picked ? "true" : "false") +
+    '" aria-label="' + (picked ? "Décocher cet événement" : "Cocher cet événement") +
+    '"><span class="case' + (picked ? " cochee" : "") + '" style="border-color:' + couleur + (picked ? ";background:" + couleur : "") + '"></span></button>');
+  zone.addEventListener("click", function(){
+    if(state.picks[k]) delete state.picks[k]; else state.picks[k] = true;
+    markTouched(k);
+    saveState(); rerenderKeepScroll();
+  });
+  controles.appendChild(zone);
   var bx = el('<button class="btn-x" data-focus="x-' + esc(k) + '" aria-label="Supprimer cet événement"><span>×</span></button>');
     bx.addEventListener("click", function(){
     var etaitCoche = !!state.picks[k];
@@ -1804,7 +1804,6 @@ function card(e, day){
     minuteurAppui = setTimeout(function(){
       if(bouge) return;
       appuiLongAt = Date.now();
-      if(dejaAuCalendrier(e)){ toastSimple("Déjà au calendrier"); return; }
       if(state.picks[k]){ delete state.picks[k]; toastSimple("Retiré du plan"); }
       else { state.picks[k] = true; toastSimple("Ajouté au plan"); }
       markTouched(k);
@@ -3507,7 +3506,6 @@ function chargerDonnees(){
   function options(){ return ctrl ? {cache: "no-store", signal: ctrl.signal} : {cache: "no-store"}; }
   return Promise.all([
     fetch("data.json", options()).then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); }),
-    fetch("sync-state.json", options()).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }),
     fetch("lieux.json", options()).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
   ]).then(function(res){ if(minuteur) clearTimeout(minuteur); return res; });
 }
@@ -3600,9 +3598,8 @@ function majInfoMiseAJour(){
 function demarrer(){
   document.getElementById("main").innerHTML = '<p class="chargement">Chargement…</p>';
   chargerDonnees()
-  .then(function(res){ var d = res[0], syncData = res[1], lieux = res[2];
+  .then(function(res){ var d = res[0], lieux = res[1];
     LIEUX = (lieux && typeof lieux === "object") ? lieux : {};
-    SYNC_APPLIED = {}; if(syncData && Array.isArray(syncData.appliedPicks)){ syncData.appliedPicks.forEach(function(p){ if(p && p.key) SYNC_APPLIED[p.key] = true; }); } SYNC_UPDATED_AT = (syncData && syncData.updatedAt) ? syncData.updatedAt : "";
     DATA = d;
     /* Aucune date ni événement passé dans le site : avant tout affichage,
        on retire les semaines terminées, les jours passés et les
@@ -3639,8 +3636,9 @@ function demarrer(){
         '<p class="vide">Aucun événement</p>';
       return;
     }
-    seedPicks();
-    adoptServerPicks(); pruneExpiredState(t0);
+    /* Chaque appareil garde ses propres choix : on n'importe pas les
+       picks venus du serveur ni de data.json. */
+    pruneExpiredState(t0);
     calculerRecurrences();
     annoncerNouveaux();
     majInfoMiseAJour();

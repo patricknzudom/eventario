@@ -41,7 +41,7 @@ Pincer avec deux doigts zoome le contenu affiché (0,8× à 1,8×), comme Calend
 
 ## État local (sur l'appareil)
 
-Picks, suppressions (×), filtres et préférences sont gardés dans le `localStorage` (namespace `evenements-site-v1`). Au premier chargement, les picks sont initialisés depuis `data.json` (`pickStatus` « ajoute » / « choisi » = coché) ; ensuite, le localStorage fait foi. Les clés hors de la fenêtre de 35 jours sont purgées à chaque chargement.
+Picks, suppressions (×), filtres et préférences sont gardés dans le `localStorage` (namespace `evenements-site-v1`), **sur cet appareil uniquement**. L'app ne prend plus ses picks de départ dans `data.json` ni dans `sync-state.json` : chaque personne qui ouvre le site part d'un calendrier vide et fait ses propres choix. Les clés hors de la fenêtre de 35 jours sont purgées à chaque chargement.
 
 ## Refresh quotidien
 
