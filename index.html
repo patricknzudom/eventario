@@ -2709,44 +2709,59 @@ function ouvrirPlanPartageSiHash(){
   ouvrirPlanPartage(list);
 }
 
+
 /* ---------- Carte indicative du plan (sans réseau) ---------- */
+function planCoord(e){
+  /* Position réelle si le lieu est géocodé, sinon quartier approximatif. */
+  var c = coordLieu(e);
+  if(c){
+    var p = projPlan(c[0], c[1]);
+    if(p.x < 0) p.x = 0; if(p.x > 340) p.x = 340;
+    if(p.y < 0) p.y = 0; if(p.y > 240) p.y = 240;
+    return p;
+  }
+  return montrealCoords(e);
+}
+function projPlan(lat, lon){
+  var x = 80 + (lon + 73.95) / 0.5 * 210;
+  var y = 60 + (45.70 - lat) / 0.28 * 150;
+  return {x: x, y: y};
+}
 function cartePlanSvg(picks){
-  var pos = picks.map(function(e){ var c = montrealCoords(e); return {x: c.x, y: c.y}; });
-  var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-  pos.forEach(function(p){
-    if(p.x < minX) minX = p.x; if(p.x > maxX) maxX = p.x;
-    if(p.y < minY) minY = p.y; if(p.y > maxY) maxY = p.y;
-  });
-  var W = 320, H = 180, marge = 30;
-  var dx = Math.max(1, maxX - minX), dy = Math.max(1, maxY - minY);
-  var ech = Math.min((W - 2 * marge) / dx, (H - 2 * marge) / dy);
-  var decX = (W - dx * ech) / 2, decY = (H - dy * ech) / 2;
-  var pts = pos.map(function(p){
-    return {x: decX + (p.x - minX) * ech, y: decY + (p.y - minY) * ech};
-  });
-  /* Deux arrêts au même endroit : on les écarte pour lire les numéros. */
+  /* Carte miniature de Montréal : contour de l'île + points des arrêts. */
+  var W = 340, H = 240;
+  /* Contour simplifié de l'île de Montréal (lat, lon). */
+  var ile = [
+    [45.45,-73.93],[45.42,-73.78],[45.40,-73.62],[45.42,-73.50],
+    [45.46,-73.47],[45.52,-73.46],[45.58,-73.48],[45.64,-73.52],
+    [45.68,-73.58],[45.68,-73.68],[45.64,-73.78],[45.58,-73.86],
+    [45.52,-73.90],[45.47,-73.92]
+  ];
+  var contour = ile.map(function(pt){ var p = projPlan(pt[0], pt[1]); return p.x.toFixed(1) + ' ' + p.y.toFixed(1); }).join(' L ');
+  contour = 'M ' + contour + ' Z';
+  var pts = picks.map(function(e){ var c = planCoord(e); return {x: c.x, y: c.y}; });
   pts.forEach(function(p, i){
     for(var j = 0; j < i; j++){
-      if(Math.abs(pts[j].x - p.x) + Math.abs(pts[j].y - p.y) < 18){
-        var pas = Math.ceil((i - j) / 2) * 15;
-        p.x += (i % 2 ? 1 : -1) * pas;
-        p.y += pas;
+      if(Math.abs(pts[j].x - p.x) + Math.abs(pts[j].y - p.y) < 16){
+        p.x += (i % 2 ? 1 : -1) * 12;
+        p.y += (i % 2 ? 1 : -1) * 12;
       }
     }
-    p.x = Math.max(14, Math.min(W - 14, p.x));
-    p.y = Math.max(14, Math.min(H - 14, p.y));
+    p.x = Math.max(12, Math.min(W - 12, p.x));
+    p.y = Math.max(12, Math.min(H - 12, p.y));
   });
   var chemin = pts.map(function(p, i){
-    return (i ? "L" : "M") + p.x.toFixed(1) + " " + p.y.toFixed(1);
-  }).join(" ");
-  var svg = '<svg class="plan-carte-svg" viewBox="0 0 ' + W + " " + H +
+    return (i ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1);
+  }).join(' ');
+  var svg = '<svg class="plan-carte-svg" viewBox="0 0 ' + W + ' ' + H +
     '" role="img" aria-label="Carte indicative des arrêts du jour">';
+  svg += '<path d="' + contour + '" fill="var(--fond-doux)" stroke="var(--gris)" stroke-width="1" opacity=".6"/>';
   svg += '<path class="plan-svg-ligne" d="' + chemin + '"/>';
   pts.forEach(function(p, i){
     svg += '<circle class="plan-svg-pt" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="11"/>';
-    svg += '<text class="plan-svg-num" x="' + p.x.toFixed(1) + '" y="' + p.y.toFixed(1) + '">' + (i + 1) + "</text>";
+    svg += '<text class="plan-svg-num" x="' + p.x.toFixed(1) + '" y="' + p.y.toFixed(1) + '">' + (i + 1) + '</text>';
   });
-  return svg + "</svg>";
+  return svg + '</svg>';
 }
 
 /* ---------- Près de moi (position de l'appareil, jamais envoyée) ---------- */
