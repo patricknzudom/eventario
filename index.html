@@ -67,7 +67,9 @@
     overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html{scroll-behavior:auto}
+  html{scroll-behavior:auto;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  /* Pas de zoom au double tap sur les contrôles (iOS). */
+  button,a{touch-action:manipulation}
   body{
     margin:0;background:var(--fond);color:var(--texte);
     font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
