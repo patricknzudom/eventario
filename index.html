@@ -246,6 +246,8 @@
   main{
     padding:8px 16px calc(108px + env(safe-area-inset-bottom));
     max-width:760px;margin:0 auto;
+    /* Zoom du contenu par pincement, comme Calendrier iOS. */
+    zoom:var(--zoom, 1);
   }
   /* ---------- Sections ---------- */
   .section-titre{
@@ -837,6 +839,7 @@ function normalize(s){
     dismissed: s.dismissed || [],
     touched: touched,
     exported: s.exported || {},
+    zoom: typeof s.zoom === "number" ? Math.max(0.8, Math.min(1.8, s.zoom)) : 1,
     filtres: filtres,
     filtresCal: filtresCal,
     rapides: rapides,
@@ -1140,7 +1143,7 @@ function renderBarreBas(){
 function indiceBalayage(){
   /* Aide au premier lancement : les gestes ne sont pas devinables. */
   if(state.hintSwipe) return null;
-  return el('<p class="indice-balayage">Balaye pour changer de jour. Pince pour changer de zoom.</p>');
+  return el('<p class="indice-balayage">Balaye pour changer de jour. Pince pour zoomer.</p>');
 }
 function masquerIndice(){
   if(state.hintSwipe) return;
@@ -2080,8 +2083,9 @@ function defilerCalendrier(){
         minutes = Math.max(0, now.getHours() * 60 + now.getMinutes() - 60);
       }
     });
+    var z = state.zoom || 1;
     var cible = grille.getBoundingClientRect().top + window.scrollY +
-      minutes / 60 * CAL_HAUTEUR_HEURE -
+      minutes / 60 * CAL_HAUTEUR_HEURE * z -
       (document.querySelector("header").offsetHeight + 46);
     window.scrollTo(0, Math.max(0, cible));
   });
@@ -2648,75 +2652,18 @@ function allerVersEvenement(e){
   if(c){ defilerVers(c); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); }
 }
 
-/* ---------- Zoom, comme Calendrier iOS ----------
-   Deux doigts qui s'écartent = plus de détail : année → mois →
-   2 jours → jour. Deux doigts qui se rapprochent = vue plus large,
-   dans l'autre sens. Le pincement d'un mois de l'année ouvre ce mois. */
-function ouvrirVuePlusLarge(){
-  if(!DATA || !JOURS.length) return false;
-  if(vue === "jour"){
-    curDay = Math.min(curDay, calDebutMax());
-    vue = "calendrier";
-    render();
-    defilerCalendrier();
-    return true;
-  }
-  if(vue === "calendrier"){
-    var p = JOURS[curDay].date.split("-");
-    moisAffiche = {annee: +p[0], mois: +p[1] - 1};
-    vueAvantMensuel = "calendrier";
-    vue = "mensuel";
-    render();
-    window.scrollTo(0, 0);
-    return true;
-  }
-  if(vue === "mensuel"){
-    ouvrirAnnee();
-    return true;
-  }
-  return false;
-}
-function ouvrirVuePlusDetaillee(moisCible){
-  if(!DATA || !JOURS.length) return false;
-  if(vue === "annee"){
-    var m = (typeof moisCible === "number" && moisCible >= 0 && moisCible < 12)
-      ? moisCible : 0;
-    ouvrirMoisDepuisAnnee(m);
-    return true;
-  }
-  if(vue === "mensuel"){
-    /* La mensuelle zoome vers la grille 2 jours, puis vers la liste. */
-    if(moisAffiche){
-      for(var zi = 0; zi < JOURS.length; zi++){
-        var zp = JOURS[zi].date.split("-");
-        if(+zp[0] === moisAffiche.annee && +zp[1] - 1 === moisAffiche.mois){
-          curDay = zi;
-          break;
-        }
-      }
-    }
-    curDay = Math.min(curDay, calDebutMax());
-    vueAvantMensuel = "calendrier";
-    vue = "calendrier";
-    render();
-    defilerCalendrier();
-    return true;
-  }
-  if(vue === "calendrier"){
-    vue = "jour";
-    render();
-    window.scrollTo(0, 0);
-    return true;
-  }
-  return false;
-}
-function moisSousPoint(x, y){
-  var cible = document.elementFromPoint(x, y);
-  var bloc = cible && cible.closest ? cible.closest(".annee-mois") : null;
-  if(!bloc) return null;
-  var blocs = Array.prototype.slice.call(document.querySelectorAll(".annee-mois"));
-  var i = blocs.indexOf(bloc);
-  return i === -1 ? null : i;
+/* ---------- Zoom du contenu, comme Calendrier iOS ----------
+   Le pincement agrandit ou réduit le calendrier affiché. Il ne change
+   jamais de page. Le niveau est gardé sur l'appareil. */
+var ZOOM_MIN = 0.8, ZOOM_MAX = 1.8;
+function appliquerZoom(z, enregistrer){
+  z = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, Math.round(z * 100) / 100));
+  state.zoom = z;
+  document.documentElement.style.setProperty("--zoom", z);
+  /* L'en-tête collant est hors du zoom : sa hauteur locale change. */
+  majHauteurEntete();
+  if(enregistrer) saveState();
+  return z;
 }
 (function(){
   function zoneZoom(t){
@@ -2728,80 +2675,62 @@ function moisSousPoint(x, y){
     var dx = a.clientX - b.clientX, dy = a.clientY - b.clientY;
     return Math.sqrt(dx * dx + dy * dy);
   }
-  function milieu(a, b){
-    return {x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2};
+  var depart = 0, z0 = 1, actif = false, cadre = 0, minuteurZoom = 0;
+  function planifier(z){
+    /* Un seul redessin par image pendant le pincement. */
+    if(cadre) return;
+    cadre = requestAnimationFrame(function(){
+      cadre = 0;
+      appliquerZoom(z, false);
+    });
   }
-  var depart = 0, declenche = false, actif = false, centre = {x: 0, y: 0};
-  /* Safari envoie aussi bien les gestes que les touches : un seul
-     changement de vue par pincement. */
-  var dernierZoom = 0;
-  function peutZoomer(){ return Date.now() - dernierZoom > 350; }
-  function noterZoom(){ dernierZoom = Date.now(); }
+  function finZoom(){
+    clearTimeout(minuteurZoom);
+    minuteurZoom = setTimeout(function(){ saveState(); }, 120);
+  }
   document.addEventListener("touchstart", function(ev){
     if(ev.touches.length !== 2 || !zoneZoom(ev.target)){
       actif = false;
       return;
     }
     actif = true;
-    declenche = false;
+    z0 = state.zoom || 1;
     depart = distance(ev.touches[0], ev.touches[1]);
-    centre = milieu(ev.touches[0], ev.touches[1]);
   }, {passive:true});
   document.addEventListener("touchmove", function(ev){
-    if(!actif || ev.touches.length !== 2) return;
-    /* Empêche le zoom de page : ici, le pincement change de vue. */
+    if(!actif || ev.touches.length !== 2 || !depart) return;
+    /* Le pincement agit sur le contenu, pas sur la page. */
     ev.preventDefault();
-    if(declenche || !depart) return;
-    var d = distance(ev.touches[0], ev.touches[1]);
-    if(!peutZoomer()) return;
-    if(d > depart * 1.45 + 8){
-      declenche = true;
-      noterZoom();
-      ouvrirVuePlusDetaillee(moisSousPoint(centre.x, centre.y));
-    } else if(d < depart * 0.7 - 8){
-      declenche = true;
-      noterZoom();
-      ouvrirVuePlusLarge();
-    }
+    planifier(z0 * distance(ev.touches[0], ev.touches[1]) / depart);
   }, {passive:false});
   document.addEventListener("touchend", function(ev){
-    if(ev.touches.length < 2) actif = false;
+    if(ev.touches.length >= 2) return;
+    if(actif) finZoom();
+    actif = false;
   }, {passive:true});
   /* Trackpad : pincement Safari (gesture*), ou Ctrl + molette. */
   var geste = 1, molette = 0;
   document.addEventListener("gesturestart", function(ev){
     if(!zoneZoom(ev.target)) return;
     ev.preventDefault();
-    geste = 1;
+    geste = state.zoom || 1;
   }, {passive:false});
   document.addEventListener("gesturechange", function(ev){
     if(!zoneZoom(ev.target)) return;
     ev.preventDefault();
-    if(geste === 0 || !peutZoomer()) return;
-    if(ev.scale > 1.35){
-      geste = 0;
-      noterZoom();
-      ouvrirVuePlusDetaillee(null);
-    } else if(ev.scale < 0.75){
-      geste = 0;
-      noterZoom();
-      ouvrirVuePlusLarge();
-    }
+    appliquerZoom(geste * ev.scale, false);
   }, {passive:false});
+  document.addEventListener("gestureend", function(ev){
+    if(!zoneZoom(ev.target)) return;
+    finZoom();
+  }, {passive:true});
   document.addEventListener("wheel", function(ev){
     if(!ev.ctrlKey || !zoneZoom(ev.target)) return;
     ev.preventDefault();
-    if(!peutZoomer()) return;
-    molette += ev.deltaY;
-    if(molette > 40){
-      molette = 0;
-      noterZoom();
-      ouvrirVuePlusLarge();   /* Ctrl + molette vers le bas : vue plus large */
-    } else if(molette < -40){
-      molette = 0;
-      noterZoom();
-      ouvrirVuePlusDetaillee(null);
-    }
+    molette = ev.deltaY;
+    appliquerZoom((state.zoom || 1) - molette * 0.002, false);
+    molette = 0;
+    finZoom();
   }, {passive:false});
 })();
 /* ---------- Navigation ---------- */
@@ -3052,10 +2981,15 @@ function erreurChargement(){
 /* Hauteur réelle de l'en-tête sticky : une mesure, puis suivi par
    ResizeObserver (plus de reflow forcé à chaque rendu). */
 function majHauteurEntete(){
+  /* --entete-h sert aux éléments collants DANS #main, qui est zoomé :
+     on divise par le zoom pour qu'ils restent sous l'en-tête visuel. */
   var h = document.querySelector("header");
-  if(h) document.documentElement.style.setProperty("--entete-h", h.offsetHeight + "px");
+  if(!h) return;
+  var z = (typeof state !== "undefined" && state && state.zoom) ? state.zoom : 1;
+  document.documentElement.style.setProperty("--entete-h", (h.offsetHeight / z) + "px");
 }
 majHauteurEntete();
+appliquerZoom(state.zoom || 1, false);
 if("ResizeObserver" in window){
   new ResizeObserver(majHauteurEntete).observe(document.querySelector("header"));
 }
