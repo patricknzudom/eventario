@@ -621,7 +621,17 @@
 .plan-carte-svg .plan-svg-ligne{fill:none;stroke:var(--gris);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:4 5;opacity:.7}
 .plan-carte-svg .plan-svg-pt{fill:var(--bleu)}
 .plan-carte-svg .plan-svg-num{fill:#fff;font-size:12px;font-weight:700;text-anchor:middle;dominant-baseline:central}
-.plan-carte-map{width:100%;height:260px;border-radius:14px;margin:8px 0;overflow:hidden}
+  .plan-carte-map{width:100%;height:260px;border-radius:14px;margin:8px 0;overflow:hidden}
+  .vue-carte-lieux{position:fixed;inset:0;z-index:80;background:var(--fond);display:none}
+  .vue-carte-lieux.ouvert{display:block}
+  .vcl-map{position:absolute;inset:0;width:100%;height:100%}
+  .vcl-fermer{
+    position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:10;
+    width:44px;height:44px;border:none;border-radius:999px;
+    background:var(--carte);color:var(--texte);font-size:20px;font-weight:700;line-height:1;
+    box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;
+  }
+  .vcl-fermer:active{opacity:.6}
 .plan-carte-legende{font-size:12.5px;color:var(--gris-texte);margin:0 2px 16px;text-align:center}
 .tag.dist{background:rgba(0,122,255,.12);color:var(--bleu-texte)}
 /* ---------- Bandeau d'annulation ---------- */
@@ -673,6 +683,8 @@ button, a { min-height: 44px; }
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
@@ -748,6 +760,11 @@ button, a { min-height: 44px; }
   </div>
   <div class="detail-corps" id="carteCorps"></div>
 </section>
+
+<div class="vue-carte-lieux" id="vueCarteLieux" role="dialog" aria-modal="true" aria-label="Carte des lieux" hidden>
+  <button class="vcl-fermer" id="btnCarteLieuxFermer" aria-label="Fermer la carte">✕</button>
+  <div id="carteLieuxMap" class="vcl-map"></div>
+</div>
 
 <script>
 "use strict";
@@ -1597,31 +1614,53 @@ function ouvrirCarteJour(day, picks){
 function ouvrirCarteLieux(){
   var day = JOURS[curDay];
   var list = visibleEvents(day.events).filter(function(e){ return matchFilter(e, state.filtres); });
-  var titre = document.querySelector("#feuilleCarte .feuille-top h2");
-  if(titre) titre.textContent = "Carte des lieux";
-  var html = '';
-  if(list.length > 1) html += '<div class="plan-carte-map" id="carteLieuxMap"></div>';
-  html += '<ol class="plan-liste">';
-  list.forEach(function(e, i){
-    html += '<li class="plan-item"><div class="plan-contenu"><button type="button" class="plan-carte" data-idx="' + i + '">' +
-      '<span class="plan-titre">' + esc(e.title) + '</span>' +
-      (e.venue ? '<span class="plan-lieu">' + esc(e.venue) + '</span>' : '') +
-      '</button></div></li>';
+  var vue = document.getElementById("vueCarteLieux");
+  vue.hidden = false;
+  vue.classList.add("ouvert");
+  if(LIEUX_MAP){ try{ LIEUX_MAP.remove(); }catch(e){} LIEUX_MAP = null; }
+  var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var styleUrl = dark ? "https://tiles.openfreemap.org/styles/positron" : "https://tiles.openfreemap.org/styles/liberty";
+  var map = new maplibregl.Map({
+    container: "carteLieuxMap",
+    style: styleUrl,
+    center: [-73.5673, 45.5017],
+    zoom: 12,
+    attributionControl: true
   });
-  html += '</ol>';
-  document.getElementById("carteCorps").innerHTML = html;
-  var btns = document.querySelectorAll("#carteCorps .plan-carte");
-  for(var i = 0; i < btns.length; i++){
-    btns[i].addEventListener("click", function(){
-      var e = list[parseInt(this.getAttribute("data-idx"), 10)];
-      if(!e) return;
-      fermerCarteJour();
-      ouvrirDetail(e, {jour: day});
+  LIEUX_MAP = map;
+  var bounds = null;
+  list.forEach(function(e){
+    var c = coordLieu(e);
+    if(!c) return;
+    var marker = new maplibregl.Marker().setLngLat([c[1], c[0]]).addTo(map);
+    var popup = new maplibregl.Popup({offset: 25}).setHTML(
+      "<div style='font-size:14px;font-weight:600;margin-bottom:2px'>" + esc(e.title) + "</div>" +
+      (e.venue ? "<div style='font-size:12px;color:#555;margin-bottom:6px'>" + esc(e.venue) + "</div>" : "") +
+      "<button type='button' data-carte-lieu='1' style='border:none;background:#007AFF;color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer'>Voir</button>"
+    );
+    marker.setPopup(popup);
+    popup.on("open", function(){
+      setTimeout(function(){
+        var btn = document.querySelector(".maplibregl-popup button[data-carte-lieu]");
+        if(btn){ btn.onclick = function(){ fermerCarteLieux(); ouvrirDetail(e, {jour: day}); }; }
+      }, 0);
+    });
+    if(!bounds) bounds = new maplibregl.LngLatBounds([c[1], c[0]], [c[1], c[0]]);
+    else bounds.extend([c[1], c[0]]);
+  });
+  if(bounds){
+    map.on("load", function(){
+      if(list.filter(function(e){return coordLieu(e);}).length > 1) map.fitBounds(bounds, {padding: 40});
+      else map.setCenter(bounds.getCenter());
     });
   }
-  document.getElementById("voileCarte").classList.add("ouvert");
-  document.getElementById("feuilleCarte").classList.add("ouverte");
-  if(document.getElementById("carteLieuxMap")) setTimeout(function(){ initLeafletMap("carteLieuxMap", list, "lieux"); }, 50);
+}
+
+function fermerCarteLieux(){
+  var vue = document.getElementById("vueCarteLieux");
+  vue.classList.remove("ouvert");
+  vue.hidden = true;
+  if(LIEUX_MAP){ try{ LIEUX_MAP.remove(); }catch(e){} LIEUX_MAP = null; }
 }
 
 function fermerCarteJour(){
@@ -3316,6 +3355,8 @@ document.getElementById("btnAujourdhui").addEventListener("click", goAujourdhui)
 document.getElementById("btnTypes").addEventListener("click", ouvrirFeuille);
 document.getElementById("btnChercher").addEventListener("click", ouvrirRecherche);
 document.getElementById("btnCarteLieux").addEventListener("click", ouvrirCarteLieux);
+document.getElementById("btnCarteLieuxFermer").addEventListener("click", fermerCarteLieux);
+document.getElementById("vueCarteLieux").addEventListener("click", function(ev){ if(ev.target === this) fermerCarteLieux(); });
 document.getElementById("btnRechercheTermine").addEventListener("click", fermerRecherche);
 document.getElementById("voileRecherche").addEventListener("click", fermerRecherche);
 document.getElementById("rechercheChamp").addEventListener("input", renderRecherche);
@@ -3359,6 +3400,7 @@ document.addEventListener("keydown", function(ev){
   if(ev.key === "Escape"){
     if(document.getElementById("feuilleRecherche").classList.contains("ouverte")){ fermerRecherche(); return; }
     if(document.getElementById("feuilleDetail").classList.contains("ouverte")){ fermerDetail(); return; }
+    if(document.getElementById("vueCarteLieux").classList.contains("ouverte")){ fermerCarteLieux(); return; }
     if(document.getElementById("feuilleCarte").classList.contains("ouverte")){ fermerCarteJour(); return; }
     if(document.getElementById("feuille").classList.contains("ouverte")){ fermerFeuille(); return; }
     if(vue === "annee") fermerAnnee();
