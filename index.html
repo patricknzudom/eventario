@@ -789,7 +789,7 @@ function filtresCourants(){
   return effective === "calendrier" ? state.filtresCal : state.filtres;
 }
 var DATA = null; var SYNC_APPLIED = {}; var SYNC_UPDATED_AT = "";
-var METEO = null;
+var METEO = null; // tableau {date, temp, code}
 var JOURS = [];      // fourchette de 21 jours à partir d'aujourd'hui (jour présent inclus)
 var state = loadState();
 var curDay = 0;      // index du jour choisi dans JOURS (0 = aujourd'hui)
@@ -889,6 +889,7 @@ function saveState(){
 }
 function isDismissed(e){ return state.dismissed.indexOf(keyOf(e)) !== -1; }
 function isPicked(e){ return !!state.picks[keyOf(e)]; }
+function dejaAuCalendrier(e){ return !!(e.alreadyInCalendar || isEventSynced(e)); }
 function isWishlisted(e){ return !!state.wishlist[keyOf(e)]; }
 function toggleWishlist(e){
   var k = keyOf(e);
@@ -1155,8 +1156,9 @@ function renderHeader(){
     bandeau.appendChild(b);
   });
   var hDateTexte = vue === "recap" ? ("Récap · " + fenetreLabel()) : fullDayLabel(day);
-  if(METEO && vue !== "recap" && vue !== "mensuel" && vue !== "annee"){
-    hDateTexte += " · " + METEO.temp + " °C · " + codeMeteo(METEO.code);
+  var m = meteoDuJour();
+  if(m && vue !== "recap" && vue !== "mensuel" && vue !== "annee"){
+    hDateTexte += " · " + m.temp + " °C · " + codeMeteo(m.code);
   }
   document.getElementById("hDate").textContent = hDateTexte;
 }
@@ -1490,7 +1492,7 @@ function planJourHtml(day, picks){
     if(ev.venue) html += '<span class="plan-lieu">' + esc(ev.venue) + '</span>';
     var tags = '';
     if(ev.price) tags += '<span class="tag prix">' + esc(ev.price) + '</span>';
-    if(ev.alreadyInCalendar) tags += '<span class="tag ajoute">✓ Au calendrier</span>';
+    if(dejaAuCalendrier(ev)) tags += '<span class="tag ajoute">✓ Au calendrier</span>';
     if(tags) html += '<span class="plan-tags">' + tags + '</span>';
     html += '</button></div></li>';
     if(k < etapes.length - 1){
@@ -1658,7 +1660,7 @@ function card(e, day){
   var c = el('<article class="carte" id="card-' + cssId(k) + '"></article>');
   /* contrôles à droite : case à cocher (absente si déjà au calendrier), × */
   var controles = el('<div class="c-controles"></div>');
-  if(!e.alreadyInCalendar){
+  if(!dejaAuCalendrier(e)){
     var zone = el('<button class="case-zone" data-focus="case-' + esc(k) + '" aria-pressed="' + (picked ? "true" : "false") +
       '" aria-label="' + (picked ? "Décocher cet événement" : "Cocher cet événement") +
       '"><span class="case' + (picked ? " cochee" : "") + '" style="border-color:' + couleur + (picked ? ";background:" + couleur : "") + '"></span></button>');
@@ -1682,7 +1684,7 @@ function card(e, day){
   controles.appendChild(bx);
   /* corps : heure à gauche, barre de couleur du type, contenu */
   var tags = "";
-  if(e.alreadyInCalendar) tags += '<span class="tag deja">✓ Au calendrier</span>';
+  if(dejaAuCalendrier(e)) tags += '<span class="tag deja">✓ Au calendrier</span>';
   if(e.price) tags += '<span class="tag prix">' + esc(e.price) + "</span>";
   if(RECURRENTS[String(e.title || "").toLowerCase().trim()]) tags += '<span class="tag" style="background:#E5E5EA;color:#3A3A3C">Récurrent</span>';
   var dist = distanceEvenement(e);
@@ -1721,7 +1723,7 @@ function card(e, day){
     minuteurAppui = setTimeout(function(){
       if(bouge) return;
       appuiLongAt = Date.now();
-      if(e.alreadyInCalendar){ toastSimple("Déjà au calendrier"); return; }
+      if(dejaAuCalendrier(e)){ toastSimple("Déjà au calendrier"); return; }
       if(state.picks[k]){ delete state.picks[k]; toastSimple("Retiré du plan"); }
       else { state.picks[k] = true; toastSimple("Ajouté au plan"); }
       markTouched(k);
@@ -1872,7 +1874,7 @@ function exportIcs(list){
 function syncBlock(){
   var bloc = el('<section class="sync-bloc"></section>');
   var list = currentPicksList();
-  var toAdd = list.filter(function(e){ return !e.alreadyInCalendar; });
+  var toAdd = list.filter(function(e){ return !dejaAuCalendrier(e); });
   var html = "<h2>Calendrier « Domicile »</h2>";
   html += '<button type="button" class="btn-sync"' + (list.length ? "" : " disabled") + '>Ajouter au Calendrier (.ics)</button>';
 
@@ -1907,7 +1909,7 @@ function recapView(){
     var label = g.day ? fullDayLabel(g.day) : "Toute la semaine";
     var sec = el('<section class="recap-jour"><h2 class="section-titre">' + esc(label) + "</h2></section>");
     picks.forEach(function(e){
-      var k = keyOf(e), lk = legacyKeyOf(e); var inCal = !!(e.alreadyInCalendar || isEventSynced(e)); var row = el('<div class="recap-row"><span class="tyv-heure">' + esc(fmtPlage(e)) + "</span>" + '<span class="tyv-titre">' + esc(e.title) + "<br><small>" + esc(e.host) + "</small>" + (inCal ? ' <span class="tag ajoute">✓ Au calendrier</span>' : "") + "</span>" + (!e.alreadyInCalendar ? '<button type="button" class="btn-x" data-focus="x-' + esc(k) + '" aria-label="Retirer"><span>×</span></button>' : "") + "</div>"); if(!e.alreadyInCalendar){ var bx = row.querySelector(".btn-x"); if(bx){ bx.addEventListener("click", function(ev){ ev.stopPropagation(); var etaitCoche = !!state.picks[k]; delete state.picks[k]; delete state.picks[lk]; if(state.exported){ delete state.exported[k]; delete state.exported[lk]; } markTouched(k); saveState(); rerenderKeepScroll(); toastRetrait(k, etaitCoche); }); } } row.addEventListener("click", function(){ var idx = -1; JOURS.forEach(function(d, i){ if(d.date === e.date) idx = i; }); if(idx !== -1){ curDay = idx; vue = "jour"; render(); var c = document.getElementById("card-" + cssId(k)); if(c){ defilerVers(c); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); } } }); sec.appendChild(row);
+      var k = keyOf(e), lk = legacyKeyOf(e); var inCal = !!(e.alreadyInCalendar || isEventSynced(e)); var row = el('<div class="recap-row"><span class="tyv-heure">' + esc(fmtPlage(e)) + "</span>" + '<span class="tyv-titre">' + esc(e.title) + "<br><small>" + esc(e.host) + "</small>" + (inCal ? ' <span class="tag ajoute">✓ Au calendrier</span>' : "") + "</span>" + (!dejaAuCalendrier(e) ? '<button type="button" class="btn-x" data-focus="x-' + esc(k) + '" aria-label="Retirer"><span>×</span></button>' : "") + "</div>"); if(!dejaAuCalendrier(e)){ var bx = row.querySelector(".btn-x"); if(bx){ bx.addEventListener("click", function(ev){ ev.stopPropagation(); var etaitCoche = !!state.picks[k]; delete state.picks[k]; delete state.picks[lk]; if(state.exported){ delete state.exported[k]; delete state.exported[lk]; } markTouched(k); saveState(); rerenderKeepScroll(); toastRetrait(k, etaitCoche); }); } } row.addEventListener("click", function(){ var idx = -1; JOURS.forEach(function(d, i){ if(d.date === e.date) idx = i; }); if(idx !== -1){ curDay = idx; vue = "jour"; render(); var c = document.getElementById("card-" + cssId(k)); if(c){ defilerVers(c); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); } } }); sec.appendChild(row);
     });
     wrap.appendChild(sec);
   });
@@ -2543,7 +2545,7 @@ function ouvrirDetail(e, contexte){
     "</div>";
   /* Actions groupées, comme la feuille d'un événement iOS. */
   var actions = "";
-  if(!e.alreadyInCalendar){
+  if(!dejaAuCalendrier(e)){
     actions += '<button type="button" class="detail-action" id="btnCalendrier">' +
       '<span class="da-icone">' + ICONE_ACTION_CAL + '</span>' +
       '<span class="da-label">Ajouter au calendrier</span>' +
@@ -3487,14 +3489,22 @@ function codeMeteo(code){
   return "";
 }
 function chargerMeteo(){
-  fetch("https://api.open-meteo.com/v1/forecast?latitude=45.5017&longitude=-73.5673&current=temperature_2m,precipitation,weather_code&timezone=America%2FToronto")
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=45.5017&longitude=-73.5673&daily=temperature_2m_max,weather_code&timezone=America%2FToronto&forecast_days=16")
     .then(function(r){ return r.json(); })
     .then(function(d){
-      if(d && d.current){
-        METEO = {temp: Math.round(d.current.temperature_2m), code: d.current.weather_code};
+      if(d && d.daily && Array.isArray(d.daily.time)){
+        METEO = d.daily.time.map(function(t, i){
+          return {date: t, temp: Math.round(d.daily.temperature_2m_max[i]), code: d.daily.weather_code[i]};
+        });
         renderHeader();
       }
     }).catch(function(){});
+}
+function meteoDuJour(){
+  if(!METEO || !JOURS || !JOURS[curDay]) return null;
+  var date = JOURS[curDay].date;
+  for(var i = 0; i < METEO.length; i++) if(METEO[i].date === date) return METEO[i];
+  return null;
 }
 
 function majInfoMiseAJour(){
