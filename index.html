@@ -663,9 +663,16 @@
   /* La feuille est à #1C1C1E : les blocs du plan prennent un ton plus clair. */
   .plan-resume,.plan-carte,.plan-route,.plan-maintenant{background:#2C2C2E}
 }
+/* Accessibilité minimale */
+.skip-link{position:absolute;left:-9999px;top:0;background:#007AFF;color:#fff;padding:8px 12px;z-index:10000;border-radius:0 0 8px 0}
+.skip-link:focus{left:0}
+*:focus-visible{outline:2px solid #007AFF;outline-offset:2px}
+button, a { min-height: 44px; }
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Aller au contenu</a>
 <h1 class="sr-only">Eventario</h1>
 <noscript><p class="vide">Eventario a besoin de JavaScript.</p></noscript>
 <header>
@@ -674,6 +681,7 @@
     <div class="pilule h-groupe">
       <button class="h-icone" id="btnTypes" aria-label="Filtres" aria-haspopup="true" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h9M17.5 7H21M3 12h3.5M12 12h9M3 17h11M19.5 17H21" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="14.75" cy="7" r="2.4" stroke="currentColor" stroke-width="1.9"/><circle cx="9.25" cy="12" r="2.4" stroke="currentColor" stroke-width="1.9"/><circle cx="16.75" cy="17" r="2.4" stroke="currentColor" stroke-width="1.9"/></svg></button>
       <button class="h-icone" id="btnChercher" aria-label="Chercher un événement"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button class="h-icone" id="btnRecharger" aria-label="Recharger les données"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M21 3v6h-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </div>
   <div class="bandeau" id="bandeau"></div>
@@ -839,7 +847,8 @@ function normalize(s){
   var rapides = {
     gratuit: !!(s.rapides && s.rapides.gratuit),
     soir: !!(s.rapides && s.rapides.soir),
-    proche: !!(s.rapides && s.rapides.proche)
+    proche: !!(s.rapides && s.rapides.proche),
+    bientot: !!(s.rapides && s.rapides.bientot)
   };
   return {
     seeded: !!s.seeded,
@@ -967,6 +976,16 @@ function estCeSoir(e){
   var s = parseMin(e.startTime);
   return s !== null && s >= 17 * 60;
 }
+function estBientot(e){
+  var s = parseMin(e.startTime);
+  if(s === null) return false;
+  var now = nowToronto();
+  var mins = now.getHours() * 60 + now.getMinutes();
+  var jour = e.date === todayToronto();
+  if(!jour) return false;
+  /* Dans les 2 prochaines heures, et pas encore terminé. */
+  return s >= mins - 30 && s <= mins + 120;
+}
 function matchFilter(e, filtres){
   if(filtres.types.indexOf(e.category) === -1) return false;
   var tags = (e.tags && e.tags.length) ? e.tags : ["social"];
@@ -974,6 +993,7 @@ function matchFilter(e, filtres){
   var r = state.rapides || {};
   if(r.gratuit && !estGratuit(e)) return false;
   if(r.soir && !estCeSoir(e)) return false;
+  if(r.bientot && !estBientot(e)) return false;
   return true;
 }
 function legacyKeyOf(e){ return e.date + "|" + e.title + "|" + (e.host || ""); }
@@ -1482,6 +1502,7 @@ function planJourHtml(day, picks){
   if(navigator.share || (navigator.clipboard && navigator.clipboard.writeText)){
     html += '<button class="plan-route plan-partager" type="button">Partager le plan<span aria-hidden="true">›</span></button>';
   }
+  html += '<button class="plan-route plan-image" type="button">Enregistrer l\'image<span aria-hidden="true">›</span></button>';
   html += '<button class="plan-route plan-effacer" type="button">Tout retirer du plan<span aria-hidden="true">›</span></button>';
   return html;
 }
@@ -1503,6 +1524,10 @@ function ouvrirCarteJour(day, picks){
     btnPartagerPlan.addEventListener("click", function(){
       partager(textePartagePlan(day, picks), "Plan du jour");
     });
+  }
+  var btnImagePlan = document.querySelector("#carteCorps .plan-image");
+  if(btnImagePlan){
+    btnImagePlan.addEventListener("click", function(){ exporterImagePlan(); });
   }
   var btnEffacerPlan = document.querySelector("#carteCorps .plan-effacer");
   if(btnEffacerPlan){
@@ -2471,6 +2496,18 @@ function ouvrirDetail(e, contexte){
       '<span class="da-label">Partager</span>' +
       '<span class="da-chevron" aria-hidden="true">›</span></button>';
   }
+  if(e.startTime){
+    actions += '<button type="button" class="detail-action" id="btnRappel">' +
+      '<span class="da-icone">' + ICONE_ACTION_CAL + '</span>' +
+      '<span class="da-label">Rappel 30 min avant</span>' +
+      '<span class="da-chevron" aria-hidden="true">›</span></button>';
+  }
+  if(e.venue){
+    actions += '<button type="button" class="detail-action" id="btnLieu">' +
+      '<span class="da-icone"></span>' +
+      '<span class="da-label">Voir les événements à ce lieu</span>' +
+      '<span class="da-chevron" aria-hidden="true">›</span></button>';
+  }
   if(isPicked(e)){
     actions += '<button type="button" class="detail-action danger" id="btnRetirer">' +
       '<span class="da-icone"></span><span class="da-label">Retirer</span></button>';
@@ -2499,6 +2536,14 @@ function ouvrirDetail(e, contexte){
       rerenderKeepScroll();
     });
   }
+  var btnRappel = document.getElementById("btnRappel");
+  if(btnRappel){
+    btnRappel.addEventListener("click", function(){ programmerRappel(e); });
+  }
+  var btnLieu = document.getElementById("btnLieu");
+  if(btnLieu){
+    btnLieu.addEventListener("click", function(){ ouvrirLieu(e.venue); });
+  }
   var btn = document.getElementById("btnRetirer");
   if(btn){
     btn.addEventListener("click", function(){
@@ -2518,11 +2563,71 @@ function fermerDetail(){
   document.getElementById("feuilleDetail").classList.remove("ouverte");
 }
 
+function programmerRappel(e){
+  if(!('Notification' in window)){ toastSimple("Rappels non disponibles"); return; }
+  function planifier(){
+    var s = parseMin(e.startTime);
+    if(s === null){ toastSimple("Heure inconnue"); return; }
+    var now = nowToronto();
+    var mins = now.getHours() * 60 + now.getMinutes();
+    var jour = e.date === todayToronto();
+    var diffMin = jour ? (s - 30 - mins) : null;
+    if(diffMin === null){ toastSimple("Rappel le jour même seulement"); return; }
+    if(diffMin < 0){ toastSimple("Trop tard pour un rappel"); return; }
+    var ms = diffMin * 60 * 1000;
+    setTimeout(function(){
+      try{ new Notification(e.title, {body: (e.venue || "") + " · dans 30 min", icon: "icon-192.png"}); }catch(err){}
+    }, ms);
+    toastSimple("Rappel prévu " + dureeTexte(diffMin) + " avant");
+  }
+  if(Notification.permission === "granted") planifier();
+  else if(Notification.permission !== "denied"){
+    Notification.requestPermission().then(function(p){ if(p === "granted") planifier(); else toastSimple("Permission refusée"); });
+  } else { toastSimple("Notifications bloquées"); }
+}
+
+function ouvrirLieu(venue){
+  if(!venue) return;
+  var evs = [];
+  eachEvent(function(e){ if(e.venue === venue && !isPast(e)) evs.push(e); });
+  var html = '<div class="detail-carte"><h3 class="detail-titre">' + esc(venue) + '</h3>' +
+    '<p class="detail-quand">' + evs.length + ' événement' + (evs.length > 1 ? 's' : '') + '</p></div>';
+  html += '<div class="detail-actions">';
+  html += '<a class="detail-action" href="' + esc(appleMapsUrl({venue:venue})) + '" target="_blank" rel="noopener">' +
+    '<span class="da-icone"></span><span class="da-label">Ouvrir dans Plans</span>' +
+    '<span class="da-chevron" aria-hidden="true">›</span></a>';
+  html += '</div>';
+  if(evs.length){
+    html += '<ul class="plan-liste">';
+    evs.forEach(function(e){
+      html += '<li class="plan-item"><div class="plan-contenu"><button type="button" class="plan-carte" data-key="' + esc(keyOf(e)) + '">' +
+        '<span class="plan-titre">' + esc(e.title) + '</span>' +
+        '<span class="plan-lieu">' + esc(fmtPlage(e)) + '</span></button></div></li>';
+    });
+    html += '</ul>';
+  } else {
+    html += '<p class="vide">Aucun événement à venir</p>';
+  }
+  var corps = document.getElementById("detailCorps");
+  corps.innerHTML = html;
+  corps.querySelectorAll(".plan-carte").forEach(function(b){
+    b.addEventListener("click", function(){
+      var k = this.getAttribute("data-key");
+      var found = null;
+      eachEvent(function(e){ if(keyOf(e) === k) found = e; });
+      if(found){ fermerDetail(); setTimeout(function(){ ouvrirDetail(found, {jour:{date:found.date, dayName:nomJour(found.date)}}); }, 50); }
+    });
+  });
+  document.getElementById("voileDetail").classList.add("ouvert");
+  document.getElementById("feuilleDetail").classList.add("ouverte");
+}
+
 
 /* ---------- Feuille des filtres (types + activités, sélection multiple) ---------- */
 var RAPIDES = [
   {id:"gratuit", nom:"Gratuit", court:"Gratuit", couleur:"#34C759"},
   {id:"soir", nom:"Ce soir (17 h et après)", court:"Ce soir", couleur:"#FF9500"},
+  {id:"bientot", nom:"Bientôt (2 h)", court:"Bientôt", couleur:"#AF52DE"},
   {id:"proche", nom:"Près de moi", court:"Près de moi", couleur:"#007AFF"}
 ];
 function basculerRapide(id){
@@ -2775,6 +2880,37 @@ function distanceKm(lat1, lon1, lat2, lon2){
     Math.sin(dLon / 2) * Math.sin(dLon / 2);
   return 2 * r * Math.asin(Math.min(1, Math.sqrt(a)));
 }
+function exporterImagePlan(){
+  var svgEl = document.querySelector("#carteCorps .plan-carte-svg");
+  if(!svgEl){ toastSimple("Rien à enregistrer"); return; }
+  var serializer = new XMLSerializer();
+  var source = serializer.serializeToString(svgEl);
+  if(!source.match(/^<svg[^>]+xmlns=/)){ source = source.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"'); }
+  var blob = new Blob([source], {type: "image/svg+xml;charset=utf-8"});
+  var url = URL.createObjectURL(blob);
+  var img = new Image();
+  img.onload = function(){
+    var canvas = document.createElement("canvas");
+    canvas.width = img.width || 340;
+    canvas.height = img.height || 240;
+    var ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0);
+    URL.revokeObjectURL(url);
+    canvas.toBlob(function(b){
+      if(!b){ toastSimple("Échec"); return; }
+      var u = URL.createObjectURL(b);
+      var a = document.createElement("a");
+      a.href = u; a.download = "plan-jour.png";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(u); }, 1000);
+    }, "image/png");
+  };
+  img.onerror = function(){ URL.revokeObjectURL(url); toastSimple("Échec"); };
+  img.src = url;
+}
+
 function coordLieu(e){
   var c = LIEUX[String((e && e.venue) || "")];
   return (c && c.length === 2) ? c : null;
@@ -3076,6 +3212,11 @@ document.getElementById("btnVue").addEventListener("click", function(){
 document.getElementById("btnAujourdhui").addEventListener("click", goAujourdhui);
 document.getElementById("btnTypes").addEventListener("click", ouvrirFeuille);
 document.getElementById("btnChercher").addEventListener("click", ouvrirRecherche);
+document.getElementById("btnRecharger").addEventListener("click", rechargerDonnees);
+
+function rechargerDonnees(){
+  demarrer();
+}
 document.getElementById("btnRechercheTermine").addEventListener("click", fermerRecherche);
 document.getElementById("voileRecherche").addEventListener("click", fermerRecherche);
 document.getElementById("rechercheChamp").addEventListener("input", renderRecherche);
@@ -3101,7 +3242,7 @@ function toutAfficherFiltres(){
     types: TYPES.map(function(t){ return t.id; }),
     tags: ACTIVITES.map(function(a){ return a.id; })
   };
-  state.rapides = {gratuit:false, soir:false, proche:false};
+      state.rapides = {gratuit:false, soir:false, proche:false, bientot:false};
   MA_POSITION = null;
   saveState();
   renderFeuille();
