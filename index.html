@@ -621,6 +621,7 @@
 .plan-carte-svg .plan-svg-ligne{fill:none;stroke:var(--gris);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:4 5;opacity:.7}
 .plan-carte-svg .plan-svg-pt{fill:var(--bleu)}
 .plan-carte-svg .plan-svg-num{fill:#fff;font-size:12px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.plan-carte-map{width:100%;height:260px;border-radius:14px;margin:8px 0;overflow:hidden}
 .plan-carte-legende{font-size:12.5px;color:var(--gris-texte);margin:0 2px 16px;text-align:center}
 .tag.dist{background:rgba(0,122,255,.12);color:var(--bleu-texte)}
 /* ---------- Bandeau d'annulation ---------- */
@@ -670,6 +671,8 @@
 button, a { min-height: 44px; }
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
@@ -790,6 +793,7 @@ function filtresCourants(){
 }
 var DATA = null; var SYNC_APPLIED = {}; var SYNC_UPDATED_AT = "";
 var METEO = null; // tableau {date, temp, code}
+var PLAN_MAP = null, LIEUX_MAP = null;
 var JOURS = [];      // fourchette de 21 jours à partir d'aujourd'hui (jour présent inclus)
 var state = loadState();
 var curDay = 0;      // index du jour choisi dans JOURS (0 = aujourd'hui)
@@ -1456,7 +1460,7 @@ function planJourHtml(day, picks){
   }
   html += '</div>';
   if(picks.length > 1){
-    html += cartePlanSvg(picks);
+    html += '<div class="plan-carte-map" id="planCarteMap"></div>';
   }
   /* Sur le jour même : le prochain arrêt et un lien « partir maintenant ».
      Sans origine, Google Maps part de la position du téléphone. */
@@ -1524,6 +1528,31 @@ function planJourHtml(day, picks){
   html += '<button class="plan-route plan-effacer" type="button">Tout retirer du plan<span aria-hidden="true">›</span></button>';
   return html;
 }
+function initLeafletMap(containerId, events, mapVar){
+  if(typeof L === "undefined") return;
+  var elc = document.getElementById(containerId);
+  if(!elc) return;
+  if(mapVar === "plan" && PLAN_MAP){ try{ PLAN_MAP.remove(); }catch(e){} PLAN_MAP = null; }
+  if(mapVar === "lieux" && LIEUX_MAP){ try{ LIEUX_MAP.remove(); }catch(e){} LIEUX_MAP = null; }
+  var map = L.map(containerId, {zoomControl: true, attributionControl: false}).setView([45.5017, -73.5673], 12);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 18}).addTo(map);
+  var pts = [];
+  events.forEach(function(e, i){
+    var c = coordLieu(e);
+    if(!c) return;
+    var m = L.marker([c[0], c[1]]).addTo(map);
+    m.bindPopup(esc(e.title) + (e.venue ? "<br>" + esc(e.venue) : ""));
+    pts.push([c[0], c[1]]);
+  });
+  if(pts.length > 1){
+    map.fitBounds(pts, {padding: [20, 20]});
+  } else if(pts.length === 1){
+    map.setView(pts[0], 14);
+  }
+  if(mapVar === "plan") PLAN_MAP = map;
+  else LIEUX_MAP = map;
+}
+
 function ouvrirCarteJour(day, picks){
   var titre = document.querySelector("#feuilleCarte .feuille-top h2");
   if(titre) titre.textContent = "Plan du jour";
@@ -1563,6 +1592,7 @@ function ouvrirCarteJour(day, picks){
   }
   document.getElementById("voileCarte").classList.add("ouvert");
   document.getElementById("feuilleCarte").classList.add("ouverte");
+  if(document.getElementById("planCarteMap")) setTimeout(function(){ initLeafletMap("planCarteMap", picks, "plan"); }, 50);
 }
 function ouvrirCarteLieux(){
   var day = JOURS[curDay];
@@ -1570,7 +1600,7 @@ function ouvrirCarteLieux(){
   var titre = document.querySelector("#feuilleCarte .feuille-top h2");
   if(titre) titre.textContent = "Carte des lieux";
   var html = '';
-  if(list.length > 1) html += cartePlanSvg(list);
+  if(list.length > 1) html += '<div class="plan-carte-map" id="carteLieuxMap"></div>';
   html += '<ol class="plan-liste">';
   list.forEach(function(e, i){
     html += '<li class="plan-item"><div class="plan-contenu"><button type="button" class="plan-carte" data-idx="' + i + '">' +
@@ -1591,6 +1621,7 @@ function ouvrirCarteLieux(){
   }
   document.getElementById("voileCarte").classList.add("ouvert");
   document.getElementById("feuilleCarte").classList.add("ouverte");
+  if(document.getElementById("carteLieuxMap")) setTimeout(function(){ initLeafletMap("carteLieuxMap", list, "lieux"); }, 50);
 }
 
 function fermerCarteJour(){
@@ -2856,6 +2887,7 @@ function ouvrirPlanPartage(list){
         ouvrirDetail(e, {jour: jour});
       });
     }
+    if(document.getElementById("planCarteMap")) setTimeout(function(){ initLeafletMap("planCarteMap", picks, "plan"); }, 50);
   } else {
     corps.appendChild(el('<p class="plan-note" style="text-align:left;margin:0 0 12px">' +
       list.length + " événements partagés</p>"));
