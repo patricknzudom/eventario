@@ -1234,8 +1234,9 @@ function itineraireBloc(picks){
     var action = "", detail = "";
     if(strictA && strictB){
       if(eA + t > sB){
-        action = "Chevauchement (" + fmtMin(eA) + " → " + fmtMin(sB) + ")";
-        detail = " — deux événements à horaire fixe (~" + t + " min de trajet).";
+        action = "Chevauchement";
+        detail = " — " + esc(a.title) + " finit vers " + fmtMin(eA) + ", " + esc(b.title) +
+          " commence à " + fmtMin(sB) + " (~" + t + " min de trajet).";
       } else {
         action = "Rester jusqu'à " + fmtMin(eA);
         detail = ", puis partir pour " + esc(b.title) + " à " + fmtMin(sB) + " (~" + t + " min de trajet).";
@@ -1247,10 +1248,25 @@ function itineraireBloc(picks){
       action = "Partir vers " + fmtMin(sB - t);
       detail = " pour arriver à l'heure à " + esc(b.title) + " à " + fmtMin(sB) + " (~" + t + " min de trajet).";
     } else {
+      /* Les deux événements sont souples : donner une plage de départ. */
+      var bEnd = estEndMin(b, sB);
       var depFlex = Math.min(eA, sB - t);
       if(depFlex < sA) depFlex = sA;
-      action = "Transition flexible vers " + fmtMin(depFlex);
-      detail = " vers " + esc(b.title) + " (~" + t + " min de trajet).";
+      var depDernier = depFlex;
+      if(bEnd - sB >= 60){
+        depDernier = Math.min(eA, bEnd - 30 - t);
+        if(depDernier < depFlex) depDernier = depFlex;
+      }
+      if(depDernier - depFlex >= 20){
+        action = "Partir entre " + fmtMin(depFlex) + " et " + fmtMin(depDernier);
+        detail = " pour " + esc(b.title) + " (~" + t + " min de trajet).";
+      } else if(depFlex <= sA){
+        action = "Partir tout de suite";
+        detail = " pour " + esc(b.title) + " (~" + t + " min de trajet).";
+      } else {
+        action = "Partir vers " + fmtMin(depFlex);
+        detail = " pour " + esc(b.title) + " (~" + t + " min de trajet).";
+      }
     }
     var saddr = appleMapsQuery(a), daddr = appleMapsQuery(b);
     var mapsLink = (t > 0 && saddr && daddr) ? ' <a class="itin-maps" href="https://maps.apple.com/?saddr=' + encodeURIComponent(saddr) + '&daddr=' + encodeURIComponent(daddr) + '" target="_blank" rel="noopener">Itinéraire ›</a>' : '';
@@ -1359,7 +1375,8 @@ function planJourHtml(day, picks){
     var t = trajetMinutes(a.e, b.e);
     var depart = b.s - t;
     var libre = depart - a.fin;
-    var tard = a.fin + t > b.s;
+    /* Une alerte seulement si les deux horaires sont fixes. */
+    var tard = a.fin + t > b.s && eventFlexProfile(a.e) === "strict" && eventFlexProfile(b.e) === "strict";
     totalTrajet += t;
     if(tard) chevauchements++;
     legs.push({t: t, depart: depart, libre: libre, tard: tard});
