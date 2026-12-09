@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Eventario</title>
+<meta name="description" content="Les événements étudiants et de groupes à Montréal, semaine par semaine.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Eventario">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<link rel="manifest" href="manifest.json">
 <style>
   :root{
     --rouge:#FF3B30;
@@ -24,6 +27,44 @@
     --fond-doux:#F2F2F7;
     --texte:#000000;
     --entete-h:116px; /* mesurée en JS à chaque rendu */
+    --carte:#FFFFFF;
+    --capsule:#E9E9EB;
+    --selection:#1C1C1E;
+    --selection-texte:#FFFFFF;
+    --texte-doux:#3A3A3C;
+    --numero-voisin:#C7C7CC;
+    --rouge-texte:#D70015;
+    --flash:#FFE9E7;
+    --entete-fond:rgba(255,255,255,.86);
+    --entete-fond-fort:rgba(255,255,255,.96);
+    --pilule-fond:rgba(242,242,247,.82);
+  }
+  /* Mode sombre : mêmes rôles, valeurs iOS. */
+  @media (prefers-color-scheme: dark){
+    :root{
+      --gris:#98989D;
+      --gris-texte:#A1A1A6;
+      --bleu-texte:#4DA3FF;
+      --separateur:#38383A;
+      --fond:#000000;
+      --fond-doux:#1C1C1E;
+      --texte:#FFFFFF;
+      --carte:#1C1C1E;
+      --capsule:#2C2C2E;
+      --selection:#F2F2F7;
+      --selection-texte:#000000;
+      --texte-doux:#D1D1D6;
+      --numero-voisin:#48484A;
+      --rouge-texte:#FF6961;
+      --flash:#3A1F1D;
+      --entete-fond:rgba(0,0,0,.86);
+      --entete-fond-fort:rgba(0,0,0,.96);
+      --pilule-fond:rgba(44,44,46,.82);
+    }
+  }
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html{scroll-behavior:auto}
@@ -35,7 +76,7 @@
   button{font-family:inherit}
   /* ---------- En-tête façon Calendrier iOS ---------- */
   header{
-    position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);
+    position:sticky;top:0;z-index:50;background:var(--entete-fond);
     -webkit-backdrop-filter:saturate(180%) blur(20px);
     backdrop-filter:saturate(180%) blur(20px);
     padding-top:env(safe-area-inset-top);
@@ -47,7 +88,7 @@
   /* Pilules flottantes façon iOS (verre clair, fond blanc demandé) */
   .pilule{
     display:inline-flex;align-items:center;gap:5px;
-    background:rgba(242,242,247,.82);
+    background:var(--pilule-fond);
     -webkit-backdrop-filter:saturate(180%) blur(20px);
     backdrop-filter:saturate(180%) blur(20px);
     border:1px solid rgba(0,0,0,.05);border-radius:999px;
@@ -57,6 +98,8 @@
   }
   .pilule:active{opacity:.65}
   .h-mois{font-size:20px;font-weight:600;letter-spacing:-.3px;margin:0;padding:0 20px 0 14px}
+  .h-mois svg{transition:transform .2s ease}
+  .h-mois svg.ouvrir{transform:rotate(-90deg)}
   .btn-vue{padding:0 16px;flex:0 0 auto}
   .btn-vue svg{display:block}
   .bandeau{
@@ -85,7 +128,7 @@
   .jour.capsule-debut .rangee-numero::before,
   .jour.capsule-fin .rangee-numero::before,
   .jour.capsule-seul .rangee-numero::before{
-    content:"";position:absolute;top:0;height:34px;background:#E9E9EB;z-index:0;
+    content:"";position:absolute;top:0;height:34px;background:var(--capsule);z-index:0;
   }
   .jour.capsule-debut .rangee-numero::before{
     left:calc(50% - 17px);right:0;border-radius:17px 0 0 17px;
@@ -98,11 +141,11 @@
   }
   .bandeau.mode-calendrier .jour.aujourdhui .initiale{color:var(--gris)}
   .bandeau.mode-calendrier .jour.aujourdhui .numero{background:none;color:var(--rouge);font-weight:600}
-  .bandeau.mode-calendrier .jour.premier .numero{background:#1C1C1E;color:#fff;font-weight:600}
+  .bandeau.mode-calendrier .jour.premier .numero{background:var(--selection);color:var(--selection-texte);font-weight:600}
   .bandeau.mode-calendrier .jour.premier.aujourdhui .numero{background:var(--rouge);color:#fff}
   .jour.aujourdhui .numero{background:var(--rouge);color:#fff;font-weight:600}
   .jour.aujourdhui .initiale{color:var(--rouge)}
-  .jour.choisi:not(.aujourdhui) .numero{background:#1C1C1E;color:#fff;font-weight:600}
+  .jour.choisi:not(.aujourdhui) .numero{background:var(--selection);color:var(--selection-texte);font-weight:600}
   .h-date{
     border-top:1px solid var(--separateur);
     border-bottom:1px solid var(--separateur);
@@ -131,10 +174,10 @@
     display:flex;align-items:center;justify-content:center;
     font-size:17px;color:var(--texte);
   }
-  .mois-case.voisin .numero,.mois-case.hors .numero{color:#C7C7CC}
+  .mois-case.voisin .numero,.mois-case.hors .numero{color:var(--numero-voisin)}
   .mois-case.hors{cursor:default}
   .mois-case.aujourdhui .numero{background:var(--rouge);color:#fff;font-weight:600}
-  .mois-case.focus:not(.aujourdhui) .numero{background:#1C1C1E;color:#fff;font-weight:600}
+  .mois-case.focus:not(.aujourdhui) .numero{background:var(--selection);color:var(--selection-texte);font-weight:600}
   /* Étiquettes façon Apple (mode Details) : titres des acceptés */
   .mois-etiquettes{display:flex;flex-direction:column;gap:2px;width:100%;min-width:0}
   .mois-etiq{
@@ -153,12 +196,12 @@
     position:sticky;top:var(--entete-h);z-index:30;
     display:flex;justify-content:space-between;gap:8px;
     padding:8px 2px;margin:0 0 2px;
-    background:rgba(255,255,255,.96);
+    background:var(--entete-fond-fort);
     -webkit-backdrop-filter:saturate(180%) blur(20px);
     backdrop-filter:saturate(180%) blur(20px);
   }
   .annee-fleche{
-    border:none;background:#F2F2F7;border-radius:999px;padding:8px 14px;min-height:36px;
+    border:none;background:var(--fond-doux);border-radius:999px;padding:8px 14px;min-height:36px;
     font-size:14px;font-weight:600;color:var(--bleu-texte);cursor:pointer;
   }
   .annee-fleche:disabled{opacity:.4;cursor:default}
@@ -167,10 +210,10 @@
     border:none;background:none;padding:12px 2px 6px;margin:0 0 10px;
     scroll-margin-top:calc(var(--entete-h) + 8px);
   }
-  .annee-mois:active{background:#F2F2F7}
+  .annee-mois:active{background:var(--fond-doux)}
   .annee-nom{
     display:block;margin:0 0 6px;padding:0 2px;
-    font-size:15px;font-weight:600;letter-spacing:0;color:#D70015;
+    font-size:15px;font-weight:600;letter-spacing:0;color:var(--rouge-texte);
   }
   .annee-grille{display:grid;grid-template-columns:repeat(7,1fr);padding:0 0 2px}
   .annee-lettre{
@@ -186,9 +229,9 @@
     width:3px;height:3px;border-radius:50%;background:var(--rouge);
   }
   .annee-case.aujourdhui.point::after{background:#fff}
-  .annee-case.voisin{color:#C7C7CC}
+  .annee-case.voisin{color:var(--numero-voisin)}
   .annee-case.aujourdhui{background:var(--rouge);color:#fff;font-weight:700}
-  .annee-case.focus:not(.aujourdhui){background:#1C1C1E;color:#fff;font-weight:700}
+  .annee-case.focus:not(.aujourdhui){background:var(--selection);color:var(--selection-texte);font-weight:700}
   main{
     padding:8px 16px calc(108px + env(safe-area-inset-bottom));
     max-width:760px;margin:0 auto;
@@ -208,7 +251,7 @@
   }
   .tyv-heure{color:var(--gris-texte);flex:0 0 auto;min-width:86px;font-size:14px}
   .tyv-titre{flex:1}
-  .tyv-chevron{color:#C7C7CC;font-size:18px;flex:0 0 auto} .itineraire-bloc{background:#F2F2F7;border:1px solid rgba(60,60,67,.1);border-radius:14px;padding:10px 12px;margin:8px 0 4px} .itin-titre{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--gris);margin:0 0 6px} .itin-item{font-size:14px;line-height:1.4;color:var(--texte);padding:4px 0} .itin-item+.itin-item{border-top:1px solid var(--separateur);margin-top:4px;padding-top:8px} .itin-action{font-weight:600;color:var(--rouge)} .itin-maps{display:inline-block;margin-left:6px;font-size:13px;font-weight:600;color:var(--bleu);text-decoration:none} .itin-maps:active{opacity:.6}
+  .tyv-chevron{color:var(--numero-voisin);font-size:18px;flex:0 0 auto} .itineraire-bloc{background:var(--fond-doux);border:1px solid rgba(60,60,67,.1);border-radius:14px;padding:10px 12px;margin:8px 0 4px} .itin-titre{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--gris);margin:0 0 6px} .itin-item{font-size:14px;line-height:1.4;color:var(--texte);padding:4px 0} .itin-item+.itin-item{border-top:1px solid var(--separateur);margin-top:4px;padding-top:8px} .itin-action{font-weight:600;color:var(--rouge)} .itin-maps{display:inline-block;margin-left:6px;font-size:13px;font-weight:600;color:var(--bleu);text-decoration:none} .itin-maps:active{opacity:.6}
   /* ---------- Cartes ---------- */
   .carte{
     background:var(--fond-doux);border-radius:14px;
@@ -216,7 +259,7 @@
   }
   .carte.flash{animation:flash 1.6s ease-out}
   @keyframes flash{
-    0%{background:#FFE9E7}
+    0%{background:var(--flash)}
     100%{background:var(--fond-doux)}
   }
   .c-controles{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -227,7 +270,7 @@
   }
   .case{
     width:28px;height:28px;border-radius:50%;pointer-events:none;
-    border:2.5px solid var(--bleu);background:#fff;
+    border:2px solid var(--bleu);background:var(--carte);
     display:flex;align-items:center;justify-content:center;
     font-size:16px;font-weight:700;color:#fff;line-height:1;
   }
@@ -238,7 +281,7 @@
     background:none;border:none;padding:0;
   }
   .btn-x span{
-    width:24px;height:24px;border-radius:50%;background:#E9E9EB;color:var(--gris);
+    width:24px;height:24px;border-radius:50%;background:var(--capsule);color:var(--gris-texte);
     display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;pointer-events:none;
   }
   .tag.deja{background:#E5F7EA;color:#1E7A34}
@@ -251,18 +294,18 @@
   .c-main{flex:1;min-width:0;cursor:pointer}
   .c-titre{font-size:17px;font-weight:600;margin:0 0 2px;letter-spacing:-.2px}
   .c-hote{font-size:15px}
-  .c-lieu{font-size:15px;color:var(--gris)} .c-lieu-lien{color:var(--bleu-texte);text-decoration:none} .c-lieu-lien:active{opacity:.6}
-  .c-note{font-size:15px;color:#3A3A3C;margin-top:6px}
+  .c-lieu{font-size:15px;color:var(--gris)} .c-lieu-lien{color:var(--bleu-texte);text-decoration:none;display:inline-block;padding:4px 0} .c-lieu-lien:active{opacity:.6}
+  .c-note{font-size:15px;color:var(--texte-doux);margin-top:6px}
   .c-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
   .tag{
     font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;
-    background:#FFFFFF;color:#3A3A3C;max-width:100%;overflow-wrap:anywhere;
+    background:var(--carte);color:var(--texte-doux);max-width:100%;overflow-wrap:anywhere;
   }
   /* Les étiquettes d'état ne se coupent pas sur deux lignes. */
   .tag.deja,.tag.ajoute{white-space:nowrap}
   .tag.prix{background:#FFF4E0;color:#9A6200}
   .tag.ajoute{background:#E5F7EA;color:#1E7A34}
-  .c-source{font-size:15px;color:var(--bleu-texte);text-decoration:none}
+  .c-source{font-size:15px;color:var(--bleu-texte);text-decoration:none;display:inline-block;padding:6px 0}
   .c-source:active{opacity:.6}
   /* ---------- Sync calendrier ---------- */
   .sync-bloc{padding:6px 0 18px;border-bottom:1px solid var(--separateur);margin-bottom:6px}
@@ -290,14 +333,14 @@
   main.vue-calendrier{padding-left:0;padding-right:0;padding-top:0}
   .cal-vide{
     margin:0;padding:10px 16px;color:var(--gris);font-size:14px;
-    border-bottom:1px solid var(--separateur);background:#fff;
+    border-bottom:1px solid var(--separateur);background:var(--carte);
   }
   .cal-entetes,.cal-toute-journee,.cal-grille{
     display:grid;max-width:760px;margin:0 auto;
   }
   .cal-entetes{
     position:sticky;top:var(--entete-h);z-index:40;
-    background:rgba(255,255,255,.96);height:36px;
+    background:var(--entete-fond-fort);height:36px;
     border-bottom:1px solid var(--separateur);
   }
   .cal-entete-jour{
@@ -308,15 +351,15 @@
   .cal-entete-jour.aujourdhui{color:var(--rouge)}
   .cal-toute-journee{
     position:sticky;top:calc(var(--entete-h) + 36px);z-index:39;
-    background:rgba(255,255,255,.96);border-bottom:1px solid var(--separateur);
+    background:var(--entete-fond-fort);border-bottom:1px solid var(--separateur);
     padding:3px 0;row-gap:3px;
   }
   .cal-tj-label{
-    font-size:9px;color:var(--gris);text-align:right;padding:4px 6px 0 0;line-height:1.15;
+    font-size:11px;color:var(--gris-texte);text-align:right;padding:4px 6px 0 0;line-height:1.15;
   }
   .cal-chip{
     border:none;border-left:3px solid;border-radius:4px;cursor:pointer;
-    min-width:0;min-height:24px;margin:0 1px;padding:3px 6px;text-align:left;
+    min-width:0;min-height:32px;margin:0 1px;padding:5px 6px;text-align:left;
     font-size:12px;font-weight:600;line-height:1.15;overflow:hidden;
     white-space:nowrap;text-overflow:ellipsis;
   }
@@ -324,9 +367,9 @@
   .cal-heures{position:relative}
   .cal-heure{
     position:absolute;right:7px;transform:translateY(-50%);
-    font-size:13px;color:#3A3A3C;line-height:1;white-space:nowrap;text-align:right;
+    font-size:13px;color:var(--texte-doux);line-height:1;white-space:nowrap;text-align:right;
   }
-  .cal-heure .suffixe{font-size:9px;color:var(--gris);margin-left:2px}
+  .cal-heure .suffixe{font-size:10px;color:var(--gris-texte);margin-left:2px}
   .cal-heure.midi{font-size:11px;color:var(--gris)}
   .cal-heure:first-child{transform:none;top:3px}
   .cal-jours{position:relative;display:grid}
@@ -360,16 +403,16 @@
   .voile-detail{z-index:72}
   .feuille-detail{z-index:73;max-height:86vh;overflow-y:auto}
   .detail-corps{padding:0 16px 4px}
-  .detail-carte{background:#fff;border-radius:12px;padding:16px}
-  .detail-titre{font-size:21px;font-weight:700;letter-spacing:-.3px;line-height:1.2;margin:0 0 4px}
-  .detail-quand{font-size:15px;color:#3A3A3C;margin:0 0 12px}
+  .detail-carte{background:var(--carte);border-radius:12px;padding:16px}
+  .detail-titre{font-size:22px;font-weight:700;letter-spacing:-.3px;line-height:1.2;margin:0 0 4px}
+  .detail-quand{font-size:15px;color:var(--texte-doux);margin:0 0 12px}
   .detail-ligne{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--separateur);font-size:15px}
   .detail-ligne .detail-label{flex:0 0 76px;color:var(--gris)}
   .detail-ligne .detail-valeur{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
   .detail-note{margin-top:12px}
   .btn-retirer{
     width:100%;min-height:50px;margin-top:14px;padding:12px 18px;border-radius:12px;cursor:pointer;
-    border:none;background:#fff;color:var(--rouge);font-size:16px;font-weight:600;
+    border:none;background:var(--carte);color:var(--rouge);font-size:16px;font-weight:600;
   }
   .btn-retirer:active{opacity:.65}
   .detail-info{color:var(--gris-texte);font-size:14px;margin:14px 2px 0;text-align:center}
@@ -423,7 +466,7 @@
   }
   .btn-tout-afficher{
     display:block;width:calc(100% - 32px);margin:16px 16px 2px;
-    background:#fff;border:none;border-radius:12px;cursor:pointer;
+    background:var(--carte);border:none;border-radius:12px;cursor:pointer;
     padding:13px 16px;min-height:50px;font-size:16px;font-weight:600;color:var(--bleu);
   }
   .btn-tout-afficher:active{opacity:.6}
@@ -438,7 +481,7 @@
     font-size:16px;font-weight:600;color:var(--bleu);min-height:44px;
   }
   .feuille-liste{
-    background:#fff;border-radius:12px;margin:0 16px;overflow:hidden;
+    background:var(--carte);border-radius:12px;margin:0 16px;overflow:hidden;
   }
   .feuille-row{
     display:flex;align-items:center;gap:12px;width:100%;text-align:left;
@@ -452,10 +495,10 @@
   .feuille-row.actif .coche{visibility:visible}
 .tuyvas-entete{display:flex;align-items:center;justify-content:space-between;margin:18px 0 6px}
 .tuyvas-entete .section-titre{margin:0}
-.btn-carte-jour{background:#F2F2F7;border:1px solid rgba(60,60,67,.1);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--bleu);cursor:pointer}
-.carte-svg-wrap{background:#FFFFFF;border:1px solid rgba(60,60,67,.1);border-radius:16px;padding:8px;overflow:hidden;margin-bottom:12px}
+.btn-carte-jour{background:var(--fond-doux);border:1px solid rgba(60,60,67,.1);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--bleu-texte);cursor:pointer}
+.carte-svg-wrap{background:var(--carte);border:1px solid rgba(60,60,67,.1);border-radius:16px;padding:8px;overflow:hidden;margin-bottom:12px}
 .carte-svg{display:block;width:100%;height:auto}
-.carte-etapes{background:#FFFFFF;border-radius:14px;overflow:hidden}
+.carte-etapes{background:var(--carte);border-radius:14px;overflow:hidden}
 .carte-etape{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border-bottom:1px solid var(--separateur);font-size:14px}
 .carte-etape:last-child{border-bottom:none}
 .carte-num{width:22px;height:22px;border-radius:50%;background:var(--rouge);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-top:1px}
@@ -476,19 +519,36 @@
 @media (prefers-reduced-motion: reduce){
   *{animation:none!important;transition:none!important}
 }
+/* ---------- Petits écrans ---------- */
+@media (max-width:360px){
+  .c-heure{flex-basis:64px;font-size:12px}
+  .c-titre{font-size:16px}
+  .tyv-heure{min-width:70px}
+}
+/* ---------- Grands écrans : deux colonnes de mois ---------- */
+@media (min-width:620px){
+  .annee-wrap{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-items:start}
+  .annee-nav{grid-column:1 / -1}
+}
+.indice-balayage{margin:0 0 8px;font-size:13px;color:var(--gris-texte);text-align:center}
+/* ---------- Mode sombre : teintes des étiquettes (après les règles de base) ---------- */
+@media (prefers-color-scheme: dark){
+  .tag.prix{background:#3A2E14;color:#FFD08A}
+  .tag.deja,.tag.ajoute{background:#14351F;color:#7BE39A}
+}
 </style>
 </head>
 <body>
+<h1 class="sr-only">Eventario</h1>
+<noscript><p class="vide">Eventario a besoin de JavaScript.</p></noscript>
 <header>
   <div class="h-top">
-    <button class="pilule h-mois" id="hMois" aria-label="Vue mensuelle"><svg width="15" height="22" viewBox="0 0 15 22" fill="none" aria-hidden="true"><path d="M12 2.5 3.5 11 12 19.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="hMoisTexte"></span></button>
+    <button class="pilule h-mois" id="hMois" aria-label="Vue annuelle"><svg class="chevron-mois" width="13" height="20" viewBox="0 0 15 22" fill="none" aria-hidden="true"><path d="M12 2.5 3.5 11 12 19.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="hMoisTexte"></span></button>
     <button class="pilule btn-vue" id="btnVue" aria-label="Calendrier"></button>
   </div>
   <div class="bandeau" id="bandeau"></div>
   <div class="h-date" id="hDate"></div>
 </header>
-<main id="main"><p class="chargement">Chargement…</p></main>
-
 <nav class="barre-bas" aria-label="Barre d'outils">
   <button class="pilule bb-aujourdhui" id="btnAujourdhui">Aujourd'hui</button>
   <div class="pilule bb-icones">
@@ -496,6 +556,8 @@
     <button class="bb-icone" id="btnRecap" aria-label="Récap"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 13.5 6 5.5h12l2.5 8H15l-1.4 2h-3.2L9 13.5H3.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M3.5 13.5V18a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-4.5" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></button>
   </div>
 </nav>
+
+<main id="main"><p class="chargement">Chargement…</p></main>
 
 <div class="voile" id="voile"></div>
 <section class="feuille" id="feuille" role="dialog" aria-modal="true" aria-label="Filtres">
@@ -580,7 +642,6 @@ var vueAvantMensuel = "jour"; // vue d'où la mensuelle a été ouverte
 var moisAffiche = null;       // {annee, mois 0-11} en vue mensuelle
 var anneeAffichee = null;     // année (nombre) en vue annuelle
 var vueAvantAnnee = "jour";   // vue d'où l'annuelle a été ouverte
-var scrollAvantMensuel = 0;
 
 function keyOf(e){ return e.date + "|" + e.title + "|" + e.host; }
 function loadState(){
@@ -638,8 +699,7 @@ function normalize(s){
     localComments: s.localComments || {},
     filtres: filtres,
     filtresCal: filtresCal,
-    syncSentAt: s.syncSentAt || null,
-    syncFingerprint: s.syncFingerprint || null
+    hintSwipe: !!s.hintSwipe
   };
 }
 function markTouched(k){
@@ -732,21 +792,20 @@ function matchFilter(e, filtres){
   var tags = (e.tags && e.tags.length) ? e.tags : ["social"];
   return tags.some(function(t){ return filtres.tags.indexOf(t) !== -1; });
 }
-function totalPicks(){
+function legacyKeyOf(e){ return e.date + "|" + e.title + "|" + (e.host || ""); }
+function isEventSynced(e){
+  return !!(SYNC_APPLIED[legacyKeyOf(e)] ||
+    e.pickStatus === "ajoute" ||
+    (state.exported && (state.exported[keyOf(e)] || state.exported[legacyKeyOf(e)])));
+}
+function unsyncedPicksCount(){
   var n = 0;
   eachEvent(function(e, spanEnd){
-    if(isPicked(e) && !isDismissed(e) && !isPast(e, spanEnd)) n++;
+    if(isPicked(e) && !isDismissed(e) && !isPast(e, spanEnd) && !isEventSynced(e)) n++;
   });
   return n;
 }
-
-/* ---------- Canaux GitHub Issues ---------- */
-var ISSUES_NEW = "https://github.com/patricknzudom/eventario/issues/new";
-function issueUrl(title, body){
-  return ISSUES_NEW + "?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
-}
-function legacyKeyOf(e){ return e.date + "|" + e.title + "|" + (e.host || ""); }
-  function isEventSynced(e){ return !!(SYNC_APPLIED[legacyKeyOf(e)] || e.pickStatus === "ajoute" || (state.exported && (state.exported[keyOf(e)] || state.exported[legacyKeyOf(e)]))); } function unsyncedPicksCount(){ var n = 0; eachEvent(function(e, spanEnd){ if(isPicked(e) && !isDismissed(e) && !isPast(e, spanEnd) && !isEventSynced(e)) n++; }); return n; } function currentPicksList(){
+function currentPicksList(){
   var list = [];
   eachEvent(function(e){
     if(isPicked(e) && !isDismissed(e)){
@@ -769,28 +828,6 @@ function legacyKeyOf(e){ return e.date + "|" + e.title + "|" + (e.host || ""); }
   });
   return list;
 }
-function fingerprintOf(list){
-  var s = JSON.stringify(list);
-  var h = 5381;
-  for(var i = 0; i < s.length; i++){ h = ((h << 5) + h + s.charCodeAt(i)) | 0; }
-  return "f" + (h >>> 0).toString(36) + "-" + list.length;
-}
-function syncIssue(list){
-  var title = "Sync calendrier";
-  var body = "type: sync-calendrier\n\n```json\n" + JSON.stringify(list, null, 2) + "\n```";
-  return { title: title, body: body, url: issueUrl(title, body) };
-}
-function fmtDateTime(iso){
-  if(!iso) return "";
-  var d = new Date(iso);
-  if(isNaN(d)) return "";
-  var mois = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
-  var mm = d.getMinutes();
-  var hh = d.getHours();
-  return d.getDate() + " " + mois[d.getMonth()] + " " + d.getFullYear() + ", " +
-    (hh % 12 || 12) + ":" + (mm < 10 ? "0" : "") + mm + " " + (hh < 12 ? "AM" : "PM");
-}
-
 /* ---------- Libellés de dates ---------- */
 var MOIS_FR = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
 function fullDayLabel(d){
@@ -817,8 +854,7 @@ function fmtScan(iso){
   if(!iso) return "";
   var d = new Date(iso);
   if(isNaN(d)) return "";
-  var mois = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
-  return "Scan : " + d.getDate() + " " + mois[d.getMonth()] + " " + d.getFullYear();
+  return "Scan : " + d.getDate() + " " + MOIS_COURT[d.getMonth()] + " " + d.getFullYear();
 }
 function pageActuelle(){ return Math.floor(curDay / 7); }
 function dernierePage(){ return Math.max(0, Math.ceil(JOURS.length / 7) - 1); }
@@ -865,6 +901,9 @@ function renderHeader(){
         : moisNom(+pMois[0], +pMois[1] - 1);
   document.getElementById("hMois").setAttribute(
     "aria-label", vue === "annee" ? "Fermer la vue annuelle" : "Vue annuelle");
+  /* Chevron vers le bas quand il ouvre l'année, vers la gauche quand il la ferme. */
+  var chevron = document.querySelector("#hMois svg");
+  if(chevron) chevron.classList.toggle("ouvrir", vue !== "annee");
   var vueEffective = vue === "mensuel" ? vueRetourMensuel()
     : (vue === "annee" ? vueAvantAnnee : vue);
   var btnVue = document.getElementById("btnVue");
@@ -922,15 +961,42 @@ function renderBarreBas(){
     }
     badge.textContent = n;
   } else if(badge) badge.remove();
+  btnRecap.setAttribute("aria-label", n
+    ? "Récap, " + n + (n > 1 ? " événements à synchroniser" : " événement à synchroniser")
+    : "Récap");
   btnRecap.classList.toggle("actif", vue === "recap");
+}
+function indiceBalayage(){
+  /* Aide au premier lancement : les gestes ne sont pas devinables. */
+  if(state.hintSwipe) return null;
+  return el('<p class="indice-balayage">Balaye pour changer de jour.</p>');
+}
+function masquerIndice(){
+  if(state.hintSwipe) return;
+  state.hintSwipe = true;
+  saveState();
+  var h = document.querySelector(".indice-balayage");
+  if(h) h.remove();
 }
 function render(){
   if(!DATA || !JOURS.length) return;
+  /* Le rendu reconstruit #main : on retient l'élément actif pour lui
+     rendre le focus après coup (clavier et lecteur d'écran). */
+  var actif = document.activeElement;
+  var hote = (actif && actif.closest) ? actif.closest("[data-focus]") : null;
+  var idFocus = hote ? hote.getAttribute("data-focus") : null;
   renderHeader();
   renderBarreBas();
   var main = document.getElementById("main");
   main.className = vue === "calendrier" ? "vue-calendrier" : "";
   main.innerHTML = "";
+  rendreContenu(main);
+  if(idFocus){
+    var cible = document.querySelector('[data-focus="' + idFocus + '"]');
+    if(cible) cible.focus();
+  }
+}
+function rendreContenu(main){
   if(vue === "annee"){
     main.appendChild(anneeView());
     return;
@@ -948,6 +1014,8 @@ function render(){
     return;
   }
   var day = JOURS[curDay];
+  var indice = indiceBalayage();
+  if(indice) main.appendChild(indice);
   main.appendChild(tuYVas(day));
   /* « Toute la semaine » = les événements « toute la journée » d'Apple :
      en haut de chaque jour de la semaine concernée. */
@@ -970,7 +1038,45 @@ function render(){
   }
   list.forEach(function(e){ main.appendChild(card(e, day)); });
 }
-function appleMapsQuery(e){if(!e||!e.venue)return "";var raw=String(e.venue).trim();if(!raw)return "";var ctx=(raw+" "+(e.host?String(e.host):"")).toLowerCase();if(/\bh-\d+/i.test(raw)||/hall\s+building|pavillon\s+hall/.test(ctx))return "1455 Boul. de Maisonneuve O., Montréal, QC";if(/\bmb-\d+/i.test(raw)||/\bjmsb\b|john\s+molson/.test(ctx))return "1450 Rue Guy, Montréal, QC";if(/\bev-\d+/i.test(raw)||/pavillon\s+ev\b/.test(ctx))return "1515 Rue Sainte-Catherine O., Montréal, QC";if(/\blb-\d+/i.test(raw)||(/mcconnell/.test(ctx)&&/concordia/.test(ctx)))return "1400 Boul. de Maisonneuve O., Montréal, QC";if(/loyola/.test(ctx)&&/concordia/.test(ctx))return "7141 Rue Sherbrooke O., Montréal, QC";if(/\ba-\d+/i.test(raw)||/hubert-aquin|pavillon\s+aquin/.test(ctx))return "400 Rue Sainte-Catherine E., Montréal, QC";if(/\bj-\d+/i.test(raw)||/judith-jasmin|pavillon\s+jasmin/.test(ctx))return "405 Rue Sainte-Catherine E., Montréal, QC";if(/\bpk-\d+/i.test(raw)||/pr[eé]sident-kennedy/.test(ctx))return "201 Av. du Président-Kennedy, Montréal, QC";if(/\bsb-\d+/i.test(raw)||/sciences\s+biologiques/.test(ctx))return "141 Av. du Président-Kennedy, Montréal, QC";if(/\bds-\d+/i.test(raw)||/de\s*s[eè]ve/.test(ctx))return "320 Rue Sainte-Catherine E., Montréal, QC";if(/\bsh-\d+/i.test(raw)||/pavillon\s+sherbrooke/.test(ctx)||(/sherbrooke/.test(ctx)&&/uqam/.test(ctx)))return "200 Rue Sherbrooke O., Montréal, QC";if(/jean-brillant|jean\s+brillant/.test(ctx))return "3200 Rue Jean-Brillant, Montréal, QC";if(/roger-gaudry|roger\s+gaudry/.test(ctx))return "2900 Boul. Édouard-Montpetit, Montréal, QC";if(/marie-victorin|marie\s+victorin/.test(ctx))return "90 Av. Vincent-d'Indy, Montréal, QC";if(/facult[eé]\s+de\s+musique/.test(ctx))return "200 Av. Vincent-d'Indy, Montréal, QC";if(/lionel-groulx|lionel\s+groulx/.test(ctx)&&/pavillon|udem|montr[eé]al/.test(ctx))return "3150 Rue Jean-Brillant, Montréal, QC";if(/campus\s+mil\b/.test(ctx)||(/\bmil\b/.test(ctx)&&/udem|montr[eé]al/.test(ctx)))return "1375 Av. Thérèse-Lavoie-Roux, Montréal, QC";if(/\bcepsum\b/.test(ctx))return "2100 Boul. Édouard-Montpetit, Montréal, QC";if(/racanelli|c[oô]te-sainte-cath|\blgr\b/.test(ctx))return "3000 Ch. de la Côte-Sainte-Catherine, Montréal, QC";if(/decelles/.test(ctx))return "5255 Av. Decelles, Montréal, QC";if(/h[eé]l[eè]ne-desmarais/.test(ctx))return "501 Rue de la Gauchetière O., Montréal, QC";if(/leacock/.test(ctx))return "855 Rue Sherbrooke O., Montréal, QC";if(/arts\s+building/.test(ctx))return "853 Rue Sherbrooke O., Montréal, QC";if(/mcconnell/.test(ctx))return "3480 Rue University, Montréal, QC";if(/trottier/.test(ctx))return "3630 Rue University, Montréal, QC";if(/burnside/.test(ctx))return "805 Rue Sherbrooke O., Montréal, QC";if(/bronfman/.test(ctx))return "1001 Rue Sherbrooke O., Montréal, QC";if(/redpath/.test(ctx))return "3459 Rue McTavish, Montréal, QC";if(/\bssmu\b/.test(ctx))return "3480 Rue McTavish, Montréal, QC";if(/lassonde/.test(ctx))return "2700 Ch. de la Tour, Montréal, QC";if(/polytechnique/.test(ctx))return "2500 Ch. de Polytechnique, Montréal, QC";if(/\b[eé]ts\b|[eé]cole\s+de\s+technologie\s+sup[eé]rieure/.test(ctx))return "1100 Rue Notre-Dame O., Montréal, QC";var c=raw.replace(/\([^)]*\)/g," ").replace(/,?\s*(?:local|salle|[eé]tage|bureau|suite|porte|room|floor)\s*[:#]?\s*[a-z0-9-]+/gi,"").replace(/,?\s*\d+(?:e|er|[eè]me)?\s*(?:[eé]tage)\b/gi,"").replace(/\s+/g," ").replace(/^[,;\s]+|[,;\s]+$/g,"");if(!c)c=raw;return /montr[eé]al/i.test(c)?c:c+", Montréal, QC";} function appleMapsUrl(e){var q=appleMapsQuery(e);return q?"https://maps.apple.com/?q="+encodeURIComponent(q):"";} function parseMin(hhmm){
+function appleMapsQuery(e){if(!e||!e.venue)return "";
+  var raw=String(e.venue).trim();
+  if(!raw)return "";
+  var ctx=(raw+" "+(e.host?String(e.host):"")).toLowerCase();
+  if(/\bh-\d+/i.test(raw)||/hall\s+building|pavillon\s+hall/.test(ctx))return "1455 Boul. de Maisonneuve O., Montréal, QC";
+  if(/\bmb-\d+/i.test(raw)||/\bjmsb\b|john\s+molson/.test(ctx))return "1450 Rue Guy, Montréal, QC";
+  if(/\bev-\d+/i.test(raw)||/pavillon\s+ev\b/.test(ctx))return "1515 Rue Sainte-Catherine O., Montréal, QC";
+  if(/\blb-\d+/i.test(raw)||(/mcconnell/.test(ctx)&&/concordia/.test(ctx)))return "1400 Boul. de Maisonneuve O., Montréal, QC";
+  if(/loyola/.test(ctx)&&/concordia/.test(ctx))return "7141 Rue Sherbrooke O., Montréal, QC";
+  if(/\ba-\d+/i.test(raw)||/hubert-aquin|pavillon\s+aquin/.test(ctx))return "400 Rue Sainte-Catherine E., Montréal, QC";
+  if(/\bj-\d+/i.test(raw)||/judith-jasmin|pavillon\s+jasmin/.test(ctx))return "405 Rue Sainte-Catherine E., Montréal, QC";
+  if(/\bpk-\d+/i.test(raw)||/pr[eé]sident-kennedy/.test(ctx))return "201 Av. du Président-Kennedy, Montréal, QC";
+  if(/\bsb-\d+/i.test(raw)||/sciences\s+biologiques/.test(ctx))return "141 Av. du Président-Kennedy, Montréal, QC";
+  if(/\bds-\d+/i.test(raw)||/de\s*s[eè]ve/.test(ctx))return "320 Rue Sainte-Catherine E., Montréal, QC";
+  if(/\bsh-\d+/i.test(raw)||/pavillon\s+sherbrooke/.test(ctx)||(/sherbrooke/.test(ctx)&&/uqam/.test(ctx)))return "200 Rue Sherbrooke O., Montréal, QC";
+  if(/jean-brillant|jean\s+brillant/.test(ctx))return "3200 Rue Jean-Brillant, Montréal, QC";
+  if(/roger-gaudry|roger\s+gaudry/.test(ctx))return "2900 Boul. Édouard-Montpetit, Montréal, QC";
+  if(/marie-victorin|marie\s+victorin/.test(ctx))return "90 Av. Vincent-d'Indy, Montréal, QC";
+  if(/facult[eé]\s+de\s+musique/.test(ctx))return "200 Av. Vincent-d'Indy, Montréal, QC";
+  if(/lionel-groulx|lionel\s+groulx/.test(ctx)&&/pavillon|udem|montr[eé]al/.test(ctx))return "3150 Rue Jean-Brillant, Montréal, QC";
+  if(/campus\s+mil\b/.test(ctx)||(/\bmil\b/.test(ctx)&&/udem|montr[eé]al/.test(ctx)))return "1375 Av. Thérèse-Lavoie-Roux, Montréal, QC";
+  if(/\bcepsum\b/.test(ctx))return "2100 Boul. Édouard-Montpetit, Montréal, QC";
+  if(/racanelli|c[oô]te-sainte-cath|\blgr\b/.test(ctx))return "3000 Ch. de la Côte-Sainte-Catherine, Montréal, QC";
+  if(/decelles/.test(ctx))return "5255 Av. Decelles, Montréal, QC";
+  if(/h[eé]l[eè]ne-desmarais/.test(ctx))return "501 Rue de la Gauchetière O., Montréal, QC";
+  if(/leacock/.test(ctx))return "855 Rue Sherbrooke O., Montréal, QC";
+  if(/arts\s+building/.test(ctx))return "853 Rue Sherbrooke O., Montréal, QC";
+  if(/mcconnell/.test(ctx))return "3480 Rue University, Montréal, QC";
+  if(/trottier/.test(ctx))return "3630 Rue University, Montréal, QC";
+  if(/burnside/.test(ctx))return "805 Rue Sherbrooke O., Montréal, QC";
+  if(/bronfman/.test(ctx))return "1001 Rue Sherbrooke O., Montréal, QC";
+  if(/redpath/.test(ctx))return "3459 Rue McTavish, Montréal, QC";
+  if(/\bssmu\b/.test(ctx))return "3480 Rue McTavish, Montréal, QC";
+  if(/lassonde/.test(ctx))return "2700 Ch. de la Tour, Montréal, QC";
+  if(/polytechnique/.test(ctx))return "2500 Ch. de Polytechnique, Montréal, QC";
+  if(/\b[eé]ts\b|[eé]cole\s+de\s+technologie\s+sup[eé]rieure/.test(ctx))return "1100 Rue Notre-Dame O., Montréal, QC";
+  var c=raw.replace(/\([^)]*\)/g," ").replace(/,?\s*(?:local|salle|[eé]tage|bureau|suite|porte|room|floor)\s*[:#]?\s*[a-z0-9-]+/gi,"").replace(/,?\s*\d+(?:e|er|[eè]me)?\s*(?:[eé]tage)\b/gi,"").replace(/\s+/g," ").replace(/^[,;\s]+|[,;\s]+$/g,"");
+  if(!c)c=raw;return /montr[eé]al/i.test(c)?c:c+", Montréal, QC";}
+function appleMapsUrl(e){var q=appleMapsQuery(e);return q?"https://maps.apple.com/?q="+encodeURIComponent(q):"";} function parseMin(hhmm){
   if(!hhmm) return null;
   var s = String(hhmm).trim().toUpperCase();
   var p = s.split(":");
@@ -1182,7 +1288,7 @@ function tuYVas(day){
     row.addEventListener("click", function(){
       var c = document.getElementById("card-" + cssId(keyOf(e)));
       if(c){
-        c.scrollIntoView({behavior:"smooth", block:"start"});
+        defilerVers(c);
         c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash");
       }
     });
@@ -1192,6 +1298,11 @@ function tuYVas(day){
   return box;
 }
 function cssId(k){ return k.replace(/[^a-zA-Z0-9]+/g, "-"); }
+function defilerVers(c){
+  /* Défilement doux, sauf si l'appareil demande moins de mouvement. */
+  var reduit = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  c.scrollIntoView({behavior: reduit ? "auto" : "smooth", block: "start"});
+}
 
 /* ---------- Bandeau d'annulation (retrait d'un événement) ---------- */
 var toastTimer = null;
@@ -1222,7 +1333,7 @@ function card(e, day){
   /* contrôles à droite : case à cocher (absente si déjà au calendrier), × */
   var controles = el('<div class="c-controles"></div>');
   if(!e.alreadyInCalendar){
-    var zone = el('<button class="case-zone" aria-pressed="' + (picked ? "true" : "false") +
+    var zone = el('<button class="case-zone" data-focus="case-' + esc(k) + '" aria-pressed="' + (picked ? "true" : "false") +
       '" aria-label="' + (picked ? "Décocher cet événement" : "Cocher cet événement") +
       '"><span class="case' + (picked ? " cochee" : "") + '" style="border-color:' + couleur + (picked ? ";background:" + couleur : "") + '"></span></button>');
     zone.addEventListener("click", function(){
@@ -1232,7 +1343,7 @@ function card(e, day){
     });
     controles.appendChild(zone);
   }
-  var bx = el('<button class="btn-x" aria-label="Supprimer cet événement"><span>×</span></button>');
+  var bx = el('<button class="btn-x" data-focus="x-' + esc(k) + '" aria-label="Supprimer cet événement"><span>×</span></button>');
     bx.addEventListener("click", function(){
     var etaitCoche = !!state.picks[k];
     delete state.picks[k];
@@ -1274,7 +1385,157 @@ function card(e, day){
   c.appendChild(corps);
   return c;
 }
-function icsEsc(s){ var bs = String.fromCharCode(92); var crlf = String.fromCharCode(13, 10); var lf = String.fromCharCode(10); return String(s || "").split(bs).join(bs + bs).split(";").join(bs + ";").split(",").join(bs + ",").split(crlf).join(bs + "n").split(lf).join(bs + "n"); } function icsNextDay(ymd){ var p = String(ymd).split("-"); var dt = new Date(Date.UTC(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10) + 1)); return dt.getUTCFullYear() + "-" + ("0" + (dt.getUTCMonth() + 1)).slice(-2) + "-" + ("0" + dt.getUTCDate()).slice(-2); } function exportIcs(list){ var crlf = String.fromCharCode(13, 10); var now = new Date(); var stamp = now.getUTCFullYear() + ("0" + (now.getUTCMonth() + 1)).slice(-2) + ("0" + now.getUTCDate()).slice(-2) + "T" + ("0" + now.getUTCHours()).slice(-2) + ("0" + now.getUTCMinutes()).slice(-2) + ("0" + now.getUTCSeconds()).slice(-2) + "Z"; var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Eventario//FR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"]; list.forEach(function(e){ var d0 = String(e.date).replace(/-/g, ""); var uid = String(e.uidKey || e.key).replace(/[^a-zA-Z0-9._@-]/g, "_") + "@eventario"; lines.push("BEGIN:VEVENT"); lines.push("UID:" + uid); lines.push("DTSTAMP:" + stamp); if(e.startTime){ var hm = String(e.startTime).split(":"); var h1 = parseInt(hm[0], 10) || 0; var m1 = parseInt(hm[1], 10) || 0; var endD = d0; var h2, m2; if(e.endTime){ var ehm = String(e.endTime).split(":"); h2 = parseInt(ehm[0], 10) || 0; m2 = parseInt(ehm[1], 10) || 0; if(h2 < h1 || (h2 === h1 && m2 <= m1)) endD = icsNextDay(e.date).replace(/-/g, ""); } else { h2 = h1 + 2; m2 = m1; if(h2 >= 24){ h2 -= 24; endD = icsNextDay(e.date).replace(/-/g, ""); } } lines.push("DTSTART;TZID=America/Toronto:" + d0 + "T" + ("0" + h1).slice(-2) + ("0" + m1).slice(-2) + "00"); lines.push("DTEND;TZID=America/Toronto:" + endD + "T" + ("0" + h2).slice(-2) + ("0" + m2).slice(-2) + "00"); } else { lines.push("DTSTART;VALUE=DATE:" + d0); lines.push("DTEND;VALUE=DATE:" + icsNextDay(e.date).replace(/-/g, "")); } lines.push("SUMMARY:" + icsEsc(e.title)); if(e.venue) lines.push("LOCATION:" + icsEsc(e.venue)); if(e.sourceUrl){ lines.push("DESCRIPTION:" + icsEsc(e.sourceUrl)); lines.push("URL:" + String(e.sourceUrl)); } lines.push("END:VEVENT"); }); lines.push("END:VCALENDAR"); var icsText = lines.join(crlf) + crlf; try{ var blob = new Blob([icsText], {type: "text/calendar;charset=utf-8"}); var url = URL.createObjectURL(blob); var a = document.createElement("a"); a.href = url; a.download = "evenements.ics"; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function(){ URL.revokeObjectURL(url); }, 1000); } catch(err){ var a2 = document.createElement("a"); a2.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(icsText); a2.download = "evenements.ics"; document.body.appendChild(a2); a2.click(); document.body.removeChild(a2); } } function syncBlock(){ var bloc = el('<section class="sync-bloc"></section>'); var list = currentPicksList(); var toAdd = list.filter(function(e){ return !e.alreadyInCalendar; }); var html = "<h2>Calendrier « Domicile »</h2>"; html += '<button type="button" class="btn-sync"' + (list.length ? "" : " disabled") + '>Ajouter au Calendrier (.ics)</button>'; if(list.length){ if(!toAdd.length){ html += '<div class="sync-status">✓ Tout est au calendrier</div>'; } else { html += '<div class="sync-pending">' + toAdd.length + (toAdd.length > 1 ? " événements à ajouter" : " événement à ajouter") + '</div>'; } } bloc.innerHTML = html; bloc.querySelector(".btn-sync").addEventListener("click", function(){ if(!list.length) return; var target = toAdd.length ? toAdd : list; exportIcs(target); if(!state.exported) state.exported = {}; target.forEach(function(e){ state.exported[e.key] = true; if(e.uidKey) state.exported[e.uidKey] = true; }); saveState(); rerenderKeepScroll(); }); return bloc; }
+/* ---------- Export .ics ---------- */
+function icsEsc(s){
+  var bs = String.fromCharCode(92);
+  var crlf = String.fromCharCode(13, 10);
+  var lf = String.fromCharCode(10);
+  return String(s || "")
+    .split(bs).join(bs + bs)
+    .split(";").join(bs + ";")
+    .split(",").join(bs + ",")
+    .split(crlf).join(bs + "n")
+    .split(lf).join(bs + "n");
+}
+function icsNextDay(ymd){
+  var p = String(ymd).split("-");
+  var dt = new Date(Date.UTC(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10) + 1));
+  return dt.getUTCFullYear() + "-" + ("0" + (dt.getUTCMonth() + 1)).slice(-2) + "-" + ("0" + dt.getUTCDate()).slice(-2);
+}
+function icsHorodatage(){
+  var now = new Date();
+  function p(n){ return ("0" + n).slice(-2); }
+  return now.getUTCFullYear() + p(now.getUTCMonth() + 1) + p(now.getUTCDate()) + "T" +
+    p(now.getUTCHours()) + p(now.getUTCMinutes()) + p(now.getUTCSeconds()) + "Z";
+}
+function icsFuseau(){
+  /* VTIMEZONE de Montréal : sans ce bloc, Outlook peut décaler l'heure. */
+  return [
+    "BEGIN:VTIMEZONE",
+    "TZID:America/Toronto",
+    "X-LIC-LOCATION:America/Toronto",
+    "BEGIN:DAYLIGHT",
+    "TZOFFSETFROM:-0500",
+    "TZOFFSETTO:-0400",
+    "TZNAME:EDT",
+    "DTSTART:19700308T020000",
+    "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU",
+    "END:DAYLIGHT",
+    "BEGIN:STANDARD",
+    "TZOFFSETFROM:-0400",
+    "TZOFFSETTO:-0500",
+    "TZNAME:EST",
+    "DTSTART:19701101T020000",
+    "RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU",
+    "END:STANDARD",
+    "END:VTIMEZONE"
+  ];
+}
+function icsHeures(e){
+  /* Début et fin en heure murale de Montréal, au format iCalendar. */
+  var d0 = String(e.date).replace(/-/g, "");
+  var hm = String(e.startTime).split(":");
+  var h1 = parseInt(hm[0], 10) || 0;
+  var m1 = parseInt(hm[1], 10) || 0;
+  var endD = d0, h2, m2;
+  if(e.endTime){
+    var ehm = String(e.endTime).split(":");
+    h2 = parseInt(ehm[0], 10) || 0;
+    m2 = parseInt(ehm[1], 10) || 0;
+    if(h2 < h1 || (h2 === h1 && m2 <= m1)) endD = icsNextDay(e.date).replace(/-/g, "");
+  } else {
+    h2 = h1 + 2;
+    m2 = m1;
+    if(h2 >= 24){ h2 -= 24; endD = icsNextDay(e.date).replace(/-/g, ""); }
+  }
+  function p(n){ return ("0" + n).slice(-2); }
+  return {
+    debut: "DTSTART;TZID=America/Toronto:" + d0 + "T" + p(h1) + p(m1) + "00",
+    fin: "DTEND;TZID=America/Toronto:" + endD + "T" + p(h2) + p(m2) + "00"
+  };
+}
+function icsTexte(list){
+  var crlf = String.fromCharCode(13, 10);
+  var stamp = icsHorodatage();
+  var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Eventario//FR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"]
+    .concat(icsFuseau());
+  list.forEach(function(e){
+    var d0 = String(e.date).replace(/-/g, "");
+    var uid = String(e.uidKey || e.key).replace(/[^a-zA-Z0-9._@-]/g, "_") + "@eventario";
+    lines.push("BEGIN:VEVENT");
+    lines.push("UID:" + uid);
+    lines.push("DTSTAMP:" + stamp);
+    if(e.startTime){
+      var h = icsHeures(e);
+      lines.push(h.debut);
+      lines.push(h.fin);
+    } else {
+      lines.push("DTSTART;VALUE=DATE:" + d0);
+      lines.push("DTEND;VALUE=DATE:" + icsNextDay(e.date).replace(/-/g, ""));
+    }
+    lines.push("SUMMARY:" + icsEsc(e.title));
+    if(e.venue) lines.push("LOCATION:" + icsEsc(e.venue));
+    if(e.sourceUrl){
+      lines.push("DESCRIPTION:" + icsEsc(e.sourceUrl));
+      lines.push("URL:" + String(e.sourceUrl));
+    }
+    lines.push("END:VEVENT");
+  });
+  lines.push("END:VCALENDAR");
+  return lines.join(crlf) + crlf;
+}
+function telecharger(nom, texte, type){
+  try{
+    var blob = new Blob([texte], {type: type});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = nom;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  } catch(err){
+    var a2 = document.createElement("a");
+    a2.href = "data:" + type + "," + encodeURIComponent(texte);
+    a2.download = nom;
+    document.body.appendChild(a2);
+    a2.click();
+    document.body.removeChild(a2);
+  }
+}
+function exportIcs(list){
+  telecharger("evenements.ics", icsTexte(list), "text/calendar;charset=utf-8");
+}
+function syncBlock(){
+  var bloc = el('<section class="sync-bloc"></section>');
+  var list = currentPicksList();
+  var toAdd = list.filter(function(e){ return !e.alreadyInCalendar; });
+  var html = "<h2>Calendrier « Domicile »</h2>";
+  html += '<button type="button" class="btn-sync"' + (list.length ? "" : " disabled") + '>Ajouter au Calendrier (.ics)</button>';
+  if(list.length){
+    if(!toAdd.length){
+      html += '<div class="sync-status">✓ Tout est au calendrier</div>';
+    } else {
+      html += '<div class="sync-pending">' + toAdd.length +
+        (toAdd.length > 1 ? " événements à ajouter" : " événement à ajouter") + "</div>";
+    }
+  }
+  bloc.innerHTML = html;
+  bloc.querySelector(".btn-sync").addEventListener("click", function(){
+    if(!list.length) return;
+    var target = toAdd.length ? toAdd : list;
+    exportIcs(target);
+    if(!state.exported) state.exported = {};
+    target.forEach(function(e){
+      state.exported[e.key] = true;
+      if(e.uidKey) state.exported[e.uidKey] = true;
+    });
+    saveState();
+    rerenderKeepScroll();
+  });
+  return bloc;
+}
 function recapView(){
   var wrap = el("<div></div>");
   var scan = "";
@@ -1297,7 +1558,7 @@ function recapView(){
     var label = g.day ? fullDayLabel(g.day) : "Toute la semaine";
     var sec = el('<section class="recap-jour"><h2 class="section-titre">' + esc(label) + "</h2></section>");
     picks.forEach(function(e){
-      var k = keyOf(e), lk = legacyKeyOf(e); var inCal = !!(e.alreadyInCalendar || isEventSynced(e)); var row = el('<div class="recap-row"><span class="tyv-heure">' + esc(fmtPlage(e)) + "</span>" + '<span class="tyv-titre">' + esc(e.title) + "<br><small>" + esc(e.host) + "</small>" + (inCal ? ' <span class="tag ajoute">✓ Au calendrier</span>' : "") + "</span>" + (!e.alreadyInCalendar ? '<button type="button" class="btn-x" aria-label="Retirer"><span>×</span></button>' : "") + "</div>"); if(!e.alreadyInCalendar){ var bx = row.querySelector(".btn-x"); if(bx){ bx.addEventListener("click", function(ev){ ev.stopPropagation(); var etaitCoche = !!state.picks[k]; delete state.picks[k]; delete state.picks[lk]; if(state.exported){ delete state.exported[k]; delete state.exported[lk]; } markTouched(k); saveState(); rerenderKeepScroll(); toastRetrait(k, etaitCoche); }); } } row.addEventListener("click", function(){ var idx = -1; JOURS.forEach(function(d, i){ if(d.date === e.date) idx = i; }); if(idx !== -1){ curDay = idx; vue = "jour"; render(); var c = document.getElementById("card-" + cssId(k)); if(c){ c.scrollIntoView({behavior:"smooth", block:"start"}); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); } } }); sec.appendChild(row);
+      var k = keyOf(e), lk = legacyKeyOf(e); var inCal = !!(e.alreadyInCalendar || isEventSynced(e)); var row = el('<div class="recap-row"><span class="tyv-heure">' + esc(fmtPlage(e)) + "</span>" + '<span class="tyv-titre">' + esc(e.title) + "<br><small>" + esc(e.host) + "</small>" + (inCal ? ' <span class="tag ajoute">✓ Au calendrier</span>' : "") + "</span>" + (!e.alreadyInCalendar ? '<button type="button" class="btn-x" data-focus="x-' + esc(k) + '" aria-label="Retirer"><span>×</span></button>' : "") + "</div>"); if(!e.alreadyInCalendar){ var bx = row.querySelector(".btn-x"); if(bx){ bx.addEventListener("click", function(ev){ ev.stopPropagation(); var etaitCoche = !!state.picks[k]; delete state.picks[k]; delete state.picks[lk]; if(state.exported){ delete state.exported[k]; delete state.exported[lk]; } markTouched(k); saveState(); rerenderKeepScroll(); toastRetrait(k, etaitCoche); }); } } row.addEventListener("click", function(){ var idx = -1; JOURS.forEach(function(d, i){ if(d.date === e.date) idx = i; }); if(idx !== -1){ curDay = idx; vue = "jour"; render(); var c = document.getElementById("card-" + cssId(k)); if(c){ defilerVers(c); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); } } }); sec.appendChild(row);
     });
     wrap.appendChild(sec);
   });
@@ -1803,7 +2064,20 @@ function mensuelView(){
   var acceptes = acceptesParJour();
   var cases = grilleMois(moisAffiche.annee, moisAffiche.mois);
   var nbDispo = cases.filter(function(c){ return c.date >= debut && c.date <= fin; }).length;
-  if(!nbDispo) wrap.appendChild(el('<p class="vide">Aucun événement ce mois-ci</p>'));
+  if(!nbDispo){
+    wrap.appendChild(el('<p class="vide">Aucun événement ce mois-ci</p>'));
+    /* Mois hors données : raccourci vers le premier mois qui en a. */
+    var p0 = JOURS[0].date.split("-");
+    var cible = {annee: +p0[0], mois: +p0[1] - 1};
+    var btnMois = el('<button type="button" class="btn-tout-afficher">Aller à ' +
+      esc(moisNom(cible.annee, cible.mois).toLowerCase()) + " " + cible.annee + "</button>");
+    btnMois.addEventListener("click", function(){
+      moisAffiche = cible;
+      render();
+      window.scrollTo(0, 0);
+    });
+    wrap.appendChild(btnMois);
+  }
   cases.forEach(function(c){
     var dansFourchette = c.date >= debut && c.date <= fin;
     var cls = "mois-case";
@@ -1967,10 +2241,12 @@ function renderFeuille(){
 }
 function ouvrirFeuille(){
   renderFeuille();
+  document.getElementById("btnTypes").setAttribute("aria-expanded", "true");
   document.getElementById("voile").classList.add("ouvert");
   document.getElementById("feuille").classList.add("ouverte");
 }
 function fermerFeuille(){
+  document.getElementById("btnTypes").setAttribute("aria-expanded", "false");
   document.getElementById("voile").classList.remove("ouvert");
   document.getElementById("feuille").classList.remove("ouverte");
 }
@@ -2155,6 +2431,7 @@ document.addEventListener("keydown", function(ev){
     if(Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
     if(z === "page"){
       swipePageAt = Date.now();
+      masquerIndice();
       goPage(pageActuelle() + (dx < 0 ? 1 : -1));
     } else if(z === "caljour"){
       swipePageAt = Date.now();
@@ -2173,7 +2450,7 @@ document.addEventListener("keydown", function(ev){
   /* Après un swipe de page, le clic qui suit ne doit ni sélectionner
      le jour sous le doigt (bandeau) ni ouvrir un bloc (grille). */
   document.addEventListener("click", function(ev){
-    if(Date.now() - swipePageAt < 400 &&
+    if(Date.now() - swipePageAt < 150 &&
        ev.target.closest && ev.target.closest("#bandeau, .cal-wrap, .mois-grille, .annee-wrap")){
       ev.preventDefault();
       ev.stopPropagation();

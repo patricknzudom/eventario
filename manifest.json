@@ -1,0 +1,19 @@
+{
+  "name": "Eventario",
+  "short_name": "Eventario",
+  "description": "Les événements étudiants et de groupes à Montréal, semaine par semaine.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
