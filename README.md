@@ -6,6 +6,7 @@ Site statique (GitHub Pages) : les événements étudiants et de groupes à Mont
 
 - `index.html` — l'app monopage (HTML/CSS/JS vanilla, aucun asset externe). Elle charge `data.json` en relatif.
 - `data.json` — les données : semaines, événements par jour, picks initiaux. **Ne pas éditer à la main** ; il est régénéré par le refresh (commit).
+- `lieux.json` — coordonnées des lieux (`"nom du lieu": [latitude, longitude]`), pour « Près de moi ». Un lieu absent de ce fichier n'a pas de distance : il reste affiché, à la fin du tri. Il est rempli à partir des lieux de `data.json` (Nominatim / OpenStreetMap) quand de nouveaux lieux apparaissent.
 - `dismissed.json` — réservé au pipeline de refresh (suppressions côté serveur) ; l'app n'en dépend pas.
 - `sync-state.json` — état de la synchronisation calendrier côté Muse : liste des picks déjà appliqués au calendrier « Domicile ». Mis à jour par le pipeline ; l'app le lit pour afficher « ✓ Au calendrier ».
 - `sw.js` — service worker (cache réseau d'abord). Enregistré par `index.html` : l'app démarre hors ligne.
@@ -15,7 +16,7 @@ Site statique (GitHub Pages) : les événements étudiants et de groupes à Mont
 
 ## Vues
 
-- **Jour** (liste) : événements du jour, « Tu y vas », plan du jour (horaires, trajets, temps libre, itinéraire complet dans Google Maps), détail au tap sur un arrêt.
+- **Jour** (liste) : événements du jour, « Tu y vas », plan du jour (horaires, trajets, temps libre, carte indicative, itinéraire complet dans Google Maps), détail au tap sur un arrêt. Un appui long sur une carte la coche ou la décoche sans ouvrir la feuille.
 - **Calendrier 2 jours** : grille horaire façon Calendrier iOS.
 - **Mois** : taper le mois de l'en-tête ouvre l'année ; taper un mois ouvre sa grille. Seuls les événements cochés y apparaissent (légende affichée).
 - **Année** : 12 mini-mois, aujourd'hui en rouge, point sous les jours qui ont un événement, flèches `‹ année` / `année ›` et balayage horizontal.
@@ -24,7 +25,19 @@ Site statique (GitHub Pages) : les événements étudiants et de groupes à Mont
 
 En-tête : mois/année à gauche, filtres et recherche à droite. Barre du bas : « Aujourd'hui », bascule liste/calendrier et Récap.
 
-Navigation : pincer avec deux doigts zoome le contenu affiché (0,8× à 1,8×), comme Calendrier iOS. La page ne change pas. Le niveau est gardé sur l'appareil. Sur ordinateur : Ctrl + molette, ou pincement du trackpad. Taper le mois ouvre l'année, retaper le referme ; « Aujourd'hui » revient au jour présent ; Échap ferme les feuilles ; les flèches changent d'année dans la vue annuelle.
+## Filtres et recherche
+
+- Feuille des filtres : types, activités, et trois raccourcis — **Gratuit**, **Ce soir**, **Près de moi**.
+- **Près de moi** trie la liste du jour par distance et affiche la distance sur chaque carte. La position est demandée à l'autorisation iOS et reste sur l'appareil : elle n'est ni enregistrée ni envoyée.
+- La recherche couvre toute la fenêtre affichée (35 jours) : titre, groupe, lieu, note, prix, activités.
+
+## Partage
+
+Le plan du jour se partage en texte **et en lien** : le lien contient les événements du plan (`#plan=…`). Ouvert sur un autre appareil, il montre le plan en lecture seule, sans toucher aux choix de cet appareil.
+
+## Navigation
+
+Pincer avec deux doigts zoome le contenu affiché (0,8× à 1,8×), comme Calendrier iOS. La page ne change pas. Le niveau est gardé sur l'appareil. Sur ordinateur : Ctrl + molette, ou pincement du trackpad. Taper le mois ouvre l'année, retaper le referme ; « Aujourd'hui » revient au jour présent ; Échap ferme les feuilles ; les flèches changent d'année dans la vue annuelle. Balayer change de jour, de mois ou d'année selon la vue.
 
 ## État local (sur l'appareil)
 
@@ -32,7 +45,7 @@ Picks, suppressions (×), filtres et préférences sont gardés dans le `localSt
 
 ## Refresh quotidien
 
-Un scan quotidien (commit automatique) régénère `data.json` avec les nouvelles données : mêmes semaines glissantes (lundi → dimanche), mêmes filtres permanents. Le site se met à jour tout seul ; un simple rechargement affiche les données fraîches.
+Un scan quotidien (commit automatique) régénère `data.json` avec les nouvelles données : mêmes semaines glissantes (lundi → dimanche), mêmes filtres permanents. Le site se met à jour tout seul ; un simple rechargement affiche les données fraîches. Quand un lieu nouveau apparaît, ajouter son entrée dans `lieux.json` (Nominatim, 1 requête par seconde).
 
 ## Vérification locale
 
