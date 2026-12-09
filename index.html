@@ -2900,7 +2900,7 @@ function renderCarteFiltres(){
 }
 function refreshCarteSiOuverte(){
   var vueCarte = document.getElementById("vueCarteLieux");
-  if(!vueCarte || !vueCarte.classList.contains("ouverte")) return;
+  if(!vueCarte || !vueCarte.classList.contains("ouvert")) return;
   var day = JOURS[curDay];
   var list = visibleEvents(day.events).filter(function(e){ return matchFilter(e, state.filtres); });
   if(LIEUX_MAP){ try{ LIEUX_MAP.remove(); }catch(err){} LIEUX_MAP = null; }
@@ -2918,7 +2918,7 @@ function fermerFeuille(){
   document.getElementById("feuille").classList.remove("ouverte");
   /* Si la grande carte est ouverte, on la rafraîchit avec les nouveaux filtres. */
   var vueCarte = document.getElementById("vueCarteLieux");
-  if(vueCarte && vueCarte.classList.contains("ouverte")){
+  if(vueCarte && vueCarte.classList.contains("ouvert")){
     var day = JOURS[curDay];
     var list = visibleEvents(day.events).filter(function(e){ return matchFilter(e, state.filtres); });
     if(LIEUX_MAP){ try{ LIEUX_MAP.remove(); }catch(err){} LIEUX_MAP = null; }
@@ -3500,7 +3500,7 @@ document.addEventListener("keydown", function(ev){
   if(ev.key === "Escape"){
     if(document.getElementById("feuilleRecherche").classList.contains("ouverte")){ fermerRecherche(); return; }
     if(document.getElementById("feuilleDetail").classList.contains("ouverte")){ fermerDetail(); return; }
-    if(document.getElementById("vueCarteLieux").classList.contains("ouverte")){ fermerCarteLieux(); return; }
+    if(document.getElementById("vueCarteLieux").classList.contains("ouvert")){ fermerCarteLieux(); return; }
     if(document.getElementById("feuilleCarte").classList.contains("ouverte")){ fermerCarteJour(); return; }
     if(document.getElementById("feuille").classList.contains("ouverte")){ fermerFeuille(); return; }
     if(vue === "annee") fermerAnnee();
