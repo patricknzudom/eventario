@@ -681,6 +681,7 @@ button, a { min-height: 44px; }
     <div class="pilule h-groupe">
       <button class="h-icone" id="btnTypes" aria-label="Filtres" aria-haspopup="true" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h9M17.5 7H21M3 12h3.5M12 12h9M3 17h11M19.5 17H21" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="14.75" cy="7" r="2.4" stroke="currentColor" stroke-width="1.9"/><circle cx="9.25" cy="12" r="2.4" stroke="currentColor" stroke-width="1.9"/><circle cx="16.75" cy="17" r="2.4" stroke="currentColor" stroke-width="1.9"/></svg></button>
       <button class="h-icone" id="btnChercher" aria-label="Chercher un événement"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button class="h-icone" id="btnCarteLieux" aria-label="Carte des lieux"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3V7z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 4v13M15 7v13" stroke="currentColor" stroke-width="1.9"/></svg></button>
       <button class="h-icone" id="btnRecharger" aria-label="Recharger les données"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M21 3v6h-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </div>
@@ -788,6 +789,7 @@ function filtresCourants(){
   return effective === "calendrier" ? state.filtresCal : state.filtres;
 }
 var DATA = null; var SYNC_APPLIED = {}; var SYNC_UPDATED_AT = "";
+var METEO = null;
 var JOURS = [];      // fourchette de 21 jours à partir d'aujourd'hui (jour présent inclus)
 var state = loadState();
 var curDay = 0;      // index du jour choisi dans JOURS (0 = aujourd'hui)
@@ -861,7 +863,9 @@ function normalize(s){
     filtres: filtres,
     filtresCal: filtresCal,
     rapides: rapides,
-    hintSwipe: !!s.hintSwipe
+    hintSwipe: !!s.hintSwipe,
+    wishlist: s.wishlist || {},
+    seen: Array.isArray(s.seen) ? s.seen : []
   };
 }
 function markTouched(k){
@@ -885,6 +889,12 @@ function saveState(){
 }
 function isDismissed(e){ return state.dismissed.indexOf(keyOf(e)) !== -1; }
 function isPicked(e){ return !!state.picks[keyOf(e)]; }
+function isWishlisted(e){ return !!state.wishlist[keyOf(e)]; }
+function toggleWishlist(e){
+  var k = keyOf(e);
+  if(state.wishlist[k]) delete state.wishlist[k]; else state.wishlist[k] = true;
+  markTouched(k); saveState(); rerenderKeepScroll();
+}
 
 /* ---------- Événements passés : jamais affichés ---------- */
 var _nowCache = null, _nowCacheAt = 0;
@@ -1144,8 +1154,11 @@ function renderHeader(){
     });
     bandeau.appendChild(b);
   });
-  document.getElementById("hDate").textContent =
-    vue === "recap" ? ("Récap · " + fenetreLabel()) : fullDayLabel(day);
+  var hDateTexte = vue === "recap" ? ("Récap · " + fenetreLabel()) : fullDayLabel(day);
+  if(METEO && vue !== "recap" && vue !== "mensuel" && vue !== "annee"){
+    hDateTexte += " · " + METEO.temp + " °C · " + codeMeteo(METEO.code);
+  }
+  document.getElementById("hDate").textContent = hDateTexte;
 }
 function renderBarreBas(){
   var btnTypes = document.getElementById("btnTypes");
@@ -1401,7 +1414,9 @@ function lienItineraire(a, b){
   var s = appleMapsQuery(a), d = appleMapsQuery(b);
   if(!s || !d) return "";
   return ' <a class="plan-lien" href="https://maps.apple.com/?saddr=' + encodeURIComponent(s) +
-    '&daddr=' + encodeURIComponent(d) + '" target="_blank" rel="noopener">Itinéraire ›</a>';
+    '&daddr=' + encodeURIComponent(d) + '" target="_blank" rel="noopener">Itinéraire ›</a>' +
+    ' <a class="plan-lien" href="https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(s) +
+    '&destination=' + encodeURIComponent(d) + '&travelmode=transit" target="_blank" rel="noopener">Transport ›</a>';
 }
 function planJourHtml(day, picks){
   /* Plan de la journée : heure de chaque arrêt, trajet entre deux arrêts,
@@ -1547,6 +1562,35 @@ function ouvrirCarteJour(day, picks){
   document.getElementById("voileCarte").classList.add("ouvert");
   document.getElementById("feuilleCarte").classList.add("ouverte");
 }
+function ouvrirCarteLieux(){
+  var day = JOURS[curDay];
+  var list = visibleEvents(day.events).filter(function(e){ return matchFilter(e, state.filtres); });
+  var titre = document.querySelector("#feuilleCarte .feuille-top h2");
+  if(titre) titre.textContent = "Carte des lieux";
+  var html = '';
+  if(list.length > 1) html += cartePlanSvg(list);
+  html += '<ol class="plan-liste">';
+  list.forEach(function(e, i){
+    html += '<li class="plan-item"><div class="plan-contenu"><button type="button" class="plan-carte" data-idx="' + i + '">' +
+      '<span class="plan-titre">' + esc(e.title) + '</span>' +
+      (e.venue ? '<span class="plan-lieu">' + esc(e.venue) + '</span>' : '') +
+      '</button></div></li>';
+  });
+  html += '</ol>';
+  document.getElementById("carteCorps").innerHTML = html;
+  var btns = document.querySelectorAll("#carteCorps .plan-carte");
+  for(var i = 0; i < btns.length; i++){
+    btns[i].addEventListener("click", function(){
+      var e = list[parseInt(this.getAttribute("data-idx"), 10)];
+      if(!e) return;
+      fermerCarteJour();
+      ouvrirDetail(e, {jour: day});
+    });
+  }
+  document.getElementById("voileCarte").classList.add("ouvert");
+  document.getElementById("feuilleCarte").classList.add("ouverte");
+}
+
 function fermerCarteJour(){
   document.getElementById("voileCarte").classList.remove("ouvert");
   document.getElementById("feuilleCarte").classList.remove("ouverte");
@@ -1640,6 +1684,7 @@ function card(e, day){
   var tags = "";
   if(e.alreadyInCalendar) tags += '<span class="tag deja">✓ Au calendrier</span>';
   if(e.price) tags += '<span class="tag prix">' + esc(e.price) + "</span>";
+  if(RECURRENTS[String(e.title || "").toLowerCase().trim()]) tags += '<span class="tag" style="background:#E5E5EA;color:#3A3A3C">Récurrent</span>';
   var dist = distanceEvenement(e);
   if(dist !== null) tags += '<span class="tag dist">' + esc(texteDistance(dist)) + "</span>";
   ((e.tags && e.tags.length) ? e.tags : ["social"]).forEach(function(id){
@@ -1866,7 +1911,20 @@ function recapView(){
     });
     wrap.appendChild(sec);
   });
-  if(!any) wrap.appendChild(el('<p class="vide">Aucun événement coché</p>'));
+  /* Gardés pour plus tard */
+  var wish = [];
+  eachEvent(function(e){ if(isWishlisted(e) && !isPicked(e) && !isPast(e)) wish.push(e); });
+  if(wish.length){
+    var wsec = el('<section class="recap-jour"><h2 class="section-titre">Gardés pour plus tard</h2></section>');
+    wish.forEach(function(e){
+      var row = el('<div class="recap-row"><span class="tyv-titre">' + esc(e.title) + '<br><small>' + esc(e.host) + '</small></span>' +
+        '<button type="button" class="btn-sync" style="margin-left:auto">Planifier</button></div>');
+      row.querySelector(".btn-sync").addEventListener("click", function(ev){ ev.stopPropagation(); state.picks[keyOf(e)] = true; delete state.wishlist[keyOf(e)]; markTouched(keyOf(e)); saveState(); rerenderKeepScroll(); });
+      wsec.appendChild(row);
+    });
+    wrap.appendChild(wsec);
+  }
+  if(!any && !wish.length) wrap.appendChild(el('<p class="vide">Aucun événement coché</p>'));
   return wrap;
 }
 
@@ -2497,6 +2555,12 @@ function ouvrirDetail(e, contexte){
       '<span class="da-label">Partager</span>' +
       '<span class="da-chevron" aria-hidden="true">›</span></button>';
   }
+  if(!isPicked(e)){
+    actions += '<button type="button" class="detail-action" id="btnWishlist">' +
+      '<span class="da-icone"></span>' +
+      '<span class="da-label">' + (isWishlisted(e) ? 'Retirer des gardés' : 'Garder pour plus tard') + '</span>' +
+      '<span class="da-chevron" aria-hidden="true">›</span></button>';
+  }
   if(e.startTime){
     actions += '<button type="button" class="detail-action" id="btnRappel">' +
       '<span class="da-icone">' + ICONE_ACTION_CAL + '</span>' +
@@ -2540,6 +2604,10 @@ function ouvrirDetail(e, contexte){
   var btnRappel = document.getElementById("btnRappel");
   if(btnRappel){
     btnRappel.addEventListener("click", function(){ programmerRappel(e); });
+  }
+  var btnWishlist = document.getElementById("btnWishlist");
+  if(btnWishlist){
+    btnWishlist.addEventListener("click", function(){ toggleWishlist(e); fermerDetail(); });
   }
   var btnLieu = document.getElementById("btnLieu");
   if(btnLieu){
@@ -3213,6 +3281,7 @@ document.getElementById("btnVue").addEventListener("click", function(){
 document.getElementById("btnAujourdhui").addEventListener("click", goAujourdhui);
 document.getElementById("btnTypes").addEventListener("click", ouvrirFeuille);
 document.getElementById("btnChercher").addEventListener("click", ouvrirRecherche);
+document.getElementById("btnCarteLieux").addEventListener("click", ouvrirCarteLieux);
 document.getElementById("btnRecharger").addEventListener("click", rechargerDonnees);
 
 function rechargerDonnees(){
@@ -3244,6 +3313,8 @@ function toutAfficherFiltres(){
     tags: ACTIVITES.map(function(a){ return a.id; })
   };
       state.rapides = {gratuit:false, soir:false, proche:false, bientot:false};
+    state.wishlist = {};
+    state.seen = [];
   MA_POSITION = null;
   saveState();
   renderFeuille();
@@ -3381,6 +3452,51 @@ appliquerZoom(state.zoom || 1, false);
 if("ResizeObserver" in window){
   new ResizeObserver(majHauteurEntete).observe(document.querySelector("header"));
 }
+var RECURRENTS = {};
+function annoncerNouveaux(){
+  if(!DATA) return;
+  var ids = [];
+  eachEvent(function(e){ ids.push(String(e.id)); });
+  var vus = state.seen || [];
+  var nouveaux = ids.filter(function(id){ return vus.indexOf(id) === -1; });
+  if(vus.length && nouveaux.length){
+    toastSimple(nouveaux.length + " nouveau" + (nouveaux.length > 1 ? "x" : "") + " événement" + (nouveaux.length > 1 ? "s" : ""));
+  }
+  state.seen = ids;
+  saveState();
+}
+function calculerRecurrences(){
+  RECURRENTS = {};
+  var counts = {};
+  eachEvent(function(e){
+    var key = String(e.title || "").toLowerCase().trim();
+    if(!key) return;
+    counts[key] = (counts[key] || 0) + 1;
+  });
+  Object.keys(counts).forEach(function(k){ if(counts[k] > 1) RECURRENTS[k] = true; });
+}
+
+function codeMeteo(code){
+  if(code === 0) return "dégagé";
+  if(code <= 3) return "nuageux";
+  if(code <= 48) return "brouillard";
+  if(code <= 67) return "pluie";
+  if(code <= 77) return "neige";
+  if(code <= 82) return "averses";
+  if(code <= 99) return "orage";
+  return "";
+}
+function chargerMeteo(){
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=45.5017&longitude=-73.5673&current=temperature_2m,precipitation,weather_code&timezone=America%2FToronto")
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if(d && d.current){
+        METEO = {temp: Math.round(d.current.temperature_2m), code: d.current.weather_code};
+        renderHeader();
+      }
+    }).catch(function(){});
+}
+
 function majInfoMiseAJour(){
   var elMaj = document.getElementById("majInfo");
   if(!elMaj) return;
@@ -3435,7 +3551,10 @@ function demarrer(){
     }
     seedPicks();
     adoptServerPicks(); pruneExpiredState(t0);
+    calculerRecurrences();
+    annoncerNouveaux();
     majInfoMiseAJour();
+    chargerMeteo();
     /* À l'ouverture, on atterrit sur le jour courant. */
     curDay = 0;
     render();
