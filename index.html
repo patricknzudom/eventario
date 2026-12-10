@@ -747,6 +747,8 @@ button, a { min-height: 44px; }
     <div class="feuille-liste" id="feuilleTypes"></div>
     <h3 class="feuille-section-titre">Activités</h3>
     <div class="feuille-liste" id="feuilleActivites"></div>
+    <h3 class="feuille-section-titre">Prix max</h3>
+    <div id="feuillePrix"></div>
     <button class="btn-tout-afficher" id="btnToutAfficher">Tout afficher</button>
     <p class="detail-note" id="majInfo" style="margin-top:12px;font-size:12px"></p>
   </div>
@@ -788,6 +790,7 @@ button, a { min-height: 44px; }
     <div id="vclRapides"></div>
     <div id="vclTypes"></div>
     <div id="vclActivites"></div>
+    <div id="vclPrix"></div>
   </div>
   <button class="vcl-fermer" id="btnCarteLieuxFermer" aria-label="Fermer la carte">✕</button>
   <div id="carteLieuxMap" class="vcl-map"></div>
@@ -899,7 +902,9 @@ function normalize(s){
     gratuit: !!(s.rapides && s.rapides.gratuit),
     soir: !!(s.rapides && s.rapides.soir),
     proche: !!(s.rapides && s.rapides.proche),
-    bientot: !!(s.rapides && s.rapides.bientot)
+    bientot: !!(s.rapides && s.rapides.bientot),
+    recurrent: !!(s.rapides && s.rapides.recurrent),
+    prixMax: (s.rapides && typeof s.rapides.prixMax === "number") ? s.rapides.prixMax : null
   };
   return {
     seeded: !!s.seeded,
@@ -1036,6 +1041,14 @@ function estCeSoir(e){
   var s = parseMin(e.startTime);
   return s !== null && s >= 17 * 60;
 }
+function prixEvenement(e){
+  var p = String(e.price == null ? "" : e.price).toLowerCase().trim();
+  if(!p || p === "à confirmer" || p === "a confirmer") return 0;
+  if(p.indexOf("gratuit") !== -1 || p.indexOf("free") !== -1) return 0;
+  var m = p.match(/(\d+(?:[.,]\d+)?)/);
+  if(!m) return 0;
+  return parseFloat(m[1].replace(",", "."));
+}
 function estBientot(e){
   var s = parseMin(e.startTime);
   if(s === null) return false;
@@ -1054,6 +1067,8 @@ function matchFilter(e, filtres){
   if(r.gratuit && !estGratuit(e)) return false;
   if(r.soir && !estCeSoir(e)) return false;
   if(r.bientot && !estBientot(e)) return false;
+  if(r.recurrent && !RECURRENTS[String(e.title || "").toLowerCase().trim()]) return false;
+  if(typeof r.prixMax === "number" && prixEvenement(e) > r.prixMax) return false;
   return true;
 }
 function legacyKeyOf(e){ return e.date + "|" + e.title + "|" + (e.host || ""); }
@@ -1286,6 +1301,7 @@ function rendreContenu(main){
   /* « Toute la semaine » = les événements « toute la journée » d'Apple :
      en haut de chaque jour de la semaine concernée. */
   var semaine = day.semaine ? visibleEvents(day.semaine.allWeek, day.semaine.weekEnd).filter(function(e){ return matchFilter(e, state.filtres); }) : [];
+  if(state.rapides.proche && MA_POSITION) semaine = trierParDistance(semaine);
   if(semaine.length){
     main.appendChild(el('<h2 class="section-titre">Toute la semaine</h2>'));
     semaine.forEach(function(e){ main.appendChild(card(e, day)); });
@@ -2012,7 +2028,7 @@ function recapView(){
     var picks = g.list.filter(isPicked);
     if(!picks.length) return;
     any = true;
-    picks.sort(function(a, b){ return String(a.startTime || "99").localeCompare(String(b.startTime || "99")); });
+    if(state.rapides.proche && MA_POSITION){ picks = trierParDistance(picks); } else { picks.sort(function(a, b){ return String(a.startTime || "99").localeCompare(String(b.startTime || "99")); }); }
     var label = g.day ? fullDayLabel(g.day) : "Toute la semaine";
     var sec = el('<section class="recap-jour"><h2 class="section-titre">' + esc(label) + "</h2></section>");
     picks.forEach(function(e){
@@ -2020,6 +2036,32 @@ function recapView(){
     });
     wrap.appendChild(sec);
   });
+  /* Statistiques simples */
+  var statPicks = [];
+  eachEvent(function(e){ if(isPicked(e) && !isPast(e)) statPicks.push(e); });
+  if(statPicks.length){
+    var statSec = el('<section class="recap-jour"><h2 class="section-titre">Statistiques</h2></section>');
+    var lieuxUniques = {};
+    statPicks.forEach(function(e){ if(e.venue) lieuxUniques[e.venue] = true; });
+    var joursUniques = {};
+    statPicks.forEach(function(e){ joursUniques[e.date] = true; });
+    var nbJours = Object.keys(joursUniques).length;
+    var nbLieux = Object.keys(lieuxUniques).length;
+    statSec.appendChild(el('<div class="recap-row"><span class="tyv-titre">Événements cochés<br><small>' + statPicks.length + ' événement' + (statPicks.length > 1 ? 's' : '') + ' sur ' + nbJours + ' jour' + (nbJours > 1 ? 's' : '') + '</small></span></div>'));
+    statSec.appendChild(el('<div class="recap-row"><span class="tyv-titre">Lieux distincts<br><small>' + nbLieux + '</small></span></div>'));
+    /* Répartition par activité */
+    var comp = {};
+    statPicks.forEach(function(e){
+      var tags = (e.tags && e.tags.length) ? e.tags : ['social'];
+      tags.forEach(function(t){ comp[t] = (comp[t] || 0) + 1; });
+    });
+    var rep = Object.keys(comp).map(function(id){
+      var a = activiteParId(id);
+      return (a ? a.court : id) + ' : ' + comp[id];
+    }).join(' · ');
+    if(rep) statSec.appendChild(el('<div class="recap-row"><span class="tyv-titre">Par activité<br><small>' + esc(rep) + '</small></span></div>'));
+    wrap.appendChild(statSec);
+  }
   /* Gardés pour plus tard */
   var wish = [];
   eachEvent(function(e){ if(isWishlisted(e) && !isPicked(e) && !isPast(e)) wish.push(e); });
@@ -2806,7 +2848,8 @@ var RAPIDES = [
   {id:"gratuit", nom:"Gratuit", court:"Gratuit", couleur:"#34C759"},
   {id:"soir", nom:"Ce soir (17 h et après)", court:"Ce soir", couleur:"#FF9500"},
   {id:"bientot", nom:"Bientôt (2 h)", court:"Bientôt", couleur:"#AF52DE"},
-  {id:"proche", nom:"Près de moi", court:"Près de moi", couleur:"#007AFF"}
+  {id:"proche", nom:"Près de moi", court:"Près de moi", couleur:"#007AFF"},
+  {id:"recurrent", nom:"Récurrents", court:"Récurrents", couleur:"#8E8E93"}
 ];
 function basculerRapide(id){
   state.rapides[id] = !state.rapides[id];
@@ -2848,6 +2891,28 @@ function basculerFiltre(liste, id){
   rerenderKeepScroll();
   refreshCarteSiOuverte();
 }
+function definirPrixMax(v){
+  state.rapides.prixMax = (v === null || v === "" ) ? null : Number(v);
+  saveState();
+  renderFeuille();
+  renderCarteFiltres();
+  rerenderKeepScroll();
+  refreshCarteSiOuverte();
+}
+function renderPrixMax(containerId){
+  var box = document.getElementById(containerId);
+  if(!box) return;
+  var val = state.rapides.prixMax;
+  box.innerHTML = '';
+  var wrap = el('<div style="padding:8px 4px"></div>');
+  var label = el('<div style="font-size:13px;color:var(--gris-texte);margin-bottom:6px">' + (val === null ? 'Aucune limite' : 'Jusqu\'à ' + val + ' $') + '</div>');
+  wrap.appendChild(label);
+  var input = el('<input type="range" min="0" max="50" step="5" value="' + (val === null ? 50 : val) + '" style="width:100%">');
+  input.addEventListener('input', function(){ label.textContent = (input.value == 50 ? 'Aucune limite' : 'Jusqu\'à ' + input.value + ' $'); });
+  input.addEventListener('change', function(){ definirPrixMax(input.value == 50 ? null : input.value); });
+  wrap.appendChild(input);
+  box.appendChild(wrap);
+}
 function renderFeuille(){
   /* La feuille édite les filtres de la vue courante seulement. */
   var f = filtresCourants();
@@ -2872,6 +2937,7 @@ function renderFeuille(){
       basculerFiltre(f.tags, a.id);
     }));
   });
+  renderPrixMax("feuillePrix");
 }
 function renderCarteFiltres(){
   var f = state.filtres;
@@ -2897,6 +2963,7 @@ function renderCarteFiltres(){
       basculerFiltre(f.tags, a.id);
     }));
   });
+  renderPrixMax("vclPrix");
 }
 function refreshCarteSiOuverte(){
   var vueCarte = document.getElementById("vueCarteLieux");
@@ -3209,10 +3276,14 @@ function chercherEvenements(q){
   semainesFenetre().forEach(function(w){
     (w.allWeek || []).forEach(function(e){ ajouter(e, w.weekEnd); });
   });
-  out.sort(function(a, b){
-    return String(a.date + " " + (a.startTime || "99"))
-      .localeCompare(String(b.date + " " + (b.startTime || "99")));
-  });
+  if(state.rapides.proche && MA_POSITION){
+    out = trierParDistance(out);
+  } else {
+    out.sort(function(a, b){
+      return String(a.date + " " + (a.startTime || "99"))
+        .localeCompare(String(b.date + " " + (b.startTime || "99")));
+    });
+  }
   return out;
 }
 function renderRecherche(){
@@ -3482,7 +3553,7 @@ function toutAfficherFiltres(){
     types: TYPES.map(function(t){ return t.id; }),
     tags: ACTIVITES.map(function(a){ return a.id; })
   };
-      state.rapides = {gratuit:false, soir:false, proche:false, bientot:false};
+      state.rapides = {gratuit:false, soir:false, proche:false, bientot:false, recurrent:false, prixMax:null};
     state.wishlist = {};
     state.seen = [];
   MA_POSITION = null;
