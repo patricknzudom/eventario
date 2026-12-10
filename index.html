@@ -1132,10 +1132,16 @@ function eventEnd(e, spanEnd){
      fin : début + 2 h. Sans aucune heure : fin de journée. Une fin
      avant le début = l'événement finit après minuit, le lendemain. */
   var base = spanEnd || e.date;
-  var bp = base.split("-");
+  if(!base) return new Date(8640000000000000);
+  var bp = String(base).split("-");
   if(spanEnd || (!e.startTime && !e.endTime)) return new Date(+bp[0], +bp[1] - 1, +bp[2], 23, 59, 59);
-  var dp = e.date.split("-");
-  function hm(t){ var p = t.split(":"); return [+p[0], +(p[1] || 0)]; }
+  var dp = String(e.date).split("-");
+  function hm(t){ var p = String(t || "0:00").split(":"); return [+p[0] || 0, +p[1] || 0]; }
+  if(!e.startTime){
+    /* Début inconnu, fin connue : l'événement se termine à son heure de fin. */
+    var en0 = hm(e.endTime);
+    return new Date(+dp[0], +dp[1] - 1, +dp[2], en0[0], en0[1]);
+  }
   var s = hm(e.startTime);
   var start = new Date(+dp[0], +dp[1] - 1, +dp[2], s[0], s[1]);
   if(!e.endTime) return new Date(start.getTime() + 2 * 3600 * 1000);
