@@ -531,6 +531,17 @@
     padding:13px 16px;min-height:50px;font-size:16px;font-weight:600;color:var(--bleu);
   }
   .btn-tout-afficher:active{opacity:.6}
+  /* Filtre prix max : chips + curseur */
+  .prix-wrap{padding:8px 16px 12px}
+  .prix-valeur{font-size:15px;font-weight:600;margin-bottom:8px;color:var(--texte)}
+  .prix-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .prix-chip{
+    border:1px solid var(--separateur);background:var(--carte);color:var(--texte);
+    border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;
+    min-height:34px;
+  }
+  .prix-chip.actif{background:var(--bleu);color:#fff;border-color:var(--bleu)}
+  .prix-slider{width:100%;accent-color:var(--bleu)}
   .feuille.ouverte{transform:translateY(0)}
   .feuille-top{
     display:flex;align-items:center;justify-content:space-between;
@@ -2903,14 +2914,29 @@ function renderPrixMax(containerId){
   var box = document.getElementById(containerId);
   if(!box) return;
   var val = state.rapides.prixMax;
+  var presets = [null, 0, 5, 10, 20, 50];
+  var labels = ['Illimité', '0 $', '5 $', '10 $', '20 $', '50 $'];
   box.innerHTML = '';
-  var wrap = el('<div style="padding:8px 4px"></div>');
-  var label = el('<div style="font-size:13px;color:var(--gris-texte);margin-bottom:6px">' + (val === null ? 'Aucune limite' : 'Jusqu\'à ' + val + ' $') + '</div>');
-  wrap.appendChild(label);
-  var input = el('<input type="range" min="0" max="50" step="5" value="' + (val === null ? 50 : val) + '" style="width:100%">');
-  input.addEventListener('input', function(){ label.textContent = (input.value == 50 ? 'Aucune limite' : 'Jusqu\'à ' + input.value + ' $'); });
-  input.addEventListener('change', function(){ definirPrixMax(input.value == 50 ? null : input.value); });
-  wrap.appendChild(input);
+  var wrap = el('<div class="prix-wrap"></div>');
+  var valeur = el('<div class="prix-valeur">' + (val === null ? 'Illimité' : 'Jusqu\'à ' + val + ' $') + '</div>');
+  wrap.appendChild(valeur);
+  var chips = el('<div class="prix-chips"></div>');
+  presets.forEach(function(p, i){
+    var actif = (p === val) || (p === null && val === null);
+    var chip = el('<button type="button" class="prix-chip' + (actif ? ' actif' : '') + '">' + labels[i] + '</button>');
+    chip.addEventListener('click', function(){ definirPrixMax(p); });
+    chips.appendChild(chip);
+  });
+  wrap.appendChild(chips);
+  var slider = el('<input type="range" class="prix-slider" min="0" max="50" step="5" value="' + (val === null ? 50 : val) + '">');
+  slider.addEventListener('input', function(){
+    var v = Number(slider.value);
+    valeur.textContent = (v === 50 ? 'Illimité' : 'Jusqu\'à ' + v + ' $');
+  });
+  slider.addEventListener('change', function(){
+    definirPrixMax(Number(slider.value) === 50 ? null : slider.value);
+  });
+  wrap.appendChild(slider);
   box.appendChild(wrap);
 }
 function renderFeuille(){
