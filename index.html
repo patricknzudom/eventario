@@ -1217,6 +1217,21 @@ function dureeTrajetReelle(a, b){
 function modeTrajetLabel(mode){
   return mode === "marche" ? "à pied" : (mode === "auto" ? "en auto" : "en transport");
 }
+function googleTravelMode(){
+  /* Mode choisi dans le plan → paramètre travelmode de Google Maps. */
+  var m = state.deplacement || "transit";
+  return m === "marche" ? "walking" : (m === "auto" ? "driving" : "transit");
+}
+function appleDirFlg(){
+  /* Mode choisi dans le plan → paramètre dirflg d'Apple Plans
+     (r = transport, w = à pied, d = auto). */
+  var m = state.deplacement || "transit";
+  return m === "marche" ? "w" : (m === "auto" ? "d" : "r");
+}
+function googleModeLabel(){
+  var m = state.deplacement || "transit";
+  return m === "marche" ? "À pied" : (m === "auto" ? "Auto" : "Transport");
+}
 function texteTrajetLeg(leg){
   /* « 25 min en transport · 2,3 km » ; sans coordonnées : « 25 min de trajet ». */
   var base = dureeTexte(leg.t) + " de trajet";
@@ -1768,7 +1783,7 @@ function montrealCoords(e){
 function lienPartirMaintenant(e){
   var q = appleMapsQuery(e);
   if(!q) return "";
-  return "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=" + encodeURIComponent(q);
+  return "https://www.google.com/maps/dir/?api=1&travelmode=" + googleTravelMode() + "&destination=" + encodeURIComponent(q);
 }
 function lienItineraireComplet(picks){
   /* Un seul lien : tous les arrêts, dans l'ordre. Google Maps accepte
@@ -1779,7 +1794,7 @@ function lienItineraireComplet(picks){
     if(a) q.push(encodeURIComponent(a));
   }
   if(q.length < 2) return "";
-  var url = "https://www.google.com/maps/dir/?api=1&travelmode=transit&origin=" + q[0] +
+  var url = "https://www.google.com/maps/dir/?api=1&travelmode=" + googleTravelMode() + "&origin=" + q[0] +
     "&destination=" + q[q.length - 1];
   if(q.length > 2) url += "&waypoints=" + q.slice(1, q.length - 1).join("%7C");
   return url;
@@ -1797,9 +1812,9 @@ function lienItineraire(a, b){
   var s = appleMapsQuery(a), d = appleMapsQuery(b);
   if(!s || !d) return "";
   return ' <a class="plan-lien" href="https://maps.apple.com/?saddr=' + encodeURIComponent(s) +
-    '&daddr=' + encodeURIComponent(d) + '" target="_blank" rel="noopener">Itinéraire ›</a>' +
+    '&daddr=' + encodeURIComponent(d) + '&dirflg=' + appleDirFlg() + '" target="_blank" rel="noopener">Itinéraire ›</a>' +
     ' <a class="plan-lien" href="https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(s) +
-    '&destination=' + encodeURIComponent(d) + '&travelmode=transit" target="_blank" rel="noopener">Transport ›</a>';
+    '&destination=' + encodeURIComponent(d) + '&travelmode=' + googleTravelMode() + '" target="_blank" rel="noopener">' + googleModeLabel() + ' ›</a>';
 }
 function planJourHtml(day, picks){
   /* Plan de la journée : heure de chaque arrêt, trajet entre deux arrêts,
