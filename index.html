@@ -299,6 +299,10 @@
   }
   .tag.deja{background:#E5F7EA;color:#1E7A34}
   .c-row{display:flex;gap:12px;align-items:stretch}
+   .c-thumb{width:44px;height:44px;flex:0 0 44px;border-radius:10px;overflow:hidden;background:var(--fond);display:flex;align-items:center;justify-content:center}
+   .c-thumb-img{width:100%;height:100%;object-fit:cover;display:block}
+   .c-thumb-lettre{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700}
+   .quartier-select{width:100%;padding:10px 12px;border:1px solid var(--separateur);border-radius:10px;background:var(--carte);color:var(--texte);font-size:15px}
   .c-heure{
     flex:0 0 80px;font-size:13px;color:var(--gris);text-align:right;
     padding-top:2px;line-height:1.35;font-variant-numeric:tabular-nums;
@@ -758,6 +762,8 @@ button, a { min-height: 44px; }
     <div class="feuille-liste" id="feuilleTypes"></div>
     <h3 class="feuille-section-titre">Activités</h3>
     <div class="feuille-liste" id="feuilleActivites"></div>
+    <h3 class="feuille-section-titre">Quartier</h3>
+    <div id="feuilleQuartierBox"></div>
     <h3 class="feuille-section-titre">Prix max</h3>
     <div id="feuillePrix"></div>
     <button class="btn-tout-afficher" id="btnToutAfficher">Tout afficher</button>
@@ -801,6 +807,7 @@ button, a { min-height: 44px; }
     <div id="vclRapides"></div>
     <div id="vclTypes"></div>
     <div id="vclActivites"></div>
+    <div id="vclQuartierBox"></div>
     <div id="vclPrix"></div>
   </div>
   <button class="vcl-fermer" id="btnCarteLieuxFermer" aria-label="Fermer la carte">✕</button>
@@ -895,7 +902,8 @@ function normalize(s){
         types: brut.types.filter(function(id){
           return TYPES.some(function(t){ return t.id === id; });
         }),
-        tags: brut.tags.filter(function(id){ return !!activiteParId(id); })
+        tags: brut.tags.filter(function(id){ return !!activiteParId(id); }),
+        quartier: (brut && typeof brut.quartier === "string") ? brut.quartier : null
       };
     }
     return null;
@@ -903,11 +911,13 @@ function normalize(s){
   var filtres = normaliserFiltres(s.filtres) || {
     types: s.filter === "asso" ? ["asso"] :
            s.filter === "groupe" ? ["groupe"] : ["asso", "groupe"],
-    tags: ACTIVITES.map(function(a){ return a.id; })
+    tags: ACTIVITES.map(function(a){ return a.id; }),
+    quartier: null
   };
   var filtresCal = normaliserFiltres(s.filtresCal) || {
     types: TYPES.map(function(t){ return t.id; }),
-    tags: ACTIVITES.map(function(a){ return a.id; })
+    tags: ACTIVITES.map(function(a){ return a.id; }),
+    quartier: null
   };
   var rapides = {
     gratuit: !!(s.rapides && s.rapides.gratuit),
@@ -915,7 +925,8 @@ function normalize(s){
     proche: !!(s.rapides && s.rapides.proche),
     bientot: !!(s.rapides && s.rapides.bientot),
     recurrent: !!(s.rapides && s.rapides.recurrent),
-    prixMax: (s.rapides && typeof s.rapides.prixMax === "number") ? s.rapides.prixMax : null
+    prixMax: (s.rapides && typeof s.rapides.prixMax === "number") ? s.rapides.prixMax : null,
+    triPrix: !!(s.rapides && s.rapides.triPrix)
   };
   return {
     seeded: !!s.seeded,
@@ -1080,6 +1091,7 @@ function matchFilter(e, filtres){
   if(r.bientot && !estBientot(e)) return false;
   if(r.recurrent && !RECURRENTS[String(e.title || "").toLowerCase().trim()]) return false;
   if(typeof r.prixMax === "number" && prixEvenement(e) > r.prixMax) return false;
+  if(filtres && filtres.quartier && quartierEvenement(e) !== filtres.quartier) return false;
   return true;
 }
 function legacyKeyOf(e){ return e.date + "|" + e.title + "|" + (e.host || ""); }
@@ -1313,12 +1325,14 @@ function rendreContenu(main){
      en haut de chaque jour de la semaine concernée. */
   var semaine = day.semaine ? visibleEvents(day.semaine.allWeek, day.semaine.weekEnd).filter(function(e){ return matchFilter(e, state.filtres); }) : [];
   if(state.rapides.proche && MA_POSITION) semaine = trierParDistance(semaine);
+  if(state.rapides.triPrix && !(state.rapides.proche && MA_POSITION)) semaine = semaine.slice().sort(function(a,b){ var pa=prixEvenement(a), pb=prixEvenement(b); if(pa!==pb) return pa-pb; return String(a.startTime||"99").localeCompare(String(b.startTime||"99")); });
   if(semaine.length){
     main.appendChild(el('<h2 class="section-titre">Toute la semaine</h2>'));
     semaine.forEach(function(e){ main.appendChild(card(e, day)); });
   }
   var list = visibleEvents(day.events).filter(function(e){ return matchFilter(e, state.filtres); });
   if(state.rapides.proche && MA_POSITION) list = trierParDistance(list);
+  if(state.rapides.triPrix && !(state.rapides.proche && MA_POSITION)) list = list.slice().sort(function(a,b){ var pa=prixEvenement(a), pb=prixEvenement(b); if(pa!==pb) return pa-pb; return String(a.startTime||"99").localeCompare(String(b.startTime||"99")); });
   if(!list.length && !semaine.length){
     if(visibleEvents(day.events).length){
       /* Le jour a des événements, ce sont les filtres qui les cachent. */
@@ -1829,8 +1843,14 @@ function card(e, day){
     if(a) tags += '<span class="tag" style="background:' + a.fond + ';color:' + a.texte + '">' + esc(a.court) + "</span>";
   });
   if(picked && (typeof isEventSynced === "function" ? isEventSynced(e) : e.pickStatus === "ajoute") && !e.alreadyInCalendar) tags += '<span class="tag ajoute">✓ Au calendrier</span>';
+  var activitePrincipale = ((e.tags && e.tags.length) ? e.tags[0] : "social");
+  var a0 = activiteParId(activitePrincipale) || {fond:"#ECECF0", texte:"#48484A", court:"?"};
+  var thumbHtml = e.imageUrl
+    ? '<img class="c-thumb-img" src="' + esc(e.imageUrl) + '" alt="" loading="lazy">'
+    : '<span class="c-thumb-lettre" style="background:' + a0.fond + ';color:' + a0.texte + '">' + esc(String(e.title || "?").trim().charAt(0).toUpperCase()) + '</span>';
   var corps = el(
     '<div class="c-row">' +
+    '<div class="c-thumb">' + thumbHtml + '</div>' +
     '<div class="c-heure">' + esc(fmtPlage(e)) + "</div>" +
     '<div class="c-barre" style="background:' + couleur + '"></div>' +
     '<div class="c-main">' +
@@ -2860,7 +2880,8 @@ var RAPIDES = [
   {id:"soir", nom:"Ce soir (17 h et après)", court:"Ce soir", couleur:"#FF9500"},
   {id:"bientot", nom:"Bientôt (2 h)", court:"Bientôt", couleur:"#AF52DE"},
   {id:"proche", nom:"Près de moi", court:"Près de moi", couleur:"#007AFF"},
-  {id:"recurrent", nom:"Récurrents", court:"Récurrents", couleur:"#8E8E93"}
+  {id:"recurrent", nom:"Récurrents", court:"Récurrents", couleur:"#8E8E93"},
+  {id:"triPrix", nom:"Tri par prix", court:"Tri par prix", couleur:"#FF9500"}
 ];
 function basculerRapide(id){
   state.rapides[id] = !state.rapides[id];
@@ -2939,6 +2960,34 @@ function renderPrixMax(containerId){
   wrap.appendChild(slider);
   box.appendChild(wrap);
 }
+function renderQuartier(containerId, useCurrent){
+  var box = document.getElementById(containerId);
+  if(!box) return;
+  var f = useCurrent ? filtresCourants() : state.filtres;
+  box.innerHTML = '';
+  var sel = el('<select class="quartier-select" aria-label="Filtrer par quartier"></select>');
+  var o0 = el('<option value="">Tous les quartiers</option>');
+  sel.appendChild(o0);
+  quartiersDisponibles().forEach(function(q){
+    var o = el('<option value="' + esc(q) + '">' + esc(q) + '</option>');
+    if(f.quartier === q) o.selected = true;
+    sel.appendChild(o);
+  });
+  if(f.quartier && quartiersDisponibles().indexOf(f.quartier) === -1){
+    var oX = el('<option value="' + esc(f.quartier) + '">' + esc(f.quartier) + '</option>');
+    oX.selected = true;
+    sel.appendChild(oX);
+  }
+  sel.addEventListener('change', function(){
+    f.quartier = sel.value || null;
+    saveState();
+    renderFeuille();
+    renderCarteFiltres();
+    rerenderKeepScroll();
+    refreshCarteSiOuverte();
+  });
+  box.appendChild(sel);
+}
 function renderFeuille(){
   /* La feuille édite les filtres de la vue courante seulement. */
   var f = filtresCourants();
@@ -2964,6 +3013,7 @@ function renderFeuille(){
     }));
   });
   renderPrixMax("feuillePrix");
+  renderQuartier("feuilleQuartierBox", true);
 }
 function renderCarteFiltres(){
   var f = state.filtres;
@@ -2990,6 +3040,7 @@ function renderCarteFiltres(){
     }));
   });
   renderPrixMax("vclPrix");
+  renderQuartier("vclQuartierBox", false);
 }
 function refreshCarteSiOuverte(){
   var vueCarte = document.getElementById("vueCarteLieux");
@@ -3230,6 +3281,46 @@ function exporterImagePlan(){
   img.src = url;
 }
 
+var QUARTIERS = [
+  {nom:"Centre-ville", lat:45.5017, lng:-73.5673},
+  {nom:"Plateau", lat:45.523, lng:-73.583},
+  {nom:"Mile End", lat:45.526, lng:-73.595},
+  {nom:"Rosemont", lat:45.55, lng:-73.59},
+  {nom:"Villeray", lat:45.54, lng:-73.61},
+  {nom:"Ahuntsic", lat:45.55, lng:-73.65},
+  {nom:"Hochelaga", lat:45.545, lng:-73.53},
+  {nom:"Verdun", lat:45.46, lng:-73.56},
+  {nom:"Saint-Henri", lat:45.475, lng:-73.585},
+  {nom:"Griffintown", lat:45.49, lng:-73.56},
+  {nom:"Outremont", lat:45.52, lng:-73.61},
+  {nom:"Côte-des-Neiges", lat:45.495, lng:-73.63},
+  {nom:"NDG", lat:45.47, lng:-73.63},
+  {nom:"Montréal-Nord", lat:45.60, lng:-73.63},
+  {nom:"Lachine", lat:45.43, lng:-73.68},
+  {nom:"LaSalle", lat:45.44, lng:-73.66},
+  {nom:"Anjou", lat:45.61, lng:-73.55}
+];
+function quartierEvenement(e){
+  var c = coordLieu(e);
+  if(!c) return "Autre";
+  var v = String(e.venue || "").toLowerCase();
+  for(var i=0;i<QUARTIERS.length;i++){
+    if(v.indexOf(QUARTIERS[i].nom.toLowerCase()) !== -1) return QUARTIERS[i].nom;
+  }
+  var best=null, bestD=Infinity;
+  for(var j=0;j<QUARTIERS.length;j++){
+    var d = distanceKm(c[0], c[1], QUARTIERS[j].lat, QUARTIERS[j].lng);
+    if(d < bestD){ bestD=d; best=QUARTIERS[j].nom; }
+  }
+  if(bestD <= 3) return best;
+  return "Autre";
+}
+function quartiersDisponibles(){
+  var set={};
+  eachEvent(function(e){ set[quartierEvenement(e)] = true; });
+  var out=Object.keys(set).sort();
+  return out;
+}
 function coordLieu(e){
   var c = LIEUX[String((e && e.venue) || "")];
   return (c && c.length === 2) ? c : null;

@@ -1,5 +1,7 @@
-const CACHE_NAME = 'eventario-v8';
-const ASSETS = ['./', './index.html', './data.json', './lieux.json', './manifest.json', './sw.js', './apple-touch-icon.png'];
+const CACHE_NAME = 'eventario-v9';
+const ASSETS = ['./', './index.html', './data.json', './lieux.json', './manifest.json', './sw.js', './apple-touch-icon.png',
+  'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css',
+  'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -26,8 +28,10 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(event.request.url);
 
-  // Cache les tuiles de carte (OpenFreeMap) pour un usage hors ligne.
-  if (url.hostname === 'tiles.openfreemap.org') {
+  // Ressources cross-origin utiles hors ligne : carte, CDN.
+  if (url.hostname === 'tiles.openfreemap.org' ||
+      url.hostname === 'unpkg.com' ||
+      url.hostname.endsWith('openfreemap.org')) {
     event.respondWith(
       caches.match(event.request).then((cached) => {
         if (cached) return cached;
@@ -53,7 +57,9 @@ self.addEventListener('fetch', (event) => {
     url.pathname.endsWith('/lieux.json') ||
     url.pathname.endsWith('/manifest.json') ||
     url.pathname.endsWith('.png') ||
-    url.pathname.endsWith('.webp');
+    url.pathname.endsWith('.webp') ||
+    url.pathname.endsWith('.jpg') ||
+    url.pathname.endsWith('.jpeg');
 
   if (!isTarget) return;
 
