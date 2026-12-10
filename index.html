@@ -202,7 +202,7 @@
   }
   .mois-legende{margin:0 0 4px;padding:0 2px;font-size:12px;color:var(--gris-texte)}
   /* ---------- Vue annuelle façon Apple (12 mini-mois) ---------- */
-  .annee-wrap{padding:2px 0 16vh}
+  .annee-wrap{padding:2px 0 60vh}
   .annee-nav{
     position:sticky;top:var(--entete-h);z-index:30;
     display:flex;justify-content:space-between;gap:8px;
@@ -306,7 +306,7 @@
    .c-thumb-lettre{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700}
    .quartier-select{width:100%;padding:10px 12px;border:1px solid var(--separateur);border-radius:10px;background:var(--carte);color:var(--texte);font-size:15px}
   .c-heure{
-    flex:0 0 80px;font-size:13px;color:var(--gris);text-align:right;
+    flex:0 0 84px;font-size:13px;color:var(--gris);text-align:right;
     padding-top:2px;line-height:1.35;font-variant-numeric:tabular-nums;
   }
   .c-barre{flex:0 0 3px;border-radius:2px;margin:2px 0}
@@ -318,10 +318,11 @@
   .c-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
   .tag{
     font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;
-    background:var(--carte);color:var(--texte-doux);max-width:100%;overflow-wrap:anywhere;
+    background:var(--carte);color:var(--texte-doux);max-width:100%;overflow-wrap:anywhere;white-space:nowrap;
   }
   /* Les étiquettes d'état ne se coupent pas sur deux lignes. */
   .tag.deja,.tag.ajoute{white-space:nowrap}
+  .recap-row .tag{display:inline-block;margin-top:4px}
   .tag.prix{background:#FFF4E0;color:#9A6200}
   .tag.ajoute{background:#E5F7EA;color:#1E7A34}
   .c-source{font-size:15px;color:var(--bleu-texte);text-decoration:none;display:inline-block;padding:6px 0}
@@ -549,6 +550,8 @@
   .prix-chip.actif{background:var(--bleu);color:#fff;border-color:var(--bleu)}
   .prix-slider{width:100%;accent-color:var(--bleu)}
   .feuille.ouverte{transform:translateY(0)}
+  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--bleu);outline-offset:2px;border-radius:8px}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
   .feuille-top{
     display:flex;align-items:center;justify-content:space-between;
     padding:16px 20px 10px;
@@ -942,7 +945,8 @@ function normalize(s){
     rapides: rapides,
     hintSwipe: !!s.hintSwipe,
     wishlist: s.wishlist || {},
-    seen: Array.isArray(s.seen) ? s.seen : []
+    seen: Array.isArray(s.seen) ? s.seen : [],
+    exported: s.exported || {}
   };
 }
 function markTouched(k){
@@ -2139,9 +2143,9 @@ function fmtPlage(e){
   if(fin === null || fin === debut) return formatMinutes(debut);
   var memeMoitie = (debut < 720) === (fin < 720) && fin > debut;
   if(memeMoitie){
-    return formatMinutes(debut).replace(/ (AM|PM)$/, "") + "–" + formatMinutes(fin);
+    return formatMinutes(debut).replace(/ (AM|PM)$/, "") + " – " + formatMinutes(fin);
   }
-  return formatMinutes(debut) + "–" + formatMinutes(fin);
+  return formatMinutes(debut) + " – " + formatMinutes(fin);
 }
 function accepte(e, spanEnd){
   /* Seulement les engagements de Patrick ; la grille applique ensuite
@@ -2794,6 +2798,8 @@ function ouvrirDetail(e, contexte){
       rerenderKeepScroll(); /* reste en vue calendrier, même défilement */
     });
   }
+  var h2Detail = document.querySelector("#feuilleDetail .feuille-top h2");
+  if(h2Detail) h2Detail.textContent = e.title;
   document.getElementById("voileDetail").classList.add("ouvert");
   document.getElementById("feuilleDetail").classList.add("ouverte");
 }
