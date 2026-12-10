@@ -338,6 +338,23 @@
   .btn-sync:active{opacity:.75} .btn-sync:disabled{opacity:.45;cursor:default}
   .sync-note{font-size:13px;color:var(--gris-texte);margin-top:10px}
   .sync-status{font-size:14px;margin-top:8px}
+  .btn-secondaire{
+    width:100%;min-height:50px;padding:12px 18px;border-radius:12px;cursor:pointer;
+    border:1px solid var(--separateur);background:var(--carte);
+    font-size:16px;font-weight:600;
+  }
+  .btn-secondaire:active{opacity:.75}
+  .btn-secondaire:disabled{opacity:.45;cursor:default}
+  .transfer-zones{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+  .exp-zone,
+  .imp-zone{display:none;margin-top:8px}
+  .exp-zone textarea,
+  .imp-zone textarea{
+    width:100%;min-height:120px;padding:10px;border:1px solid var(--separateur);
+    border-radius:12px;background:var(--carte);color:var(--texte);
+    font-size:13px;font-family:inherit;resize:vertical;
+  }
+  .imp-msg{min-height:18px;margin-top:4px}
   .sync-pending{font-size:14px;font-weight:600;margin-top:4px;color:var(--rouge)}
   .recap-meta{font-size:13px;color:var(--gris-texte);margin:10px 0 2px}
   /* ---------- Récap ---------- */
@@ -872,6 +889,10 @@ function lsIdbEcrit(valeur){
       try{
         var tx = req.result.transaction("kv", "readwrite");
         tx.objectStore("kv").put(valeur, LS_KEY);
+        /* Écriture réussie : on rouvre la copie localStorage sur la vérité. */
+        tx.oncomplete = function(){
+          try{ if(localStorage.getItem(LS_KEY) !== valeur) localStorage.setItem(LS_KEY, valeur); }catch(e){}
+        };
       }catch(e){}
     };
   }catch(e){}
@@ -891,6 +912,72 @@ function lsRelire(){
   }catch(e){}
   return false;
 }
+function stateCompterChoix(s){
+  if(!s || typeof s !== "object") return 0;
+  var n = 0;
+  if(s.picks && typeof s.picks === "object") n += Object.keys(s.picks).length;
+  if(Array.isArray(s.touched)) n += s.touched.length;
+  if(Array.isArray(s.dismissed)) n += s.dismissed.length;
+  if(s.wishlist && typeof s.wishlist === "object") n += Object.keys(s.wishlist).length;
+  if(s.exported && typeof s.exported === "object") n += Object.keys(s.exported).length;
+  if(Array.isArray(s.seen)) n += s.seen.length;
+  return n;
+}
+function stateVersCode(s){
+  var lite = {v: 2, maj: Date.now(), picks: s.picks || {}, touched: s.touched || [], dismissed: s.dismissed || [], wishlist: s.wishlist || {}, exported: s.exported || {}, filtres: s.filtres, filtresCal: s.filtresCal, rapides: s.rapides};
+  return btoa(unescape(encodeURIComponent(JSON.stringify(lite)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function codeVersState(code){
+  var c = String(code || "").replace(/\s+/g, "").replace(/-/g, "+").replace(/_/g, "/");
+  while(c.length % 4) c += "=";
+  var brut = decodeURIComponent(escape(atob(c)));
+  var o = JSON.parse(brut);
+  if(!o || typeof o !== "object") return null;
+  /* Format v1 = tableau de clés (anciens liens) : picks + touched. */
+  if(Array.isArray(o)){
+    var p = {};
+    o.forEach(function(k){ p[k] = true; });
+    return {v: 2, maj: Date.now(), picks: p, touched: o.slice(), dismissed: [], wishlist: {}, exported: {}, filtres: null, filtresCal: null, rapides: null};
+  }
+  return o;
+}
+function fusionnerEtat(base, autre){
+  var b = normalize(base || {});
+  var a = normalize(autre || {});
+  if(stateCompterChoix(a) > stateCompterChoix(b)){
+    return {choisi: a, source: "importe", maj: a.maj || 0};
+  }
+  var majB = (base && base.maj) || 0;
+  var majA = (autre && autre.maj) || 0;
+  if(majA > majB) return {choisi: a, source: "importe", maj: majA};
+  /* Égalité ou local plus récent : on fusionne par union pour ne rien perdre. */
+  var fusion = normalize(JSON.parse(JSON.stringify(b)));
+  function unionObj(dst, src){ Object.keys(src || {}).forEach(function(k){ dst[k] = src[k]; }); }
+  function unionArr(dst, src){ (src || []).forEach(function(k){ if(dst.indexOf(k) === -1) dst.push(k); }); }
+  unionObj(fusion.picks, a.picks);
+  unionObj(fusion.wishlist, a.wishlist);
+  unionObj(fusion.exported, a.exported);
+  unionArr(fusion.touched, a.touched);
+  unionArr(fusion.dismissed, a.dismissed);
+  unionArr(fusion.seen, a.seen);
+  return {choisi: fusion, source: "fusionne", maj: Math.max(majB, majA)};
+}
+function appliquerEtatImporte(autre){
+  var res = fusionnerEtat(state, autre);
+  state = res.choisi;
+  /* Le timestamp sert à départager les exports à l'import suivant. */
+  try{ state.maj = Date.now(); }catch(e){}
+  saveState();
+  if(res.source === "importe"){
+    toastSimple("Choix collés ici. Fermez et rouvre : tes choix sont transférés.");
+  } else {
+    toastSimple("Choix fusionnés ici.");
+  }
+  rerenderKeepScroll();
+}
+/* On conserve l'horodatage de la dernière sauvegarde : il sert à décider
+   quel export gagne quand on importe un état d'un autre contexte. */
+var LS_HEURE = 0;
 function lsDemarre(cb){
   lsIdbOuvre(function(ok){
     if(ok){
@@ -1038,19 +1125,50 @@ function saveState(){
   try{
     var brut = JSON.stringify(state);
     localStorage.setItem(LS_KEY, brut);
+    LS_HEURE = Date.now();
     lsIdbEcrit(brut);
-    /* Relecture : si l'écriture n'a pas pris (quota, contexte restreint),
-       on le signale au lieu de perdre le choix en silence. */
+    /* Sauvegarde : on relit IndexedDB, pas seulement localStorage. */
     try{
-      var relu = localStorage.getItem(LS_KEY);
-      if(relu !== brut){
-        if(!quotaSignale){
-          quotaSignale = true;
-          var t2 = el('<div class="toast" role="status"><span>Enregistrement non confirmé sur cet appareil.</span></div>');
-          document.body.appendChild(t2);
-          setTimeout(function(){ t2.remove(); }, 6000);
+      var okLocal = localStorage.getItem(LS_KEY) === brut;
+      var okIdb = false;
+      if(LS_IDB_OK){
+        var pending = LS_IDB_ATTENTE.slice();
+        if(pending.length){
+          var termine = function(reluBrut){
+            if(!okLocal || reluBrut !== brut){
+              if(!quotaSignale){
+                quotaSignale = true;
+                var t3 = el('<div class="toast" role="status"><span>Enregistrement non confirmé sur cet appareil.</span></div>');
+                document.body.appendChild(t3);
+                setTimeout(function(){ t3.remove(); }, 6000);
+              }
+            }
+          };
+          var cbIdb = function(reluBrut){ termine(reluBrut); };
+          for(var ii = 0; ii < pending.length; ii++) pending[ii](cbIdb);
+        } else {
+          /* Aucune attente : on rouvre la base pour confirmer. */
+          var reqC = indexedDB.open("eventario-stockage", 1);
+          reqC.onupgradeneeded = function(){ try{ reqC.result.createObjectStore("kv"); }catch(e){} };
+          reqC.onerror = function(){};
+          reqC.onsuccess = function(){
+            try{
+              var txC = reqC.result.transaction("kv", "readonly");
+              var gC = txC.objectStore("kv").get(LS_KEY);
+              gC.onsuccess = function(){
+                if(!okLocal || gC.result !== brut){
+                  if(!quotaSignale){
+                    quotaSignale = true;
+                    var t4 = el('<div class="toast" role="status"><span>Enregistrement non confirmé sur cet appareil.</span></div>');
+                    document.body.appendChild(t4);
+                    setTimeout(function(){ t4.remove(); }, 6000);
+                  }
+                }
+              };
+              gC.onerror = function(){};
+            }catch(e){}
+          };
         }
-        return false;
       }
     }catch(e){}
     return true;
@@ -2121,8 +2239,42 @@ function syncBlock(){
   var toAdd = list.filter(function(e){ return !dejaAuCalendrier(e); });
   var html = "<h2>Calendrier « Domicile »</h2>";
   html += '<button type="button" class="btn-sync"' + (list.length ? "" : " disabled") + '>Ajouter au Calendrier (.ics)</button>';
+  html += '<div class="transfer-zones">';
+  html += '<button type="button" class="btn-secondaire exp-btn">Transférer mes choix vers l’autre accès</button>';
+  html += '<div class="exp-zone"><textarea readonly aria-label="Code de tes choix"></textarea><p class="sync-note">Copie ce code, puis colle-le dans l’autre accès (Safari ou écran d’accueil) avec « Coller les choix de l’autre accès ». Dans « Options de1 partage » de Safari, choisis « Copier le lien ».</p></div>';
+  html += '<button type="button" class="btn-secondaire imp-btn">Coller les choix de l’autre accès</button>';
+  html += '<div class="imp-zone"><textarea placeholder="Colle ici le code reçu de l’autre accès" aria-label="Code reçu de l’autre accès"></textarea><button type="button" class="btn-sync imp-go" style="margin-top:8px">Appliquer</button><p class="sync-status imp-msg"></p></div>';
+  html += '</div>';
 
   bloc.innerHTML = html;
+  var expBtn = bloc.querySelector(".exp-btn");
+  var expZone = bloc.querySelector(".exp-zone");
+  var expTa = expZone.querySelector("textarea");
+  expBtn.addEventListener("click", function(){
+    expTa.value = stateVersCode(state);
+    expZone.style.display = "block";
+    toastSimple("Code créé : copie-le, puis colle-le dans l’autre accès.");
+    try{ expTa.select(); }catch(e){}
+    try{ expTa.focus(); }catch(e){}
+  });
+  var impBtn = bloc.querySelector(".imp-btn");
+  var impZone = bloc.querySelector(".imp-zone");
+  var impTa = impZone.querySelector("textarea");
+  var impMsg = impZone.querySelector(".imp-msg");
+  impBtn.addEventListener("click", function(){
+    var ouvert = impZone.style.display === "block";
+    impZone.style.display = ouvert ? "none" : "block";
+    if(!ouvert) try{ impTa.focus(); }catch(e){}
+  });
+  bloc.querySelector(".imp-go").addEventListener("click", function(){
+    var code = (impTa.value || "").trim();
+    if(!code){ impMsg.textContent = "Colle d’abord un code, puis appuie sur Appliquer."; return; }
+    var autre;
+    try{ autre = codeVersState(code); }catch(err){ impMsg.textContent = "Code illisible : vérifie que tu as tout copié."; return; }
+    if(!autre || typeof autre !== "object"){ impMsg.textContent = "Code illisible : vérifie que tu as tout copié."; return; }
+    impMsg.textContent = "";
+    appliquerEtatImporte(autre);
+  });
   bloc.querySelector(".btn-sync").addEventListener("click", function(){
     if(!list.length) return;
     var target = toAdd.length ? toAdd : list;
@@ -3237,6 +3389,19 @@ function lienPlan(picks){
     return encodeURIComponent(keyOf(e));
   }).join(",");
 }
+function lienChoix(){
+  /* Lien qui transporte l'historique : picks, suppressions (dismissed),
+     wishlist, exports et filtres — pour restaurer l'autre accès via le lien
+     (Safari) ou via le code ci-dessous (écran d'accueil). */
+  var lite = {v: 2, maj: Date.now(), picks: state.picks, touched: state.touched, dismissed: state.dismissed, wishlist: state.wishlist, exported: state.exported, filtres: state.filtres, filtresCal: state.filtresCal, rapides: state.rapides};
+  var code = stateVersCode(lite);
+  return location.origin + location.pathname + "#choix=" + code;
+}
+function choixDepuisHash(){
+  var m = String(location.hash || "").match(/^#choix=(.+)$/);
+  if(!m) return null;
+  try{ return codeVersState(m[1]); }catch(e){ return null; }
+}
 function planPartageDepuisHash(){
   var m = String(location.hash || "").match(/^#plan=(.*)$/);
   if(!m) return null;
@@ -3344,6 +3509,12 @@ function ouvrirPlanPartage(list){
 }
 window.addEventListener("hashchange", function(){ ouvrirPlanPartageSiHash(); });
 function ouvrirPlanPartageSiHash(){
+  /* Choix transférés en lien par l'autre accès : on les applique ici. */
+  var importChoix = choixDepuisHash();
+  if(importChoix){
+    appliquerEtatImporte(importChoix);
+    if(history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+  }
   var list = planPartageDepuisHash();
   if(list === null) return;
   if(!list.length){
