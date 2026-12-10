@@ -622,6 +622,9 @@
   .plan-route span{margin-left:auto;font-size:18px;color:var(--gris)}
   .plan-route:active{opacity:.6}
   .plan-partager{width:100%;border:none;cursor:pointer;font-family:inherit;text-align:left;margin-top:8px}
+  .plan-ajouter{width:100%;min-height:48px;margin:0 0 12px;border:none;border-radius:12px;background:var(--bleu);color:#fff;font-size:16px;font-weight:600;cursor:pointer;font-family:inherit}
+  .plan-ajouter:active{opacity:.7}
+  .plan-ajouter:disabled{opacity:.55;cursor:default}
   .plan-maintenant{
     display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px;
     padding:12px 14px;background:var(--carte);border-radius:14px;
@@ -824,6 +827,82 @@ button, a { min-height: 44px; }
 <script>
 "use strict";
 var LS_KEY = "evenements-site-v1";
+/* iOS : Safari et l'écran d'accueil (PWA) n'ont pas le même localStorage.
+   On passe par un stockage partagé : IndexedDB (qui, lui, suit l'app).
+   Miroir localStorage en secours si IndexedDB est refusé. */
+var LS_IDB_OK = false;
+var LS_IDB_READY = false;
+var LS_IDB_ATTENTE = [];
+function lsIdbOuvre(cb){
+  if(!("indexedDB" in window)){ cb(false); return; }
+  var req;
+  try{ req = indexedDB.open("eventario-stockage", 1); }catch(e){ cb(false); return; }
+  req.onupgradeneeded = function(){ try{ req.result.createObjectStore("kv"); }catch(e){} };
+  req.onerror = function(){ cb(false); };
+  req.onsuccess = function(){
+    var db = req.result;
+    LS_IDB_OK = true;
+    try{
+      var tx = db.transaction("kv", "readonly");
+      var g = tx.objectStore("kv").get(LS_KEY);
+      g.onsuccess = function(){
+        var v = g.result;
+        if(typeof v === "string" && v){
+          try{ localStorage.setItem(LS_KEY, v); }catch(e){}
+          /* Si la copie localStorage diverge (autre contexte), IndexedDB garde la vérité. */
+          try{
+            var cur = localStorage.getItem(LS_KEY);
+            if(cur !== v) localStorage.setItem(LS_KEY, v);
+          }catch(e){}
+        }
+        LS_IDB_READY = true;
+        cb(true);
+      };
+      g.onerror = function(){ LS_IDB_READY = true; cb(true); };
+    }catch(e){ LS_IDB_READY = true; cb(true); }
+  };
+}
+function lsIdbEcrit(valeur){
+  if(!LS_IDB_OK) return;
+  try{
+    var req = indexedDB.open("eventario-stockage", 1);
+    req.onupgradeneeded = function(){ try{ req.result.createObjectStore("kv"); }catch(e){} };
+    req.onerror = function(){};
+    req.onsuccess = function(){
+      try{
+        var tx = req.result.transaction("kv", "readwrite");
+        tx.objectStore("kv").put(valeur, LS_KEY);
+      }catch(e){}
+    };
+  }catch(e){}
+}
+function lsRelire(){
+  try{
+    var brut = localStorage.getItem(LS_KEY);
+    if(brut){
+      var s = JSON.parse(brut);
+      if(s && typeof s === "object"){
+        var neuf = normalize(s);
+        /* Fusion douce : ne jamais écraser un picks plus récent par un plus vieux. */
+        state = neuf;
+        return true;
+      }
+    }
+  }catch(e){}
+  return false;
+}
+function lsDemarre(cb){
+  lsIdbOuvre(function(ok){
+    if(ok){
+      try{
+        var brut = null;
+        try{ brut = localStorage.getItem(LS_KEY); }catch(e){}
+        if(brut) lsRelire();
+      }catch(e){}
+    }
+    if(cb) cb();
+  });
+}
 /* Filtres (sélection multiple, feuille du bas) : types d'événements —
    là où Apple liste les calendriers/comptes synchronisés — et activités.
    Mêmes couleurs partout (pastilles de la feuille, pastilles des cartes,
@@ -957,7 +1036,23 @@ function markTouched(k){
 var quotaSignale = false;
 function saveState(){
   try{
-    localStorage.setItem(LS_KEY, JSON.stringify(state));
+    var brut = JSON.stringify(state);
+    localStorage.setItem(LS_KEY, brut);
+    lsIdbEcrit(brut);
+    /* Relecture : si l'écriture n'a pas pris (quota, contexte restreint),
+       on le signale au lieu de perdre le choix en silence. */
+    try{
+      var relu = localStorage.getItem(LS_KEY);
+      if(relu !== brut){
+        if(!quotaSignale){
+          quotaSignale = true;
+          var t2 = el('<div class="toast" role="status"><span>Enregistrement non confirmé sur cet appareil.</span></div>');
+          document.body.appendChild(t2);
+          setTimeout(function(){ t2.remove(); }, 6000);
+        }
+        return false;
+      }
+    }catch(e){}
     return true;
   }catch(err){
     /* Stockage plein ou navigation privée : on le dit une fois. */
@@ -1552,7 +1647,7 @@ function planJourHtml(day, picks){
       ' chevauchement' + (chevauchements > 1 ? 's' : '') + ' dans la journée.</p>';
   }
   html += '</div>';
-  if(picks.length > 1){
+  if(picks.length > 0){
     html += '<div class="plan-carte-map" id="planCarteMap"></div>';
   }
   /* Sur le jour même : le prochain arrêt et un lien « partir maintenant ».
@@ -3103,12 +3198,24 @@ function toastSimple(msg){
   setTimeout(function(){ t.remove(); }, 2500);
 }
 function partager(texte, titre){
+  /* Si le texte est un lien simple (départ d'URL), on partage l'URL elle-même :
+     le message du destinataire ne contiendra que le lien. */
+  var estLien = texte && /^https?:\/\//.test(String(texte).trim());
   if(navigator.share){
-    navigator.share({title: titre, text: texte}).catch(function(){});
+    if(estLien){
+      navigator.share({url: String(texte).trim()}).catch(function(){
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(String(texte).trim()).then(function(){ toastSimple("Lien copié"); },
+            function(){ toastSimple("Copie impossible"); });
+        }
+      });
+    } else {
+      navigator.share({title: titre, text: texte}).catch(function(){});
+    }
     return;
   }
   if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(texte).then(function(){ toastSimple("Copié"); },
+    navigator.clipboard.writeText(String(texte).trim()).then(function(){ toastSimple(estLien ? "Lien copié" : "Copié"); },
       function(){ toastSimple("Copie impossible"); });
   }
 }
@@ -3120,14 +3227,7 @@ function textePartageEvenement(e, quand){
   return l.join("\n");
 }
 function textePartagePlan(day, picks){
-  var l = ["Plan du jour — " + fullDayLabel(day)];
-  picks.forEach(function(e){
-    l.push((fmtPlage(e) || "Toute la journée") + " · " + e.title +
-      (e.venue ? " — " + e.venue : ""));
-  });
-  var lien = lienPlan(picks);
-  if(lien) l.push("", "Le plan en lien : " + lien);
-  return l.join("\n");
+  return lienPlan(picks);
 }
 
 /* ---------- Lien du plan et plan reçu ---------- */
@@ -3169,6 +3269,29 @@ function ouvrirPlanPartage(list){
       return String(a.startTime || "99").localeCompare(String(b.startTime || "99"));
     });
     corps.innerHTML = planJourHtml(jour, picks);
+    var btnAjouter = document.createElement("button");
+    btnAjouter.type = "button";
+    btnAjouter.className = "plan-ajouter";
+    var dejaTous = picks.every(function(e){ return isPicked(e); });
+    btnAjouter.textContent = dejaTous ? "Déjà dans ton plan ✓" : "Ajouter tout à mon plan";
+    if(dejaTous) btnAjouter.disabled = true;
+    btnAjouter.addEventListener("click", function(){
+      var n = 0;
+      picks.forEach(function(e){
+        var k = keyOf(e);
+        if(!state.picks[k]) n++;
+        state.picks[k] = true;
+        delete state.wishlist[k];
+        markTouched(k);
+      });
+      saveState();
+      btnAjouter.disabled = true;
+      btnAjouter.textContent = "Ajouté à ton plan ✓";
+      toastSimple(n ? "Plan ajouté à ton horaire" : "Plan déjà dans ton horaire");
+      fermerCarteJour();
+      render();
+    });
+    corps.insertBefore(btnAjouter, corps.firstChild);
     var boutons = document.querySelectorAll("#carteCorps .plan-carte");
     for(var j = 0; j < boutons.length; j++){
       boutons[j].addEventListener("click", function(){
@@ -3178,10 +3301,33 @@ function ouvrirPlanPartage(list){
         ouvrirDetail(e, {jour: jour});
       });
     }
-    if(document.getElementById("planCarteMap")) setTimeout(function(){ initLeafletMap("planCarteMap", picks, "plan"); }, 50);
+    if(document.getElementById("planCarteMap")) setTimeout(function(){ initCarteMap("planCarteMap", picks, "plan"); }, 420);
   } else {
     corps.appendChild(el('<p class="plan-note" style="text-align:left;margin:0 0 12px">' +
       list.length + " événements partagés</p>"));
+    var btnAjouterM = document.createElement("button");
+    btnAjouterM.type = "button";
+    btnAjouterM.className = "plan-ajouter";
+    var dejaTousM = list.every(function(e){ return isPicked(e); });
+    btnAjouterM.textContent = dejaTousM ? "Déjà dans ton plan ✓" : "Ajouter tout à mon plan";
+    if(dejaTousM) btnAjouterM.disabled = true;
+    btnAjouterM.addEventListener("click", function(){
+      var n = 0;
+      list.forEach(function(e){
+        var k = keyOf(e);
+        if(!state.picks[k]) n++;
+        state.picks[k] = true;
+        delete state.wishlist[k];
+        markTouched(k);
+      });
+      saveState();
+      btnAjouterM.disabled = true;
+      btnAjouterM.textContent = "Ajouté à ton plan ✓";
+      toastSimple(n ? "Plan ajouté à ton horaire" : "Plan déjà dans ton horaire");
+      fermerCarteJour();
+      render();
+    });
+    corps.appendChild(btnAjouterM);
     dates.forEach(function(date){
       var sec = el('<section class="recap-jour"><h2 class="section-titre">' +
         esc(fullDayLabel({date: date, dayName: nomJour(date)})) + "</h2></section>");
@@ -3947,8 +4093,10 @@ function demarrer(){
     chargerMeteo();
     /* À l'ouverture, on atterrit sur le jour courant. */
     curDay = 0;
-    render();
-    ouvrirPlanPartageSiHash();
+    lsDemarre(function(){
+      render();
+      ouvrirPlanPartageSiHash();
+    });
     if(state.rapides.proche) demanderPosition(true);
   })
   .catch(function(err){
@@ -3958,6 +4106,16 @@ function demarrer(){
 }
 demarrer();
 /* Service worker : cache réseau d'abord, pour un démarrage hors ligne. */
+/* Retour dans l'app (Safari <-> écran d'accueil) : on relit le stockage durable
+   pour ne pas écraser les choix faits dans l'autre contexte. */
+document.addEventListener("visibilitychange", function(){
+  if(document.visibilityState === "visible" && LS_IDB_READY){
+    if(lsRelire()){ try{ render(); }catch(e){} }
+  }
+});
+window.addEventListener("focus", function(){
+  if(LS_IDB_READY){ if(lsRelire()){ try{ render(); }catch(e){} } }
+});
 if("serviceWorker" in navigator){
   window.addEventListener("load", function(){
     navigator.serviceWorker.register("sw.js").catch(function(){});
