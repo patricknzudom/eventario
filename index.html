@@ -316,6 +316,13 @@
    .plan-dep-btn{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--separateur);background:var(--carte);color:var(--texte);font-size:14px;font-weight:600;cursor:pointer}
    .plan-dep-btn.actif{background:var(--bleu);color:#fff;border-color:var(--bleu)}
    .plan-dep-btn:active{opacity:.7}
+   .plan-dep-trajet{display:flex;gap:6px;margin-top:8px}
+   .plan-dep-leg{flex:1;min-height:32px;border-radius:8px;border:1px solid var(--separateur);background:var(--carte);color:var(--texte);font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;padding:0 4px}
+   .plan-dep-leg.actif{background:var(--bleu);color:#fff;border-color:var(--bleu)}
+   .plan-dep-leg:active{opacity:.7}
+   .bilan-jour{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;background:var(--carte);border-radius:14px;padding:12px 14px;margin:0 0 10px;font-size:13.5px;color:var(--gris-texte)}
+   .bilan-titre{font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--texte)}
+   .bilan-jour strong{font-weight:600;color:var(--texte)}
    .c-thumb{width:44px;height:44px;flex:0 0 44px;border-radius:10px;overflow:hidden;background:var(--fond);display:flex;align-items:center;justify-content:center}
    .c-thumb-img{width:100%;height:100%;object-fit:cover;display:block}
    .c-thumb-lettre{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700}
@@ -1048,6 +1055,14 @@ function normalize(s){
     rapides: rapides,
     ordrePlan: (Array.isArray(s.ordrePlan) && s.ordrePlan.length) ? s.ordrePlan : {},
     deplacement: (s.deplacement === "transit" || s.deplacement === "marche" || s.deplacement === "auto") ? s.deplacement : "transit",
+    trajets: (function(t){
+      /* Mode choisi trajet par trajet : « date|arrêt>arrêt » -> mode. */
+      var out = {};
+      if(t && typeof t === "object" && !Array.isArray(t)) Object.keys(t).forEach(function(k){
+        if(t[k] === "transit" || t[k] === "marche" || t[k] === "auto") out[k] = t[k];
+      });
+      return out;
+    })(s.trajets),
     hintSwipe: !!s.hintSwipe,
     wishlist: s.wishlist || {},
     seen: Array.isArray(s.seen) ? s.seen : [],
@@ -1201,11 +1216,19 @@ function distanceArrets(a, b){
   if(!ca || !cb) return null;
   return distanceKm(ca[0], ca[1], cb[0], cb[1]);
 }
+function cleTrajet(a, b){
+  return String(a.date) + "|" + keyOf(a) + ">" + keyOf(b);
+}
+function modeTrajetEntre(a, b){
+  /* Mode propre à ce trajet, sinon le mode global du plan. */
+  var m = a && b && state.trajets ? state.trajets[cleTrajet(a, b)] : null;
+  return m || state.deplacement || "transit";
+}
 function dureeTrajetReelle(a, b){
-  /* Minutes estimées selon le mode choisi dans le plan. Sans coordonnées :
+  /* Minutes estimées selon le mode de ce trajet. Sans coordonnées :
      trajetMinutes() donne des minutes, pas une distance — on ne peut pas
      inventer des km, on garde alors l'estimation du trajet. */
-  var mode = state.deplacement || "transit";
+  var mode = modeTrajetEntre(a, b);
   var km = distanceArrets(a, b);
   if(km === null){
     var m = trajetMinutes(a, b);
@@ -1219,19 +1242,19 @@ function dureeTrajetReelle(a, b){
 function modeTrajetLabel(mode){
   return mode === "marche" ? "à pied" : (mode === "auto" ? "en auto" : "en transport");
 }
-function googleTravelMode(){
-  /* Mode choisi dans le plan → paramètre travelmode de Google Maps. */
-  var m = state.deplacement || "transit";
+function googleTravelMode(mode){
+  /* Mode choisi → paramètre travelmode de Google Maps. */
+  var m = mode || state.deplacement || "transit";
   return m === "marche" ? "walking" : (m === "auto" ? "driving" : "transit");
 }
-function appleDirFlg(){
-  /* Mode choisi dans le plan → paramètre dirflg d'Apple Plans
+function appleDirFlg(mode){
+  /* Mode choisi → paramètre dirflg d'Apple Plans
      (r = transport, w = à pied, d = auto). */
-  var m = state.deplacement || "transit";
+  var m = mode || state.deplacement || "transit";
   return m === "marche" ? "w" : (m === "auto" ? "d" : "r");
 }
-function googleModeLabel(){
-  var m = state.deplacement || "transit";
+function googleModeLabel(mode){
+  var m = mode || state.deplacement || "transit";
   return m === "marche" ? "À pied" : (m === "auto" ? "Auto" : "Transport");
 }
 function texteTrajetLeg(leg){
@@ -1656,6 +1679,58 @@ function render(){
     if(cible) cible.focus();
   }
 }
+function jourTermine(day){
+  /* Un jour est fini s'il est passé, ou si tous ses événements sont terminés.
+     Un événement d'hier qui finit après minuit garde son jour ouvert. */
+  var t = todayToronto();
+  var ecart = 0;
+  if(String(day.date) !== t){
+    var a = new Date(String(day.date) + "T00:00:00Z").getTime();
+    var b = new Date(t + "T00:00:00Z").getTime();
+    ecart = Math.round((b - a) / 86400000);
+    if(ecart > 1) return true;
+    if(ecart < 0) return false;
+  }
+  var mt = nowToronto();
+  var mtn = mt.getHours() * 60 + mt.getMinutes() + ecart * 1440;
+  var encours = false;
+  day.events.forEach(function(e){
+    var s = parseMin(e.startTime);
+    if(s === null) return;
+    var f = estEndMin(e, s);
+    if(f !== null && f < s) f += 1440;
+    if(f === null) f = s + 60;
+    if(f > mtn) encours = true;
+  });
+  return !encours;
+}
+function bilanJourHtml(day){
+  /* Bilan d'une journée finie : événements cochés, temps sur place,
+     coût et trajets. */
+  if(!jourTermine(day)) return "";
+  var picks = day.events.filter(isPicked);
+  if(!picks.length) return "";
+  picks = picks.slice().sort(function(a, b){
+    return String(a.startTime || "99").localeCompare(String(b.startTime || "99"));
+  });
+  var surPlace = 0, trajet = 0;
+  for(var i = 0; i < picks.length; i++){
+    var s = parseMin(picks[i].startTime);
+    if(s !== null){
+      var f = estEndMin(picks[i], s);
+      if(f !== null && f > s) surPlace += f - s;
+    }
+    if(i > 0) trajet += dureeTrajetReelle(picks[i - 1], picks[i]).minutes;
+  }
+  var cout = coutPlan(picks);
+  var txt = '<strong>' + picks.length + '</strong> événement' + (picks.length > 1 ? 's' : '');
+  if(surPlace > 0) txt += ' · <strong>' + dureeTexte(surPlace) + '</strong> sur place';
+  txt += ' · <strong>' + cout.total.toFixed(2).replace(".", ",") + ' $</strong>';
+  if(cout.inconnus) txt += ' (prix inconnu : ' + cout.inconnus + ')';
+  if(trajet > 0) txt += ' · <strong>~' + dureeTexte(trajet) + '</strong> de trajet';
+  return '<section class="bilan-jour" aria-label="Bilan de la journée">' +
+    '<span class="bilan-titre">Bilan</span><span class="bilan-txt">' + txt + '</span></section>';
+}
 function rendreContenu(main){
   if(vue === "annee"){
     main.appendChild(anneeView());
@@ -1673,6 +1748,8 @@ function rendreContenu(main){
     main.appendChild(recapView());
     return;
   }
+  var bilanAvant = bilanJourHtml(JOURS[curDay]);
+  if(bilanAvant) main.appendChild(el(bilanAvant));
   var day = JOURS[curDay];
   var indice = indiceBalayage();
   if(indice) main.appendChild(indice);
@@ -1885,10 +1962,21 @@ function dureeTexte(m){
 function lienItineraire(a, b){
   var s = appleMapsQuery(a), d = appleMapsQuery(b);
   if(!s || !d) return "";
+  var mode = modeTrajetEntre(a, b);
   return ' <a class="plan-lien" href="https://maps.apple.com/?saddr=' + encodeURIComponent(s) +
-    '&daddr=' + encodeURIComponent(d) + '&dirflg=' + appleDirFlg() + '" target="_blank" rel="noopener">Itinéraire ›</a>' +
+    '&daddr=' + encodeURIComponent(d) + '&dirflg=' + appleDirFlg(mode) + '" target="_blank" rel="noopener">Itinéraire ›</a>' +
     ' <a class="plan-lien" href="https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(s) +
-    '&destination=' + encodeURIComponent(d) + '&travelmode=' + googleTravelMode() + '" target="_blank" rel="noopener">' + googleModeLabel() + ' ›</a>';
+    '&destination=' + encodeURIComponent(d) + '&travelmode=' + googleTravelMode(mode) + '" target="_blank" rel="noopener">' + googleModeLabel(mode) + ' ›</a>';
+}
+function boutonsModeTrajet(mode, k){
+  /* Petit choix du moyen de déplacement, trajet par trajet. */
+  function b(v, label){
+    return '<button type="button" class="plan-dep-leg' + (mode === v ? " actif" : "") +
+      '" data-dep="' + v + '" data-etape="' + k + '" aria-pressed="' + (mode === v ? "true" : "false") + '">' +
+      label + '</button>';
+  }
+  return '<div class="plan-dep-trajet" role="group" aria-label="Moyen de déplacement pour ce trajet">' +
+    b("transit", "Transport") + b("marche", "À pied") + b("auto", "Auto") + '</div>';
 }
 function planJourHtml(day, picks){
   /* Plan de la journée : heure de chaque arrêt, trajet entre deux arrêts,
@@ -1995,7 +2083,9 @@ function planJourHtml(day, picks){
         html += '<span>' + esc(texteTrajetLeg(leg)) + '</span>' + lienItineraire(etapes[k].e, etapes[k + 1].e);
         if(leg.libre >= 20) html += ' · <span class="plan-libre">' + dureeTexte(leg.libre) + ' libre</span>';
       }
-      html += '</div></div></li>';
+      html += '</div>';
+      if(leg) html += boutonsModeTrajet(modeTrajetEntre(etapes[k].e, etapes[k + 1].e), k);
+      html += '</div></li>';
     }
   }
   html += '</ol>';
@@ -2132,9 +2222,27 @@ function brancherPlanJour(day, picks){
   });
   corps.querySelectorAll(".plan-dep-btn").forEach(function(b){
     b.addEventListener("click", function(){
+      /* Mode global : il s'applique à tous les trajets de ce jour. */
       state.deplacement = this.getAttribute("data-dep");
+      var prefixe = String(day.date) + "|";
+      Object.keys(state.trajets || {}).forEach(function(cle){
+        if(cle.indexOf(prefixe) === 0) delete state.trajets[cle];
+      });
       saveState();
       ouvrirCarteJour(day, ordrePlanPour(day, picks));
+    });
+  });
+  corps.querySelectorAll(".plan-dep-leg").forEach(function(b){
+    b.addEventListener("click", function(){
+      /* Mode d'un seul trajet : entre cet arrêt et le suivant. */
+      var ordre = ordrePlanPour(day, picks);
+      var i = parseInt(this.getAttribute("data-etape"), 10);
+      var a = ordre[i], bb = ordre[i + 1];
+      if(!a || !bb) return;
+      if(!state.trajets) state.trajets = {};
+      state.trajets[cleTrajet(a, bb)] = this.getAttribute("data-dep");
+      saveState();
+      ouvrirCarteJour(day, ordre);
     });
   });
 }
