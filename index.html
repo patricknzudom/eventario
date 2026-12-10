@@ -1836,19 +1836,42 @@ function lienPartirMaintenant(e){
   if(!q) return "";
   return "https://www.google.com/maps/dir/?api=1&travelmode=" + googleTravelMode() + "&destination=" + encodeURIComponent(q);
 }
-function lienItineraireComplet(picks){
+function lienItineraireComplet(picks, pos){
   /* Un seul lien : tous les arrêts, dans l'ordre. Google Maps accepte
-     plusieurs arrêts, Apple Maps non. */
+     plusieurs arrêts, Apple Maps non. Le départ est la position actuelle
+     quand elle est connue ; sinon le premier arrêt sert de départ. */
   var q = [];
   for(var i = 0; i < picks.length; i++){
     var a = appleMapsQuery(picks[i]);
     if(a) q.push(encodeURIComponent(a));
   }
-  if(q.length < 2) return "";
-  var url = "https://www.google.com/maps/dir/?api=1&travelmode=" + googleTravelMode() + "&origin=" + q[0] +
-    "&destination=" + q[q.length - 1];
-  if(q.length > 2) url += "&waypoints=" + q.slice(1, q.length - 1).join("%7C");
+  if(!q.length) return "";
+  var p = pos === undefined ? MA_POSITION : pos;
+  if(!p && q.length < 2) return "";
+  var depart = p ? encodeURIComponent(p.lat.toFixed(6) + "," + p.lng.toFixed(6)) : q[0];
+  var url = "https://www.google.com/maps/dir/?api=1&travelmode=" + googleTravelMode() +
+    "&origin=" + depart + "&destination=" + q[q.length - 1];
+  var milieu = p ? q.slice(0, q.length - 1) : q.slice(1, q.length - 1);
+  if(milieu.length) url += "&waypoints=" + milieu.join("%7C");
   return url;
+}
+function ouvrirItineraireComplet(picks){
+  /* Le départ est la position actuelle. Si elle manque, on la demande
+     d'abord, puis on ouvre le lien (sinon le départ reste le premier arrêt). */
+  if(MA_POSITION || !navigator.geolocation){
+    var u = lienItineraireComplet(picks);
+    if(u) location.href = u;
+    return;
+  }
+  toastSimple("Départ : recherche de ta position…");
+  navigator.geolocation.getCurrentPosition(function(p){
+    MA_POSITION = {lat: p.coords.latitude, lng: p.coords.longitude};
+    var u = lienItineraireComplet(picks);
+    if(u) location.href = u;
+  }, function(){
+    var u = lienItineraireComplet(picks, null);
+    if(u) location.href = u;
+  }, {enableHighAccuracy: false, timeout: 12000, maximumAge: 300000});
 }
 function dureeTexte(m){
   /* 95 → « 1 h 35 », 30 → « 30 min ». */
@@ -1977,7 +2000,7 @@ function planJourHtml(day, picks){
   }
   html += '</ol>';
   var route = lienItineraireComplet(picks);
-  if(route) html += '<a class="plan-route" href="' + route + '" target="_blank" rel="noopener">' +
+  if(route) html += '<a class="plan-route" data-route="1" href="' + route + '" target="_blank" rel="noopener">' +
     'Itinéraire complet dans Google Maps<span aria-hidden="true">›</span></a>';
   if(navigator.share || (navigator.clipboard && navigator.clipboard.writeText)){
     html += '<button class="plan-route plan-partager" type="button">Partager le plan<span aria-hidden="true">›</span></button>';
@@ -2100,6 +2123,12 @@ function brancherPlanJour(day, picks){
       var nouveau = permuterOrdrePlan(day, actuel, i, delta);
       ouvrirCarteJour(day, nouveau);
     });
+  });
+  /* Le départ de l'itinéraire complet est la position actuelle. */
+  var lienRoute = corps.querySelector(".plan-route[data-route]");
+  if(lienRoute) lienRoute.addEventListener("click", function(ev){
+    ev.preventDefault();
+    ouvrirItineraireComplet(picks);
   });
   corps.querySelectorAll(".plan-dep-btn").forEach(function(b){
     b.addEventListener("click", function(){
