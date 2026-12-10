@@ -1849,12 +1849,13 @@ function card(e, day){
     (e.sourceUrl ? '<div class="c-tags"><a class="c-source" href="' + esc(e.sourceUrl) + '" target="_blank" rel="noopener">Source ↗</a></div>' : "") +
     "</div></div>"
   );
+  corps.appendChild(controles);
+  c.appendChild(corps);
   if(e.imageUrl){
     var img = el('<img class="c-image" src="' + esc(e.imageUrl) + '" alt="" loading="lazy" referrerpolicy="no-referrer">');
     img.addEventListener("error", function(){ img.remove(); });
-    corps.appendChild(img);
+    c.appendChild(img);
   }
-  corps.appendChild(controles);
   /* Taper la carte ouvre le détail, comme dans la vue calendrier. */
   corps.addEventListener("click", function(ev){
     if(ev.target.closest && ev.target.closest("button, a")) return;
@@ -1884,7 +1885,6 @@ function card(e, day){
   }, {passive:true});
   c.addEventListener("touchend", function(){ clearTimeout(minuteurAppui); }, {passive:true});
   c.addEventListener("touchcancel", function(){ clearTimeout(minuteurAppui); }, {passive:true});
-  c.appendChild(corps);
   return c;
 }
 /* ---------- Export .ics ---------- */
