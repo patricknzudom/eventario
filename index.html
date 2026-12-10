@@ -567,6 +567,8 @@
   .prix-chip.actif{background:var(--bleu);color:#fff;border-color:var(--bleu)}
   .prix-slider{width:100%;accent-color:var(--bleu)}
   .feuille.ouverte{transform:translateY(0)}
+  /* Feuille des filtres ouverte : la page des événements ne défile plus. */
+  html.sans-defilement, body.sans-defilement{overflow:hidden}
   button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--bleu);outline-offset:2px;border-radius:8px}
   @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
   .feuille-top{
@@ -3469,11 +3471,16 @@ function ouvrirFeuille(){
   document.getElementById("btnTypes").setAttribute("aria-expanded", "true");
   document.getElementById("voile").classList.add("ouvert");
   document.getElementById("feuille").classList.add("ouverte");
+  /* La page des événements derrière la feuille ne défile plus. */
+  document.documentElement.classList.add("sans-defilement");
+  document.body.classList.add("sans-defilement");
 }
 function fermerFeuille(){
   document.getElementById("btnTypes").setAttribute("aria-expanded", "false");
   document.getElementById("voile").classList.remove("ouvert");
   document.getElementById("feuille").classList.remove("ouverte");
+  document.documentElement.classList.remove("sans-defilement");
+  document.body.classList.remove("sans-defilement");
   /* Si la grande carte est ouverte, on la rafraîchit avec les nouveaux filtres. */
   var vueCarte = document.getElementById("vueCarteLieux");
   if(vueCarte && vueCarte.classList.contains("ouvert")){
