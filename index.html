@@ -2751,15 +2751,15 @@ function calendrierView(){
       bloc.addEventListener("click", function(){ ouvrirDetail(it.e, {jour: d}); });
       col.appendChild(bloc);
     });
+    /* Ligne « maintenant » : seulement sur la colonne d'aujourd'hui. */
+    if(d.date === t){
+      var now = nowToronto();
+      var ligne = el('<div class="cal-maintenant"></div>');
+      ligne.style.top = ((now.getHours() * 60 + now.getMinutes()) / 60 * CAL_HAUTEUR_HEURE) + "px";
+      col.appendChild(ligne);
+    }
     colsJours.appendChild(col);
   });
-  /* Ligne « maintenant » : un seul trait continu sur les deux jours. */
-  if(jours.some(function(j){ return j.date === t; })){
-    var now = nowToronto();
-    var ligne = el('<div class="cal-maintenant"></div>');
-    ligne.style.top = ((now.getHours() * 60 + now.getMinutes()) / 60 * CAL_HAUTEUR_HEURE) + "px";
-    colsJours.appendChild(ligne);
-  }
   grille.appendChild(colsJours);
   wrap.appendChild(grille);
   return wrap;
