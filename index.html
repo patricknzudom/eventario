@@ -2085,6 +2085,7 @@ function ouvrirCarteJour(day, picks){
   brancherPlanJour(day, picks);
   document.getElementById("voileCarte").classList.add("ouvert");
   document.getElementById("feuilleCarte").classList.add("ouverte");
+  majDefilementFeuilles();
   if(document.getElementById("planCarteMap")) setTimeout(function(){ initCarteMap("planCarteMap", picks, "plan"); }, 50);
 }
 function brancherPlanJour(day, picks){
@@ -2129,6 +2130,7 @@ function fermerCarteLieux(){
 function fermerCarteJour(){
   document.getElementById("voileCarte").classList.remove("ouvert");
   document.getElementById("feuilleCarte").classList.remove("ouverte");
+  majDefilementFeuilles();
   /* Un plan reçu par lien ne revient pas au rechargement. */
   if(String(location.hash || "").indexOf("#plan=") === 0 && history.replaceState){
     history.replaceState(null, "", location.pathname + location.search);
@@ -3203,6 +3205,7 @@ function ouvrirDetail(e, contexte){
   if(h2Detail) h2Detail.textContent = e.title;
   document.getElementById("voileDetail").classList.add("ouvert");
   document.getElementById("feuilleDetail").classList.add("ouverte");
+  majDefilementFeuilles();
   if(coordMini) initMinicarteDetail(coordMini, e);
 }
 function initMinicarteDetail(c, e){
@@ -3228,6 +3231,7 @@ function fermerDetail(){
   if(DETAIL_MAP){ try{ DETAIL_MAP.remove(); }catch(err){} DETAIL_MAP = null; }
   document.getElementById("voileDetail").classList.remove("ouvert");
   document.getElementById("feuilleDetail").classList.remove("ouverte");
+  majDefilementFeuilles();
 }
 
 function programmerRappel(e){
@@ -3287,6 +3291,7 @@ function ouvrirLieu(venue){
   });
   document.getElementById("voileDetail").classList.add("ouvert");
   document.getElementById("feuilleDetail").classList.add("ouverte");
+  majDefilementFeuilles();
 }
 
 
@@ -3471,16 +3476,24 @@ function ouvrirFeuille(){
   document.getElementById("btnTypes").setAttribute("aria-expanded", "true");
   document.getElementById("voile").classList.add("ouvert");
   document.getElementById("feuille").classList.add("ouverte");
-  /* La page des événements derrière la feuille ne défile plus. */
-  document.documentElement.classList.add("sans-defilement");
-  document.body.classList.add("sans-defilement");
+  majDefilementFeuilles();
+}
+/* Une feuille ouverte bloque le défilement de la page derrière (filtres,
+   détail, plan du jour, recherche). Le blocage tombe quand la dernière
+   feuille se ferme. */
+function majDefilementFeuilles(){
+  var ouvert = ["feuille", "feuilleDetail", "feuilleCarte", "feuilleRecherche"].some(function(id){
+    var f = document.getElementById(id);
+    return f && f.classList.contains("ouverte");
+  });
+  document.documentElement.classList.toggle("sans-defilement", ouvert);
+  document.body.classList.toggle("sans-defilement", ouvert);
 }
 function fermerFeuille(){
   document.getElementById("btnTypes").setAttribute("aria-expanded", "false");
   document.getElementById("voile").classList.remove("ouvert");
   document.getElementById("feuille").classList.remove("ouverte");
-  document.documentElement.classList.remove("sans-defilement");
-  document.body.classList.remove("sans-defilement");
+  majDefilementFeuilles();
   /* Si la grande carte est ouverte, on la rafraîchit avec les nouveaux filtres. */
   var vueCarte = document.getElementById("vueCarteLieux");
   if(vueCarte && vueCarte.classList.contains("ouvert")){
@@ -3640,6 +3653,7 @@ function ouvrirPlanPartage(list){
   }
   document.getElementById("voileCarte").classList.add("ouvert");
   document.getElementById("feuilleCarte").classList.add("ouverte");
+  majDefilementFeuilles();
 }
 window.addEventListener("hashchange", function(){ ouvrirPlanPartageSiHash(); });
 function ouvrirPlanPartageSiHash(){
@@ -3898,6 +3912,7 @@ function renderRecherche(){
 function ouvrirRecherche(){
   document.getElementById("voileRecherche").classList.add("ouvert");
   document.getElementById("feuilleRecherche").classList.add("ouverte");
+  majDefilementFeuilles();
   renderRecherche();
   var ch = document.getElementById("rechercheChamp");
   setTimeout(function(){ try{ ch.focus(); }catch(err){} }, 150);
@@ -3905,6 +3920,7 @@ function ouvrirRecherche(){
 function fermerRecherche(){
   document.getElementById("voileRecherche").classList.remove("ouvert");
   document.getElementById("feuilleRecherche").classList.remove("ouverte");
+  majDefilementFeuilles();
 }
 function allerVersEvenement(e){
   fermerRecherche();
