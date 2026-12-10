@@ -621,6 +621,38 @@
 .plan-carte-svg .plan-svg-ligne{fill:none;stroke:var(--gris);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:4 5;opacity:.7}
 .plan-carte-svg .plan-svg-pt{fill:var(--bleu)}
 .plan-carte-svg .plan-svg-num{fill:#fff;font-size:12px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+  .plan-carte-map{width:100%;height:260px;border-radius:14px;margin:8px 0;overflow:hidden}
+  .vue-carte-lieux{position:fixed;inset:0;z-index:80;background:var(--fond);display:none}
+  .vue-carte-lieux.ouvert{display:block}
+  .vcl-map{position:absolute;inset:0;width:100%;height:100%}
+  .vcl-filtres{
+    position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;z-index:10;
+    min-height:44px;padding:0 16px;border:none;border-radius:999px;
+    background:var(--carte);color:var(--texte);font-size:15px;font-weight:600;
+    box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;
+  }
+  .vcl-filtres:active{opacity:.6}
+  .vcl-menu{
+    position:absolute;top:calc(64px + env(safe-area-inset-top));left:12px;z-index:11;
+    width:260px;max-height:60vh;overflow-y:auto;
+    background:var(--carte);border-radius:12px;padding:8px 0;
+    box-shadow:0 4px 16px rgba(0,0,0,.25);
+  }
+  .vcl-menu[hidden]{display:none}
+  .vcl-section{
+    margin:8px 16px 4px;font-size:11px;font-weight:700;text-transform:uppercase;
+    letter-spacing:.5px;color:var(--gris);
+  }
+  .vcl-menu .feuille-row{background:none}
+  .vcl-fermer{
+    position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:10;
+    width:44px;height:44px;border:none;border-radius:999px;
+    background:var(--carte);color:var(--texte);font-size:20px;font-weight:700;line-height:1;
+    box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;
+  }
+  .vcl-fermer:active{opacity:.6}
+  .maplibregl-popup-content{background:var(--carte)!important;color:var(--texte)!important;border-radius:12px!important;box-shadow:0 2px 12px rgba(0,0,0,.25)!important}
+  .maplibregl-popup-tip{border-top-color:var(--carte)!important;border-bottom-color:var(--carte)!important}
 .plan-carte-legende{font-size:12.5px;color:var(--gris-texte);margin:0 2px 16px;text-align:center}
 .tag.dist{background:rgba(0,122,255,.12);color:var(--bleu-texte)}
 /* ---------- Bandeau d'annulation ---------- */
@@ -663,9 +695,20 @@
   /* La feuille est à #1C1C1E : les blocs du plan prennent un ton plus clair. */
   .plan-resume,.plan-carte,.plan-route,.plan-maintenant{background:#2C2C2E}
 }
+/* Accessibilité minimale */
+.skip-link{position:absolute;left:-9999px;top:0;background:#007AFF;color:#fff;padding:8px 12px;z-index:10000;border-radius:0 0 8px 0}
+.skip-link:focus{left:0}
+*:focus-visible{outline:2px solid #007AFF;outline-offset:2px}
+button, a { min-height: 44px; }
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 </head>
 <body>
+<a class="skip-link" href="#main">Aller au contenu</a>
 <h1 class="sr-only">Eventario</h1>
 <noscript><p class="vide">Eventario a besoin de JavaScript.</p></noscript>
 <header>
@@ -674,6 +717,8 @@
     <div class="pilule h-groupe">
       <button class="h-icone" id="btnTypes" aria-label="Filtres" aria-haspopup="true" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h9M17.5 7H21M3 12h3.5M12 12h9M3 17h11M19.5 17H21" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="14.75" cy="7" r="2.4" stroke="currentColor" stroke-width="1.9"/><circle cx="9.25" cy="12" r="2.4" stroke="currentColor" stroke-width="1.9"/><circle cx="16.75" cy="17" r="2.4" stroke="currentColor" stroke-width="1.9"/></svg></button>
       <button class="h-icone" id="btnChercher" aria-label="Chercher un événement"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button class="h-icone" id="btnCarteLieux" aria-label="Carte des lieux"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3V7z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 4v13M15 7v13" stroke="currentColor" stroke-width="1.9"/></svg></button>
+      
     </div>
   </div>
   <div class="bandeau" id="bandeau"></div>
@@ -702,7 +747,10 @@
     <div class="feuille-liste" id="feuilleTypes"></div>
     <h3 class="feuille-section-titre">Activités</h3>
     <div class="feuille-liste" id="feuilleActivites"></div>
+    <h3 class="feuille-section-titre">Prix max</h3>
+    <div id="feuillePrix"></div>
     <button class="btn-tout-afficher" id="btnToutAfficher">Tout afficher</button>
+    <p class="detail-note" id="majInfo" style="margin-top:12px;font-size:12px"></p>
   </div>
 </section>
 
@@ -735,6 +783,18 @@
   </div>
   <div class="detail-corps" id="carteCorps"></div>
 </section>
+
+<div class="vue-carte-lieux" id="vueCarteLieux" role="dialog" aria-modal="true" aria-label="Carte des lieux" hidden>
+  <button class="vcl-filtres" id="btnCarteLieuxFiltres" aria-label="Filtres">Filtres</button>
+  <div class="vcl-menu" id="vclFiltresMenu" hidden>
+    <div id="vclRapides"></div>
+    <div id="vclTypes"></div>
+    <div id="vclActivites"></div>
+    <div id="vclPrix"></div>
+  </div>
+  <button class="vcl-fermer" id="btnCarteLieuxFermer" aria-label="Fermer la carte">✕</button>
+  <div id="carteLieuxMap" class="vcl-map"></div>
+</div>
 
 <script>
 "use strict";
@@ -778,7 +838,9 @@ function filtresCourants(){
   var effective = vue === "mensuel" ? vueRetourMensuel() : (vue === "annee" ? "calendrier" : vue);
   return effective === "calendrier" ? state.filtresCal : state.filtres;
 }
-var DATA = null; var SYNC_APPLIED = {}; var SYNC_UPDATED_AT = "";
+var DATA = null;
+var METEO = null; // tableau {date, temp, code}
+var PLAN_MAP = null, LIEUX_MAP = null;
 var JOURS = [];      // fourchette de 21 jours à partir d'aujourd'hui (jour présent inclus)
 var state = loadState();
 var curDay = 0;      // index du jour choisi dans JOURS (0 = aujourd'hui)
@@ -839,7 +901,10 @@ function normalize(s){
   var rapides = {
     gratuit: !!(s.rapides && s.rapides.gratuit),
     soir: !!(s.rapides && s.rapides.soir),
-    proche: !!(s.rapides && s.rapides.proche)
+    proche: !!(s.rapides && s.rapides.proche),
+    bientot: !!(s.rapides && s.rapides.bientot),
+    recurrent: !!(s.rapides && s.rapides.recurrent),
+    prixMax: (s.rapides && typeof s.rapides.prixMax === "number") ? s.rapides.prixMax : null
   };
   return {
     seeded: !!s.seeded,
@@ -851,7 +916,9 @@ function normalize(s){
     filtres: filtres,
     filtresCal: filtresCal,
     rapides: rapides,
-    hintSwipe: !!s.hintSwipe
+    hintSwipe: !!s.hintSwipe,
+    wishlist: s.wishlist || {},
+    seen: Array.isArray(s.seen) ? s.seen : []
   };
 }
 function markTouched(k){
@@ -875,6 +942,13 @@ function saveState(){
 }
 function isDismissed(e){ return state.dismissed.indexOf(keyOf(e)) !== -1; }
 function isPicked(e){ return !!state.picks[keyOf(e)]; }
+function dejaAuCalendrier(e){ return !!(e.alreadyInCalendar || isEventSynced(e)); }
+function isWishlisted(e){ return !!state.wishlist[keyOf(e)]; }
+function toggleWishlist(e){
+  var k = keyOf(e);
+  if(state.wishlist[k]) delete state.wishlist[k]; else state.wishlist[k] = true;
+  markTouched(k); saveState(); rerenderKeepScroll();
+}
 
 /* ---------- Événements passés : jamais affichés ---------- */
 var _nowCache = null, _nowCacheAt = 0;
@@ -967,6 +1041,24 @@ function estCeSoir(e){
   var s = parseMin(e.startTime);
   return s !== null && s >= 17 * 60;
 }
+function prixEvenement(e){
+  var p = String(e.price == null ? "" : e.price).toLowerCase().trim();
+  if(!p || p === "à confirmer" || p === "a confirmer") return 0;
+  if(p.indexOf("gratuit") !== -1 || p.indexOf("free") !== -1) return 0;
+  var m = p.match(/(\d+(?:[.,]\d+)?)/);
+  if(!m) return 0;
+  return parseFloat(m[1].replace(",", "."));
+}
+function estBientot(e){
+  var s = parseMin(e.startTime);
+  if(s === null) return false;
+  var now = nowToronto();
+  var mins = now.getHours() * 60 + now.getMinutes();
+  var jour = e.date === todayToronto();
+  if(!jour) return false;
+  /* Dans les 2 prochaines heures, et pas encore terminé. */
+  return s >= mins - 30 && s <= mins + 120;
+}
 function matchFilter(e, filtres){
   if(filtres.types.indexOf(e.category) === -1) return false;
   var tags = (e.tags && e.tags.length) ? e.tags : ["social"];
@@ -974,13 +1066,16 @@ function matchFilter(e, filtres){
   var r = state.rapides || {};
   if(r.gratuit && !estGratuit(e)) return false;
   if(r.soir && !estCeSoir(e)) return false;
+  if(r.bientot && !estBientot(e)) return false;
+  if(r.recurrent && !RECURRENTS[String(e.title || "").toLowerCase().trim()]) return false;
+  if(typeof r.prixMax === "number" && prixEvenement(e) > r.prixMax) return false;
   return true;
 }
 function legacyKeyOf(e){ return e.date + "|" + e.title + "|" + (e.host || ""); }
 function isEventSynced(e){
-  return !!(SYNC_APPLIED[legacyKeyOf(e)] ||
-    e.pickStatus === "ajoute" ||
-    (state.exported && (state.exported[keyOf(e)] || state.exported[legacyKeyOf(e)])));
+  /* Chaque appareil gère son propre calendrier : on ne tient compte
+     que des exports faits sur cet appareil, pas des données serveur. */
+  return !!(state.exported && (state.exported[keyOf(e)] || state.exported[legacyKeyOf(e)]));
 }
 function unsyncedPicksCount(){
   var n = 0;
@@ -1123,8 +1218,12 @@ function renderHeader(){
     });
     bandeau.appendChild(b);
   });
-  document.getElementById("hDate").textContent =
-    vue === "recap" ? ("Récap · " + fenetreLabel()) : fullDayLabel(day);
+  var hDateTexte = vue === "recap" ? ("Récap · " + fenetreLabel()) : fullDayLabel(day);
+  var m = meteoDuJour();
+  if(m && vue !== "recap" && vue !== "mensuel" && vue !== "annee"){
+    hDateTexte += " · " + m.temp + " °C · " + codeMeteo(m.code);
+  }
+  document.getElementById("hDate").textContent = hDateTexte;
 }
 function renderBarreBas(){
   var btnTypes = document.getElementById("btnTypes");
@@ -1202,6 +1301,7 @@ function rendreContenu(main){
   /* « Toute la semaine » = les événements « toute la journée » d'Apple :
      en haut de chaque jour de la semaine concernée. */
   var semaine = day.semaine ? visibleEvents(day.semaine.allWeek, day.semaine.weekEnd).filter(function(e){ return matchFilter(e, state.filtres); }) : [];
+  if(state.rapides.proche && MA_POSITION) semaine = trierParDistance(semaine);
   if(semaine.length){
     main.appendChild(el('<h2 class="section-titre">Toute la semaine</h2>'));
     semaine.forEach(function(e){ main.appendChild(card(e, day)); });
@@ -1380,7 +1480,9 @@ function lienItineraire(a, b){
   var s = appleMapsQuery(a), d = appleMapsQuery(b);
   if(!s || !d) return "";
   return ' <a class="plan-lien" href="https://maps.apple.com/?saddr=' + encodeURIComponent(s) +
-    '&daddr=' + encodeURIComponent(d) + '" target="_blank" rel="noopener">Itinéraire ›</a>';
+    '&daddr=' + encodeURIComponent(d) + '" target="_blank" rel="noopener">Itinéraire ›</a>' +
+    ' <a class="plan-lien" href="https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(s) +
+    '&destination=' + encodeURIComponent(d) + '&travelmode=transit" target="_blank" rel="noopener">Transport ›</a>';
 }
 function planJourHtml(day, picks){
   /* Plan de la journée : heure de chaque arrêt, trajet entre deux arrêts,
@@ -1418,7 +1520,7 @@ function planJourHtml(day, picks){
   }
   html += '</div>';
   if(picks.length > 1){
-    html += cartePlanSvg(picks);
+    html += '<div class="plan-carte-map" id="planCarteMap"></div>';
   }
   /* Sur le jour même : le prochain arrêt et un lien « partir maintenant ».
      Sans origine, Google Maps part de la position du téléphone. */
@@ -1454,7 +1556,7 @@ function planJourHtml(day, picks){
     if(ev.venue) html += '<span class="plan-lieu">' + esc(ev.venue) + '</span>';
     var tags = '';
     if(ev.price) tags += '<span class="tag prix">' + esc(ev.price) + '</span>';
-    if(ev.alreadyInCalendar) tags += '<span class="tag ajoute">✓ Au calendrier</span>';
+    if(dejaAuCalendrier(ev)) tags += '<span class="tag ajoute">✓ Au calendrier</span>';
     if(tags) html += '<span class="plan-tags">' + tags + '</span>';
     html += '</button></div></li>';
     if(k < etapes.length - 1){
@@ -1482,9 +1584,80 @@ function planJourHtml(day, picks){
   if(navigator.share || (navigator.clipboard && navigator.clipboard.writeText)){
     html += '<button class="plan-route plan-partager" type="button">Partager le plan<span aria-hidden="true">›</span></button>';
   }
+  html += '<button class="plan-route plan-image" type="button">Enregistrer l\'image<span aria-hidden="true">›</span></button>';
   html += '<button class="plan-route plan-effacer" type="button">Tout retirer du plan<span aria-hidden="true">›</span></button>';
   return html;
 }
+function initCarteMap(containerId, events, mapVar){
+  if(typeof maplibregl === "undefined") return;
+  var elc = document.getElementById(containerId);
+  if(!elc) return;
+  if(mapVar === "plan" && PLAN_MAP){ try{ PLAN_MAP.remove(); }catch(e){} PLAN_MAP = null; }
+  if(mapVar === "lieux" && LIEUX_MAP){ try{ LIEUX_MAP.remove(); }catch(e){} LIEUX_MAP = null; }
+  var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var styleUrl = dark ? "https://tiles.openfreemap.org/styles/dark" : "https://tiles.openfreemap.org/styles/liberty";
+  var map = new maplibregl.Map({
+    container: containerId,
+    style: styleUrl,
+    center: [-73.5673, 45.5017],
+    zoom: 12,
+    attributionControl: mapVar === "plan" ? false : {compact: true}
+  });
+  if(mapVar === "plan") PLAN_MAP = map; else LIEUX_MAP = map;
+  var bounds = null;
+  var ptsLngLat = [];
+  (events || []).forEach(function(e){
+    var c = coordLieu(e);
+    if(!c) return;
+    var marker = new maplibregl.Marker().setLngLat([c[1], c[0]]).addTo(map);
+    ptsLngLat.push([c[1], c[0]]);
+    try{ marker.getElement().setAttribute("title", e.title); }catch(err){}
+    var popup = new maplibregl.Popup({offset: 25, maxWidth: "280px"}).setHTML(cartePopupHtml(e, mapVar));
+    marker.setPopup(popup);
+    if(mapVar === "lieux"){
+      popup.on("open", function(){
+        setTimeout(function(){
+          var btn = document.querySelector(".maplibregl-popup button[data-carte-lieu]");
+          if(btn){ btn.onclick = function(){ fermerCarteLieux(); ouvrirDetail(e, {jour: JOURS[curDay]}); }; }
+        }, 0);
+      });
+    }
+    if(!bounds) bounds = new maplibregl.LngLatBounds([c[1], c[0]], [c[1], c[0]]);
+    else bounds.extend([c[1], c[0]]);
+  });
+  map.on("load", function(){
+    if(bounds){
+      var n = (events || []).filter(function(e){ return coordLieu(e); }).length;
+      if(n > 1) map.fitBounds(bounds, {padding: mapVar === "plan" ? 20 : 40});
+      else map.setCenter(bounds.getCenter());
+    }
+    if(mapVar === "plan" && ptsLngLat.length > 1){
+      try{
+        map.addSource("plan-route", {type:"geojson", data:{type:"Feature", properties:{}, geometry:{type:"LineString", coordinates: ptsLngLat}}});
+        map.addLayer({id:"plan-route", type:"line", source:"plan-route", layout:{}, paint:{"line-color":"#007AFF","line-width":2,"line-dasharray":[2,2]}});
+      }catch(err){}
+    }
+    try{ map.resize(); }catch(err){}
+  });
+  setTimeout(function(){ try{ map.resize(); }catch(err){} }, 100);
+}
+function cartePopupHtml(e, mapVar){
+  var html = "<div style='min-width:200px;padding:2px 0'>";
+  html += "<div style='font-size:15px;font-weight:700;margin-bottom:2px;line-height:1.25'>" + esc(e.title) + "</div>";
+  var plage = fmtPlage(e);
+  if(plage) html += "<div style='font-size:12px;color:#555;margin-bottom:2px'>" + esc(plage) + "</div>";
+  if(e.venue) html += "<div style='font-size:12px;color:#555;margin-bottom:6px'>" + esc(e.venue) + "</div>";
+  var tags = "";
+  if(e.price) tags += "<span style='background:#FFF4E0;color:#9A6200;border-radius:999px;padding:2px 7px;font-size:11px;font-weight:600;margin-right:4px'>" + esc(e.price) + "</span>";
+  if(dejaAuCalendrier(e)) tags += "<span style='background:#E5F7EA;color:#1E7A34;border-radius:999px;padding:2px 7px;font-size:11px;font-weight:600'>✓ Au calendrier</span>";
+  if(tags) html += "<div style='margin-bottom:8px'>" + tags + "</div>";
+  if(mapVar === "lieux"){
+    html += "<button type='button' data-carte-lieu='1' style='border:none;background:#007AFF;color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer;width:100%'>Voir l'événement</button>";
+  }
+  html += "</div>";
+  return html;
+}
+
 function ouvrirCarteJour(day, picks){
   var titre = document.querySelector("#feuilleCarte .feuille-top h2");
   if(titre) titre.textContent = "Plan du jour";
@@ -1504,6 +1677,10 @@ function ouvrirCarteJour(day, picks){
       partager(textePartagePlan(day, picks), "Plan du jour");
     });
   }
+  var btnImagePlan = document.querySelector("#carteCorps .plan-image");
+  if(btnImagePlan){
+    btnImagePlan.addEventListener("click", function(){ exporterImagePlan(); });
+  }
   var btnEffacerPlan = document.querySelector("#carteCorps .plan-effacer");
   if(btnEffacerPlan){
     btnEffacerPlan.addEventListener("click", function(){
@@ -1520,7 +1697,26 @@ function ouvrirCarteJour(day, picks){
   }
   document.getElementById("voileCarte").classList.add("ouvert");
   document.getElementById("feuilleCarte").classList.add("ouverte");
+  if(document.getElementById("planCarteMap")) setTimeout(function(){ initCarteMap("planCarteMap", picks, "plan"); }, 50);
 }
+function ouvrirCarteLieux(){
+  var day = JOURS[curDay];
+  var list = visibleEvents(day.events).filter(function(e){ return matchFilter(e, state.filtres); });
+  var vue = document.getElementById("vueCarteLieux");
+  vue.hidden = false;
+  vue.classList.add("ouvert");
+  setTimeout(function(){ initCarteMap("carteLieuxMap", list, "lieux"); }, 50);
+}
+
+function fermerCarteLieux(){
+  var vue = document.getElementById("vueCarteLieux");
+  var menu = document.getElementById("vclFiltresMenu");
+  if(menu) menu.setAttribute("hidden", "");
+  vue.classList.remove("ouvert");
+  vue.hidden = true;
+  if(LIEUX_MAP){ try{ LIEUX_MAP.remove(); }catch(e){} LIEUX_MAP = null; }
+}
+
 function fermerCarteJour(){
   document.getElementById("voileCarte").classList.remove("ouvert");
   document.getElementById("feuilleCarte").classList.remove("ouverte");
@@ -1588,17 +1784,17 @@ function card(e, day){
   var c = el('<article class="carte" id="card-' + cssId(k) + '"></article>');
   /* contrôles à droite : case à cocher (absente si déjà au calendrier), × */
   var controles = el('<div class="c-controles"></div>');
-  if(!e.alreadyInCalendar){
-    var zone = el('<button class="case-zone" data-focus="case-' + esc(k) + '" aria-pressed="' + (picked ? "true" : "false") +
-      '" aria-label="' + (picked ? "Décocher cet événement" : "Cocher cet événement") +
-      '"><span class="case' + (picked ? " cochee" : "") + '" style="border-color:' + couleur + (picked ? ";background:" + couleur : "") + '"></span></button>');
-    zone.addEventListener("click", function(){
-      if(state.picks[k]) delete state.picks[k]; else state.picks[k] = true;
-      markTouched(k);
-      saveState(); rerenderKeepScroll();
-    });
-    controles.appendChild(zone);
-  }
+  /* La case est toujours affichée : on peut décocher même un événement
+     déjà dans le calendrier. */
+  var zone = el('<button class="case-zone" data-focus="case-' + esc(k) + '" aria-pressed="' + (picked ? "true" : "false") +
+    '" aria-label="' + (picked ? "Décocher cet événement" : "Cocher cet événement") +
+    '"><span class="case' + (picked ? " cochee" : "") + '" style="border-color:' + couleur + (picked ? ";background:" + couleur : "") + '"></span></button>');
+  zone.addEventListener("click", function(){
+    if(state.picks[k]) delete state.picks[k]; else state.picks[k] = true;
+    markTouched(k);
+    saveState(); rerenderKeepScroll();
+  });
+  controles.appendChild(zone);
   var bx = el('<button class="btn-x" data-focus="x-' + esc(k) + '" aria-label="Supprimer cet événement"><span>×</span></button>');
     bx.addEventListener("click", function(){
     var etaitCoche = !!state.picks[k];
@@ -1612,8 +1808,9 @@ function card(e, day){
   controles.appendChild(bx);
   /* corps : heure à gauche, barre de couleur du type, contenu */
   var tags = "";
-  if(e.alreadyInCalendar) tags += '<span class="tag deja">✓ Au calendrier</span>';
+  if(dejaAuCalendrier(e)) tags += '<span class="tag deja">✓ Au calendrier</span>';
   if(e.price) tags += '<span class="tag prix">' + esc(e.price) + "</span>";
+  if(RECURRENTS[String(e.title || "").toLowerCase().trim()]) tags += '<span class="tag" style="background:#E5E5EA;color:#3A3A3C">Récurrent</span>';
   var dist = distanceEvenement(e);
   if(dist !== null) tags += '<span class="tag dist">' + esc(texteDistance(dist)) + "</span>";
   ((e.tags && e.tags.length) ? e.tags : ["social"]).forEach(function(id){
@@ -1650,7 +1847,6 @@ function card(e, day){
     minuteurAppui = setTimeout(function(){
       if(bouge) return;
       appuiLongAt = Date.now();
-      if(e.alreadyInCalendar){ toastSimple("Déjà au calendrier"); return; }
       if(state.picks[k]){ delete state.picks[k]; toastSimple("Retiré du plan"); }
       else { state.picks[k] = true; toastSimple("Ajouté au plan"); }
       markTouched(k);
@@ -1801,7 +1997,7 @@ function exportIcs(list){
 function syncBlock(){
   var bloc = el('<section class="sync-bloc"></section>');
   var list = currentPicksList();
-  var toAdd = list.filter(function(e){ return !e.alreadyInCalendar; });
+  var toAdd = list.filter(function(e){ return !dejaAuCalendrier(e); });
   var html = "<h2>Calendrier « Domicile »</h2>";
   html += '<button type="button" class="btn-sync"' + (list.length ? "" : " disabled") + '>Ajouter au Calendrier (.ics)</button>';
 
@@ -1832,15 +2028,54 @@ function recapView(){
     var picks = g.list.filter(isPicked);
     if(!picks.length) return;
     any = true;
-    picks.sort(function(a, b){ return String(a.startTime || "99").localeCompare(String(b.startTime || "99")); });
+    if(state.rapides.proche && MA_POSITION){ picks = trierParDistance(picks); } else { picks.sort(function(a, b){ return String(a.startTime || "99").localeCompare(String(b.startTime || "99")); }); }
     var label = g.day ? fullDayLabel(g.day) : "Toute la semaine";
     var sec = el('<section class="recap-jour"><h2 class="section-titre">' + esc(label) + "</h2></section>");
     picks.forEach(function(e){
-      var k = keyOf(e), lk = legacyKeyOf(e); var inCal = !!(e.alreadyInCalendar || isEventSynced(e)); var row = el('<div class="recap-row"><span class="tyv-heure">' + esc(fmtPlage(e)) + "</span>" + '<span class="tyv-titre">' + esc(e.title) + "<br><small>" + esc(e.host) + "</small>" + (inCal ? ' <span class="tag ajoute">✓ Au calendrier</span>' : "") + "</span>" + (!e.alreadyInCalendar ? '<button type="button" class="btn-x" data-focus="x-' + esc(k) + '" aria-label="Retirer"><span>×</span></button>' : "") + "</div>"); if(!e.alreadyInCalendar){ var bx = row.querySelector(".btn-x"); if(bx){ bx.addEventListener("click", function(ev){ ev.stopPropagation(); var etaitCoche = !!state.picks[k]; delete state.picks[k]; delete state.picks[lk]; if(state.exported){ delete state.exported[k]; delete state.exported[lk]; } markTouched(k); saveState(); rerenderKeepScroll(); toastRetrait(k, etaitCoche); }); } } row.addEventListener("click", function(){ var idx = -1; JOURS.forEach(function(d, i){ if(d.date === e.date) idx = i; }); if(idx !== -1){ curDay = idx; vue = "jour"; render(); var c = document.getElementById("card-" + cssId(k)); if(c){ defilerVers(c); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); } } }); sec.appendChild(row);
+      var k = keyOf(e), lk = legacyKeyOf(e); var inCal = !!(e.alreadyInCalendar || isEventSynced(e)); var row = el('<div class="recap-row"><span class="tyv-heure">' + esc(fmtPlage(e)) + "</span>" + '<span class="tyv-titre">' + esc(e.title) + "<br><small>" + esc(e.host) + "</small>" + (inCal ? ' <span class="tag ajoute">✓ Au calendrier</span>' : "") + "</span>" + (!dejaAuCalendrier(e) ? '<button type="button" class="btn-x" data-focus="x-' + esc(k) + '" aria-label="Retirer"><span>×</span></button>' : "") + "</div>"); if(!dejaAuCalendrier(e)){ var bx = row.querySelector(".btn-x"); if(bx){ bx.addEventListener("click", function(ev){ ev.stopPropagation(); var etaitCoche = !!state.picks[k]; delete state.picks[k]; delete state.picks[lk]; if(state.exported){ delete state.exported[k]; delete state.exported[lk]; } markTouched(k); saveState(); rerenderKeepScroll(); toastRetrait(k, etaitCoche); }); } } row.addEventListener("click", function(){ var idx = -1; JOURS.forEach(function(d, i){ if(d.date === e.date) idx = i; }); if(idx !== -1){ curDay = idx; vue = "jour"; render(); var c = document.getElementById("card-" + cssId(k)); if(c){ defilerVers(c); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); } } }); sec.appendChild(row);
     });
     wrap.appendChild(sec);
   });
-  if(!any) wrap.appendChild(el('<p class="vide">Aucun événement coché</p>'));
+  /* Statistiques simples */
+  var statPicks = [];
+  eachEvent(function(e){ if(isPicked(e) && !isPast(e)) statPicks.push(e); });
+  if(statPicks.length){
+    var statSec = el('<section class="recap-jour"><h2 class="section-titre">Statistiques</h2></section>');
+    var lieuxUniques = {};
+    statPicks.forEach(function(e){ if(e.venue) lieuxUniques[e.venue] = true; });
+    var joursUniques = {};
+    statPicks.forEach(function(e){ joursUniques[e.date] = true; });
+    var nbJours = Object.keys(joursUniques).length;
+    var nbLieux = Object.keys(lieuxUniques).length;
+    statSec.appendChild(el('<div class="recap-row"><span class="tyv-titre">Événements cochés<br><small>' + statPicks.length + ' événement' + (statPicks.length > 1 ? 's' : '') + ' sur ' + nbJours + ' jour' + (nbJours > 1 ? 's' : '') + '</small></span></div>'));
+    statSec.appendChild(el('<div class="recap-row"><span class="tyv-titre">Lieux distincts<br><small>' + nbLieux + '</small></span></div>'));
+    /* Répartition par activité */
+    var comp = {};
+    statPicks.forEach(function(e){
+      var tags = (e.tags && e.tags.length) ? e.tags : ['social'];
+      tags.forEach(function(t){ comp[t] = (comp[t] || 0) + 1; });
+    });
+    var rep = Object.keys(comp).map(function(id){
+      var a = activiteParId(id);
+      return (a ? a.court : id) + ' : ' + comp[id];
+    }).join(' · ');
+    if(rep) statSec.appendChild(el('<div class="recap-row"><span class="tyv-titre">Par activité<br><small>' + esc(rep) + '</small></span></div>'));
+    wrap.appendChild(statSec);
+  }
+  /* Gardés pour plus tard */
+  var wish = [];
+  eachEvent(function(e){ if(isWishlisted(e) && !isPicked(e) && !isPast(e)) wish.push(e); });
+  if(wish.length){
+    var wsec = el('<section class="recap-jour"><h2 class="section-titre">Gardés pour plus tard</h2></section>');
+    wish.forEach(function(e){
+      var row = el('<div class="recap-row"><span class="tyv-titre">' + esc(e.title) + '<br><small>' + esc(e.host) + '</small></span>' +
+        '<button type="button" class="btn-sync" style="margin-left:auto">Planifier</button></div>');
+      row.querySelector(".btn-sync").addEventListener("click", function(ev){ ev.stopPropagation(); state.picks[keyOf(e)] = true; delete state.wishlist[keyOf(e)]; markTouched(keyOf(e)); saveState(); rerenderKeepScroll(); });
+      wsec.appendChild(row);
+    });
+    wrap.appendChild(wsec);
+  }
+  if(!any && !wish.length) wrap.appendChild(el('<p class="vide">Aucun événement coché</p>'));
   return wrap;
 }
 
@@ -2459,7 +2694,7 @@ function ouvrirDetail(e, contexte){
     "</div>";
   /* Actions groupées, comme la feuille d'un événement iOS. */
   var actions = "";
-  if(!e.alreadyInCalendar){
+  if(!dejaAuCalendrier(e)){
     actions += '<button type="button" class="detail-action" id="btnCalendrier">' +
       '<span class="da-icone">' + ICONE_ACTION_CAL + '</span>' +
       '<span class="da-label">Ajouter au calendrier</span>' +
@@ -2469,6 +2704,24 @@ function ouvrirDetail(e, contexte){
     actions += '<button type="button" class="detail-action" id="btnPartager">' +
       '<span class="da-icone">' + ICONE_ACTION_PARTAGE + '</span>' +
       '<span class="da-label">Partager</span>' +
+      '<span class="da-chevron" aria-hidden="true">›</span></button>';
+  }
+  if(!isPicked(e)){
+    actions += '<button type="button" class="detail-action" id="btnWishlist">' +
+      '<span class="da-icone"></span>' +
+      '<span class="da-label">' + (isWishlisted(e) ? 'Retirer des gardés' : 'Garder pour plus tard') + '</span>' +
+      '<span class="da-chevron" aria-hidden="true">›</span></button>';
+  }
+  if(e.startTime){
+    actions += '<button type="button" class="detail-action" id="btnRappel">' +
+      '<span class="da-icone">' + ICONE_ACTION_CAL + '</span>' +
+      '<span class="da-label">Rappel 30 min avant</span>' +
+      '<span class="da-chevron" aria-hidden="true">›</span></button>';
+  }
+  if(e.venue){
+    actions += '<button type="button" class="detail-action" id="btnLieu">' +
+      '<span class="da-icone"></span>' +
+      '<span class="da-label">Voir les événements à ce lieu</span>' +
       '<span class="da-chevron" aria-hidden="true">›</span></button>';
   }
   if(isPicked(e)){
@@ -2499,6 +2752,18 @@ function ouvrirDetail(e, contexte){
       rerenderKeepScroll();
     });
   }
+  var btnRappel = document.getElementById("btnRappel");
+  if(btnRappel){
+    btnRappel.addEventListener("click", function(){ programmerRappel(e); });
+  }
+  var btnWishlist = document.getElementById("btnWishlist");
+  if(btnWishlist){
+    btnWishlist.addEventListener("click", function(){ toggleWishlist(e); fermerDetail(); });
+  }
+  var btnLieu = document.getElementById("btnLieu");
+  if(btnLieu){
+    btnLieu.addEventListener("click", function(){ ouvrirLieu(e.venue); });
+  }
   var btn = document.getElementById("btnRetirer");
   if(btn){
     btn.addEventListener("click", function(){
@@ -2518,18 +2783,81 @@ function fermerDetail(){
   document.getElementById("feuilleDetail").classList.remove("ouverte");
 }
 
+function programmerRappel(e){
+  if(!('Notification' in window)){ toastSimple("Rappels non disponibles"); return; }
+  function planifier(){
+    var s = parseMin(e.startTime);
+    if(s === null){ toastSimple("Heure inconnue"); return; }
+    var now = nowToronto();
+    var mins = now.getHours() * 60 + now.getMinutes();
+    var jour = e.date === todayToronto();
+    var diffMin = jour ? (s - 30 - mins) : null;
+    if(diffMin === null){ toastSimple("Rappel le jour même seulement"); return; }
+    if(diffMin < 0){ toastSimple("Trop tard pour un rappel"); return; }
+    var ms = diffMin * 60 * 1000;
+    setTimeout(function(){
+      try{ new Notification(e.title, {body: (e.venue || "") + " · dans 30 min", icon: "icon-192.png"}); }catch(err){}
+    }, ms);
+    toastSimple("Rappel prévu " + dureeTexte(diffMin) + " avant");
+  }
+  if(Notification.permission === "granted") planifier();
+  else if(Notification.permission !== "denied"){
+    Notification.requestPermission().then(function(p){ if(p === "granted") planifier(); else toastSimple("Permission refusée"); });
+  } else { toastSimple("Notifications bloquées"); }
+}
+
+function ouvrirLieu(venue){
+  if(!venue) return;
+  var evs = [];
+  eachEvent(function(e){ if(e.venue === venue && !isPast(e)) evs.push(e); });
+  var html = '<div class="detail-carte"><h3 class="detail-titre">' + esc(venue) + '</h3>' +
+    '<p class="detail-quand">' + evs.length + ' événement' + (evs.length > 1 ? 's' : '') + '</p></div>';
+  html += '<div class="detail-actions">';
+  html += '<a class="detail-action" href="' + esc(appleMapsUrl({venue:venue})) + '" target="_blank" rel="noopener">' +
+    '<span class="da-icone"></span><span class="da-label">Ouvrir dans Plans</span>' +
+    '<span class="da-chevron" aria-hidden="true">›</span></a>';
+  html += '</div>';
+  if(evs.length){
+    html += '<ul class="plan-liste">';
+    evs.forEach(function(e){
+      html += '<li class="plan-item"><div class="plan-contenu"><button type="button" class="plan-carte" data-key="' + esc(keyOf(e)) + '">' +
+        '<span class="plan-titre">' + esc(e.title) + '</span>' +
+        '<span class="plan-lieu">' + esc(fmtPlage(e)) + '</span></button></div></li>';
+    });
+    html += '</ul>';
+  } else {
+    html += '<p class="vide">Aucun événement à venir</p>';
+  }
+  var corps = document.getElementById("detailCorps");
+  corps.innerHTML = html;
+  corps.querySelectorAll(".plan-carte").forEach(function(b){
+    b.addEventListener("click", function(){
+      var k = this.getAttribute("data-key");
+      var found = null;
+      eachEvent(function(e){ if(keyOf(e) === k) found = e; });
+      if(found){ fermerDetail(); setTimeout(function(){ ouvrirDetail(found, {jour:{date:found.date, dayName:nomJour(found.date)}}); }, 50); }
+    });
+  });
+  document.getElementById("voileDetail").classList.add("ouvert");
+  document.getElementById("feuilleDetail").classList.add("ouverte");
+}
+
 
 /* ---------- Feuille des filtres (types + activités, sélection multiple) ---------- */
 var RAPIDES = [
   {id:"gratuit", nom:"Gratuit", court:"Gratuit", couleur:"#34C759"},
   {id:"soir", nom:"Ce soir (17 h et après)", court:"Ce soir", couleur:"#FF9500"},
-  {id:"proche", nom:"Près de moi", court:"Près de moi", couleur:"#007AFF"}
+  {id:"bientot", nom:"Bientôt (2 h)", court:"Bientôt", couleur:"#AF52DE"},
+  {id:"proche", nom:"Près de moi", court:"Près de moi", couleur:"#007AFF"},
+  {id:"recurrent", nom:"Récurrents", court:"Récurrents", couleur:"#8E8E93"}
 ];
 function basculerRapide(id){
   state.rapides[id] = !state.rapides[id];
   saveState();
   renderFeuille();
+  renderCarteFiltres();
   rerenderKeepScroll();
+  refreshCarteSiOuverte();
 }
 /* « Près de moi » ne cache rien : il trie la liste du jour par distance.
    La position reste sur l'appareil, elle n'est jamais envoyée. */
@@ -2538,7 +2866,9 @@ function basculerProche(){
     state.rapides.proche = false;
     saveState();
     renderFeuille();
+    renderCarteFiltres();
     rerenderKeepScroll();
+    refreshCarteSiOuverte();
     return;
   }
   demanderPosition(false);
@@ -2557,7 +2887,31 @@ function basculerFiltre(liste, id){
   if(i === -1) liste.push(id); else liste.splice(i, 1);
   saveState();
   renderFeuille();
+  renderCarteFiltres();
   rerenderKeepScroll();
+  refreshCarteSiOuverte();
+}
+function definirPrixMax(v){
+  state.rapides.prixMax = (v === null || v === "" ) ? null : Number(v);
+  saveState();
+  renderFeuille();
+  renderCarteFiltres();
+  rerenderKeepScroll();
+  refreshCarteSiOuverte();
+}
+function renderPrixMax(containerId){
+  var box = document.getElementById(containerId);
+  if(!box) return;
+  var val = state.rapides.prixMax;
+  box.innerHTML = '';
+  var wrap = el('<div style="padding:8px 4px"></div>');
+  var label = el('<div style="font-size:13px;color:var(--gris-texte);margin-bottom:6px">' + (val === null ? 'Aucune limite' : 'Jusqu\'à ' + val + ' $') + '</div>');
+  wrap.appendChild(label);
+  var input = el('<input type="range" min="0" max="50" step="5" value="' + (val === null ? 50 : val) + '" style="width:100%">');
+  input.addEventListener('input', function(){ label.textContent = (input.value == 50 ? 'Aucune limite' : 'Jusqu\'à ' + input.value + ' $'); });
+  input.addEventListener('change', function(){ definirPrixMax(input.value == 50 ? null : input.value); });
+  wrap.appendChild(input);
+  box.appendChild(wrap);
 }
 function renderFeuille(){
   /* La feuille édite les filtres de la vue courante seulement. */
@@ -2583,6 +2937,41 @@ function renderFeuille(){
       basculerFiltre(f.tags, a.id);
     }));
   });
+  renderPrixMax("feuillePrix");
+}
+function renderCarteFiltres(){
+  var f = state.filtres;
+  var rapides = document.getElementById("vclRapides");
+  if(!rapides) return;
+  rapides.innerHTML = '<div class="vcl-section">Raccourcis</div>';
+  RAPIDES.forEach(function(r){
+    rapides.appendChild(ligneFiltre(r, !!state.rapides[r.id], function(){
+      if(r.id === "proche") basculerProche(); else basculerRapide(r.id);
+    }));
+  });
+  var types = document.getElementById("vclTypes");
+  types.innerHTML = '<div class="vcl-section">Types</div>';
+  TYPES.forEach(function(t){
+    types.appendChild(ligneFiltre(t, f.types.indexOf(t.id) !== -1, function(){
+      basculerFiltre(f.types, t.id);
+    }));
+  });
+  var activites = document.getElementById("vclActivites");
+  activites.innerHTML = '<div class="vcl-section">Activités</div>';
+  ACTIVITES.forEach(function(a){
+    activites.appendChild(ligneFiltre(a, f.tags.indexOf(a.id) !== -1, function(){
+      basculerFiltre(f.tags, a.id);
+    }));
+  });
+  renderPrixMax("vclPrix");
+}
+function refreshCarteSiOuverte(){
+  var vueCarte = document.getElementById("vueCarteLieux");
+  if(!vueCarte || !vueCarte.classList.contains("ouvert")) return;
+  var day = JOURS[curDay];
+  var list = visibleEvents(day.events).filter(function(e){ return matchFilter(e, state.filtres); });
+  if(LIEUX_MAP){ try{ LIEUX_MAP.remove(); }catch(err){} LIEUX_MAP = null; }
+  setTimeout(function(){ initCarteMap("carteLieuxMap", list, "lieux"); }, 50);
 }
 function ouvrirFeuille(){
   renderFeuille();
@@ -2594,6 +2983,14 @@ function fermerFeuille(){
   document.getElementById("btnTypes").setAttribute("aria-expanded", "false");
   document.getElementById("voile").classList.remove("ouvert");
   document.getElementById("feuille").classList.remove("ouverte");
+  /* Si la grande carte est ouverte, on la rafraîchit avec les nouveaux filtres. */
+  var vueCarte = document.getElementById("vueCarteLieux");
+  if(vueCarte && vueCarte.classList.contains("ouvert")){
+    var day = JOURS[curDay];
+    var list = visibleEvents(day.events).filter(function(e){ return matchFilter(e, state.filtres); });
+    if(LIEUX_MAP){ try{ LIEUX_MAP.remove(); }catch(err){} LIEUX_MAP = null; }
+    setTimeout(function(){ initCarteMap("carteLieuxMap", list, "lieux"); }, 50);
+  }
 }
 
 /* ---------- Partage (feuille iOS, sinon copie) ---------- */
@@ -2680,6 +3077,7 @@ function ouvrirPlanPartage(list){
         ouvrirDetail(e, {jour: jour});
       });
     }
+    if(document.getElementById("planCarteMap")) setTimeout(function(){ initLeafletMap("planCarteMap", picks, "plan"); }, 50);
   } else {
     corps.appendChild(el('<p class="plan-note" style="text-align:left;margin:0 0 12px">' +
       list.length + " événements partagés</p>"));
@@ -2709,44 +3107,59 @@ function ouvrirPlanPartageSiHash(){
   ouvrirPlanPartage(list);
 }
 
+
 /* ---------- Carte indicative du plan (sans réseau) ---------- */
+function planCoord(e){
+  /* Position réelle si le lieu est géocodé, sinon quartier approximatif. */
+  var c = coordLieu(e);
+  if(c){
+    var p = projPlan(c[0], c[1]);
+    if(p.x < 0) p.x = 0; if(p.x > 340) p.x = 340;
+    if(p.y < 0) p.y = 0; if(p.y > 240) p.y = 240;
+    return p;
+  }
+  return montrealCoords(e);
+}
+function projPlan(lat, lon){
+  var x = 80 + (lon + 73.95) / 0.5 * 210;
+  var y = 60 + (45.70 - lat) / 0.28 * 150;
+  return {x: x, y: y};
+}
 function cartePlanSvg(picks){
-  var pos = picks.map(function(e){ var c = montrealCoords(e); return {x: c.x, y: c.y}; });
-  var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-  pos.forEach(function(p){
-    if(p.x < minX) minX = p.x; if(p.x > maxX) maxX = p.x;
-    if(p.y < minY) minY = p.y; if(p.y > maxY) maxY = p.y;
-  });
-  var W = 320, H = 180, marge = 30;
-  var dx = Math.max(1, maxX - minX), dy = Math.max(1, maxY - minY);
-  var ech = Math.min((W - 2 * marge) / dx, (H - 2 * marge) / dy);
-  var decX = (W - dx * ech) / 2, decY = (H - dy * ech) / 2;
-  var pts = pos.map(function(p){
-    return {x: decX + (p.x - minX) * ech, y: decY + (p.y - minY) * ech};
-  });
-  /* Deux arrêts au même endroit : on les écarte pour lire les numéros. */
+  /* Carte miniature de Montréal : contour de l'île + points des arrêts. */
+  var W = 340, H = 240;
+  /* Contour simplifié de l'île de Montréal (lat, lon). */
+  var ile = [
+    [45.45,-73.93],[45.42,-73.78],[45.40,-73.62],[45.42,-73.50],
+    [45.46,-73.47],[45.52,-73.46],[45.58,-73.48],[45.64,-73.52],
+    [45.68,-73.58],[45.68,-73.68],[45.64,-73.78],[45.58,-73.86],
+    [45.52,-73.90],[45.47,-73.92]
+  ];
+  var contour = ile.map(function(pt){ var p = projPlan(pt[0], pt[1]); return p.x.toFixed(1) + ' ' + p.y.toFixed(1); }).join(' L ');
+  contour = 'M ' + contour + ' Z';
+  var pts = picks.map(function(e){ var c = planCoord(e); return {x: c.x, y: c.y}; });
   pts.forEach(function(p, i){
     for(var j = 0; j < i; j++){
-      if(Math.abs(pts[j].x - p.x) + Math.abs(pts[j].y - p.y) < 18){
-        var pas = Math.ceil((i - j) / 2) * 15;
-        p.x += (i % 2 ? 1 : -1) * pas;
-        p.y += pas;
+      if(Math.abs(pts[j].x - p.x) + Math.abs(pts[j].y - p.y) < 16){
+        p.x += (i % 2 ? 1 : -1) * 12;
+        p.y += (i % 2 ? 1 : -1) * 12;
       }
     }
-    p.x = Math.max(14, Math.min(W - 14, p.x));
-    p.y = Math.max(14, Math.min(H - 14, p.y));
+    p.x = Math.max(12, Math.min(W - 12, p.x));
+    p.y = Math.max(12, Math.min(H - 12, p.y));
   });
   var chemin = pts.map(function(p, i){
-    return (i ? "L" : "M") + p.x.toFixed(1) + " " + p.y.toFixed(1);
-  }).join(" ");
-  var svg = '<svg class="plan-carte-svg" viewBox="0 0 ' + W + " " + H +
+    return (i ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1);
+  }).join(' ');
+  var svg = '<svg class="plan-carte-svg" viewBox="0 0 ' + W + ' ' + H +
     '" role="img" aria-label="Carte indicative des arrêts du jour">';
+  svg += '<path d="' + contour + '" fill="var(--fond-doux)" stroke="var(--gris)" stroke-width="1" opacity=".6"/>';
   svg += '<path class="plan-svg-ligne" d="' + chemin + '"/>';
   pts.forEach(function(p, i){
     svg += '<circle class="plan-svg-pt" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="11"/>';
-    svg += '<text class="plan-svg-num" x="' + p.x.toFixed(1) + '" y="' + p.y.toFixed(1) + '">' + (i + 1) + "</text>";
+    svg += '<text class="plan-svg-num" x="' + p.x.toFixed(1) + '" y="' + p.y.toFixed(1) + '">' + (i + 1) + '</text>';
   });
-  return svg + "</svg>";
+  return svg + '</svg>';
 }
 
 /* ---------- Près de moi (position de l'appareil, jamais envoyée) ---------- */
@@ -2760,6 +3173,37 @@ function distanceKm(lat1, lon1, lat2, lon2){
     Math.sin(dLon / 2) * Math.sin(dLon / 2);
   return 2 * r * Math.asin(Math.min(1, Math.sqrt(a)));
 }
+function exporterImagePlan(){
+  var svgEl = document.querySelector("#carteCorps .plan-carte-svg");
+  if(!svgEl){ toastSimple("Rien à enregistrer"); return; }
+  var serializer = new XMLSerializer();
+  var source = serializer.serializeToString(svgEl);
+  if(!source.match(/^<svg[^>]+xmlns=/)){ source = source.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"'); }
+  var blob = new Blob([source], {type: "image/svg+xml;charset=utf-8"});
+  var url = URL.createObjectURL(blob);
+  var img = new Image();
+  img.onload = function(){
+    var canvas = document.createElement("canvas");
+    canvas.width = img.width || 340;
+    canvas.height = img.height || 240;
+    var ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0);
+    URL.revokeObjectURL(url);
+    canvas.toBlob(function(b){
+      if(!b){ toastSimple("Échec"); return; }
+      var u = URL.createObjectURL(b);
+      var a = document.createElement("a");
+      a.href = u; a.download = "plan-jour.png";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(u); }, 1000);
+    }, "image/png");
+  };
+  img.onerror = function(){ URL.revokeObjectURL(url); toastSimple("Échec"); };
+  img.src = url;
+}
+
 function coordLieu(e){
   var c = LIEUX[String((e && e.venue) || "")];
   return (c && c.length === 2) ? c : null;
@@ -2794,13 +3238,17 @@ function demanderPosition(silencieux){
     MA_POSITION = {lat: p.coords.latitude, lng: p.coords.longitude};
     if(!state.rapides.proche){ state.rapides.proche = true; saveState(); }
     renderFeuille();
+    renderCarteFiltres();
     rerenderKeepScroll();
+    refreshCarteSiOuverte();
   }, function(){
     state.rapides.proche = false;
     MA_POSITION = null;
     saveState();
     renderFeuille();
+    renderCarteFiltres();
     rerenderKeepScroll();
+    refreshCarteSiOuverte();
     if(!silencieux) toastSimple("Position refusée");
   }, {enableHighAccuracy: false, timeout: 12000, maximumAge: 300000});
 }
@@ -2828,10 +3276,14 @@ function chercherEvenements(q){
   semainesFenetre().forEach(function(w){
     (w.allWeek || []).forEach(function(e){ ajouter(e, w.weekEnd); });
   });
-  out.sort(function(a, b){
-    return String(a.date + " " + (a.startTime || "99"))
-      .localeCompare(String(b.date + " " + (b.startTime || "99")));
-  });
+  if(state.rapides.proche && MA_POSITION){
+    out = trierParDistance(out);
+  } else {
+    out.sort(function(a, b){
+      return String(a.date + " " + (a.startTime || "99"))
+        .localeCompare(String(b.date + " " + (b.startTime || "99")));
+    });
+  }
   return out;
 }
 function renderRecherche(){
@@ -3061,6 +3513,21 @@ document.getElementById("btnVue").addEventListener("click", function(){
 document.getElementById("btnAujourdhui").addEventListener("click", goAujourdhui);
 document.getElementById("btnTypes").addEventListener("click", ouvrirFeuille);
 document.getElementById("btnChercher").addEventListener("click", ouvrirRecherche);
+document.getElementById("btnCarteLieux").addEventListener("click", ouvrirCarteLieux);
+document.getElementById("btnCarteLieuxFermer").addEventListener("click", fermerCarteLieux);
+document.getElementById("btnCarteLieuxFiltres").addEventListener("click", function(ev){
+  ev.stopPropagation();
+  var menu = document.getElementById("vclFiltresMenu");
+  if(menu.hasAttribute("hidden")){ renderCarteFiltres(); menu.removeAttribute("hidden"); }
+  else { menu.setAttribute("hidden", ""); }
+});
+document.getElementById("vueCarteLieux").addEventListener("click", function(ev){
+  var menu = document.getElementById("vclFiltresMenu");
+  if(!menu.hasAttribute("hidden") && !ev.target.closest("#vclFiltresMenu, #btnCarteLieuxFiltres")){
+    menu.setAttribute("hidden", "");
+  }
+  if(ev.target === this) fermerCarteLieux();
+});
 document.getElementById("btnRechercheTermine").addEventListener("click", fermerRecherche);
 document.getElementById("voileRecherche").addEventListener("click", fermerRecherche);
 document.getElementById("rechercheChamp").addEventListener("input", renderRecherche);
@@ -3086,7 +3553,9 @@ function toutAfficherFiltres(){
     types: TYPES.map(function(t){ return t.id; }),
     tags: ACTIVITES.map(function(a){ return a.id; })
   };
-  state.rapides = {gratuit:false, soir:false, proche:false};
+      state.rapides = {gratuit:false, soir:false, proche:false, bientot:false, recurrent:false, prixMax:null};
+    state.wishlist = {};
+    state.seen = [];
   MA_POSITION = null;
   saveState();
   renderFeuille();
@@ -3102,6 +3571,7 @@ document.addEventListener("keydown", function(ev){
   if(ev.key === "Escape"){
     if(document.getElementById("feuilleRecherche").classList.contains("ouverte")){ fermerRecherche(); return; }
     if(document.getElementById("feuilleDetail").classList.contains("ouverte")){ fermerDetail(); return; }
+    if(document.getElementById("vueCarteLieux").classList.contains("ouvert")){ fermerCarteLieux(); return; }
     if(document.getElementById("feuilleCarte").classList.contains("ouverte")){ fermerCarteJour(); return; }
     if(document.getElementById("feuille").classList.contains("ouverte")){ fermerFeuille(); return; }
     if(vue === "annee") fermerAnnee();
@@ -3197,7 +3667,6 @@ function chargerDonnees(){
   function options(){ return ctrl ? {cache: "no-store", signal: ctrl.signal} : {cache: "no-store"}; }
   return Promise.all([
     fetch("data.json", options()).then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); }),
-    fetch("sync-state.json", options()).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }),
     fetch("lieux.json", options()).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
   ]).then(function(res){ if(minuteur) clearTimeout(minuteur); return res; });
 }
@@ -3224,12 +3693,74 @@ appliquerZoom(state.zoom || 1, false);
 if("ResizeObserver" in window){
   new ResizeObserver(majHauteurEntete).observe(document.querySelector("header"));
 }
+var RECURRENTS = {};
+function annoncerNouveaux(){
+  if(!DATA) return;
+  var ids = [];
+  eachEvent(function(e){ ids.push(String(e.id)); });
+  var vus = state.seen || [];
+  var nouveaux = ids.filter(function(id){ return vus.indexOf(id) === -1; });
+  if(vus.length && nouveaux.length){
+    toastSimple(nouveaux.length + " nouveau" + (nouveaux.length > 1 ? "x" : "") + " événement" + (nouveaux.length > 1 ? "s" : ""));
+  }
+  state.seen = ids;
+  saveState();
+}
+function calculerRecurrences(){
+  RECURRENTS = {};
+  var counts = {};
+  eachEvent(function(e){
+    var key = String(e.title || "").toLowerCase().trim();
+    if(!key) return;
+    counts[key] = (counts[key] || 0) + 1;
+  });
+  Object.keys(counts).forEach(function(k){ if(counts[k] > 1) RECURRENTS[k] = true; });
+}
+
+function codeMeteo(code){
+  if(code === 0) return "dégagé";
+  if(code <= 3) return "nuageux";
+  if(code <= 48) return "brouillard";
+  if(code <= 67) return "pluie";
+  if(code <= 77) return "neige";
+  if(code <= 82) return "averses";
+  if(code <= 99) return "orage";
+  return "";
+}
+function chargerMeteo(){
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=45.5017&longitude=-73.5673&daily=temperature_2m_max,weather_code&timezone=America%2FToronto&forecast_days=16")
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if(d && d.daily && Array.isArray(d.daily.time)){
+        METEO = d.daily.time.map(function(t, i){
+          return {date: t, temp: Math.round(d.daily.temperature_2m_max[i]), code: d.daily.weather_code[i]};
+        });
+        renderHeader();
+      }
+    }).catch(function(){});
+}
+function meteoDuJour(){
+  if(!METEO || !JOURS || !JOURS[curDay]) return null;
+  var date = JOURS[curDay].date;
+  for(var i = 0; i < METEO.length; i++) if(METEO[i].date === date) return METEO[i];
+  return null;
+}
+
+function majInfoMiseAJour(){
+  var elMaj = document.getElementById("majInfo");
+  if(!elMaj) return;
+  if(!DATA || !DATA.generatedAt){ elMaj.textContent = ""; return; }
+  var d = new Date(DATA.generatedAt);
+  if(isNaN(d)){ elMaj.textContent = "Dernière mise à jour : " + DATA.generatedAt; return; }
+  elMaj.textContent = "Dernière mise à jour : " + d.toLocaleDateString("fr-CA") + " " +
+    d.toLocaleTimeString("fr-CA", {hour: "2-digit", minute: "2-digit"});
+}
+
 function demarrer(){
   document.getElementById("main").innerHTML = '<p class="chargement">Chargement…</p>';
   chargerDonnees()
-  .then(function(res){ var d = res[0], syncData = res[1], lieux = res[2];
+  .then(function(res){ var d = res[0], lieux = res[1];
     LIEUX = (lieux && typeof lieux === "object") ? lieux : {};
-    SYNC_APPLIED = {}; if(syncData && Array.isArray(syncData.appliedPicks)){ syncData.appliedPicks.forEach(function(p){ if(p && p.key) SYNC_APPLIED[p.key] = true; }); } SYNC_UPDATED_AT = (syncData && syncData.updatedAt) ? syncData.updatedAt : "";
     DATA = d;
     /* Aucune date ni événement passé dans le site : avant tout affichage,
        on retire les semaines terminées, les jours passés et les
@@ -3266,8 +3797,13 @@ function demarrer(){
         '<p class="vide">Aucun événement</p>';
       return;
     }
-    seedPicks();
-    adoptServerPicks(); pruneExpiredState(t0);
+    /* Chaque appareil garde ses propres choix : on n'importe pas les
+       picks venus du serveur ni de data.json. */
+    pruneExpiredState(t0);
+    calculerRecurrences();
+    annoncerNouveaux();
+    majInfoMiseAJour();
+    chargerMeteo();
     /* À l'ouverture, on atterrit sur le jour courant. */
     curDay = 0;
     render();
