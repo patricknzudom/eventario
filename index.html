@@ -2217,7 +2217,6 @@ function card(e, day){
   /* corps : heure à gauche, barre de couleur du type, contenu */
   var tags = "";
   if(dejaAuCalendrier(e)) tags += '<span class="tag deja">✓ Au calendrier</span>';
-  if(e.nuitPrecedente) tags += '<span class="tag">Depuis ' + esc(String(nomJour(e.nuitPrecedente)).toLowerCase()) + "</span>";
   if(e.price) tags += '<span class="tag prix">' + esc(e.price) + "</span>";
   if(RECURRENTS[String(e.title || "").toLowerCase().trim()]) tags += '<span class="tag" style="background:#E5E5EA;color:#3A3A3C">Récurrent</span>';
   var dist = distanceEvenement(e);
@@ -4040,6 +4039,8 @@ function goDay(i){
 function goAujourdhui(){
   if(!JOURS.length) return;
   curDay = 0;
+  var t = todayToronto();
+  for(var i = 0; i < JOURS.length; i++){ if(JOURS[i].date === t){ curDay = i; break; } }
   if(vue === "annee"){
     vue = vueAvantAnnee;
     render();
@@ -4370,7 +4371,7 @@ function demarrer(){
       (w.days || []).forEach(function(dd){
         if(dd.date >= t0) return;
         (dd.events || []).forEach(function(e){
-          if(eventEnd(e) > nowToronto()){ e.nuitPrecedente = dd.date; nuitPrec.push(e); }
+          if(eventEnd(e) > nowToronto()) nuitPrec.push(e);
         });
       });
     });
@@ -4390,10 +4391,20 @@ function demarrer(){
         parDate[dd.date] = {date: dd.date, dayName: dd.dayName, events: dd.events, semaine: w};
       });
     });
+    /* La veille reste la première journée de la semaine tant qu'un de ses
+       événements n'est pas fini (ex. mercredi 22 h → 3 h). Le focus, lui,
+       se place sur aujourd'hui. */
+    var debutJours = t0;
+    if(nuitPrec.length){
+      nuitPrec.forEach(function(e){ if(e.date < debutJours) debutJours = e.date; });
+      parDate[debutJours] = parDate[debutJours] ||
+        {date: debutJours, dayName: nomJour(debutJours), events: [], semaine: null};
+      parDate[debutJours].events = nuitPrec;
+    }
     var dates = Object.keys(parDate).sort();
     JOURS = [];
     if(dates.length){
-      var curseur = t0, derniere = dates[dates.length - 1];
+      var curseur = debutJours, derniere = dates[dates.length - 1];
       while(JOURS.length < 35){
         JOURS.push(parDate[curseur] ||
           {date: curseur, dayName: nomJour(curseur), events: [], semaine: null});
@@ -4405,9 +4416,10 @@ function demarrer(){
         '<p class="vide">Aucun événement</p>';
       return;
     }
-    var premiere = JOURS[0];
-    if(premiere && premiere.date === t0 && nuitPrec.length){
-      premiere.events = nuitPrec.concat(premiere.events);
+    /* Index d'aujourd'hui dans JOURS : 0, ou 1 quand la veille est affichée. */
+    var idxAujourdhui = 0;
+    for(var ia = 0; ia < JOURS.length; ia++){
+      if(JOURS[ia].date === t0){ idxAujourdhui = ia; break; }
     }
     /* Chaque appareil garde ses propres choix : on n'importe pas les
        picks venus du serveur ni de data.json. */
@@ -4417,7 +4429,7 @@ function demarrer(){
     majInfoMiseAJour();
     chargerMeteo();
     /* À l'ouverture, on atterrit sur le jour courant. */
-    curDay = 0;
+    curDay = idxAujourdhui;
     lsDemarre(function(){
       render();
       ouvrirPlanPartageSiHash();
