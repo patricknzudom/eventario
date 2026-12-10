@@ -1297,18 +1297,67 @@ function ordrePlanPour(day, picks){
   var out = [];
   garde.forEach(function(k){ if(parCle[k]){ out.push(parCle[k]); delete parCle[k]; } });
   Object.keys(parCle).forEach(function(k){ out.push(parCle[k]); });
-  return out;
+  /* Un arrêt qui commence après la fin d'un autre ne peut pas être avant lui. */
+  return reparerOrdre(out);
 }
 function sauvegarderOrdrePlan(day, picks){
   if(!state.ordrePlan) state.ordrePlan = {};
   state.ordrePlan[cleJourPlan(day.date)] = picks.map(function(e){ return keyOf(e); });
   saveState();
 }
+/* ---------- Ordre du plan : un arrêt qui commence après la fin d'un
+   autre arrêt ne peut jamais être placé avant lui. ---------- */
+function finArretMin(e){
+  /* Fin de l'arrêt en minutes depuis minuit. null si le début est inconnu. */
+  var s = parseMin(e && e.startTime);
+  if(s === null) return null;
+  return estEndMin(e, s);
+}
+function ordreRespecte(picks){
+  /* Faux si un arrêt commence après la fin d'un arrêt placé plus tard. */
+  for(var i = 0; i < picks.length; i++){
+    var si = parseMin(picks[i].startTime);
+    if(si === null) continue;
+    for(var j = i + 1; j < picks.length; j++){
+      var fj = finArretMin(picks[j]);
+      if(fj !== null && si >= fj) return false;
+    }
+  }
+  return true;
+}
+function reparerOrdre(picks){
+  /* Remet les paires impossibles dans l'ordre : l'arrêt qui finit d'abord passe avant. */
+  var out = (picks || []).slice(), change = true, tours = 0;
+  while(change && tours++ < 100){
+    change = false;
+    for(var i = 0; i < out.length - 1; i++){
+      var s = parseMin(out[i].startTime), f = finArretMin(out[i + 1]);
+      if(s !== null && f !== null && s >= f){
+        var tmp = out[i]; out[i] = out[i + 1]; out[i + 1] = tmp;
+        change = true;
+      }
+    }
+  }
+  return out;
+}
+function peutPermuter(picks, i, delta){
+  var j = i + delta;
+  if(i < 0 || i >= picks.length || j < 0 || j >= picks.length) return false;
+  var essai = picks.slice();
+  var tmp = essai[i]; essai[i] = essai[j]; essai[j] = tmp;
+  return ordreRespecte(essai);
+}
 function permuterOrdrePlan(day, picks, i, delta){
   var j = i + delta;
   if(i < 0 || i >= picks.length || j < 0 || j >= picks.length) return picks;
   var nouveau = picks.slice();
   var tmp = nouveau[i]; nouveau[i] = nouveau[j]; nouveau[j] = tmp;
+  if(!ordreRespecte(nouveau)){
+    if(typeof toastSimple === "function"){
+      toastSimple("Cet arrêt ne peut pas passer avant un arrêt qui finit après son début.");
+    }
+    return picks;
+  }
   sauvegarderOrdrePlan(day, nouveau);
   return nouveau;
 }
@@ -1895,8 +1944,8 @@ function planJourHtml(day, picks){
     html += '<div class="plan-rail"><span class="plan-dot"></span>' +
       (k < etapes.length - 1 ? '<span class="plan-ligne"></span>' : '') + '</div>';
     html += '<div class="plan-contenu"><div class="plan-etape-rangee"><span class="plan-ordre">' +
-      '<button type="button" class="plan-ordre-btn" data-ordre="up" data-etape="' + k + '" aria-label="Monter cet arrêt" ' + (k === 0 ? 'disabled' : '') + '>↑</button>' +
-      '<button type="button" class="plan-ordre-btn" data-ordre="down" data-etape="' + k + '" aria-label="Descendre cet arrêt" ' + (k === etapes.length - 1 ? 'disabled' : '') + '>↓</button>' +
+      '<button type="button" class="plan-ordre-btn" data-ordre="up" data-etape="' + k + '" aria-label="Monter cet arrêt" ' + ((k === 0 || !peutPermuter(picks, k, -1)) ? 'disabled' : '') + '>↑</button>' +
+      '<button type="button" class="plan-ordre-btn" data-ordre="down" data-etape="' + k + '" aria-label="Descendre cet arrêt" ' + ((k === etapes.length - 1 || !peutPermuter(picks, k, 1)) ? 'disabled' : '') + '>↓</button>' +
       '</span>' +
       '</div><button type="button" class="plan-carte" data-etape="' + k + '">' +
       '<span class="plan-titre">' + esc(ev.title) + '</span>';
