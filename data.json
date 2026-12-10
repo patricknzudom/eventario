@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T07:24:32-05:00",
+ "generatedAt": "2026-12-10T16:50:30-05:00",
  "weeks": [
   {
    "weekStart": "2026-12-07",
@@ -8,7 +8,7 @@
    "rangeLabel": "Du lundi 7 décembre au dimanche 13 décembre",
    "shortLabel": "7 déc. – 13 déc.",
    "windowStart": "2026-12-07",
-   "lastRefreshAt": "2026-12-10T07:24:32-05:00",
+   "lastRefreshAt": "2026-12-10T16:50:30-05:00",
    "allWeek": [],
    "days": [
     {
@@ -16,28 +16,6 @@
      "dayName": "Jeudi",
      "isWeekend": false,
      "events": [
-      {
-       "category": "asso",
-       "dance": false,
-       "date": "2026-12-10",
-       "endTime": "16:00",
-       "host": "Association étudiante d'histoire de l'UdeM (AEHUM) (@histoire.aehum)",
-       "note": "Révision en groupe avec café, collations et boissons énergisantes.",
-       "price": "Gratuit",
-       "sourceUrl": "https://www.instagram.com/p/Dgn5VLzhFsJ/",
-       "startTime": "13:00",
-       "tags": [
-        "etudes",
-        "social"
-       ],
-       "timeLabel": "13 h – 16 h",
-       "title": "Séance de révision — AEHUM",
-       "venue": "Café étudiant, local C-6147, pavillon Lionel-Groulx, UdeM",
-       "pickStatus": null,
-       "alreadyInCalendar": false,
-       "imageUrl": "",
-       "comments": []
-      },
       {
        "id": 2300,
        "date": "2026-12-10",
@@ -59,75 +37,6 @@
        "tags": [
         "sport",
         "social"
-       ]
-      },
-      {
-       "date": "2026-12-10",
-       "title": "Marche de pleine conscience avec SafeSpace",
-       "host": "AECS HEC Montréal (@aecshecmtl) x SafeSpace",
-       "venue": "Départ : monument George-Étienne-Cartier, parc Jeanne-Mance",
-       "startTime": "14:00",
-       "endTime": "16:30",
-       "timeLabel": "14 h – 16 h 30",
-       "price": "Gratuit",
-       "note": "Marche de pleine conscience au mont Royal ; inscription via l'application SafeSpace, habille-toi chaudement.",
-       "sourceUrl": "https://www.instagram.com/p/Dgh9H6MRKwx/",
-       "category": "asso",
-       "dance": false,
-       "tags": [
-        "plein-air",
-        "social"
-       ],
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "img/insta/2901.jpg",
-       "comments": [],
-       "id": 2901
-      },
-      {
-       "category": "asso",
-       "dance": false,
-       "date": "2026-12-10",
-       "endTime": "17:00",
-       "host": "Association étudiante de l'École de criminologie de l'UdeM (AÉÉCUM) (@aeecum)",
-       "note": "Café, pâtisseries et film de Noël « Maman, j'ai raté l'avion » ; pyjama bienvenu.",
-       "price": "Gratuit",
-       "sourceUrl": "https://www.instagram.com/p/Dgc5MTJiJW5/",
-       "startTime": "14:30",
-       "tags": [
-        "bouffe",
-        "arts",
-        "social"
-       ],
-       "timeLabel": "14 h 30 – 17 h",
-       "title": "Café Pâtisserie — AÉÉCUM",
-       "venue": "Local B-4290, pavillon Jean-Brillant, UdeM",
-       "pickStatus": null,
-       "alreadyInCalendar": false,
-       "imageUrl": "",
-       "comments": []
-      },
-      {
-       "id": 2654,
-       "date": "2026-12-10",
-       "title": "From Prompt to Sound: Where Does the Musician Go?",
-       "host": "Faculty of Fine Arts, Concordia",
-       "venue": "4TH SPACE, Concordia (LB Building)",
-       "startTime": "15:00",
-       "endTime": "17:00",
-       "timeLabel": "15 h – 17 h",
-       "price": "Gratuit",
-       "note": "Conversation sur la créativité musicale et l'IA avec Dominic Thibault, Eldad Tsabary et Michel Rochon, en présentiel et en ligne.",
-       "sourceUrl": "https://www.instagram.com/reel/DgQjtP5oVAs/",
-       "category": "asso",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "img/insta/2654.jpg",
-       "comments": [],
-       "tags": [
-        "etudes",
-        "musique"
        ]
       },
       {
@@ -522,6 +431,29 @@
        ]
       },
       {
+       "id": 3245,
+       "date": "2026-12-10",
+       "title": "NARCY — YASSIN Album Launch and Hang Out",
+       "host": "Librairie Maktaba Bookshop",
+       "venue": "Sample Listening Bar, 101 rue de la Commune Ouest, Montréal",
+       "startTime": "18:00",
+       "endTime": "20:00",
+       "timeLabel": "18 h – 20 h",
+       "price": "Gratuit",
+       "note": "Lancement d'album : écoute et vinyles en vente.",
+       "sourceUrl": "https://www.eventbrite.ca/e/narcy-yassin-album-launch-and-hang-out-tickets-2005797103130",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "",
+       "comments": [],
+       "tags": [
+        "musique",
+        "social"
+       ]
+      },
+      {
        "category": "asso",
        "dance": false,
        "date": "2026-12-10",
@@ -724,6 +656,29 @@
        ]
       },
       {
+       "id": 3246,
+       "date": "2026-12-10",
+       "title": "Concert des fêtes 2026 — Collège Notre-Dame",
+       "host": "Département de musique du Collège Notre-Dame",
+       "venue": "Gymnase du Collège Notre-Dame, 3799 chemin Queen-Mary, Montréal",
+       "startTime": "19:00",
+       "endTime": "21:00",
+       "timeLabel": "19 h – 21 h",
+       "price": "9 $ – 16 $",
+       "note": "Ensembles d'élèves du Collège Notre-Dame. Portes 18 h 15, billets en ligne seulement.",
+       "sourceUrl": "https://www.eventbrite.ca/e/concert-des-fetes-2026-tickets-2004824379688?aff=ebdssbdestsearch",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "",
+       "comments": [],
+       "tags": [
+        "musique",
+        "arts"
+       ]
+      },
+      {
        "id": 2367,
        "date": "2026-12-10",
        "title": "Couper le cordon — Émilie Porry (Maison d'Haïti)",
@@ -855,29 +810,6 @@
        "imageUrl": "https://d3v2l0729gt15o.cloudfront.net/Classement/_1200x630_crop_center-center_82_none/cmv-facade-entete.jpg?mtime=1737747907",
        "comments": [],
        "id": 3077
-      },
-      {
-       "date": "2026-12-10",
-       "title": "🏐2 COURTS VOLLEYBALL - Thursday 730 - 930 PM Jeudi - ECOLE DES METIERS $13",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "École des Métiers du Sud-Ouest-de-Montréal, 717, rue Saint-Ferdinand, Montréal",
-       "startTime": "19:30",
-       "endTime": "21:30",
-       "timeLabel": "19 h 30 – 21 h 30",
-       "price": "13 $",
-       "note": "Volleyball intérieur du jeudi soir, 2 terrains, tous niveaux.",
-       "sourceUrl": "https://moments.community/event/411e3c2b-bcb3-430e-b7ef-eeb6cc211d9b",
-       "category": "groupe",
-       "tags": [
-        "sport",
-        "social"
-       ],
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://moments.community/og/event/411e3c2b-bcb3-430e-b7ef-eeb6cc211d9b",
-       "comments": [],
-       "id": 3078
       },
       {
        "id": 2366,
@@ -1035,6 +967,29 @@
        ]
       },
       {
+       "date": "2026-12-10",
+       "title": "🏐2 COURTS VOLLEYBALL - Thursday 730 - 930 PM Jeudi - ECOLE DES METIERS $13",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École des Métiers du Sud-Ouest-de-Montréal, 717, rue Saint-Ferdinand, Montréal",
+       "startTime": "19:30",
+       "endTime": "21:30",
+       "timeLabel": "19 h 30 – 21 h 30",
+       "price": "13 $",
+       "note": "Volleyball intérieur du jeudi soir, 2 terrains, tous niveaux.",
+       "sourceUrl": "https://moments.community/event/411e3c2b-bcb3-430e-b7ef-eeb6cc211d9b",
+       "category": "groupe",
+       "tags": [
+        "sport",
+        "social"
+       ],
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://moments.community/og/event/411e3c2b-bcb3-430e-b7ef-eeb6cc211d9b",
+       "comments": [],
+       "id": 3078
+      },
+      {
        "id": 2707,
        "date": "2026-12-10",
        "title": "A Charlie Brown Christmas and other festive shorts",
@@ -1144,6 +1099,30 @@
        "comments": []
       },
       {
+       "id": 3228,
+       "date": "2026-12-10",
+       "title": "Karaoké participatif — Noël dans le parc",
+       "host": "Festival Noël dans le parc",
+       "venue": "Parc La Fontaine, 3819 av. Calixa-Lavallée, Montréal",
+       "startTime": "20:00",
+       "endTime": "22:00",
+       "timeLabel": "20 h – 22 h",
+       "price": null,
+       "note": "Activité participative du festival Noël dans le parc, en plein air au parc La Fontaine.",
+       "sourceUrl": "https://noeldansleparc.com/parc-lafontaine/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "",
+       "comments": [],
+       "tags": [
+        "musique",
+        "social",
+        "plein-air"
+       ]
+      },
+      {
        "category": "asso",
        "dance": false,
        "date": "2026-12-10",
@@ -1210,6 +1189,52 @@
        "imageUrl": "https://res.cloudinary.com/hxn9dbuhd/image/upload/c_fill,g_auto,f_jpg,q_auto,w_1200,h_630/v1796131712/organizations/a/5/6/d/a56d70c1-3214-4150-80df-133617631c66/d580c491-2d2d-422a-993b-f0ce27b83d90.png",
        "comments": [],
        "id": 3079
+      },
+      {
+       "id": 3236,
+       "date": "2026-12-10",
+       "title": "Práctica tango — La Tangueria",
+       "host": "La Tangueria de Montréal",
+       "venue": "6394 rue St-Hubert, Montréal",
+       "startTime": "20:00",
+       "endTime": "23:00",
+       "timeLabel": "20 h – 23 h",
+       "price": null,
+       "note": "Práctica tango du jeudi.",
+       "sourceUrl": "https://www.buscatango.com/en/canada/quebec/montreal/",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "",
+       "comments": [],
+       "tags": [
+        "danse",
+        "social"
+       ]
+      },
+      {
+       "id": 3235,
+       "date": "2026-12-10",
+       "title": "Práctica tango — MonTango (Primeros Pasos)",
+       "host": "MonTango",
+       "venue": "MonTango, 5588A rue Sherbrooke Ouest, Montréal",
+       "startTime": "20:00",
+       "endTime": "22:00",
+       "timeLabel": "20 h – 22 h",
+       "price": "10 $",
+       "note": "Práctica tango du jeudi. 5 $ pour les étudiants MonTango.",
+       "sourceUrl": "https://www.montango.ca/home",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "",
+       "comments": [],
+       "tags": [
+        "danse",
+        "social"
+       ]
       },
       {
        "date": "2026-12-10",
@@ -1452,6 +1477,29 @@
        "imageUrl": "img/insta/2429.jpg",
        "comments": [],
        "tags": [
+        "party"
+       ]
+      },
+      {
+       "id": 3226,
+       "date": "2026-12-10",
+       "title": "APT200 Xmas Open Decks 2026",
+       "host": "APT 200 (@apt200mtl)",
+       "venue": "APT 200, 3643 boul. Saint-Laurent, Montréal",
+       "startTime": "23:00",
+       "endTime": null,
+       "timeLabel": "23 h",
+       "price": null,
+       "note": "Open decks de Noël : appel aux DJs montréalais, prix en argent pour le meilleur DJ (vote du public et du staff).",
+       "sourceUrl": "https://www.instagram.com/p/DgtN4J0oJb1/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "",
+       "comments": [],
+       "tags": [
+        "musique",
         "party"
        ]
       },
@@ -1958,6 +2006,29 @@
        ]
       },
       {
+       "id": 3229,
+       "date": "2026-12-11",
+       "title": "Garçons à marier — Noël dans le parc",
+       "host": "Festival Noël dans le parc",
+       "venue": "Parc La Fontaine, 3819 av. Calixa-Lavallée, Montréal",
+       "startTime": "19:00",
+       "endTime": "20:30",
+       "timeLabel": "19 h – 20 h 30",
+       "price": null,
+       "note": "Power-trio trad festif, en plein air au parc La Fontaine.",
+       "sourceUrl": "https://noeldansleparc.com/parc-lafontaine/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "",
+       "comments": [],
+       "tags": [
+        "musique",
+        "plein-air"
+       ]
+      },
+      {
        "date": "2026-12-11",
        "title": "Pin N Go - Vendredi Multisocial - Gratuit",
        "host": "Pin N Go – Conversation & Social Meetup – Montreal",
@@ -1999,29 +2070,6 @@
        "alreadyInCalendar": false,
        "imageUrl": "",
        "comments": []
-      },
-      {
-       "date": "2026-12-11",
-       "title": "🏐2 COURTS VOLLEYBALL - Friday 730 - 930 PM VENDREDI - ECOLE DES METIERS $13",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "École des Métiers du Sud-Ouest-de-Montréal, 717, rue Saint-Ferdinand, Montréal",
-       "startTime": "19:30",
-       "endTime": "21:30",
-       "timeLabel": "19 h 30 – 21 h 30",
-       "price": "13 $",
-       "note": "Volleyball intérieur du vendredi soir, 2 terrains, tous niveaux.",
-       "sourceUrl": "https://moments.community/event/6e68ca18-ee12-4718-9a32-04ab3749c68c",
-       "category": "groupe",
-       "tags": [
-        "sport",
-        "social"
-       ],
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://moments.community/og/event/6e68ca18-ee12-4718-9a32-04ab3749c68c",
-       "comments": [],
-       "id": 3083
       },
       {
        "id": 2542,
@@ -2180,6 +2228,53 @@
         }
        ],
        "tags": [
+        "musique"
+       ]
+      },
+      {
+       "date": "2026-12-11",
+       "title": "🏐2 COURTS VOLLEYBALL - Friday 730 - 930 PM VENDREDI - ECOLE DES METIERS $13",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École des Métiers du Sud-Ouest-de-Montréal, 717, rue Saint-Ferdinand, Montréal",
+       "startTime": "19:30",
+       "endTime": "21:30",
+       "timeLabel": "19 h 30 – 21 h 30",
+       "price": "13 $",
+       "note": "Volleyball intérieur du vendredi soir, 2 terrains, tous niveaux.",
+       "sourceUrl": "https://moments.community/event/6e68ca18-ee12-4718-9a32-04ab3749c68c",
+       "category": "groupe",
+       "tags": [
+        "sport",
+        "social"
+       ],
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://moments.community/og/event/6e68ca18-ee12-4718-9a32-04ab3749c68c",
+       "comments": [],
+       "id": 3083
+      },
+      {
+       "id": 3247,
+       "date": "2026-12-11",
+       "title": "Best of 5 à Set",
+       "host": "5 à Set",
+       "venue": "W Montréal, 901 rue du Square-Victoria, Montréal",
+       "startTime": "20:00",
+       "endTime": "23:00",
+       "timeLabel": "20 h – 23 h",
+       "price": "20,80 $",
+       "note": "1er anniversaire : soirée dansante « best of » des séances d'écoute. 18+.",
+       "sourceUrl": "https://www.eventbrite.com/e/best-of-5-a-set-tickets-2005598035714?aff=ebdssbdestsearch",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "",
+       "comments": [],
+       "tags": [
+        "party",
+        "danse",
         "musique"
        ]
       },
@@ -2404,6 +2499,29 @@
        ]
       },
       {
+       "id": 3239,
+       "date": "2026-12-11",
+       "title": "Milonga — Tango Libre",
+       "host": "Tango Libre",
+       "venue": "1650 rue Marie-Anne Est, Montréal",
+       "startTime": "20:15",
+       "endTime": "00:00",
+       "timeLabel": "20 h 15 – 0 h",
+       "price": null,
+       "note": "Milonga du vendredi soir.",
+       "sourceUrl": "https://www.buscatango.com/en/canada/milonga/",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "",
+       "comments": [],
+       "tags": [
+        "danse",
+        "social"
+       ]
+      },
+      {
        "id": 2661,
        "date": "2026-12-11",
        "title": "CÉLÉBRATION – Le meilleur party dansant Motown, Pop, Soul, Funk & Disco",
@@ -2469,6 +2587,29 @@
        "alreadyInCalendar": false,
        "imageUrl": "",
        "comments": []
+      },
+      {
+       "id": 3230,
+       "date": "2026-12-11",
+       "title": "Mana'o — Noël dans le parc",
+       "host": "Festival Noël dans le parc",
+       "venue": "Parc La Fontaine, 3819 av. Calixa-Lavallée, Montréal",
+       "startTime": "20:30",
+       "endTime": "22:00",
+       "timeLabel": "20 h 30 – 22 h",
+       "price": null,
+       "note": "Musique du monde, en plein air au parc La Fontaine.",
+       "sourceUrl": "https://noeldansleparc.com/parc-lafontaine/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "",
+       "comments": [],
+       "tags": [
+        "musique",
+        "plein-air"
+       ]
       },
       {
        "date": "2026-12-11",
@@ -2608,6 +2749,29 @@
        "id": 3087
       },
       {
+       "id": 3238,
+       "date": "2026-12-11",
+       "title": "Milonga Connexion Tango — MonTango",
+       "host": "MonTango",
+       "venue": "5588A rue Sherbrooke Ouest, Montréal",
+       "startTime": "21:00",
+       "endTime": "01:00",
+       "timeLabel": "21 h – 1 h",
+       "price": "15 $",
+       "note": "Milonga du vendredi. 18 $ non-membres.",
+       "sourceUrl": "https://www.montango.ca/home",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "",
+       "comments": [],
+       "tags": [
+        "danse",
+        "social"
+       ]
+      },
+      {
        "date": "2026-12-11",
        "title": "Noches de Práctica · Salsa Caleña",
        "host": "CaliStreet",
@@ -2650,6 +2814,29 @@
        "alreadyInCalendar": false,
        "imageUrl": "",
        "comments": []
+      },
+      {
+       "id": 3248,
+       "date": "2026-12-11",
+       "title": "Zile — Annie Alerte / Crush — Junior Bonheur",
+       "host": "ADRIEN MONTREAL",
+       "venue": "Salle Amiens, 8700 boul. Langelier, Montréal",
+       "startTime": "21:00",
+       "endTime": null,
+       "timeLabel": "21 h",
+       "price": "60,03 $ – 83,45 $",
+       "note": "Soirée kompa.",
+       "sourceUrl": "https://www.eventbrite.ca/e/zile-annie-alerte-crush-junior-bonheur-tickets-2004107124358?aff=ebdssbdestsearch",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "",
+       "comments": [],
+       "tags": [
+        "musique",
+        "party"
+       ]
       },
       {
        "date": "2026-12-11",
@@ -2740,6 +2927,30 @@
        "comments": [],
        "tags": [
         "arts"
+       ]
+      },
+      {
+       "id": 3237,
+       "date": "2026-12-11",
+       "title": "Montreal Salsa Fridays — classe et soirée salsa",
+       "host": "Montreal Salsa Fridays",
+       "venue": "5320 chemin de la Côte-des-Neiges, Montréal (porte gauche de l'église)",
+       "startTime": "21:45",
+       "endTime": "01:00",
+       "timeLabel": "21 h 45 – 1 h",
+       "price": "10 $",
+       "note": "Initiation salsa à 21 h 45 incluse ; 90 % salsa/bachata, 10 % kizomba/konpa. 10 $ avant 22 h 15, 12 $ après.",
+       "sourceUrl": "https://danz.ly/event/soire-salsa-bachata-merengue-et-bal-de-montral-dj-vendredi-945-pm-2026-03-27",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "",
+       "comments": [],
+       "tags": [
+        "danse",
+        "party",
+        "social"
        ]
       },
       {
@@ -3020,28 +3231,6 @@
        ]
       },
       {
-       "id": 2714,
-       "date": "2026-12-12",
-       "title": "🔷 SATURDAY BADMINTON DOUBLE JFK 12.00@14.00 | RECREATIVE ALL LEVEL",
-       "host": "Montreal Badminton | Sport and Friends MTL",
-       "venue": "Gymnase JFK, 3030 rue Villeray, Montréal",
-       "startTime": "12:00",
-       "endTime": "14:00",
-       "timeLabel": "12:00–14:00",
-       "price": "10 $",
-       "note": "Badminton double récréatif, tous niveaux ; 1 place restante, 18 participants inscrits.",
-       "sourceUrl": "https://www.meetup.com/sports-and-friends-montreal/events/317219233/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/c/0/c/600_503919948.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
        "id": 2596,
        "date": "2026-12-12",
        "title": "Xdinary Heroes Snowboarding Sessions Event",
@@ -3061,6 +3250,28 @@
        "comments": [],
        "tags": [
         "social"
+       ]
+      },
+      {
+       "id": 2714,
+       "date": "2026-12-12",
+       "title": "🔷 SATURDAY BADMINTON DOUBLE JFK 12.00@14.00 | RECREATIVE ALL LEVEL",
+       "host": "Montreal Badminton | Sport and Friends MTL",
+       "venue": "Gymnase JFK, 3030 rue Villeray, Montréal",
+       "startTime": "12:00",
+       "endTime": "14:00",
+       "timeLabel": "12:00–14:00",
+       "price": "10 $",
+       "note": "Badminton double récréatif, tous niveaux ; 1 place restante, 18 participants inscrits.",
+       "sourceUrl": "https://www.meetup.com/sports-and-friends-montreal/events/317219233/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/c/0/c/600_503919948.jpeg",
+       "comments": [],
+       "tags": [
+        "sport"
        ]
       },
       {
@@ -3287,6 +3498,29 @@
        ]
       },
       {
+       "id": 2519,
+       "date": "2026-12-12",
+       "title": "Your Memo to Muscle",
+       "host": "Women's Health Awareness Movement (WHAM)",
+       "venue": "Station Clark, Rue Clark, Montréal (Plateau Mont-Royal)",
+       "startTime": "14:00",
+       "endTime": "15:00",
+       "timeLabel": "14 h – 15 h",
+       "price": "5,91 $ à 16,35 $",
+       "note": "Événement de bien-être intergénérationnel mère-enfant : séance d'entraînement de force « The Muscle Memo » ; certains tarifs encore disponibles",
+       "sourceUrl": "https://evelya.co/en/mc-gill-university/wham/your-memo-to-muscle-6285",
+       "category": "asso",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://evelya-lexya-images.s3.amazonaws.com/147096a4-865d-4376-a641-8263f694c754",
+       "comments": [],
+       "tags": [
+        "sport",
+        "etudes"
+       ]
+      },
+      {
        "id": 3046,
        "date": "2026-12-12",
        "title": "🔷 SATURDAY BADMINTON DOUBLE JFK 14.00@16.00",
@@ -3309,26 +3543,26 @@
        ]
       },
       {
-       "id": 2519,
+       "id": 3240,
        "date": "2026-12-12",
-       "title": "Your Memo to Muscle",
-       "host": "Women's Health Awareness Movement (WHAM)",
-       "venue": "Station Clark, Rue Clark, Montréal (Plateau Mont-Royal)",
-       "startTime": "14:00",
-       "endTime": "15:00",
-       "timeLabel": "14 h – 15 h",
-       "price": "5,91 $ à 16,35 $",
-       "note": "Événement de bien-être intergénérationnel mère-enfant : séance d'entraînement de force « The Muscle Memo » ; certains tarifs encore disponibles",
-       "sourceUrl": "https://evelya.co/en/mc-gill-university/wham/your-memo-to-muscle-6285",
-       "category": "asso",
-       "dance": false,
+       "title": "Práctica tango — Las Piernas",
+       "host": "Las Piernas — école de tango argentin",
+       "venue": "Las Piernas, Montréal",
+       "startTime": "14:30",
+       "endTime": "17:30",
+       "timeLabel": "14 h 30 – 17 h 30",
+       "price": null,
+       "note": "Práctica tango du samedi après-midi.",
+       "sourceUrl": "https://www.buscatango.com/en/canada/quebec/montreal/",
+       "category": "groupe",
+       "dance": true,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://evelya-lexya-images.s3.amazonaws.com/147096a4-865d-4376-a641-8263f694c754",
+       "imageUrl": "",
        "comments": [],
        "tags": [
-        "sport",
-        "etudes"
+        "danse",
+        "social"
        ]
       },
       {
@@ -3445,72 +3679,6 @@
        ]
       },
       {
-       "id": 3049,
-       "date": "2026-12-12",
-       "title": "🏐 Beginner / Intermediate Volleyball – Drills & Games",
-       "host": "Montréal Beavers Volleyball",
-       "venue": "École des Métiers du Sud-Ouest-de-Montréal, 717 rue Saint-Ferdinand, Montréal",
-       "startTime": "16:00",
-       "endTime": "18:00",
-       "timeLabel": "16 h 00 – 18 h 00",
-       "price": "10 $",
-       "note": "Volleyball débutant/intermédiaire : drills puis matchs, max 12 joueurs.",
-       "sourceUrl": "https://www.meetup.com/montreal-beavers-volleyball-club/events/317724575/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/3/6/c/c/600_537434028.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
-       "id": 2547,
-       "date": "2026-12-12",
-       "title": "🏐 INDOOR VOLLEYBALL - SAMEDI 4-6 PM SATURDAY St-Henri FIRE STATION",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "Centre Saint-Henri (Fire Station), 530 Rue du Couvent",
-       "startTime": "16:00",
-       "endTime": "18:00",
-       "timeLabel": "16 h – 18 h",
-       "price": "10 $",
-       "note": null,
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317485850/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/3/5/5/600_489697717.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
-       "id": 3050,
-       "date": "2026-12-12",
-       "title": "🏐 Intermediate / Semi-Competitive Volleyball – Drills & Games",
-       "host": "Montréal Beavers Volleyball",
-       "venue": "École des Métiers du Sud-Ouest-de-Montréal, 717 rue Saint-Ferdinand, Montréal",
-       "startTime": "16:00",
-       "endTime": "18:00",
-       "timeLabel": "16 h 00 – 18 h 00",
-       "price": "10 $",
-       "note": "Volleyball intermédiaire/semi-compétitif : drills puis matchs, max 12 joueurs.",
-       "sourceUrl": "https://www.meetup.com/montreal-beavers-volleyball-club/events/317724619/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/3/6/c/c/600_537434028.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
        "id": 2662,
        "date": "2026-12-12",
        "title": "Marie-Pierre Poirier et Caro Monast — MOUCHES À FRUITS",
@@ -3571,6 +3739,72 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": "https://secure.meetupstatic.com/photos/event/a/3/9/5/600_524141877.jpeg",
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
+      },
+      {
+       "id": 3049,
+       "date": "2026-12-12",
+       "title": "🏐 Beginner / Intermediate Volleyball – Drills & Games",
+       "host": "Montréal Beavers Volleyball",
+       "venue": "École des Métiers du Sud-Ouest-de-Montréal, 717 rue Saint-Ferdinand, Montréal",
+       "startTime": "16:00",
+       "endTime": "18:00",
+       "timeLabel": "16 h 00 – 18 h 00",
+       "price": "10 $",
+       "note": "Volleyball débutant/intermédiaire : drills puis matchs, max 12 joueurs.",
+       "sourceUrl": "https://www.meetup.com/montreal-beavers-volleyball-club/events/317724575/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/3/6/c/c/600_537434028.jpeg",
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
+      },
+      {
+       "id": 2547,
+       "date": "2026-12-12",
+       "title": "🏐 INDOOR VOLLEYBALL - SAMEDI 4-6 PM SATURDAY St-Henri FIRE STATION",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "Centre Saint-Henri (Fire Station), 530 Rue du Couvent",
+       "startTime": "16:00",
+       "endTime": "18:00",
+       "timeLabel": "16 h – 18 h",
+       "price": "10 $",
+       "note": null,
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317485850/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/3/5/5/600_489697717.jpeg",
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
+      },
+      {
+       "id": 3050,
+       "date": "2026-12-12",
+       "title": "🏐 Intermediate / Semi-Competitive Volleyball – Drills & Games",
+       "host": "Montréal Beavers Volleyball",
+       "venue": "École des Métiers du Sud-Ouest-de-Montréal, 717 rue Saint-Ferdinand, Montréal",
+       "startTime": "16:00",
+       "endTime": "18:00",
+       "timeLabel": "16 h 00 – 18 h 00",
+       "price": "10 $",
+       "note": "Volleyball intermédiaire/semi-compétitif : drills puis matchs, max 12 joueurs.",
+       "sourceUrl": "https://www.meetup.com/montreal-beavers-volleyball-club/events/317724619/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/3/6/c/c/600_537434028.jpeg",
        "comments": [],
        "tags": [
         "sport"
@@ -3665,25 +3899,26 @@
        "comments": []
       },
       {
-       "id": 2548,
+       "id": 3244,
        "date": "2026-12-12",
-       "title": "🏐 SEMI COMPETITIVE VOLLEYBALL - Saturday 6-8 PM - St Henri FIRE STATION",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "530 Rue du Couvent",
+       "title": "La vie, la mort, le dessert",
+       "host": "Société des arts technologiques (SAT)",
+       "venue": "Satosphère, SAT, 1201 boul. Saint-Laurent, Montréal",
        "startTime": "18:00",
-       "endTime": "20:00",
-       "timeLabel": "18 h – 20 h",
-       "price": "10 $",
-       "note": "Niveau intermédiaire ; RSVP seulement avec expérience du volleyball",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/316955487/",
+       "endTime": "21:00",
+       "timeLabel": "18 h – 21 h",
+       "price": "dès 190 $",
+       "note": "Banquet immersif en cinq services sous le dôme de la SAT, avec performances de l'Opéra de Montréal. Taxes et frais en sus.",
+       "sourceUrl": "https://monpetitmontreal.com/e/la-vie-la-mort-le-dessert-2026-12-12/",
        "category": "groupe",
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/3/5/5/600_489697717.jpeg",
+       "imageUrl": "",
        "comments": [],
        "tags": [
-        "sport"
+        "bouffe",
+        "arts"
        ]
       },
       {
@@ -3710,6 +3945,51 @@
        ]
       },
       {
+       "id": 2548,
+       "date": "2026-12-12",
+       "title": "🏐 SEMI COMPETITIVE VOLLEYBALL - Saturday 6-8 PM - St Henri FIRE STATION",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "530 Rue du Couvent",
+       "startTime": "18:00",
+       "endTime": "20:00",
+       "timeLabel": "18 h – 20 h",
+       "price": "10 $",
+       "note": "Niveau intermédiaire ; RSVP seulement avec expérience du volleyball",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/316955487/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/3/5/5/600_489697717.jpeg",
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
+      },
+      {
+       "id": 3249,
+       "date": "2026-12-12",
+       "title": "Emo Christmas — Suckerpunch!, Naked Burn, Slackin' Idle",
+       "host": "SUCKERPUNCH!",
+       "venue": "Cabaret Fouf, 87 rue Sainte-Catherine Est, Montréal",
+       "startTime": "18:30",
+       "endTime": "21:00",
+       "timeLabel": "18 h 30 – 21 h",
+       "price": "24,89 $",
+       "note": "Party emo de Noël. Portes 17 h 30, 18+.",
+       "sourceUrl": "https://www.eventbrite.fr/e/emo-christmas-w-suckerpunch-naked-burn-slackin-idle-tickets-2004033005667?aff=ebdssbdestsearch",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "",
+       "comments": [],
+       "tags": [
+        "musique",
+        "party"
+       ]
+      },
+      {
        "id": 2455,
        "date": "2026-12-12",
        "title": "2026–2027 Golden Violin Award: Final",
@@ -3730,28 +4010,6 @@
        "tags": [
         "musique"
        ]
-      },
-      {
-       "date": "2026-12-12",
-       "title": "Djeity",
-       "host": "Société des arts technologiques (SAT)",
-       "venue": "SAT, 1201, boul. Saint-Laurent",
-       "startTime": "19:00",
-       "endTime": null,
-       "timeLabel": "19 h",
-       "price": "Prix à confirmer",
-       "note": "Soirée électronique à la SAT.",
-       "sourceUrl": "https://www.bandsintown.com/es/c/montreal-qc/all-dates/genre/electronic?came_from=250&latitude=45.5185866&longitude=-73.5558695&utm_medium=web&utm_source=artist_event_page&utm_campaign=city_link",
-       "category": "groupe",
-       "tags": [
-        "musique",
-        "party"
-       ],
-       "dance": false,
-       "pickStatus": null,
-       "alreadyInCalendar": false,
-       "imageUrl": "",
-       "comments": []
       },
       {
        "date": "2026-12-12",
@@ -3913,28 +4171,6 @@
        ]
       },
       {
-       "id": 2664,
-       "date": "2026-12-12",
-       "title": "Décembre — Québec Issime",
-       "host": "Québec Issime",
-       "venue": "Salle Pierre-Mercure",
-       "startTime": "19:30",
-       "endTime": "22:00",
-       "timeLabel": "19 h 30 – 22 h",
-       "price": "40,50 $",
-       "note": "Grande fresque musicale du temps des Fêtes, 2 h 30 avec entracte.",
-       "sourceUrl": "https://pierre-mercure.uqam.ca/evenement/decembre/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://services-medias.uqam.ca/media/uploads/sites/52/2025/12/25193044/Decembre2026_991x630_02-1.jpg",
-       "comments": [],
-       "tags": [
-        "musique"
-       ]
-      },
-      {
        "id": 2955,
        "date": "2026-12-12",
        "title": "Dumas — Piano voix diapos",
@@ -3951,6 +4187,28 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
+      },
+      {
+       "id": 2664,
+       "date": "2026-12-12",
+       "title": "Décembre — Québec Issime",
+       "host": "Québec Issime",
+       "venue": "Salle Pierre-Mercure",
+       "startTime": "19:30",
+       "endTime": "22:00",
+       "timeLabel": "19 h 30 – 22 h",
+       "price": "40,50 $",
+       "note": "Grande fresque musicale du temps des Fêtes, 2 h 30 avec entracte.",
+       "sourceUrl": "https://pierre-mercure.uqam.ca/evenement/decembre/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://services-medias.uqam.ca/media/uploads/sites/52/2025/12/25193044/Decembre2026_991x630_02-1.jpg",
        "comments": [],
        "tags": [
         "musique"
@@ -3979,26 +4237,28 @@
        ]
       },
       {
+       "id": 3231,
        "date": "2026-12-12",
-       "title": "À cœur ouvert — finissantes et finissants en Techniques professionnelles de musique et chanson",
-       "host": "Département de musique du Cégep Marie-Victorin",
-       "venue": "Théâtre Plaza, 6505, rue Saint-Hubert, Montréal",
-       "startTime": "20:00",
-       "endTime": null,
-       "timeLabel": "20 h",
-       "price": "25,11 $ (étudiant 19,84 $)",
-       "note": "Concert des finissantes et finissants, profil interprétation; première partie profil composition. Heure de fin à confirmer.",
-       "sourceUrl": "https://cegepmv.ca/a-propos/actualites/nouvelles?n=le-departement-de-musique-du-cegep-marie-victorin-invite-le-grand-public-a-ses-concerts-de-fin-de-session",
-       "category": "asso",
-       "tags": [
-        "musique"
-       ],
+       "title": "Super Plage — Noël dans le parc",
+       "host": "Festival Noël dans le parc",
+       "venue": "Parc La Fontaine, 3819 av. Calixa-Lavallée, Montréal",
+       "startTime": "19:30",
+       "endTime": "21:00",
+       "timeLabel": "19 h 30 – 21 h",
+       "price": null,
+       "note": "Électro et nu-disco, en plein air au parc La Fontaine.",
+       "sourceUrl": "https://noeldansleparc.com/parc-lafontaine/",
+       "category": "groupe",
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://d3v2l0729gt15o.cloudfront.net/Classement/_1200x630_crop_center-center_82_none/cmv-facade-entete.jpg?mtime=1737747907",
+       "imageUrl": "",
        "comments": [],
-       "id": 3091
+       "tags": [
+        "musique",
+        "party",
+        "plein-air"
+       ]
       },
       {
        "id": 2468,
@@ -4309,6 +4569,28 @@
        ]
       },
       {
+       "date": "2026-12-12",
+       "title": "À cœur ouvert — finissantes et finissants en Techniques professionnelles de musique et chanson",
+       "host": "Département de musique du Cégep Marie-Victorin",
+       "venue": "Théâtre Plaza, 6505, rue Saint-Hubert, Montréal",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": "25,11 $ (étudiant 19,84 $)",
+       "note": "Concert des finissantes et finissants, profil interprétation; première partie profil composition. Heure de fin à confirmer.",
+       "sourceUrl": "https://cegepmv.ca/a-propos/actualites/nouvelles?n=le-departement-de-musique-du-cegep-marie-victorin-invite-le-grand-public-a-ses-concerts-de-fin-de-session",
+       "category": "asso",
+       "tags": [
+        "musique"
+       ],
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://d3v2l0729gt15o.cloudfront.net/Classement/_1200x630_crop_center-center_82_none/cmv-facade-entete.jpg?mtime=1737747907",
+       "comments": [],
+       "id": 3091
+      },
+      {
        "id": 2665,
        "date": "2026-12-12",
        "title": "CÉLÉBRATION – Le meilleur party dansant Motown, Pop, Soul, Funk & Disco",
@@ -4443,6 +4725,30 @@
        "tags": [
         "danse",
         "party"
+       ]
+      },
+      {
+       "id": 3232,
+       "date": "2026-12-12",
+       "title": "Papagroove — Noël dans le parc",
+       "host": "Festival Noël dans le parc",
+       "venue": "Parc La Fontaine, 3819 av. Calixa-Lavallée, Montréal",
+       "startTime": "21:00",
+       "endTime": "22:30",
+       "timeLabel": "21 h – 22 h 30",
+       "price": null,
+       "note": "Afro funk, en plein air au parc La Fontaine.",
+       "sourceUrl": "https://noeldansleparc.com/parc-lafontaine/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "",
+       "comments": [],
+       "tags": [
+        "musique",
+        "party",
+        "plein-air"
        ]
       },
       {
@@ -4648,6 +4954,29 @@
        "alreadyInCalendar": false,
        "imageUrl": "",
        "comments": []
+      },
+      {
+       "id": 3227,
+       "date": "2026-12-12",
+       "title": "DSIGN TV Vol. 12 — Nycky Ghost + DSIGN",
+       "host": "DSIGN TV (@dsigntv)",
+       "venue": "APT 200, 3643 boul. Saint-Laurent, Montréal",
+       "startTime": null,
+       "endTime": null,
+       "timeLabel": "Heure à confirmer",
+       "price": null,
+       "note": "Rap, jersey club, hip-hop, R&B, afrobeats, reggaeton et dancehall. Entrée gratuite pour les filles toute la nuit selon l'affiche ; heure non publiée.",
+       "sourceUrl": "https://www.instagram.com/reel/Dgve6g5KKXr/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "",
+       "comments": [],
+       "tags": [
+        "musique",
+        "party"
+       ]
       }
      ]
     },
@@ -4746,6 +5075,30 @@
        "tags": [
         "sport",
         "plein-air"
+       ]
+      },
+      {
+       "id": 3250,
+       "date": "2026-12-13",
+       "title": "Christmas Bounce Party",
+       "host": "MuveUP",
+       "venue": "903 rue Saint-Zotique Est, Montréal",
+       "startTime": "11:00",
+       "endTime": "12:00",
+       "timeLabel": "11 h – 12 h",
+       "price": "20 $",
+       "note": "Entraînement trampoline festif d'une heure.",
+       "sourceUrl": "https://www.eventbrite.ca/e/christmas-bounce-party-tickets-2004747455606?aff=ebdssbdestsearch",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "",
+       "comments": [],
+       "tags": [
+        "sport",
+        "musique",
+        "party"
        ]
       },
       {
@@ -4882,6 +5235,30 @@
        ]
       },
       {
+       "id": 3251,
+       "date": "2026-12-13",
+       "title": "Blooming Hours : Holiday Wreath Workshop",
+       "host": "Opulent Affairs & Casa Pétales",
+       "venue": "ASILE STUDIO, 5333 avenue Casgrain #910, Montréal",
+       "startTime": "14:00",
+       "endTime": "18:00",
+       "timeLabel": "14 h – 18 h",
+       "price": "97,72 $",
+       "note": "Atelier couronne des Fêtes, matériel et bouchées inclus.",
+       "sourceUrl": "https://www.eventbrite.ca/e/blooming-hours-holiday-wreath-workshop-tickets-2004698014727",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "",
+       "comments": [],
+       "tags": [
+        "arts",
+        "bouffe",
+        "social"
+       ]
+      },
+      {
        "id": 2667,
        "date": "2026-12-13",
        "title": "Casse-Noisette — Les Grands Ballets",
@@ -4994,6 +5371,52 @@
        ]
       },
       {
+       "id": 3243,
+       "date": "2026-12-13",
+       "title": "Práctica tango — Tango Libre",
+       "host": "Tango Libre",
+       "venue": "Tango Libre, Montréal",
+       "startTime": "14:00",
+       "endTime": "16:00",
+       "timeLabel": "14 h – 16 h",
+       "price": null,
+       "note": "Práctica tango du dimanche après-midi.",
+       "sourceUrl": "https://www.buscatango.com/en/canada/quebec/montreal/",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "",
+       "comments": [],
+       "tags": [
+        "danse",
+        "social"
+       ]
+      },
+      {
+       "id": 3252,
+       "date": "2026-12-13",
+       "title": "Spectacle de Noël DMA 2026",
+       "host": "Danse Mode-Action (DMA)",
+       "venue": "9155 rue St-Hubert, Montréal",
+       "startTime": "14:00",
+       "endTime": "15:30",
+       "timeLabel": "14 h – 15 h 30",
+       "price": "32,19 $ – 43,69 $",
+       "note": "Chorégraphies des élèves DMA, tous âges. Portes 13 h 30.",
+       "sourceUrl": "https://www.eventbrite.ca/e/spectacle-de-noel-dma-2026-tickets-2005226068149?aff=ebdssbdestsearch",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "",
+       "comments": [],
+       "tags": [
+        "danse",
+        "arts"
+       ]
+      },
+      {
        "id": 2554,
        "date": "2026-12-13",
        "title": "🏐  VOLLEYBALL - Sunday 2-4 PM DIMANCHE - Ecole Des Metiers",
@@ -5037,6 +5460,29 @@
        "alreadyInCalendar": false,
        "imageUrl": "",
        "comments": []
+      },
+      {
+       "id": 3241,
+       "date": "2026-12-13",
+       "title": "Milonga Café Domingo — MonTango",
+       "host": "MonTango",
+       "venue": "5588A rue Sherbrooke Ouest, Montréal",
+       "startTime": "14:30",
+       "endTime": "18:00",
+       "timeLabel": "14 h 30 – 18 h",
+       "price": "15 $",
+       "note": "Milonga du dimanche après-midi.",
+       "sourceUrl": "https://www.montango.ca/home",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "",
+       "comments": [],
+       "tags": [
+        "danse",
+        "social"
+       ]
       },
       {
        "id": 2958,
@@ -5126,6 +5572,29 @@
        "imageUrl": "https://secure.meetupstatic.com/photos/event/4/e/3/6/600_536900022.jpeg",
        "comments": [],
        "id": 2933
+      },
+      {
+       "id": 3242,
+       "date": "2026-12-13",
+       "title": "Práctica tango — Studio Tango",
+       "host": "Studio Tango Montréal",
+       "venue": "7755 boul. Saint-Laurent, #200, Montréal",
+       "startTime": "15:00",
+       "endTime": "17:30",
+       "timeLabel": "15 h – 17 h 30",
+       "price": "12 $",
+       "note": "Pratique supervisée du dimanche. Gratuit pour les élèves inscrits.",
+       "sourceUrl": "https://studiotango.ca/class-schedule",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "",
+       "comments": [],
+       "tags": [
+        "danse",
+        "social"
+       ]
       },
       {
        "id": 2515,
@@ -5259,27 +5728,28 @@
        ]
       },
       {
+       "id": 3253,
        "date": "2026-12-13",
-       "title": "🏐2 COURTS VOLLEYBALL - Sunday 6-8 PM DIMANCHE - ECOLE DES METIERS $13",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "École des Métiers du Sud-Ouest-de-Montréal, 717, rue Saint-Ferdinand, Montréal",
-       "startTime": "18:00",
-       "endTime": "20:00",
-       "timeLabel": "18 h – 20 h",
-       "price": "13 $",
-       "note": "Volleyball intérieur du dimanche soir, 2 terrains, tous niveaux.",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/wdlhbvyjcqbrb/",
+       "title": "The Reset Day Party — TonyMix Birthday Celebration",
+       "host": "AYITIMAKAYA",
+       "venue": "Essence, 2001 boul. Robert-Bourassa, Montréal",
+       "startTime": "17:00",
+       "endTime": "23:30",
+       "timeLabel": "17 h – 23 h 30",
+       "price": "28,30 $",
+       "note": "Day party du dimanche : bouffe 17 h–20 h puis party kompa/afro/dancehall.",
+       "sourceUrl": "https://www.eventbrite.ca/e/the-reset-day-party-tonymix-birthday-celebration-tickets-2005935162068?aff=ebdssbdestsearch",
        "category": "groupe",
-       "tags": [
-        "sport",
-        "social"
-       ],
-       "dance": false,
+       "dance": true,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
+       "imageUrl": "",
        "comments": [],
-       "id": 3096
+       "tags": [
+        "party",
+        "danse",
+        "musique"
+       ]
       },
       {
        "id": 2725,
@@ -5328,6 +5798,29 @@
       },
       {
        "date": "2026-12-13",
+       "title": "🏐2 COURTS VOLLEYBALL - Sunday 6-8 PM DIMANCHE - ECOLE DES METIERS $13",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École des Métiers du Sud-Ouest-de-Montréal, 717, rue Saint-Ferdinand, Montréal",
+       "startTime": "18:00",
+       "endTime": "20:00",
+       "timeLabel": "18 h – 20 h",
+       "price": "13 $",
+       "note": "Volleyball intérieur du dimanche soir, 2 terrains, tous niveaux.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/wdlhbvyjcqbrb/",
+       "category": "groupe",
+       "tags": [
+        "sport",
+        "social"
+       ],
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
+       "comments": [],
+       "id": 3096
+      },
+      {
+       "date": "2026-12-13",
        "title": "Concert de Piano Épique : Moonwalk",
        "host": "Place des Arts",
        "venue": "Cinquième Salle, Place des Arts",
@@ -5370,6 +5863,29 @@
         "jeux",
         "bouffe",
         "social"
+       ]
+      },
+      {
+       "id": 3233,
+       "date": "2026-12-13",
+       "title": "Grosse Isle — Noël dans le parc",
+       "host": "Festival Noël dans le parc",
+       "venue": "Parc La Fontaine, 3819 av. Calixa-Lavallée, Montréal",
+       "startTime": "19:00",
+       "endTime": "20:30",
+       "timeLabel": "19 h – 20 h 30",
+       "price": null,
+       "note": "Trad irlando-québécois, en plein air au parc La Fontaine.",
+       "sourceUrl": "https://noeldansleparc.com/parc-lafontaine/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "",
+       "comments": [],
+       "tags": [
+        "musique",
+        "plein-air"
        ]
       },
       {
@@ -5656,6 +6172,29 @@
        "comments": []
       },
       {
+       "id": 3234,
+       "date": "2026-12-13",
+       "title": "Banitsa — Noël dans le parc",
+       "host": "Festival Noël dans le parc",
+       "venue": "Parc La Fontaine, 3819 av. Calixa-Lavallée, Montréal",
+       "startTime": "20:30",
+       "endTime": "21:45",
+       "timeLabel": "20 h 30 – 21 h 45",
+       "price": null,
+       "note": "Musique du monde, en plein air au parc La Fontaine.",
+       "sourceUrl": "https://noeldansleparc.com/parc-lafontaine/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "",
+       "comments": [],
+       "tags": [
+        "musique",
+        "plein-air"
+       ]
+      },
+      {
        "date": "2026-12-13",
        "title": "Neighbours",
        "host": "La Sotterenea",
@@ -5732,7 +6271,7 @@
    "rangeLabel": "Du lundi 14 décembre au dimanche 20 décembre",
    "shortLabel": "14 déc. – 20 déc.",
    "windowStart": "2026-12-14",
-   "lastRefreshAt": "2026-12-10T07:24:32-05:00",
+   "lastRefreshAt": "2026-12-10T16:50:30-05:00",
    "allWeek": [],
    "days": [
     {
@@ -5965,28 +6504,6 @@
        "id": 3102
       },
       {
-       "id": 2754,
-       "date": "2026-12-14",
-       "title": "Concert – clarinette",
-       "host": "Département de musique, UQAM",
-       "venue": "Pavillon de musique (F-3560), 1440, rue Saint-Denis",
-       "startTime": "19:00",
-       "endTime": "20:00",
-       "timeLabel": "19 h – 20 h",
-       "price": "Gratuit",
-       "note": "Classe de clarinette de Gwénaëlle Ratouit, entrée libre.",
-       "sourceUrl": "https://uqam-ca.libcal.com/event/4088024",
-       "category": "asso",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://devgj00vx92jb.cloudfront.net/misc/4119/events/7961/2026_11_05_08_54_21.jpg",
-       "comments": [],
-       "tags": [
-        "musique"
-       ]
-      },
-      {
        "date": "2026-12-14",
        "title": "Concert des classes de guitares et piano",
        "host": "Département de musique du Cégep Marie-Victorin",
@@ -6007,6 +6524,28 @@
        "imageUrl": "https://d3v2l0729gt15o.cloudfront.net/Classement/_1200x630_crop_center-center_82_none/cmv-facade-entete.jpg?mtime=1737747907",
        "comments": [],
        "id": 3103
+      },
+      {
+       "id": 2754,
+       "date": "2026-12-14",
+       "title": "Concert – clarinette",
+       "host": "Département de musique, UQAM",
+       "venue": "Pavillon de musique (F-3560), 1440, rue Saint-Denis",
+       "startTime": "19:00",
+       "endTime": "20:00",
+       "timeLabel": "19 h – 20 h",
+       "price": "Gratuit",
+       "note": "Classe de clarinette de Gwénaëlle Ratouit, entrée libre.",
+       "sourceUrl": "https://uqam-ca.libcal.com/event/4088024",
+       "category": "asso",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://devgj00vx92jb.cloudfront.net/misc/4119/events/7961/2026_11_05_08_54_21.jpg",
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "date": "2026-12-14",
@@ -7656,28 +8195,6 @@
        ]
       },
       {
-       "id": 2981,
-       "date": "2026-12-17",
-       "title": "🏐2 COURTS VOLLEYBALL - Thursday 730 - 930 PM Jeudi - ECOLE DES METIERS $13",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
-       "startTime": "19:30",
-       "endTime": "21:30",
-       "timeLabel": "19 h 30 – 21 h 30",
-       "price": "13 $",
-       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317197031/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
        "id": 2780,
        "date": "2026-12-17",
        "title": "Concordia Jazz Improv Concert",
@@ -7744,6 +8261,28 @@
        "imageUrl": "https://applications-media.feverup.com/image/upload/f_auto,ar_15:8,c_fill/fever2/plan/photo/5f49ad6a-f53e-11f0-9b49-6a78e3ffe54b.png",
        "comments": [],
        "id": 3130
+      },
+      {
+       "id": 2981,
+       "date": "2026-12-17",
+       "title": "🏐2 COURTS VOLLEYBALL - Thursday 730 - 930 PM Jeudi - ECOLE DES METIERS $13",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
+       "startTime": "19:30",
+       "endTime": "21:30",
+       "timeLabel": "19 h 30 – 21 h 30",
+       "price": "13 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317197031/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "date": "2026-12-17",
@@ -8443,28 +8982,6 @@
        ]
       },
       {
-       "id": 2983,
-       "date": "2026-12-18",
-       "title": "🏐2 COURTS VOLLEYBALL - Friday 730 - 930 PM VENDREDI - ECOLE DES METIERS $13",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
-       "startTime": "19:30",
-       "endTime": "21:30",
-       "timeLabel": "19 h 30 – 21 h 30",
-       "price": "13 $",
-       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317623138/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
        "date": "2026-12-18",
        "title": "Décembre — Québec Issime",
        "host": "Québec Issime",
@@ -8531,6 +9048,28 @@
        "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1189571678%252F136745182340%252F1%252Foriginal.20260724-195001%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3D9b8a9d52d4903fe6398ca93ad170549a&amp;w=940&amp;q=75",
        "comments": [],
        "id": 2924
+      },
+      {
+       "id": 2983,
+       "date": "2026-12-18",
+       "title": "🏐2 COURTS VOLLEYBALL - Friday 730 - 930 PM VENDREDI - ECOLE DES METIERS $13",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
+       "startTime": "19:30",
+       "endTime": "21:30",
+       "timeLabel": "19 h 30 – 21 h 30",
+       "price": "13 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317623138/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "date": "2026-12-18",
@@ -9114,28 +9653,6 @@
        ]
       },
       {
-       "id": 2984,
-       "date": "2026-12-19",
-       "title": "🏐 INDOOR VOLLEYBALL - SAMEDI 4-6 PM SATURDAY St-Henri FIRE STATION",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "Centre Saint-Henri (Fire Station), 530 Rue du Couvent, Montréal",
-       "startTime": "16:00",
-       "endTime": "18:00",
-       "timeLabel": "16 h – 18 h",
-       "price": "10 $",
-       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317634091/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/3/5/5/600_489697717.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
        "date": "2026-12-19",
        "title": "Ouverture de la patinoire ROYALMOUNT",
        "host": "ROYALMOUNT",
@@ -9158,6 +9675,28 @@
        "imageUrl": "https://static.rmnt.cloud/var/site/storage/images/8/7/6/3/723678-7-eng-GB/e11b417e13f2-Site-web-resize-1-.png",
        "comments": [],
        "id": 3154
+      },
+      {
+       "id": 2984,
+       "date": "2026-12-19",
+       "title": "🏐 INDOOR VOLLEYBALL - SAMEDI 4-6 PM SATURDAY St-Henri FIRE STATION",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "Centre Saint-Henri (Fire Station), 530 Rue du Couvent, Montréal",
+       "startTime": "16:00",
+       "endTime": "18:00",
+       "timeLabel": "16 h – 18 h",
+       "price": "10 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317634091/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/3/5/5/600_489697717.jpeg",
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "id": 2977,
@@ -9256,28 +9795,6 @@
        "id": 3156
       },
       {
-       "id": 2985,
-       "date": "2026-12-19",
-       "title": "🏐 SEMI COMPETITIVE VOLLEYBALL - Saturday 6-8 PM - St Henri FIRE STATION",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "Centre Saint-Henri (Fire Station), 530 Rue du Couvent, Montréal",
-       "startTime": "18:00",
-       "endTime": "20:00",
-       "timeLabel": "18 h – 20 h",
-       "price": "10 $",
-       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/316955489/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/3/5/5/600_489697717.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
        "id": 2802,
        "date": "2026-12-19",
        "title": "Souper de Noël des cycles supérieurs et des résidences",
@@ -9299,6 +9816,28 @@
         "bouffe",
         "danse",
         "social"
+       ]
+      },
+      {
+       "id": 2985,
+       "date": "2026-12-19",
+       "title": "🏐 SEMI COMPETITIVE VOLLEYBALL - Saturday 6-8 PM - St Henri FIRE STATION",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "Centre Saint-Henri (Fire Station), 530 Rue du Couvent, Montréal",
+       "startTime": "18:00",
+       "endTime": "20:00",
+       "timeLabel": "18 h – 20 h",
+       "price": "10 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/316955489/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/3/5/5/600_489697717.jpeg",
+       "comments": [],
+       "tags": [
+        "sport"
        ]
       },
       {
@@ -10068,28 +10607,6 @@
        ]
       },
       {
-       "id": 2988,
-       "date": "2026-12-20",
-       "title": "🏐2 COURTS VOLLEYBALL - Sunday 6-8 PM DIMANCHE - ECOLE DES METIERS $13",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
-       "startTime": "18:00",
-       "endTime": "20:00",
-       "timeLabel": "18 h – 20 h",
-       "price": "13 $",
-       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317338615/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
        "id": 2810,
        "date": "2026-12-20",
        "title": "A JAYDES CHRISTMAS",
@@ -10157,6 +10674,28 @@
        "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/1200x1800.jpg?mtime=1778757202",
        "comments": [],
        "id": 3174
+      },
+      {
+       "id": 2988,
+       "date": "2026-12-20",
+       "title": "🏐2 COURTS VOLLEYBALL - Sunday 6-8 PM DIMANCHE - ECOLE DES METIERS $13",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
+       "startTime": "18:00",
+       "endTime": "20:00",
+       "timeLabel": "18 h – 20 h",
+       "price": "13 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317338615/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "date": "2026-12-20",
@@ -10420,7 +10959,7 @@
    "rangeLabel": "Du lundi 21 décembre au dimanche 27 décembre",
    "shortLabel": "21 déc. – 27 déc.",
    "windowStart": "2026-12-21",
-   "lastRefreshAt": "2026-12-10T07:24:32-05:00",
+   "lastRefreshAt": "2026-12-10T16:50:30-05:00",
    "allWeek": [],
    "days": [
     {
@@ -10730,6 +11269,28 @@
       },
       {
        "date": "2026-12-21",
+       "title": "Marc Hervieux — Noël Big Band",
+       "host": "Casino de Montréal",
+       "venue": "Cabaret du Casino",
+       "startTime": "19:30",
+       "endTime": "21:00",
+       "timeLabel": "19 h 30 – 21 h",
+       "price": "dès 69 $",
+       "note": "Chansons de Noël en big band swing avec La Sinfonia de Lanaudière; 90 min sans entracte, 18 ans et plus.",
+       "sourceUrl": "https://casinos.lotoquebec.com/fr/montreal/bars-spectacles/cabaret-du-casino/marc-hervieux-noel-big-band",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "musique"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://casinos.lotoquebec.com/.imaging/mte/casinos-theme/retinaLrg-1920w/website/casinos/montreal/bars-spectacles/cabaret-du-casino/marc-hervieux-noel-big-band/image/Marc-Hervieux-NBB-2026_Siteweb_1400x788.jpg",
+       "comments": [],
+       "id": 2820
+      },
+      {
+       "date": "2026-12-21",
        "title": "À la messe de minuit",
        "host": "Les Violons du Roy",
        "venue": "Maison symphonique, Place des Arts",
@@ -10750,28 +11311,6 @@
        "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/Alamessedeminiut_PhotoDavidMendozaHélaine_2400x1035.jpg?mtime=1774372678",
        "comments": [],
        "id": 2821
-      },
-      {
-       "date": "2026-12-21",
-       "title": "Marc Hervieux — Noël Big Band",
-       "host": "Casino de Montréal",
-       "venue": "Cabaret du Casino",
-       "startTime": "19:30",
-       "endTime": "21:00",
-       "timeLabel": "19 h 30 – 21 h",
-       "price": "dès 69 $",
-       "note": "Chansons de Noël en big band swing avec La Sinfonia de Lanaudière; 90 min sans entracte, 18 ans et plus.",
-       "sourceUrl": "https://casinos.lotoquebec.com/fr/montreal/bars-spectacles/cabaret-du-casino/marc-hervieux-noel-big-band",
-       "category": "groupe",
-       "dance": false,
-       "tags": [
-        "musique"
-       ],
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://casinos.lotoquebec.com/.imaging/mte/casinos-theme/retinaLrg-1920w/website/casinos/montreal/bars-spectacles/cabaret-du-casino/marc-hervieux-noel-big-band/image/Marc-Hervieux-NBB-2026_Siteweb_1400x788.jpg",
-       "comments": [],
-       "id": 2820
       },
       {
        "date": "2026-12-21",
@@ -12471,28 +13010,6 @@
        "id": 3205
       },
       {
-       "id": 2989,
-       "date": "2026-12-25",
-       "title": "🏐2 COURTS VOLLEYBALL - Friday 730 - 930 PM VENDREDI - ECOLE DES METIERS $13",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
-       "startTime": "19:30",
-       "endTime": "21:30",
-       "timeLabel": "19 h 30 – 21 h 30",
-       "price": "13 $",
-       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317718942/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
        "date": "2026-12-25",
        "title": "Patins Platines — DJ Yuki B sur glace",
        "host": "Quartier des spectacles",
@@ -12515,6 +13032,28 @@
        "imageUrl": null,
        "comments": [],
        "id": 2862
+      },
+      {
+       "id": 2989,
+       "date": "2026-12-25",
+       "title": "🏐2 COURTS VOLLEYBALL - Friday 730 - 930 PM VENDREDI - ECOLE DES METIERS $13",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
+       "startTime": "19:30",
+       "endTime": "21:30",
+       "timeLabel": "19 h 30 – 21 h 30",
+       "price": "13 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317718942/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "date": "2026-12-25",
@@ -13658,28 +14197,6 @@
        ]
       },
       {
-       "id": 2994,
-       "date": "2026-12-27",
-       "title": "🏐2 COURTS VOLLEYBALL - Sunday 6-8 PM DIMANCHE - ECOLE DES METIERS $13",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
-       "startTime": "18:00",
-       "endTime": "20:00",
-       "timeLabel": "18 h – 20 h",
-       "price": "13 $",
-       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317338616/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
        "date": "2026-12-27",
        "title": "New Orleans Blues — souper-spectacle",
        "host": "Espace St-Denis",
@@ -13725,6 +14242,28 @@
        "imageUrl": "https://www.olympiamontreal.com/wp-content/uploads/2026/11/NDA-2426x1365-1.jpg",
        "comments": [],
        "id": 2892
+      },
+      {
+       "id": 2994,
+       "date": "2026-12-27",
+       "title": "🏐2 COURTS VOLLEYBALL - Sunday 6-8 PM DIMANCHE - ECOLE DES METIERS $13",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
+       "startTime": "18:00",
+       "endTime": "20:00",
+       "timeLabel": "18 h – 20 h",
+       "price": "13 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317338616/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "date": "2026-12-27",
@@ -13876,7 +14415,7 @@
    "rangeLabel": "Du lundi 28 décembre au dimanche 3 janvier",
    "shortLabel": "28 déc. – 3 janv.",
    "windowStart": "2026-12-28",
-   "lastRefreshAt": "2026-12-10T07:24:32-05:00",
+   "lastRefreshAt": "2026-12-10T16:50:30-05:00",
    "allWeek": [],
    "days": [
     {
@@ -16608,29 +17147,6 @@
       },
       {
        "date": "2027-01-02",
-       "title": "LaFête 2027 — milonga hybride du samedi",
-       "host": "Projet Tango / Studio Tango Montréal",
-       "venue": "Studio Tango Montréal, 7755, boul. Saint-Laurent, #200, Montréal",
-       "startTime": "20:30",
-       "endTime": "02:00",
-       "timeLabel": "20 h 30 – 2 h",
-       "price": "42 $ à 52 $ selon la date d'achat",
-       "note": "Musique live de l'Ensemble Quinteto Nuevo (répertoire Piazzolla), DJ Bruno Afonso et performances de Pablo et Noel.",
-       "sourceUrl": "https://studiotango.ca/la-fete-fr",
-       "category": "groupe",
-       "tags": [
-        "danse",
-        "musique",
-        "party"
-       ],
-       "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": []
-      },
-      {
-       "date": "2027-01-02",
        "title": "LaFête 2027 — Milonga hybride (Quinteto Nuevo)",
        "host": "Projet Tango / Studio Tango Montréal",
        "venue": "Studio Tango Montréal, 7755 boulevard Saint-Laurent, #200",
@@ -16647,6 +17163,29 @@
         "musique",
         "social"
        ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": []
+      },
+      {
+       "date": "2027-01-02",
+       "title": "LaFête 2027 — milonga hybride du samedi",
+       "host": "Projet Tango / Studio Tango Montréal",
+       "venue": "Studio Tango Montréal, 7755, boul. Saint-Laurent, #200, Montréal",
+       "startTime": "20:30",
+       "endTime": "02:00",
+       "timeLabel": "20 h 30 – 2 h",
+       "price": "42 $ à 52 $ selon la date d'achat",
+       "note": "Musique live de l'Ensemble Quinteto Nuevo (répertoire Piazzolla), DJ Bruno Afonso et performances de Pablo et Noel.",
+       "sourceUrl": "https://studiotango.ca/la-fete-fr",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "musique",
+        "party"
+       ],
+       "dance": true,
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
@@ -16987,7 +17526,7 @@
    "rangeLabel": "Du lundi 4 janvier au dimanche 10 janvier",
    "shortLabel": "4 janv. – 10 janv.",
    "windowStart": "2027-01-04",
-   "lastRefreshAt": "2026-12-10T07:24:32-05:00",
+   "lastRefreshAt": "2026-12-10T16:50:30-05:00",
    "days": [
     {
      "date": "2027-01-04",
@@ -18839,7 +19378,7 @@
    "rangeLabel": "Du lundi 11 janvier au dimanche 17 janvier",
    "shortLabel": "11 janv. – 17 janv.",
    "windowStart": "2027-01-11",
-   "lastRefreshAt": "2026-12-10T07:24:32-05:00",
+   "lastRefreshAt": "2026-12-10T16:50:30-05:00",
    "days": [
     {
      "date": "2027-01-11",
@@ -19471,5 +20010,5 @@
    ]
   }
  ],
- "lastRefreshAt": "2026-12-10T07:24:32-05:00"
+ "lastRefreshAt": "2026-12-10T16:50:30-05:00"
 }
