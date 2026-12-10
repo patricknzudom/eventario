@@ -299,6 +299,7 @@
   }
   .tag.deja{background:#E5F7EA;color:#1E7A34}
   .c-row{display:flex;gap:12px;align-items:stretch}
+   .c-image{width:100%;max-height:200px;object-fit:cover;border-radius:12px;margin-top:8px;display:block}
    .c-thumb{width:44px;height:44px;flex:0 0 44px;border-radius:10px;overflow:hidden;background:var(--fond);display:flex;align-items:center;justify-content:center}
    .c-thumb-img{width:100%;height:100%;object-fit:cover;display:block}
    .c-thumb-lettre{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700}
@@ -1843,14 +1844,8 @@ function card(e, day){
     if(a) tags += '<span class="tag" style="background:' + a.fond + ';color:' + a.texte + '">' + esc(a.court) + "</span>";
   });
   if(picked && (typeof isEventSynced === "function" ? isEventSynced(e) : e.pickStatus === "ajoute") && !e.alreadyInCalendar) tags += '<span class="tag ajoute">✓ Au calendrier</span>';
-  var activitePrincipale = ((e.tags && e.tags.length) ? e.tags[0] : "social");
-  var a0 = activiteParId(activitePrincipale) || {fond:"#ECECF0", texte:"#48484A", court:"?"};
-  var thumbHtml = e.imageUrl
-    ? '<img class="c-thumb-img" src="' + esc(e.imageUrl) + '" alt="" loading="lazy">'
-    : '<span class="c-thumb-lettre" style="background:' + a0.fond + ';color:' + a0.texte + '">' + esc(String(e.title || "?").trim().charAt(0).toUpperCase()) + '</span>';
   var corps = el(
     '<div class="c-row">' +
-    '<div class="c-thumb">' + thumbHtml + '</div>' +
     '<div class="c-heure">' + esc(fmtPlage(e)) + "</div>" +
     '<div class="c-barre" style="background:' + couleur + '"></div>' +
     '<div class="c-main">' +
@@ -1861,6 +1856,10 @@ function card(e, day){
     (e.sourceUrl ? '<div class="c-tags"><a class="c-source" href="' + esc(e.sourceUrl) + '" target="_blank" rel="noopener">Source ↗</a></div>' : "") +
     "</div></div>"
   );
+  if(e.imageUrl){
+    var img = el('<img class="c-image" src="' + esc(e.imageUrl) + '" alt="" loading="lazy">');
+    corps.appendChild(img);
+  }
   corps.appendChild(controles);
   /* Taper la carte ouvre le détail, comme dans la vue calendrier. */
   corps.addEventListener("click", function(ev){
