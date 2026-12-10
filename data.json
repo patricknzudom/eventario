@@ -56,7 +56,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://www.mcgill.ca/sites/all/themes/moriarty/images/mcgill_crest.png",
+       "imageUrl": null,
        "comments": [],
        "id": 2912
       },
@@ -190,7 +190,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://www.facebook.com/images/login/QrCodeLoginPizza.jpg",
+       "imageUrl": null,
        "comments": [],
        "tags": [
         "arts"
@@ -391,7 +391,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://roammontreal.com/images/og-default.png",
+       "imageUrl": null,
        "comments": [],
        "tags": [
         "arts"
@@ -621,7 +621,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://evenko.ca/logo.svg?w=115&amp;h=73",
+       "imageUrl": null,
        "comments": [],
        "id": 3068
       },
@@ -666,7 +666,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://evenko.ca/logo.svg?w=115&amp;h=73",
+       "imageUrl": null,
        "comments": [],
        "id": 3070
       },
@@ -1395,7 +1395,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://roammontreal.com/images/og-default.png",
+       "imageUrl": null,
        "comments": [],
        "tags": [
         "musique"
@@ -1441,7 +1441,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://www.mcgill.ca/sites/all/themes/moriarty/images/mcgill_crest.png",
+       "imageUrl": null,
        "comments": [],
        "id": 2914
       },
@@ -1804,7 +1804,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://evenko.ca/logo.svg?w=115&amp;h=73",
+       "imageUrl": null,
        "comments": [],
        "id": 3080
       }
@@ -1945,7 +1945,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://www.mcgill.ca/music/files/music/moriarty_logo.png",
+       "imageUrl": null,
        "comments": [],
        "id": 2915
       },
@@ -2145,7 +2145,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": null,
+       "imageUrl": "https://onhuddle.co/en/event/candlelight-christmas-classics-96304/opengraph-image?ab7b748fab1f5a1d",
        "comments": [],
        "tags": [
         "musique"
@@ -2369,7 +2369,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": "ajoute",
-       "imageUrl": "https://www.mcgill.ca/sites/all/themes/moriarty/images/mcgill_crest.png",
+       "imageUrl": null,
        "comments": [
         {
          "text": "pas de lien",
@@ -2396,7 +2396,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://www.placedesarts.com/dist/src/images/logo.svg",
+       "imageUrl": null,
        "comments": [],
        "tags": [
         "musique",
@@ -2736,7 +2736,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://evenko.ca/logo.svg?w=115&amp;h=73",
+       "imageUrl": null,
        "comments": [],
        "id": 3084
       },
@@ -2925,7 +2925,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://roammontreal.com/images/og-default.png",
+       "imageUrl": null,
        "comments": [],
        "tags": [
         "arts",
@@ -3526,7 +3526,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://www.mcgill.ca/music/files/music/moriarty_logo.png",
+       "imageUrl": null,
        "comments": [],
        "tags": [
         "musique"
@@ -3615,7 +3615,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://www.mcgill.ca/music/files/music/moriarty_logo.png",
+       "imageUrl": null,
        "comments": [],
        "tags": [
         "musique"
@@ -3775,7 +3775,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://www.placedesarts.com/dist/src/images/logo.svg",
+       "imageUrl": null,
        "comments": [],
        "tags": [
         "musique"
@@ -3819,7 +3819,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://www.placedesarts.com/dist/src/images/logo.svg",
+       "imageUrl": null,
        "comments": [],
        "tags": [
         "musique"
@@ -3973,7 +3973,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://woow.city/en/icon-512.png",
+       "imageUrl": null,
        "comments": [],
        "tags": [
         "musique"
@@ -4203,7 +4203,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://sp-ao.shortpixel.ai/client/to_webp,q_lossless,ret_img/https://www.olympiamontreal.com/wp-content/uploads/2019/10/Logo-Olympia-Red.png",
+       "imageUrl": null,
        "comments": [],
        "id": 3092
       },
@@ -4247,7 +4247,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://evenko.ca/logo.svg?w=115&amp;h=73",
+       "imageUrl": null,
        "comments": [],
        "id": 3094
       },
@@ -4320,7 +4320,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://roammontreal.com/images/og-default.png",
+       "imageUrl": null,
        "comments": [],
        "tags": [
         "arts",
@@ -4456,7 +4456,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://www.mcgill.ca/music/files/music/moriarty_logo.png",
+       "imageUrl": null,
        "comments": [],
        "tags": [
         "musique"
@@ -4679,7 +4679,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://www.placedesarts.com/dist/src/images/logo.svg",
+       "imageUrl": null,
        "comments": [],
        "tags": [
         "musique"
@@ -4946,7 +4946,7 @@
        "dance": true,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://staging.bailaspot.com/og-default-v4.jpg",
+       "imageUrl": null,
        "comments": [],
        "tags": [
         "danse"
@@ -5081,7 +5081,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://evenko.ca/logo.svg?w=115&amp;h=73",
+       "imageUrl": null,
        "comments": [],
        "id": 3098
       },
@@ -5165,7 +5165,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://www.mcgill.ca/music/files/music/moriarty_logo.png",
+       "imageUrl": null,
        "comments": [],
        "tags": [
         "musique"
@@ -5187,7 +5187,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://www.mcgill.ca/sites/all/themes/moriarty/images/mcgill_crest.png",
+       "imageUrl": null,
        "comments": [],
        "tags": [
         "social",
@@ -5343,7 +5343,7 @@
        "dance": true,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://latindancemtl.ca/wp-content/uploads/2025/12/LDM-Banner-logo-768x432.png",
+       "imageUrl": "https://latindancemtl.ca/wp-content/uploads/2026/12/ldm-filler-lundi-loma.png",
        "comments": [],
        "tags": [
         "danse",
@@ -5503,7 +5503,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://www.mcgill.ca/sites/all/themes/moriarty/images/mcgill_crest.png",
+       "imageUrl": null,
        "comments": [],
        "id": 3102
       },
@@ -5689,7 +5689,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://www.mcgill.ca/music/files/music/moriarty_logo.png",
+       "imageUrl": null,
        "comments": [],
        "id": 2918
       },
@@ -5866,7 +5866,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://www.concordia.ca/etc/designs/concordia/clientlibs/img/news-default.jpg",
+       "imageUrl": null,
        "comments": [],
        "tags": [
         "musique"
@@ -5981,7 +5981,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://www.mcgill.ca/sites/all/themes/moriarty/images/mcgill_crest.png",
+       "imageUrl": null,
        "comments": [],
        "id": 3108
       },
@@ -6025,7 +6025,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://evenko.ca/logo.svg?w=115&amp;h=73",
+       "imageUrl": null,
        "comments": [],
        "id": 3110
       },
@@ -6168,7 +6168,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://www.mcgill.ca/music/files/music/moriarty_logo.png",
+       "imageUrl": null,
        "comments": [],
        "id": 2919
       },
@@ -6300,7 +6300,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://www.concordia.ca/etc/designs/concordia/clientlibs/img/news-default.jpg",
+       "imageUrl": null,
        "comments": [],
        "tags": [
         "musique"
@@ -6529,7 +6529,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": null,
+       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/1200x1800.jpg?mtime=1778757202",
        "comments": [],
        "id": 3118
       },
@@ -6573,7 +6573,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://evenko.ca/logo.svg?w=115&amp;h=73",
+       "imageUrl": null,
        "comments": [],
        "id": 3120
       },
@@ -6619,7 +6619,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://sp-ao.shortpixel.ai/client/to_webp,q_lossless,ret_img/https://www.olympiamontreal.com/wp-content/uploads/2019/10/Logo-Olympia-Red.png",
+       "imageUrl": null,
        "comments": [],
        "id": 3122
       },
@@ -7222,7 +7222,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": null,
+       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/1200x1800.jpg?mtime=1778757202",
        "comments": [],
        "id": 3128
       },
@@ -8031,7 +8031,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": null,
+       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/1200x1800.jpg?mtime=1778757202",
        "comments": [],
        "id": 3140
       },
@@ -8220,7 +8220,7 @@
        "dance": true,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://evenko.ca/logo.svg?w=115&amp;h=73",
+       "imageUrl": null,
        "comments": [],
        "id": 3148
       },
@@ -8777,7 +8777,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://static.rmnt.cloud/build/images/svg/logo-text.svg?20261127-092855",
+       "imageUrl": null,
        "comments": [],
        "id": 3154
       },
@@ -8825,7 +8825,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": null,
+       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/1200x1800.jpg?mtime=1778757202",
        "comments": [],
        "id": 3156
       },
@@ -9450,7 +9450,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://noeldansleparc.com/wp-content/uploads/2026/10/Logo_NDLP-couleur-1.webp",
+       "imageUrl": "https://noeldansleparc.com/wp-content/uploads/2025/12/ambiance-noel3.jpg",
        "comments": [],
        "id": 3169
       },
@@ -9567,7 +9567,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": null,
+       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/1200x1800.jpg?mtime=1778757202",
        "comments": [],
        "id": 3174
       },
@@ -9682,7 +9682,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://noeldansleparc.com/wp-content/uploads/2026/10/Logo_NDLP-couleur-1.webp",
+       "imageUrl": "https://noeldansleparc.com/wp-content/uploads/2025/12/ambiance-noel3.jpg",
        "comments": [],
        "id": 3179
       },
@@ -9770,7 +9770,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://noelmontreal.ca/grandmarchedenoel/wp-content/uploads/sites/3/2025/11/logo-shadow-darker-1024x469.png",
+       "imageUrl": null,
        "comments": [],
        "id": 2813
       },
@@ -9794,7 +9794,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://noeldansleparc.com/wp-content/uploads/2022/09/logo.png",
+       "imageUrl": null,
        "comments": [],
        "id": 2815
       },
@@ -9818,7 +9818,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://noelmontreal.ca/villagedenoel/wp-content/uploads/sites/2/2025/11/logo-shadow-darker-1024x469.png",
+       "imageUrl": null,
        "comments": [],
        "id": 2814
       },
@@ -9932,7 +9932,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://noeldansleparc.com/wp-content/uploads/2026/10/Logo_NDLP-couleur-1.webp",
+       "imageUrl": "https://noeldansleparc.com/wp-content/uploads/2025/12/ambiance-noel3.jpg",
        "comments": [],
        "id": 2818
       },
@@ -9952,7 +9952,7 @@
        "dance": true,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://latindancemtl.ca/wp-content/uploads/2025/12/LDM-Banner-logo-768x432.png",
+       "imageUrl": "https://latindancemtl.ca/wp-content/uploads/2026/12/ldm-filler-lundi-loma.png",
        "comments": [],
        "tags": [
         "danse",
@@ -10044,7 +10044,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": null,
+       "imageUrl": "https://www.cinematheque.qc.ca/workspace/uploads/projections/gandahar_image_06_res-fr-1792500063.jpg",
        "comments": [],
        "id": 2822
       },
@@ -10113,7 +10113,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": null,
+       "imageUrl": "https://www.cvm.qc.ca/wp-content/uploads/Faites_gaffe_EVENEMENT-2.jpg",
        "comments": [],
        "id": 3184
       },
@@ -10214,7 +10214,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://noelmontreal.ca/grandmarchedenoel/wp-content/uploads/sites/3/2025/11/logo-shadow-darker-1024x469.png",
+       "imageUrl": null,
        "comments": [],
        "id": 2823
       },
@@ -10238,7 +10238,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://noeldansleparc.com/wp-content/uploads/2022/09/logo.png",
+       "imageUrl": null,
        "comments": [],
        "id": 2825
       },
@@ -10262,7 +10262,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://noelmontreal.ca/villagedenoel/wp-content/uploads/sites/2/2025/11/logo-shadow-darker-1024x469.png",
+       "imageUrl": null,
        "comments": [],
        "id": 2824
       },
@@ -10466,7 +10466,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://noeldansleparc.com/wp-content/uploads/2026/10/Logo_NDLP-couleur-1.webp",
+       "imageUrl": "https://noeldansleparc.com/wp-content/uploads/2025/12/ambiance-noel3.jpg",
        "comments": [],
        "id": 2828
       },
@@ -10558,7 +10558,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": null,
+       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/Grease_1000x1500.jpg?mtime=1778757306",
        "comments": [],
        "id": 2836
       },
@@ -10648,7 +10648,7 @@
        "dance": true,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://staging.bailaspot.com/og-default-v4.jpg",
+       "imageUrl": null,
        "comments": [],
        "tags": [
         "danse",
@@ -10750,7 +10750,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://noelmontreal.ca/grandmarchedenoel/wp-content/uploads/sites/3/2025/11/logo-shadow-darker-1024x469.png",
+       "imageUrl": null,
        "comments": [],
        "id": 2841
       },
@@ -10774,7 +10774,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://noeldansleparc.com/wp-content/uploads/2022/09/logo.png",
+       "imageUrl": null,
        "comments": [],
        "id": 2843
       },
@@ -10798,7 +10798,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://noelmontreal.ca/villagedenoel/wp-content/uploads/sites/2/2025/11/logo-shadow-darker-1024x469.png",
+       "imageUrl": null,
        "comments": [],
        "id": 2842
       },
@@ -10934,7 +10934,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://noeldansleparc.com/wp-content/uploads/2026/10/Logo_NDLP-couleur-1.webp",
+       "imageUrl": "https://noeldansleparc.com/wp-content/uploads/2025/12/ambiance-noel3.jpg",
        "comments": [],
        "id": 2849
       },
@@ -11026,7 +11026,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": null,
+       "imageUrl": "https://www.cinematheque.qc.ca/workspace/uploads/projections/santa-claus-is-a-stinker-fr-1632494377-fr-1636057790.jpg",
        "comments": [],
        "id": 2852
       },
@@ -11073,7 +11073,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://static.rmnt.cloud/build/images/svg/logo-text.svg?20261127-092855",
+       "imageUrl": null,
        "comments": [],
        "id": 3190
       },
@@ -11223,7 +11223,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://noelmontreal.ca/grandmarchedenoel/wp-content/uploads/sites/3/2025/11/logo-shadow-darker-1024x469.png",
+       "imageUrl": null,
        "comments": [],
        "id": 2854
       },
@@ -11247,7 +11247,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://noeldansleparc.com/wp-content/uploads/2022/09/logo.png",
+       "imageUrl": null,
        "comments": [],
        "id": 2855
       },
@@ -11560,7 +11560,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://noelmontreal.ca/grandmarchedenoel/wp-content/uploads/sites/3/2025/11/logo-shadow-darker-1024x469.png",
+       "imageUrl": null,
        "comments": [],
        "id": 2858
       },
@@ -11583,7 +11583,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://sp-ao.shortpixel.ai/client/to_webp,q_lossless,ret_img/https://www.olympiamontreal.com/wp-content/uploads/2019/10/Logo-Olympia-Red.png",
+       "imageUrl": null,
        "comments": [],
        "id": 2859
       },
@@ -11939,7 +11939,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://noelmontreal.ca/grandmarchedenoel/wp-content/uploads/sites/3/2025/11/logo-shadow-darker-1024x469.png",
+       "imageUrl": null,
        "comments": [],
        "id": 2865
       },
@@ -12074,7 +12074,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": null,
+       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/Grease_1000x1500.jpg?mtime=1778757306",
        "comments": [],
        "id": 2870
       },
@@ -12185,7 +12185,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://sp-ao.shortpixel.ai/client/to_webp,q_lossless,ret_img/https://www.olympiamontreal.com/wp-content/uploads/2019/10/Logo-Olympia-Red.png",
+       "imageUrl": null,
        "comments": [],
        "id": 2872
       },
@@ -12328,7 +12328,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://clubsoda.ca/assets/img/logo-club-soda.png",
+       "imageUrl": "https://clubsoda.ca/assets/img/events/party-du-temps-des-fetes-du-2pierrots-2026/1152X648-SITE-WEB-PARTY-DE-NOEL-1_2PIERROTS.png",
        "comments": [],
        "id": 2878
       },
@@ -12470,7 +12470,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": null,
+       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/1200x1800.jpg?mtime=1778757202",
        "comments": [],
        "id": 3213
       }
@@ -12546,7 +12546,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://noelmontreal.ca/grandmarchedenoel/wp-content/uploads/sites/3/2025/11/logo-shadow-darker-1024x469.png",
+       "imageUrl": null,
        "comments": [],
        "id": 2881
       },
@@ -12656,7 +12656,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://cdn.lepointdevente.com/themes/tpos/logo-on-dark-fr-5f32b556.svg",
+       "imageUrl": null,
        "comments": [],
        "tags": [
         "musique"
@@ -12771,7 +12771,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": null,
+       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/Grease_1000x1500.jpg?mtime=1778757306",
        "comments": [],
        "id": 2889
       },
@@ -12906,7 +12906,7 @@
        ],
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://sp-ao.shortpixel.ai/client/to_webp,q_lossless,ret_img/https://www.olympiamontreal.com/wp-content/uploads/2019/10/Logo-Olympia-Red.png",
+       "imageUrl": null,
        "comments": [],
        "id": 2892
       },
@@ -13162,7 +13162,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": null,
+       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/1200x1800.jpg?mtime=1778757202",
        "comments": [],
        "id": 3217
       }
@@ -13360,7 +13360,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://noelmontreal.ca/grandmarchedenoel/wp-content/uploads/sites/3/2025/11/logo-shadow-darker-1024x469.png",
+       "imageUrl": null,
        "comments": [],
        "tags": [
         "plein-air",
@@ -13384,7 +13384,7 @@
        "dance": true,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": null,
+       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/Grease_1000x1500.jpg?mtime=1778757306",
        "comments": [],
        "tags": [
         "arts",
@@ -13431,7 +13431,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://sp-ao.shortpixel.ai/client/to_webp,q_lossless,ret_img/https://www.olympiamontreal.com/wp-content/uploads/2019/10/Logo-Olympia-Red.png",
+       "imageUrl": null,
        "comments": [],
        "tags": [
         "arts"
@@ -13476,7 +13476,7 @@
        "dance": true,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://latindancemtl.ca/wp-content/uploads/2025/12/LDM-Banner-logo-768x432.png",
+       "imageUrl": "https://latindancemtl.ca/wp-content/uploads/2026/12/ldm-filler-lundi-loma.png",
        "comments": [],
        "tags": [
         "danse",
@@ -13760,7 +13760,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://noelmontreal.ca/grandmarchedenoel/wp-content/uploads/sites/3/2025/11/logo-shadow-darker-1024x469.png",
+       "imageUrl": null,
        "comments": [],
        "tags": [
         "bouffe",
@@ -13784,7 +13784,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": null,
+       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/Grease_1000x1500.jpg?mtime=1778757306",
        "comments": [],
        "tags": [
         "arts",
@@ -13852,7 +13852,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://sp-ao.shortpixel.ai/client/to_webp,q_lossless,ret_img/https://www.olympiamontreal.com/wp-content/uploads/2019/10/Logo-Olympia-Red.png",
+       "imageUrl": null,
        "comments": [],
        "tags": [
         "arts",
@@ -13898,7 +13898,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": null,
+       "imageUrl": "https://zlljurnuzptgewcgxxqb.supabase.co/storage/v1/object/public/venues/6db5d723-60f1-455a-89e6-340a0b2e4182-full.png",
        "comments": [],
        "tags": [
         "arts",
@@ -13921,7 +13921,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": null,
+       "imageUrl": "https://zlljurnuzptgewcgxxqb.supabase.co/storage/v1/object/public/venues/6db5d723-60f1-455a-89e6-340a0b2e4182-full.png",
        "comments": [],
        "tags": [
         "arts"
@@ -13965,7 +13965,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": null,
+       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/Grease_1000x1500.jpg?mtime=1778757306",
        "comments": [],
        "tags": [
         "arts",
@@ -13988,7 +13988,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://clubsoda.ca/assets/img/logo-club-soda.png",
+       "imageUrl": null,
        "comments": [],
        "tags": [
         "musique",
@@ -14124,7 +14124,7 @@
        "dance": true,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": "https://staging.bailaspot.com/og-default-v4.jpg",
+       "imageUrl": null,
        "comments": [],
        "tags": [
         "danse",
@@ -14198,7 +14198,7 @@
        "dance": false,
        "alreadyInCalendar": false,
        "pickStatus": null,
-       "imageUrl": null,
+       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/1200x1800.jpg?mtime=1778757202",
        "comments": [],
        "id": 3223
       },
