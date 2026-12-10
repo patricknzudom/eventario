@@ -2217,6 +2217,7 @@ function card(e, day){
   /* corps : heure à gauche, barre de couleur du type, contenu */
   var tags = "";
   if(dejaAuCalendrier(e)) tags += '<span class="tag deja">✓ Au calendrier</span>';
+  if(e.nuitPrecedente) tags += '<span class="tag">Depuis ' + esc(String(nomJour(e.nuitPrecedente)).toLowerCase()) + "</span>";
   if(e.price) tags += '<span class="tag prix">' + esc(e.price) + "</span>";
   if(RECURRENTS[String(e.title || "").toLowerCase().trim()]) tags += '<span class="tag" style="background:#E5E5EA;color:#3A3A3C">Récurrent</span>';
   var dist = distanceEvenement(e);
@@ -4224,7 +4225,7 @@ document.addEventListener("keydown", function(ev){
     }
   }, true);
 })();
-function pruneExpiredState(t0){ var keep = {}; eachEvent(function(e){ keep[keyOf(e)] = true; }); var changed = false; [state.picks, state.dismissed, state.exported, state.touched].forEach(function(obj){ if(!obj) return; Object.keys(obj).forEach(function(k){ var m = k.match(/^(\d{4}-\d{2}-\d{2})/); if((m && m[1] < t0) || !keep[k]){ delete obj[k]; changed = true; } }); }); if(changed) saveState(); }
+function pruneExpiredState(t0){ var keep = {}; eachEvent(function(e){ keep[keyOf(e)] = true; }); var changed = false; [state.picks, state.dismissed, state.exported, state.touched].forEach(function(obj){ if(!obj) return; Object.keys(obj).forEach(function(k){ if(!keep[k]){ delete obj[k]; changed = true; } }); }); if(changed) saveState(); }
   
 /* ---------- Démarrage ---------- */
 var JOURS_FR = ["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
@@ -4361,6 +4362,18 @@ function demarrer(){
        on retire les semaines terminées, les jours passés et les
        événements déjà finis. */
     var t0 = todayToronto();
+    /* Un événement de la veille qui finit après minuit (ex. 22 h → 3 h)
+       reste visible aujourd'hui, en tête de liste, jusqu'à sa fin.
+       Collecté avant de retirer les jours passés. */
+    var nuitPrec = [];
+    (DATA.weeks || []).forEach(function(w){
+      (w.days || []).forEach(function(dd){
+        if(dd.date >= t0) return;
+        (dd.events || []).forEach(function(e){
+          if(eventEnd(e) > nowToronto()){ e.nuitPrecedente = dd.date; nuitPrec.push(e); }
+        });
+      });
+    });
     DATA.weeks = (DATA.weeks || []).filter(function(w){ return w.weekEnd >= t0; });
     DATA.weeks.forEach(function(w){
       w.days = w.days.filter(function(dd){ return dd.date >= t0; });
@@ -4391,6 +4404,10 @@ function demarrer(){
       document.getElementById("main").innerHTML =
         '<p class="vide">Aucun événement</p>';
       return;
+    }
+    var premiere = JOURS[0];
+    if(premiere && premiere.date === t0 && nuitPrec.length){
+      premiere.events = nuitPrec.concat(premiere.events);
     }
     /* Chaque appareil garde ses propres choix : on n'importe pas les
        picks venus du serveur ni de data.json. */
