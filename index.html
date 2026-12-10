@@ -301,6 +301,21 @@
   .c-row{display:flex;gap:12px;align-items:stretch}
    .plan-marker-num{width:26px;height:26px;border-radius:50%;background:#007AFF;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
    .c-image{width:100%;height:auto;max-height:300px;object-fit:contain;border-radius:12px;margin-top:10px;display:block;background:var(--fond-doux)}
+   .prochaine-sortie{background:var(--fond-doux);border-radius:14px;padding:10px 14px;margin:8px 0 10px}
+   .prochaine-label{display:block;font-size:11px;font-weight:600;text-transform:uppercase;color:var(--gris);letter-spacing:.4px}
+   .prochaine-titre{display:block;font-size:16px;font-weight:600;margin:2px 0 1px}
+   .prochaine-quand{display:block;font-size:13px;color:var(--gris-texte)}
+   .tag.rappel{background:#FFE9E7;color:#D70015}
+   @media (prefers-color-scheme: dark){ .tag.rappel{background:#3A1F1D;color:#FF6961} }
+   .plan-etape-rangee{display:flex;justify-content:flex-end;margin-bottom:2px}
+   .plan-ordre{display:inline-flex;gap:6px}
+   .plan-ordre-btn{width:36px;height:32px;border-radius:8px;border:1px solid var(--separateur);background:var(--carte);color:var(--bleu-texte);font-size:15px;cursor:pointer}
+   .plan-ordre-btn:disabled{opacity:.3;cursor:default}
+   .plan-ordre-btn:active{opacity:.65}
+   .plan-deplacement{display:flex;gap:6px;margin:10px 0 4px}
+   .plan-dep-btn{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--separateur);background:var(--carte);color:var(--texte);font-size:14px;font-weight:600;cursor:pointer}
+   .plan-dep-btn.actif{background:var(--bleu);color:#fff;border-color:var(--bleu)}
+   .plan-dep-btn:active{opacity:.7}
    .c-thumb{width:44px;height:44px;flex:0 0 44px;border-radius:10px;overflow:hidden;background:var(--fond);display:flex;align-items:center;justify-content:center}
    .c-thumb-img{width:100%;height:100%;object-fit:cover;display:block}
    .c-thumb-lettre{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700}
@@ -948,6 +963,7 @@ function filtresCourants(){
 }
 var DATA = null;
 var METEO = null; // tableau {date, temp, code}
+var METEO_H = null; // tableau {date, heure, temp, code} : météo par heure
 var PLAN_MAP = null, LIEUX_MAP = null, DETAIL_MAP = null;
 var JOURS = [];      // fourchette de 21 jours à partir d'aujourd'hui (jour présent inclus)
 var state = loadState();
@@ -1028,6 +1044,8 @@ function normalize(s){
     filtres: filtres,
     filtresCal: filtresCal,
     rapides: rapides,
+    ordrePlan: (Array.isArray(s.ordrePlan) && s.ordrePlan.length) ? s.ordrePlan : {},
+    deplacement: (s.deplacement === "transit" || s.deplacement === "marche" || s.deplacement === "auto") ? s.deplacement : "transit",
     hintSwipe: !!s.hintSwipe,
     wishlist: s.wishlist || {},
     seen: Array.isArray(s.seen) ? s.seen : [],
@@ -1151,6 +1169,135 @@ function eventEnd(e, spanEnd){
   return end;
 }
 function isPast(e, spanEnd){ return eventEnd(e, spanEnd) < nowToronto(); }
+/* ---------- Ajouts : prix inconnu, coût du plan, trajet réel ---------- */
+function prixConnu(e){
+  /* Vrai seulement si le prix est écrit dans les données (pas « à confirmer »). */
+  var p = String(e.price == null ? "" : e.price).toLowerCase().trim();
+  if(!p || p === "à confirmer" || p === "a confirmer") return null;
+  if(p.indexOf("gratuit") !== -1 || p.indexOf("free") !== -1) return 0;
+  var m = p.match(/(\d+(?:[.,]\d+)?)/);
+  if(!m) return null;
+  return parseFloat(m[1].replace(",", "."));
+}
+function coutPlan(picks){
+  var total = 0, inconnus = 0;
+  (picks || []).forEach(function(e){
+    var p = prixConnu(e);
+    if(p === null) inconnus++; else total += p;
+  });
+  return {total: total, inconnus: inconnus};
+}
+function texteCoutPlan(picks){
+  var c = coutPlan(picks);
+  var txt = "Coût estimé : " + c.total.toFixed(2).replace(".", ",") + " $";
+  if(c.inconnus) txt += " · prix inconnu : " + c.inconnus;
+  return txt;
+}
+/* Distance réelle entre deux arrêts géocodés (km). null si un lieu manque. */
+function distanceArrets(a, b){
+  var ca = coordLieu(a), cb = coordLieu(b);
+  if(!ca || !cb) return null;
+  return distanceKm(ca[0], ca[1], cb[0], cb[1]);
+}
+function dureeTrajetReelle(a, b){
+  /* Minutes estimées selon le mode choisi dans le plan. Sans coordonnées :
+     trajetMinutes() donne des minutes, pas une distance — on ne peut pas
+     inventer des km, on garde alors l'estimation du trajet. */
+  var mode = state.deplacement || "transit";
+  var km = distanceArrets(a, b);
+  if(km === null){
+    var m = trajetMinutes(a, b);
+    return {minutes: m, km: null, mode: mode};
+  }
+  if(km < 0.05) return {minutes: 0, km: km, mode: mode};
+  var vitesses = {transit: 18, marche: 4.8, auto: 24};
+  var v = vitesses[mode] || 18;
+  return {minutes: Math.max(1, Math.round(km / v * 60)), km: km, mode: mode};
+}
+function modeTrajetLabel(mode){
+  return mode === "marche" ? "à pied" : (mode === "auto" ? "en auto" : "en transport");
+}
+function texteTrajetLeg(leg){
+  /* « 25 min en transport · 2,3 km » ; sans coordonnées : « 25 min de trajet ». */
+  var base = dureeTexte(leg.t) + " de trajet";
+  if(leg.km !== null && leg.km !== undefined){
+    base = dureeTexte(leg.t) + " " + modeTrajetLabel(leg.mode);
+    if(leg.km >= 0.05) base += " · " + leg.km.toFixed(1).replace(".", ",") + " km";
+  }
+  return base;
+}
+/* ---------- Prochaine sortie (le prochain événement coché) ---------- */
+function debutEvenement(e){
+  var s = parseMin(e.startTime);
+  var dp = String(e.date || "").split("-");
+  if(s === null || dp.length < 3) return null;
+  return new Date(+dp[0], +dp[1] - 1, +dp[2], Math.floor(s / 60), s % 60);
+}
+function prochainChoix(){
+  var now = nowToronto();
+  var best = null;
+  eachEvent(function(e){
+    if(!isPicked(e) || isDismissed(e)) return;
+    var d = debutEvenement(e);
+    if(!d || d <= now) return;
+    if(!best || d < best.d) best = {e: e, d: d};
+  });
+  return best;
+}
+function prochaineSortieHtml(){
+  /* Bandeau « Prochaine sortie » visible dans la vue du jour. */
+  var p = prochainChoix();
+  if(!p) return "";
+  var ecart = Math.round((p.d - nowToronto()) / 60000);
+  var quand = p.e.date === todayToronto() ? ("dans " + dureeTexte(ecart)) : fullDayLabel({date: p.e.date, dayName: nomJour(p.e.date)});
+  return '<section class="prochaine-sortie"><div><span class="prochaine-label">Prochaine sortie</span>' +
+    '<span class="prochaine-titre">' + esc(p.e.title) + '</span>' +
+    '<span class="prochaine-quand">' + esc(quand) + ' · ' + esc(fmtPlage(p.e)) + '</span></div></section>';
+}
+/* ---------- Rappel visuel « commence dans 1 heure » ---------- */
+function rappelUneHeure(e){
+  /* true si l'événement commence dans moins d'une heure (aujourd'hui). */
+  if(e.date !== todayToronto()) return false;
+  var d = debutEvenement(e);
+  if(!d) return false;
+  var ecart = (d - nowToronto()) / 60000;
+  return ecart >= 0 && ecart < 60;
+}
+function etiquetteRappelUneHeure(e){
+  if(!rappelUneHeure(e)) return "";
+  var d = debutEvenement(e);
+  var ecart = Math.max(1, Math.round((d - nowToronto()) / 60000));
+  return '<span class="tag rappel">Commence dans ' + dureeTexte(ecart) + '</span>';
+}
+/* ---------- Ordre du plan du jour (boutons ↑ ↓, persisté) ---------- */
+function cleJourPlan(date){
+  return "plan:" + date;
+}
+function ordrePlanPour(day, picks){
+  /* Ordre gardé par l'utilisateur pour ce jour, sinon l'ordre chronologique. */
+  var garde = (state.ordrePlan && state.ordrePlan[cleJourPlan(day.date)]) || [];
+  if(!garde.length) return picks;
+  var parCle = {};
+  picks.forEach(function(e){ parCle[keyOf(e)] = e; });
+  var out = [];
+  garde.forEach(function(k){ if(parCle[k]){ out.push(parCle[k]); delete parCle[k]; } });
+  Object.keys(parCle).forEach(function(k){ out.push(parCle[k]); });
+  return out;
+}
+function sauvegarderOrdrePlan(day, picks){
+  if(!state.ordrePlan) state.ordrePlan = {};
+  state.ordrePlan[cleJourPlan(day.date)] = picks.map(function(e){ return keyOf(e); });
+  saveState();
+}
+function permuterOrdrePlan(day, picks, i, delta){
+  var j = i + delta;
+  if(i < 0 || i >= picks.length || j < 0 || j >= picks.length) return picks;
+  var nouveau = picks.slice();
+  var tmp = nouveau[i]; nouveau[i] = nouveau[j]; nouveau[j] = tmp;
+  sauvegarderOrdrePlan(day, nouveau);
+  return nouveau;
+}
+
 
 function seedPicks(){
   if(state.seeded) return;
@@ -1463,6 +1610,8 @@ function rendreContenu(main){
   var day = JOURS[curDay];
   var indice = indiceBalayage();
   if(indice) main.appendChild(indice);
+  var prochaine = prochaineSortieHtml();
+  if(prochaine) main.appendChild(el(prochaine));
   main.appendChild(tuYVas(day));
   /* « Toute la semaine » = les événements « toute la journée » d'Apple :
      en haut de chaque jour de la semaine concernée. */
@@ -1666,14 +1815,15 @@ function planJourHtml(day, picks){
   for(var j = 0; j < etapes.length - 1; j++){
     var a = etapes[j], b = etapes[j + 1];
     if(a.s === null || b.s === null){ legs.push(null); continue; }
-    var t = trajetMinutes(a.e, b.e);
+    var tr = dureeTrajetReelle(a.e, b.e);
+    var t = tr.minutes;
     var depart = b.s - t;
     var libre = depart - a.fin;
     /* Une alerte seulement si les deux horaires sont fixes. */
     var tard = a.fin + t > b.s && eventFlexProfile(a.e) === "strict" && eventFlexProfile(b.e) === "strict";
     totalTrajet += t;
     if(tard) chevauchements++;
-    legs.push({t: t, depart: depart, libre: libre, tard: tard});
+    legs.push({t: t, depart: depart, libre: libre, tard: tard, km: tr.km, mode: tr.mode});
   }
   var html = '<div class="plan-resume"><div class="plan-date">' + esc(fullDayLabel(day)) + '</div><div class="plan-stats">';
   html += '<span><strong>' + picks.length + '</strong> arrêt' + (picks.length > 1 ? 's' : '') + '</span>';
@@ -1681,6 +1831,7 @@ function planJourHtml(day, picks){
     html += '<span><strong>' + fmtMin(premier) + '</strong> → <strong>' + fmtMin(dernier) + '</strong></span>';
   }
   if(totalTrajet > 0) html += '<span><strong>~' + dureeTexte(totalTrajet) + '</strong> de trajet</span>';
+  html += '<span><strong>' + esc(texteCoutPlan(picks)) + '</strong></span>';
   html += '</div>';
   if(chevauchements){
     html += '<p class="plan-alerte" style="margin:8px 0 0;font-size:13px">' + chevauchements +
@@ -1711,6 +1862,15 @@ function planJourHtml(day, picks){
         '</div>';
     }
   }
+  var arrGeocodes = picks.filter(function(e){ return coordLieu(e); }).length;
+  if(picks.length > 1 && arrGeocodes > 1){
+    var modeActuel = state.deplacement || "transit";
+    html += '<div class="plan-deplacement" role="group" aria-label="Moyen de déplacement">' +
+      '<button type="button" class="plan-dep-btn' + (modeActuel === "transit" ? " actif" : "") + '" data-dep="transit">Transport</button>' +
+      '<button type="button" class="plan-dep-btn' + (modeActuel === "marche" ? " actif" : "") + '" data-dep="marche">À pied</button>' +
+      '<button type="button" class="plan-dep-btn' + (modeActuel === "auto" ? " actif" : "") + '" data-dep="auto">Auto</button>' +
+      '</div>';
+  }
   html += '<ol class="plan-liste">';
   for(var k = 0; k < etapes.length; k++){
     var st = etapes[k], ev = st.e;
@@ -1719,7 +1879,11 @@ function planJourHtml(day, picks){
       (st.s !== null && st.fin !== null && st.fin > st.s ? '<small>' + fmtMin(st.fin) + '</small>' : '') + '</div>';
     html += '<div class="plan-rail"><span class="plan-dot"></span>' +
       (k < etapes.length - 1 ? '<span class="plan-ligne"></span>' : '') + '</div>';
-    html += '<div class="plan-contenu"><button type="button" class="plan-carte" data-etape="' + k + '">' +
+    html += '<div class="plan-contenu"><div class="plan-etape-rangee"><span class="plan-ordre">' +
+      '<button type="button" class="plan-ordre-btn" data-ordre="up" data-etape="' + k + '" aria-label="Monter cet arrêt" ' + (k === 0 ? 'disabled' : '') + '>↑</button>' +
+      '<button type="button" class="plan-ordre-btn" data-ordre="down" data-etape="' + k + '" aria-label="Descendre cet arrêt" ' + (k === etapes.length - 1 ? 'disabled' : '') + '>↓</button>' +
+      '</span>' +
+      '</div><button type="button" class="plan-carte" data-etape="' + k + '">' +
       '<span class="plan-titre">' + esc(ev.title) + '</span>';
     if(ev.venue) html += '<span class="plan-lieu">' + esc(ev.venue) + '</span>';
     var tags = '';
@@ -1739,7 +1903,7 @@ function planJourHtml(day, picks){
         html += '<span class="plan-alerte">Chevauchement : tu arrives après le début</span>' +
           lienItineraire(etapes[k].e, etapes[k + 1].e);
       } else {
-        html += '<span>' + dureeTexte(leg.t) + ' de trajet</span>' + lienItineraire(etapes[k].e, etapes[k + 1].e);
+        html += '<span>' + esc(texteTrajetLeg(leg)) + '</span>' + lienItineraire(etapes[k].e, etapes[k + 1].e);
         if(leg.libre >= 20) html += ' · <span class="plan-libre">' + dureeTexte(leg.libre) + ' libre</span>';
       }
       html += '</div></div></li>';
@@ -1835,6 +1999,7 @@ function cartePopupHtml(e, mapVar){
 function ouvrirCarteJour(day, picks){
   var titre = document.querySelector("#feuilleCarte .feuille-top h2");
   if(titre) titre.textContent = "Plan du jour";
+  picks = ordrePlanPour(day, picks);
   document.getElementById("carteCorps").innerHTML = planJourHtml(day, picks);
   var boutons = document.querySelectorAll("#carteCorps .plan-carte");
   for(var i = 0; i < boutons.length; i++){
@@ -1851,9 +2016,31 @@ function ouvrirCarteJour(day, picks){
       partager(textePartagePlan(day, picks), "Plan du jour");
     });
   }
+  brancherPlanJour(day, picks);
   document.getElementById("voileCarte").classList.add("ouvert");
   document.getElementById("feuilleCarte").classList.add("ouverte");
   if(document.getElementById("planCarteMap")) setTimeout(function(){ initCarteMap("planCarteMap", picks, "plan"); }, 50);
+}
+function brancherPlanJour(day, picks){
+  /* Boutons ↑ ↓ de l'ordre et sélecteur de déplacement du plan du jour. */
+  var corps = document.getElementById("carteCorps");
+  if(!corps) return;
+  corps.querySelectorAll(".plan-ordre-btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      var i = parseInt(this.getAttribute("data-etape"), 10);
+      var delta = this.getAttribute("data-ordre") === "up" ? -1 : 1;
+      var actuel = ordrePlanPour(day, picks);
+      var nouveau = permuterOrdrePlan(day, actuel, i, delta);
+      ouvrirCarteJour(day, nouveau);
+    });
+  });
+  corps.querySelectorAll(".plan-dep-btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.deplacement = this.getAttribute("data-dep");
+      saveState();
+      ouvrirCarteJour(day, ordrePlanPour(day, picks));
+    });
+  });
 }
 function ouvrirCarteLieux(){
   var day = JOURS[curDay];
@@ -1884,6 +2071,7 @@ function fermerCarteJour(){
 function tuYVas(day){
   var picks = visibleEvents(day.events).filter(function(e){ return isPicked(e) && matchFilter(e, state.filtres); });
   picks.sort(function(a, b){ return String(a.startTime || "99").localeCompare(String(b.startTime || "99")); });
+  picks = ordrePlanPour(day, picks);
   if(!picks.length) return document.createDocumentFragment();
   var box = el('<section class="tuyvas"><div class="tuyvas-entete"><h2 class="section-titre">Tu y vas</h2>' + (picks.length >= 2 ? '<button type="button" class="btn-carte-jour" aria-label="Ouvrir le plan du jour"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="18" r="2.6" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.6" stroke="currentColor" stroke-width="2"/><path d="M18 8.6c0 5.2-12 2.6-12 7.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Plan du jour</button>' : '') + '</div></section>');
   var btnCarte = box.querySelector(".btn-carte-jour");
@@ -1974,6 +2162,7 @@ function card(e, day){
     if(a) tags += '<span class="tag" style="background:' + a.fond + ';color:' + a.texte + '">' + esc(a.court) + "</span>";
   });
   if(picked && (typeof isEventSynced === "function" ? isEventSynced(e) : e.pickStatus === "ajoute") && !e.alreadyInCalendar) tags += '<span class="tag ajoute">✓ Au calendrier</span>';
+  tags += etiquetteRappelUneHeure(e);
   var corps = el(
     '<div class="c-row">' +
     '<div class="c-heure">' + esc(fmtPlage(e)) + "</div>" +
@@ -2191,7 +2380,7 @@ function recapView(){
     any = true;
     if(state.rapides.proche && MA_POSITION){ picks = trierParDistance(picks); } else { picks.sort(function(a, b){ return String(a.startTime || "99").localeCompare(String(b.startTime || "99")); }); }
     var label = g.day ? fullDayLabel(g.day) : "Toute la semaine";
-    var sec = el('<section class="recap-jour"><h2 class="section-titre">' + esc(label) + "</h2></section>");
+    var sec = el('<section class="recap-jour"><h2 class="section-titre">' + esc(label) + " · coût estimé " + esc(texteCoutPlan(picks).replace("Coût estimé : ", "")) + "</h2></section>");
     picks.forEach(function(e){
       var k = keyOf(e), lk = legacyKeyOf(e); var inCal = !!(e.alreadyInCalendar || isEventSynced(e)); var row = el('<div class="recap-row"><span class="tyv-heure">' + esc(fmtPlage(e)) + "</span>" + '<span class="tyv-titre">' + esc(e.title) + "<br><small>" + esc(e.host) + "</small>" + (inCal ? ' <span class="tag ajoute">✓ Au calendrier</span>' : "") + "</span>" + (!dejaAuCalendrier(e) ? '<button type="button" class="btn-x" data-focus="x-' + esc(k) + '" aria-label="Retirer"><span>×</span></button>' : "") + "</div>"); if(!dejaAuCalendrier(e)){ var bx = row.querySelector(".btn-x"); if(bx){ bx.addEventListener("click", function(ev){ ev.stopPropagation(); var etaitCoche = !!state.picks[k]; delete state.picks[k]; delete state.picks[lk]; if(state.exported){ delete state.exported[k]; delete state.exported[lk]; } markTouched(k); saveState(); rerenderKeepScroll(); toastRetrait(k, etaitCoche); }); } } row.addEventListener("click", function(){ var idx = -1; JOURS.forEach(function(d, i){ if(d.date === e.date) idx = i; }); if(idx !== -1){ curDay = idx; vue = "jour"; render(); var c = document.getElementById("card-" + cssId(k)); if(c){ defilerVers(c); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); } } }); sec.appendChild(row);
     });
@@ -2847,6 +3036,8 @@ function ouvrirDetail(e, contexte){
       "</span></div>";
   }
   ligne("Prix", e.price);
+  var mEv = meteoDeEvenement(e);
+  if(mEv) ligne("Météo prévue", mEv.temp + " °C · " + codeMeteo(mEv.code));
   var html =
     '<div class="detail-carte">' +
     '<p class="detail-quand">' + esc(quand) + "</p>" +
@@ -3260,11 +3451,8 @@ function partager(texte, titre){
   }
 }
 function textePartageEvenement(e, quand){
-  var l = [e.title, quand];
-  if(e.venue) l.push(e.venue);
-  if(e.price) l.push(e.price);
-  if(e.sourceUrl) l.push(e.sourceUrl);
-  return l.join("\n");
+  /* Lien seul vers le plan contenant cet événement, comme le plan complet. */
+  return lienPlan([e]);
 }
 function textePartagePlan(day, picks){
   return lienPlan(picks);
@@ -4055,13 +4243,18 @@ function codeMeteo(code){
   return "";
 }
 function chargerMeteo(){
-  fetch("https://api.open-meteo.com/v1/forecast?latitude=45.5017&longitude=-73.5673&daily=temperature_2m_max,weather_code&timezone=America%2FToronto&forecast_days=16")
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=45.5017&longitude=-73.5673&hourly=temperature_2m,weather_code&daily=temperature_2m_max,weather_code&timezone=America%2FToronto&forecast_days=16")
     .then(function(r){ return r.json(); })
     .then(function(d){
       if(d && d.daily && Array.isArray(d.daily.time)){
         METEO = d.daily.time.map(function(t, i){
           return {date: t, temp: Math.round(d.daily.temperature_2m_max[i]), code: d.daily.weather_code[i]};
         });
+        if(d.hourly && Array.isArray(d.hourly.time)){
+          METEO_H = d.hourly.time.map(function(t, i){
+            return {date: t.slice(0, 10), heure: t.slice(11, 13), temp: Math.round(d.hourly.temperature_2m[i]), code: d.hourly.weather_code[i]};
+          });
+        }
         renderHeader();
       }
     }).catch(function(){});
@@ -4070,6 +4263,17 @@ function meteoDuJour(){
   if(!METEO || !JOURS || !JOURS[curDay]) return null;
   var date = JOURS[curDay].date;
   for(var i = 0; i < METEO.length; i++) if(METEO[i].date === date) return METEO[i];
+  return null;
+}
+function meteoDeEvenement(e){
+  /* Température prévue à l'heure de début de l'événement. */
+  if(!METEO_H || !e || !e.date || !e.startTime) return null;
+  var s = parseMin(e.startTime);
+  if(s === null) return null;
+  var heure = ("0" + Math.floor(s / 60)).slice(-2);
+  for(var i = 0; i < METEO_H.length; i++){
+    if(METEO_H[i].date === e.date && METEO_H[i].heure === heure) return METEO_H[i];
+  }
   return null;
 }
 
