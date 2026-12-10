@@ -462,6 +462,8 @@
   .detail-ligne .detail-label{flex:0 0 76px;color:var(--gris)}
   .detail-ligne .detail-valeur{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
   .detail-note{margin-top:12px}
+  .detail-minicarte{width:100%;height:180px;border-radius:10px;overflow:hidden;margin-top:10px;background:var(--fond-doux)}
+  .detail-minicarte .maplibregl-ctrl-attrib{font-size:8px}
   .btn-retirer{
     width:100%;min-height:50px;margin-top:14px;padding:12px 18px;border-radius:12px;cursor:pointer;
     border:none;background:var(--carte);color:var(--rouge);font-size:16px;font-weight:600;
@@ -863,7 +865,7 @@ function filtresCourants(){
 }
 var DATA = null;
 var METEO = null; // tableau {date, temp, code}
-var PLAN_MAP = null, LIEUX_MAP = null;
+var PLAN_MAP = null, LIEUX_MAP = null, DETAIL_MAP = null;
 var JOURS = [];      // fourchette de 21 jours à partir d'aujourd'hui (jour présent inclus)
 var state = loadState();
 var curDay = 0;      // index du jour choisi dans JOURS (0 = aujourd'hui)
@@ -2701,7 +2703,14 @@ function ouvrirDetail(e, contexte){
       '</span><span class="detail-valeur">' + (href ? '<a class="c-lieu-lien" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(valeur) + "</a>" : esc(valeur)) + "</span></div>";
   }
   ligne("Hôte", e.host);
-  ligne("Lieu", e.venue, appleMapsUrl(e));
+  var coordMini = coordLieu(e);
+  if(e.venue){
+    lignes += '<div class="detail-ligne"><span class="detail-label">Lieu</span>' +
+      '<span class="detail-valeur">' +
+      (appleMapsUrl(e) ? '<a class="c-lieu-lien" href="' + esc(appleMapsUrl(e)) + '" target="_blank" rel="noopener">' + esc(e.venue) + "</a>" : esc(e.venue)) +
+      (coordMini ? '<div class="detail-minicarte" id="detailMinicarte" aria-label="Carte du lieu"></div>' : "") +
+      "</span></div>";
+  }
   ligne("Prix", e.price);
   var html =
     '<div class="detail-carte">' +
@@ -2803,8 +2812,29 @@ function ouvrirDetail(e, contexte){
   if(h2Detail) h2Detail.textContent = e.title;
   document.getElementById("voileDetail").classList.add("ouvert");
   document.getElementById("feuilleDetail").classList.add("ouverte");
+  if(coordMini) initMinicarteDetail(coordMini, e);
+}
+function initMinicarteDetail(c, e){
+  if(typeof maplibregl === "undefined") return;
+  var elc = document.getElementById("detailMinicarte");
+  if(!elc) return;
+  if(DETAIL_MAP){ try{ DETAIL_MAP.remove(); }catch(err){} DETAIL_MAP = null; }
+  var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var map = new maplibregl.Map({
+    container: "detailMinicarte",
+    style: dark ? "https://tiles.openfreemap.org/styles/dark" : "https://tiles.openfreemap.org/styles/liberty",
+    center: [c[1], c[0]],
+    zoom: 15,
+    attributionControl: {compact: true},
+    interactive: false
+  });
+  DETAIL_MAP = map;
+  new maplibregl.Marker().setLngLat([c[1], c[0]]).addTo(map);
+  map.on("load", function(){ try{ map.resize(); }catch(err){} });
+  setTimeout(function(){ try{ map.resize(); }catch(err){} }, 150);
 }
 function fermerDetail(){
+  if(DETAIL_MAP){ try{ DETAIL_MAP.remove(); }catch(err){} DETAIL_MAP = null; }
   document.getElementById("voileDetail").classList.remove("ouvert");
   document.getElementById("feuilleDetail").classList.remove("ouverte");
 }
