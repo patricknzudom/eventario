@@ -609,6 +609,14 @@
 }
 .btn-carte-jour:active{opacity:.6}
 .btn-carte-jour svg{flex:0 0 auto}
+.tyv-actions{display:flex;gap:6px;align-items:center}
+.btn-partage-jour{padding:6px 12px}
+.donnee-section{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--gris);margin:18px 0 4px}
+.donnee-row{display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--separateur);padding:10px 0;font-size:15px;color:var(--texte);cursor:pointer;font-family:inherit}
+.donnee-row small{display:block;font-size:12.5px;color:var(--gris-texte);margin-top:2px}
+.donnee-row:active{opacity:.6}
+.prochaine-dep{display:block;font-size:13px;color:var(--texte);margin-top:4px}
+.prochaine-dep strong{font-weight:600}
 /* ---------- Plan du jour (feuille) ---------- */
 .plan-resume{background:var(--carte);border-radius:14px;padding:14px 16px;margin-bottom:16px}
 .plan-date{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--gris)}
@@ -800,7 +808,10 @@ button, a { min-height: 44px; }
     <div id="feuilleQuartierBox"></div>
     <h3 class="feuille-section-titre">Prix max</h3>
     <div id="feuillePrix"></div>
+    <h3 class="feuille-section-titre" id="titreLieuxMasques" hidden>Lieux masqués</h3>
+    <div class="feuille-liste" id="feuilleLieuxMasques"></div>
     <button class="btn-tout-afficher" id="btnToutAfficher">Tout afficher</button>
+    <button class="btn-tout-afficher" id="btnDonnees">Données manquantes</button>
     <p class="detail-note" id="majInfo" style="margin-top:12px;font-size:12px"></p>
   </div>
 </section>
@@ -833,6 +844,15 @@ button, a { min-height: 44px; }
     <button class="btn-termine" id="btnCarteTermine">Terminé</button>
   </div>
   <div class="detail-corps" id="carteCorps"></div>
+</section>
+
+<div class="voile voile-detail" id="voileDonnees"></div>
+<section class="feuille feuille-detail" id="feuilleDonnees" role="dialog" aria-modal="true" aria-label="Données manquantes">
+  <div class="feuille-top">
+    <h2>Données manquantes</h2>
+    <button class="btn-termine" id="btnDonneesTermine">Terminé</button>
+  </div>
+  <div class="detail-corps" id="donneesCorps"></div>
 </section>
 
 <div class="vue-carte-lieux" id="vueCarteLieux" role="dialog" aria-modal="true" aria-label="Carte des lieux" hidden>
@@ -1063,6 +1083,11 @@ function normalize(s){
       });
       return out;
     })(s.trajets),
+    /* Lieux masqués sur cet appareil : aucun événement de ce lieu ne
+       s'affiche, mais rien n'est supprimé des données. */
+    lieuxMasques: Array.isArray(s.lieuxMasques) ? s.lieuxMasques.filter(function(v){
+      return typeof v === "string" && v;
+    }) : [],
     hintSwipe: !!s.hintSwipe,
     wishlist: s.wishlist || {},
     seen: Array.isArray(s.seen) ? s.seen : [],
@@ -1284,15 +1309,39 @@ function prochainChoix(){
   });
   return best;
 }
+function minutesDepuisPosition(e){
+  /* Minutes de trajet entre la position connue et le lieu de l'événement,
+     selon le mode global. null si l'un des deux manque. */
+  var c = coordLieu(e);
+  if(!c || !MA_POSITION) return null;
+  var km = distanceKm(MA_POSITION.lat, MA_POSITION.lng, c[0], c[1]);
+  if(km < 0.05) return 0;
+  var vitesses = {transit: 18, marche: 4.8, auto: 24};
+  return Math.max(1, Math.round(km / (vitesses[state.deplacement] || 18) * 60));
+}
 function prochaineSortieHtml(){
   /* Bandeau « Prochaine sortie » visible dans la vue du jour. */
   var p = prochainChoix();
   if(!p) return "";
   var ecart = Math.round((p.d - nowToronto()) / 60000);
-  var quand = p.e.date === todayToronto() ? ("dans " + dureeTexte(ecart)) : fullDayLabel({date: p.e.date, dayName: nomJour(p.e.date)});
+  var aujourdhui = p.e.date === todayToronto();
+  var quand = aujourdhui ? ("dans " + dureeTexte(ecart)) : fullDayLabel({date: p.e.date, dayName: nomJour(p.e.date)});
+  /* Heure de départ conseillée, si la position est connue et le trajet
+     plus court que le temps restant. */
+  var texteDep = "";
+  if(aujourdhui){
+    var dep = minutesDepuisPosition(p.e);
+    var s = parseMin(p.e.startTime);
+    if(dep !== null && s !== null && ecart > dep){
+      texteDep = '<span class="prochaine-dep">Partir à <strong>' +
+        esc(fmtMin(((s - dep) % 1440 + 1440) % 1440)) + '</strong> · ' + esc(dureeTexte(dep)) +
+        ' ' + esc(modeTrajetLabel(state.deplacement)) + '</span>';
+    }
+  }
   return '<section class="prochaine-sortie"><div><span class="prochaine-label">Prochaine sortie</span>' +
     '<span class="prochaine-titre">' + esc(p.e.title) + '</span>' +
-    '<span class="prochaine-quand">' + esc(quand) + ' · ' + esc(fmtPlage(p.e)) + '</span></div></section>';
+    '<span class="prochaine-quand">' + esc(quand) + ' · ' + esc(fmtPlage(p.e)) + '</span>' +
+    texteDep + '</div></section>';
 }
 /* ---------- Rappel visuel « commence dans 1 heure » ---------- */
 function rappelUneHeure(e){
@@ -1428,7 +1477,10 @@ function eachEvent(fn){
     (w.allWeek || []).forEach(function(e){ fn(e, w.weekEnd); });
   });
 }
-function visibleEvents(list, spanEnd){ return (list || []).filter(function(e){ return !isDismissed(e) && !isPast(e, spanEnd); }); }
+function lieuMasque(e){
+  return !!(e && e.venue && state.lieuxMasques && state.lieuxMasques.indexOf(e.venue) !== -1);
+}
+function visibleEvents(list, spanEnd){ return (list || []).filter(function(e){ return !isDismissed(e) && !lieuMasque(e) && !isPast(e, spanEnd); }); }
 /* Raccourcis : « Gratuit » et « Ce soir ». Communs aux vues (liste et
    calendrier). Un prix inconnu compte comme gratuit : mieux vaut montrer
    un événement sans frais connus que le cacher. */
@@ -1982,7 +2034,7 @@ function planJourHtml(day, picks){
   /* Plan de la journée : heure de chaque arrêt, trajet entre deux arrêts,
      temps libre, alerte de chevauchement. */
   var etapes = [], legs = [], premier = null, dernier = null;
-  var totalTrajet = 0, chevauchements = 0;
+  var totalTrajet = 0, chevauchements = 0, impossibles = 0;
   for(var i = 0; i < picks.length; i++){
     var e = picks[i], s = parseMin(e.startTime), fin = s === null ? null : estEndMin(e, s);
     if(s !== null && (premier === null || s < premier)) premier = s;
@@ -1998,9 +2050,14 @@ function planJourHtml(day, picks){
     var libre = depart - a.fin;
     /* Une alerte seulement si les deux horaires sont fixes. */
     var tard = a.fin + t > b.s && eventFlexProfile(a.e) === "strict" && eventFlexProfile(b.e) === "strict";
+    /* Même en auto, on arrive trop tard : ce trajet n'est pas possible,
+       quel que soit le moyen choisi. */
+    var tRapide = (tr.km !== null && tr.km >= 0.05) ? Math.max(1, Math.round(tr.km / 24 * 60)) : t;
+    var impossible = a.fin !== null && a.fin + tRapide > b.s;
     totalTrajet += t;
     if(tard) chevauchements++;
-    legs.push({t: t, depart: depart, libre: libre, tard: tard, km: tr.km, mode: tr.mode});
+    if(impossible) impossibles++;
+    legs.push({t: t, depart: depart, libre: libre, tard: tard, impossible: impossible, km: tr.km, mode: tr.mode});
   }
   var html = '<div class="plan-resume"><div class="plan-date">' + esc(fullDayLabel(day)) + '</div><div class="plan-stats">';
   html += '<span><strong>' + picks.length + '</strong> arrêt' + (picks.length > 1 ? 's' : '') + '</span>';
@@ -2013,6 +2070,10 @@ function planJourHtml(day, picks){
   if(chevauchements){
     html += '<p class="plan-alerte" style="margin:8px 0 0;font-size:13px">' + chevauchements +
       ' chevauchement' + (chevauchements > 1 ? 's' : '') + ' dans la journée.</p>';
+  }
+  if(impossibles){
+    html += '<p class="plan-alerte" style="margin:8px 0 0;font-size:13px">' + impossibles +
+      ' trajet' + (impossibles > 1 ? 's' : '') + ' impossible' + (impossibles > 1 ? 's' : '') + ' dans la journée.</p>';
   }
   html += '</div>';
   if(picks.length > 0){
@@ -2071,11 +2132,14 @@ function planJourHtml(day, picks){
     if(k < etapes.length - 1){
       var leg = legs[k];
       html += '<li class="plan-item plan-trajet">';
-      html += '<div class="plan-heure">' + (leg && !leg.tard ? fmtMin(leg.depart) + '<small>partir</small>' : '') + '</div>';
+      html += '<div class="plan-heure">' + (leg && !leg.tard && !leg.impossible ? fmtMin(leg.depart) + '<small>partir</small>' : '') + '</div>';
       html += '<div class="plan-rail"><span class="plan-ligne"></span></div>';
       html += '<div class="plan-contenu"><div class="plan-trajet-txt">';
       if(!leg){
         html += '<span>Heure à confirmer</span>';
+      } else if(leg.impossible){
+        html += '<span class="plan-alerte">Trajet impossible : tu arrives après le début</span>' +
+          lienItineraire(etapes[k].e, etapes[k + 1].e);
       } else if(leg.tard){
         html += '<span class="plan-alerte">Chevauchement : tu arrives après le début</span>' +
           lienItineraire(etapes[k].e, etapes[k + 1].e);
@@ -2278,9 +2342,12 @@ function tuYVas(day){
   picks.sort(function(a, b){ return String(a.startTime || "99").localeCompare(String(b.startTime || "99")); });
   picks = ordrePlanPour(day, picks);
   if(!picks.length) return document.createDocumentFragment();
-  var box = el('<section class="tuyvas"><div class="tuyvas-entete"><h2 class="section-titre">Tu y vas</h2>' + (picks.length >= 2 ? '<button type="button" class="btn-carte-jour" aria-label="Ouvrir le plan du jour"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="18" r="2.6" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.6" stroke="currentColor" stroke-width="2"/><path d="M18 8.6c0 5.2-12 2.6-12 7.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Plan du jour</button>' : '') + '</div></section>');
-  var btnCarte = box.querySelector(".btn-carte-jour");
+  var peutPartager = !!(navigator.share || (navigator.clipboard && navigator.clipboard.writeText));
+  var box = el('<section class="tuyvas"><div class="tuyvas-entete"><h2 class="section-titre">Tu y vas</h2><div class="tyv-actions">' + (picks.length >= 2 ? '<button type="button" class="btn-carte-jour" aria-label="Ouvrir le plan du jour"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="18" r="2.6" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.6" stroke="currentColor" stroke-width="2"/><path d="M18 8.6c0 5.2-12 2.6-12 7.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Plan du jour</button>' : '') + (peutPartager ? '<button type="button" class="btn-carte-jour btn-partage-jour" aria-label="Partager le plan">Partager</button>' : '') + '</div></div></section>');
+  var btnCarte = box.querySelector(".btn-carte-jour:not(.btn-partage-jour)");
   if(btnCarte){ btnCarte.addEventListener("click", function(){ ouvrirCarteJour(day, picks); }); }
+  var btnPartageJour = box.querySelector(".btn-partage-jour");
+  if(btnPartageJour){ btnPartageJour.addEventListener("click", function(){ partager(textePartagePlan(day, picks), "Plan du jour"); }); }
   picks.forEach(function(e){
     var row = el(
       '<button class="tyv-row"><span class="tyv-heure">' + esc(fmtPlage(e)) + "</span>" +
@@ -2683,7 +2750,7 @@ function accepte(e, spanEnd){
   /* Seulement les engagements de Patrick ; la grille applique ensuite
      les filtres propres au calendrier (state.filtresCal), indépendants
      de ceux de la liste. */
-  return (isPicked(e) || !!e.alreadyInCalendar) && !isDismissed(e) && !isPast(e, spanEnd);
+  return (isPicked(e) || !!e.alreadyInCalendar) && !isDismissed(e) && !lieuMasque(e) && !isPast(e, spanEnd);
 }
 function fondType(e){
   return e.category === "groupe" ? "rgba(52,199,89,.17)" : "rgba(0,122,255,.14)";
@@ -3286,6 +3353,10 @@ function ouvrirDetail(e, contexte){
       '<span class="da-icone"></span>' +
       '<span class="da-label">Voir les événements à ce lieu</span>' +
       '<span class="da-chevron" aria-hidden="true">›</span></button>';
+    actions += '<button type="button" class="detail-action" id="btnMasquerLieu">' +
+      '<span class="da-icone"></span>' +
+      '<span class="da-label">' + (lieuMasque(e) ? 'Réafficher ce lieu' : 'Masquer ce lieu') + '</span>' +
+      '<span class="da-chevron" aria-hidden="true">›</span></button>';
   }
   if(isPicked(e)){
     actions += '<button type="button" class="detail-action danger" id="btnRetirer">' +
@@ -3326,6 +3397,18 @@ function ouvrirDetail(e, contexte){
   var btnLieu = document.getElementById("btnLieu");
   if(btnLieu){
     btnLieu.addEventListener("click", function(){ ouvrirLieu(e.venue); });
+  }
+  var btnMasquerLieu = document.getElementById("btnMasquerLieu");
+  if(btnMasquerLieu){
+    btnMasquerLieu.addEventListener("click", function(){
+      if(!state.lieuxMasques) state.lieuxMasques = [];
+      var i = state.lieuxMasques.indexOf(e.venue);
+      if(i === -1){ state.lieuxMasques.push(e.venue); toastSimple("Lieu masqué"); }
+      else { state.lieuxMasques.splice(i, 1); toastSimple("Lieu réaffiché"); }
+      saveState();
+      fermerDetail();
+      render();
+    });
   }
   var btn = document.getElementById("btnRetirer");
   if(btn){
@@ -3572,6 +3655,86 @@ function renderFeuille(){
   });
   renderPrixMax("feuillePrix");
   renderQuartier("feuilleQuartierBox", true);
+  renderLieuxMasques();
+}
+function renderLieuxMasques(){
+  /* Liste des lieux masqués : taper un lieu le réaffiche. */
+  var box = document.getElementById("feuilleLieuxMasques");
+  var titre = document.getElementById("titreLieuxMasques");
+  if(!box) return;
+  box.innerHTML = "";
+  var list = state.lieuxMasques || [];
+  if(titre) titre.hidden = !list.length;
+  if(!list.length) return;
+  list.slice().forEach(function(v){
+    var row = el('<button class="feuille-row actif" aria-pressed="true"><span class="nom">' +
+      esc(v) + '</span><span class="coche">✓</span></button>');
+    row.addEventListener("click", function(){ retirerLieuMasque(v); });
+    box.appendChild(row);
+  });
+  var tout = el('<button type="button" class="btn-tout-afficher" style="margin-top:8px">Réafficher tous les lieux</button>');
+  tout.addEventListener("click", function(){
+    state.lieuxMasques = [];
+    saveState();
+    renderFeuille();
+    rerenderKeepScroll();
+  });
+  box.appendChild(tout);
+}
+function retirerLieuMasque(v){
+  var i = (state.lieuxMasques || []).indexOf(v);
+  if(i !== -1) state.lieuxMasques.splice(i, 1);
+  saveState();
+  renderFeuille();
+  rerenderKeepScroll();
+}
+/* ---------- Données manquantes (image, coordonnées, lieu vague) ---------- */
+function ouvrirDonnees(){
+  document.getElementById("voileDonnees").classList.add("ouvert");
+  document.getElementById("feuilleDonnees").classList.add("ouverte");
+  majDefilementFeuilles();
+  renderDonnees();
+}
+function fermerDonnees(){
+  document.getElementById("voileDonnees").classList.remove("ouvert");
+  document.getElementById("feuilleDonnees").classList.remove("ouverte");
+  majDefilementFeuilles();
+}
+function renderDonnees(){
+  var corps = document.getElementById("donneesCorps");
+  if(!corps) return;
+  var sansImage = [], sansCoord = [], lieuVague = [];
+  eachEvent(function(e, spanEnd){
+    if(isPast(e, spanEnd) || lieuMasque(e)) return;
+    if(!e.imageUrl) sansImage.push(e);
+    if(e.venue && !coordLieu(e)) sansCoord.push(e);
+    if(e.venue && /à confirmer|a confirmer/i.test(e.venue)) lieuVague.push(e);
+  });
+  corps.innerHTML = "";
+  corps.appendChild(el('<p class="detail-note" style="margin:0 0 8px">Ces événements restent visibles dans l\'app. Taper un titre ouvre son détail.</p>'));
+  function section(titre, list){
+    if(!list.length) return;
+    corps.appendChild(el('<h3 class="donnee-section">' + esc(titre) + ' · ' + list.length + '</h3>'));
+    list.slice(0, 40).forEach(function(e){
+      var row = el('<button type="button" class="donnee-row">' + esc(e.title) +
+        '<small>' + esc(jourCourt({date: e.date, dayName: nomJour(e.date)}) +
+        (e.venue ? ' · ' + e.venue : '')) + '</small></button>');
+      row.addEventListener("click", function(){
+        fermerDonnees();
+        ouvrirDetail(e, {jour: {date: e.date, dayName: nomJour(e.date)}});
+      });
+      corps.appendChild(row);
+    });
+    if(list.length > 40){
+      corps.appendChild(el('<p class="detail-note">… et ' + (list.length - 40) + ' autres.</p>'));
+    }
+  }
+  section("Sans image", sansImage);
+  section("Lieu sans coordonnées", sansCoord);
+  section("Lieu à confirmer", lieuVague);
+  if(!sansImage.length && !sansCoord.length && !lieuVague.length){
+    corps.appendChild(el('<p class="vide">Aucune donnée manquante.</p>'));
+  }
 }
 function renderCarteFiltres(){
   var f = state.filtres;
@@ -3619,7 +3782,7 @@ function ouvrirFeuille(){
    détail, plan du jour, recherche). Le blocage tombe quand la dernière
    feuille se ferme. */
 function majDefilementFeuilles(){
-  var ouvert = ["feuille", "feuilleDetail", "feuilleCarte", "feuilleRecherche"].some(function(id){
+  var ouvert = ["feuille", "feuilleDetail", "feuilleCarte", "feuilleRecherche", "feuilleDonnees"].some(function(id){
     var f = document.getElementById(id);
     return f && f.classList.contains("ouverte");
   });
@@ -4002,7 +4165,7 @@ function chercherEvenements(q){
   function ajouter(e, spanEnd){
     if(out.length >= 40) return;
     var k = keyOf(e);
-    if(vus[k] || isDismissed(e) || isPast(e, spanEnd)) return;
+    if(vus[k] || isDismissed(e) || lieuMasque(e) || isPast(e, spanEnd)) return;
     var t = sansAccents([e.title, e.host, e.venue, e.note, e.price,
       (e.tags || []).join(" "), e.category].join(" "));
     for(var i = 0; i < mots.length; i++){ if(t.indexOf(mots[i]) === -1) return; }
@@ -4307,6 +4470,9 @@ document.getElementById("voileDetail").addEventListener("click", fermerDetail);
 document.getElementById("btnDetailTermine").addEventListener("click", fermerDetail);
 document.getElementById("voileCarte").addEventListener("click", fermerCarteJour);
 document.getElementById("btnCarteTermine").addEventListener("click", fermerCarteJour);
+document.getElementById("btnDonnees").addEventListener("click", ouvrirDonnees);
+document.getElementById("btnDonneesTermine").addEventListener("click", fermerDonnees);
+document.getElementById("voileDonnees").addEventListener("click", fermerDonnees);
 /* Échap ferme la feuille ouverte ; les flèches changent d'année. */
 document.addEventListener("keydown", function(ev){
   if(ev.key === "Escape"){
