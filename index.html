@@ -1104,7 +1104,11 @@ function normalize(s){
     }) : [],
     hintSwipe: !!s.hintSwipe,
     wishlist: s.wishlist || {},
-    seen: Array.isArray(s.seen) ? s.seen : [],
+    /* Clés des événements déjà montrés (date|titre|hôte), et version des
+       données déjà annoncée. Les anciens états gardent leur liste `seen`
+       mais repartent sans message. */
+    seenCles: Array.isArray(s.seenCles) ? s.seenCles : [],
+    versionData: typeof s.versionData === "string" ? s.versionData : "",
     exported: s.exported || {}
   };
 }
@@ -4553,7 +4557,6 @@ function toutAfficherFiltres(){
   };
       state.rapides = {gratuit:false, soir:false, proche:false, bientot:false, recurrent:false, prixMax:null};
     state.wishlist = {};
-    state.seen = [];
   MA_POSITION = null;
   saveState();
   renderFeuille();
@@ -4696,15 +4699,20 @@ if("ResizeObserver" in window){
 }
 var RECURRENTS = {};
 function annoncerNouveaux(){
+  /* Un même rafraîchissement ne prévient qu'une fois. Sinon le message
+     revenait à chaque ouverture de l'app. */
   if(!DATA) return;
-  var ids = [];
-  eachEvent(function(e){ ids.push(String(e.id)); });
-  var vus = state.seen || [];
-  var nouveaux = ids.filter(function(id){ return vus.indexOf(id) === -1; });
+  var version = String(DATA.generatedAt || DATA.lastRefreshAt || "");
+  if(version && version === (state.versionData || "")) return;
+  var cles = [];
+  eachEvent(function(e){ cles.push(keyOf(e)); });
+  var vus = state.seenCles || [];
+  var nouveaux = vus.length ? cles.filter(function(k){ return vus.indexOf(k) === -1; }) : [];
   if(vus.length && nouveaux.length){
-    toastSimple(nouveaux.length + " nouveau" + (nouveaux.length > 1 ? "x" : "") + " événement" + (nouveaux.length > 1 ? "s" : ""));
+    toastSimple(nouveaux.length === 1 ? "1 nouvel événement" : nouveaux.length + " nouveaux événements");
   }
-  state.seen = ids;
+  state.seenCles = cles;
+  state.versionData = version;
   saveState();
 }
 function calculerRecurrences(){
@@ -4843,14 +4851,17 @@ function demarrer(){
     }
     /* Chaque appareil garde ses propres choix : on n'importe pas les
        picks venus du serveur ni de data.json. */
-    pruneExpiredState(t0);
     calculerRecurrences();
-    annoncerNouveaux();
     majInfoMiseAJour();
     chargerMeteo();
     /* À l'ouverture, on atterrit sur le jour courant. */
     curDay = idxAujourdhui;
     lsDemarre(function(){
+      /* Après la lecture du stockage : sinon la liste des événements vus
+         était écrite puis remplacée par l'ancienne copie, et le message
+         « nouveaux événements » revenait à chaque ouverture. */
+      pruneExpiredState(t0);
+      annoncerNouveaux();
       render();
       ouvrirPlanPartageSiHash();
     });
