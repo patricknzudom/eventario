@@ -2369,9 +2369,18 @@ function tuYVas(day){
 var appuiLongAt = 0;
 function cssId(k){ return k.replace(/[^a-zA-Z0-9]+/g, "-"); }
 function defilerVers(c){
-  /* Défilement doux, sauf si l'appareil demande moins de mouvement. */
+  /* Défilement doux, sauf si l'appareil demande moins de mouvement.
+     La carte visée arrive exactement au milieu de l'écran : on calcule la
+     position à la main, car la marge de défilement des cartes (172 px)
+     décalerait le centrage. */
   var reduit = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  c.scrollIntoView({behavior: reduit ? "auto" : "smooth", block: "start"});
+  var r = c.getBoundingClientRect();
+  var haut = Math.max(0, r.top + (window.scrollY || 0) - (window.innerHeight - r.height) / 2);
+  try{
+    window.scrollTo({top: haut, left: 0, behavior: reduit ? "auto" : "smooth"});
+  }catch(err){
+    window.scrollTo(0, haut);
+  }
 }
 
 /* ---------- Bandeau d'annulation (retrait d'un événement) ---------- */
