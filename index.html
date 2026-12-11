@@ -4673,6 +4673,61 @@ document.getElementById("btnCarteTermine").addEventListener("click", fermerCarte
 document.getElementById("btnDonnees").addEventListener("click", ouvrirDonnees);
 document.getElementById("btnDonneesTermine").addEventListener("click", fermerDonnees);
 document.getElementById("voileDonnees").addEventListener("click", fermerDonnees);
+/* Glisser une feuille vers le bas la ferme, comme dans iOS. Le geste ne
+   part que si le contenu de la feuille est déjà tout en haut. */
+function activerGlissementFeuille(idFeuille, fermer){
+  var feuille = document.getElementById(idFeuille);
+  if(!feuille) return;
+  function zoneDefilante(){
+    var corps = feuille.querySelector(".feuille-corps");
+    if(corps && corps.scrollHeight > corps.clientHeight + 1) return corps;
+    return feuille;
+  }
+  var x0 = null, y0 = null, glisse = false, hauteur = 0;
+  feuille.addEventListener("touchstart", function(ev){
+    x0 = null; y0 = null; glisse = false; hauteur = 0;
+    if(ev.touches.length !== 1) return;
+    x0 = ev.touches[0].clientX;
+    y0 = ev.touches[0].clientY;
+  }, {passive:true});
+  feuille.addEventListener("touchmove", function(ev){
+    if(y0 === null || ev.touches.length !== 1) return;
+    var dy = ev.touches[0].clientY - y0;
+    var dx = ev.touches[0].clientX - x0;
+    if(!glisse){
+      /* Il faut un vrai geste vers le bas, pas un balayage horizontal. */
+      if(dy < 10 || Math.abs(dy) < Math.abs(dx)) return;
+      if(zoneDefilante().scrollTop > 0){ y0 = null; return; }
+      glisse = true;
+      feuille.style.transition = "none";
+    }
+    hauteur = Math.max(0, dy);
+    feuille.style.transform = "translateY(" + hauteur + "px)";
+    if(ev.cancelable) ev.preventDefault();
+  }, {passive:false});
+  function fin(){
+    if(!glisse){ y0 = null; return; }
+    glisse = false; y0 = null;
+    if(hauteur > 90){
+      /* Même animation que la fermeture normale. */
+      feuille.style.transition = "";
+      feuille.style.transform = "translateY(105%)";
+      fermer();
+      setTimeout(function(){ feuille.style.transform = ""; }, 320);
+    } else {
+      feuille.style.transition = "";
+      feuille.style.transform = "";
+      setTimeout(function(){ if(!glisse) feuille.style.transform = ""; }, 320);
+    }
+  }
+  feuille.addEventListener("touchend", fin, {passive:true});
+  feuille.addEventListener("touchcancel", fin, {passive:true});
+}
+activerGlissementFeuille("feuille", fermerFeuille);
+activerGlissementFeuille("feuilleDetail", fermerDetail);
+activerGlissementFeuille("feuilleCarte", fermerCarteJour);
+activerGlissementFeuille("feuilleRecherche", fermerRecherche);
+activerGlissementFeuille("feuilleDonnees", fermerDonnees);
 /* Échap ferme la feuille ouverte ; les flèches changent d'année. */
 document.addEventListener("keydown", function(ev){
   if(ev.key === "Escape"){
