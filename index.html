@@ -2081,7 +2081,7 @@ function planJourHtml(day, picks){
     totalTrajet += t;
     if(tard) chevauchements++;
     if(impossible) impossibles++;
-    legs.push({t: t, depart: depart, libre: libre, tard: tard, impossible: impossible, km: tr.km, mode: tr.mode});
+    legs.push({t: t, depart: depart, libre: libre, tard: tard, impossible: impossible, retard: (a.fin !== null && b.s !== null) ? (a.fin + t - b.s) : 0, km: tr.km, mode: tr.mode});
   }
   var html = '<div class="plan-resume"><div class="plan-date">' + esc(fullDayLabel(day)) + '</div><div class="plan-stats">';
   html += '<span><strong>' + picks.length + '</strong> arrêt' + (picks.length > 1 ? 's' : '') + '</span>';
@@ -2097,7 +2097,7 @@ function planJourHtml(day, picks){
   }
   if(impossibles){
     html += '<p class="plan-alerte" style="margin:8px 0 0;font-size:13px">' + impossibles +
-      ' trajet' + (impossibles > 1 ? 's' : '') + ' impossible' + (impossibles > 1 ? 's' : '') + ' dans la journée.</p>';
+      ' trajet' + (impossibles > 1 ? 's' : '') + ' en retard dans la journée.</p>';
   }
   html += '</div>';
   if(picks.length > 0){
@@ -2164,7 +2164,7 @@ function planJourHtml(day, picks){
       if(!leg){
         html += '<span>Heure à confirmer</span>';
       } else if(leg.impossible){
-        html += '<span class="plan-alerte">Trajet impossible : tu arrives après le début</span>' +
+        html += '<span class="plan-alerte">Tu arrives ' + dureeTexte(leg.retard) + ' après le début</span>' +
           lienItineraire(etapes[k].e, etapes[k + 1].e);
       } else if(leg.tard){
         html += '<span class="plan-alerte">Chevauchement : tu arrives après le début</span>' +
