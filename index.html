@@ -2559,14 +2559,14 @@ function card(e, day){
   var zone = el('<button class="case-zone" data-focus="case-' + esc(k) + '" aria-pressed="' + (picked ? "true" : "false") +
     '" aria-label="' + (picked ? "Décocher cet événement" : "Cocher cet événement") +
     '"><span class="case' + (picked ? " cochee" : "") + '" style="border-color:' + couleur + (picked ? ";background:" + couleur : "") + '"></span></button>');
-  var idCarte = "card-" + cssId(k);
   zone.addEventListener("click", function(){
     var ajout = !state.picks[k];
     if(ajout) state.picks[k] = true; else delete state.picks[k];
     markTouched(k);
     saveState();
     if(ajout) annoncerPremierDuJour(e);
-    rerenderAncre(idCarte);
+    /* Pas de recalage : la page ne bouge pas du tout quand on coche. */
+    rerenderKeepScroll();
   });
   controles.appendChild(zone);
   var bx = el('<button class="btn-x" data-focus="x-' + esc(k) + '" aria-label="Supprimer cet événement"><span>×</span></button>');
@@ -2634,7 +2634,7 @@ function card(e, day){
       saveState();
       if(ajout && estPremierDuJour(e)) toastSimple("🎉 Premier événement de la journée !");
       else toastSimple(ajout ? "Ajouté au plan" : "Retiré du plan");
-      rerenderAncre(idCarte);
+      rerenderKeepScroll();
       try{ if(navigator.vibrate) navigator.vibrate(12); }catch(err){}
     }, 500);
   }, {passive:true});
@@ -2802,16 +2802,24 @@ function recapView(){
   var wrap = el("<div></div>");
   wrap.appendChild(syncBlock());
   var any = false;
-  var groups = JOURS.map(function(d){ return {day: d, list: visibleEvents(d.events)}; });
-  semainesFenetre().forEach(function(w){
-    groups.push({day: null, list: visibleEvents(w.allWeek, w.weekEnd)});
+  /* Tous les événements cochés, même si leur heure est passée ou si leur
+     lieu est masqué : le récap montre exactement ce que contient l'export
+     .ics. Une coche ne disparaît jamais du récap en douce. */
+  var parDate = {}, vus = {};
+  eachEvent(function(e){
+    if(!isPicked(e) || isDismissed(e)) return;
+    var ck = keyOf(e);
+    if(vus[ck]) return;
+    vus[ck] = true;
+    (parDate[e.date] = parDate[e.date] || []).push(e);
   });
-  groups.forEach(function(g){
-    var picks = g.list.filter(isPicked);
-    if(!picks.length) return;
+  Object.keys(parDate).sort().forEach(function(date){
+    var picks = parDate[date];
     any = true;
     if(state.rapides.proche && MA_POSITION){ picks = trierParDistance(picks); } else { picks.sort(function(a, b){ return String(a.startTime || "99").localeCompare(String(b.startTime || "99")); }); }
-    var label = g.day ? fullDayLabel(g.day) : "Toute la semaine";
+    var jour = null;
+    for(var ij = 0; ij < JOURS.length; ij++){ if(JOURS[ij].date === date){ jour = JOURS[ij]; break; } }
+    var label = fullDayLabel(jour || {date: date, dayName: nomJour(date)});
     var sec = el('<section class="recap-jour"><h2 class="section-titre">' + esc(label) + " · coût estimé " + esc(texteCoutPlan(picks).replace("Coût estimé : ", "")) + "</h2></section>");
     picks.forEach(function(e){
       var k = keyOf(e), lk = legacyKeyOf(e); var inCal = !!(e.alreadyInCalendar || isEventSynced(e)); var row = el('<div class="recap-row"><span class="tyv-heure">' + esc(fmtPlage(e)) + "</span>" + '<span class="tyv-titre">' + esc(e.title) + "<br><small>" + esc(e.host) + "</small>" + (inCal ? ' <span class="tag ajoute">✓ Au calendrier</span>' : "") + "</span>" + (!dejaAuCalendrier(e) ? '<button type="button" class="btn-x" data-focus="x-' + esc(k) + '" aria-label="Retirer"><span>×</span></button>' : "") + "</div>"); if(!dejaAuCalendrier(e)){ var bx = row.querySelector(".btn-x"); if(bx){ bx.addEventListener("click", function(ev){ ev.stopPropagation(); var etaitCoche = !!state.picks[k]; delete state.picks[k]; delete state.picks[lk]; if(state.exported){ delete state.exported[k]; delete state.exported[lk]; } markTouched(k); saveState(); rerenderKeepScroll(); toastRetrait(k, etaitCoche); }); } } row.addEventListener("click", function(){ var idx = -1; JOURS.forEach(function(d, i){ if(d.date === e.date) idx = i; }); if(idx !== -1){ curDay = idx; vue = "jour"; render(); var c = document.getElementById("card-" + cssId(k)); if(c){ defilerVers(c); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); } } }); sec.appendChild(row);
@@ -4581,31 +4589,7 @@ function rerenderKeepScroll(){
   if(verrou){ body.style.top = (-y) + "px"; VERROU_DEFILEMENT.y = y; }
   else window.scrollTo(0, y);
 }
-function rerenderAncre(id){
-  /* Redessine sans perdre la carte sous le doigt : on mesure sa place à
-     l'écran avant, puis on recale la page sur la même place après.
-     Safari peut décaler la page juste après le rendu (focus, barre
-     d'outils) : on refait la mesure à l'image suivante. */
-  var avant = id ? document.getElementById(id) : null;
-  var top = avant ? avant.getBoundingClientRect().top : null;
-  var verrou = VERROU_DEFILEMENT.actif;
-  var y = verrou ? VERROU_DEFILEMENT.y : window.scrollY;
-  render();
-  function recaler(){
-    if(top !== null){
-      var apres = document.getElementById(id);
-      if(apres){
-        var delta = apres.getBoundingClientRect().top - top;
-        if(Math.abs(delta) > 0.5) ajusterDefilement(delta);
-        return;
-      }
-    }
-    if(verrou){ body.style.top = (-y) + "px"; VERROU_DEFILEMENT.y = y; }
-    else window.scrollTo(0, y);
-  }
-  recaler();
-  if(typeof requestAnimationFrame === "function") requestAnimationFrame(recaler);
-}
+
 document.getElementById("hMois").addEventListener("click", function(){
   /* Taper le mois ouvre la vue annuelle ; retaper la referme. */
   if(!DATA || !JOURS.length) return;
