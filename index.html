@@ -638,11 +638,7 @@
 .prochaine-dep{display:block;font-size:13px;color:var(--texte);margin-top:4px}
 .prochaine-dep strong{font-weight:600}
 /* ---------- Récompenses : série de jours ---------- */
-.quete-semaine{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--fond-doux);border-radius:14px;padding:10px 14px;margin:10px 0 2px}
-.quete-titre{font-size:14px;font-weight:600;color:var(--texte)}
-.quete-titre b{font-weight:800}
-.quete-serie{font-size:12.5px;font-weight:700;color:#B25000;background:#FFE9D6;border-radius:999px;padding:3px 9px;white-space:nowrap}
-@media (prefers-color-scheme: dark){ .quete-serie{background:#3A2A16;color:#FFB340} }
+
 /* ---------- Plan du jour (feuille) ---------- */
 .plan-resume{background:var(--carte);border-radius:14px;padding:14px 16px;margin-bottom:16px}
 .plan-date{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--gris)}
@@ -1362,13 +1358,6 @@ function serieJours(){
   while(idx < JOURS.length && nPicks(JOURS[idx]) > 0){ n++; idx++; }
   return n;
 }
-function queteSemaineHtml(){
-  /* Série de jours seulement : plus de compteur d'événements. */
-  var serie = serieJours();
-  if(serie < 2) return "";
-  return '<section class="quete-semaine" aria-label="Ta série">' +
-    '<span class="quete-serie">🔥 ' + serie + ' jours de suite</span></section>';
-}
 function estPremierDuJour(e){
   /* Vrai si e est le seul événement coché de sa journée. */
   var d = null;
@@ -1871,8 +1860,6 @@ function rendreContenu(main){
   var day = JOURS[curDay];
   var indice = indiceBalayage();
   if(indice) main.appendChild(indice);
-  var quete = queteSemaineHtml();
-  if(quete) main.appendChild(el(quete));
   main.appendChild(tuYVas(day));
   /* « Toute la semaine » = les événements « toute la journée » d'Apple :
      en haut de chaque jour de la semaine concernée. */
@@ -2556,8 +2543,8 @@ function card(e, day){
     markTouched(k);
     saveState();
     if(ajout) annoncerPremierDuJour(e);
-    /* Pas de recalage : la page ne bouge pas du tout quand on coche. */
-    rerenderKeepScroll();
+    /* La carte cochée reste pile au même endroit à l'écran. */
+    rerenderKeepScroll(k);
   });
   controles.appendChild(zone);
   var bx = el('<button class="btn-x" data-focus="x-' + esc(k) + '" aria-label="Supprimer cet événement"><span>×</span></button>');
@@ -2625,7 +2612,7 @@ function card(e, day){
       saveState();
       if(ajout && estPremierDuJour(e)) toastSimple("🎉 Premier événement de la journée !");
       else toastSimple(ajout ? "Ajouté au plan" : "Retiré du plan");
-      rerenderKeepScroll();
+      rerenderKeepScroll(k);
       try{ if(navigator.vibrate) navigator.vibrate(12); }catch(err){}
     }, 500);
   }, {passive:true});
@@ -4572,13 +4559,29 @@ function ajusterDefilement(delta){
     window.scrollTo(0, Math.max(0, window.scrollY + delta));
   }
 }
-function rerenderKeepScroll(){
-  /* Sous verrou, window.scrollY vaut 0 : on repart de la position mémorisée. */
+function rerenderKeepScroll(cleAncre){
+  /* Sous verrou, window.scrollY vaut 0 : on repart de la position mémorisée.
+     Avec `cleAncre`, la carte de cette clé doit rester au même endroit à
+     l'écran : on compense la hauteur des blocs qui apparaissent ou
+     disparaissent au-dessus (par exemple « Tu y vas »). */
   var verrou = VERROU_DEFILEMENT.actif;
   var y = verrou ? VERROU_DEFILEMENT.y : window.scrollY;
+  var avant = null;
+  if(cleAncre){
+    var a = document.getElementById("card-" + cssId(cleAncre));
+    if(a) avant = a.getBoundingClientRect().top;
+  }
   render();
   if(verrou){ document.body.style.top = (-y) + "px"; VERROU_DEFILEMENT.y = y; }
   else window.scrollTo(0, y);
+  if(avant === null) return;
+  var b = document.getElementById("card-" + cssId(cleAncre));
+  if(!b) return;
+  var delta = b.getBoundingClientRect().top - avant;
+  if(Math.abs(delta) < 0.5) return;
+  var cible = Math.max(0, Math.round(y + delta));
+  if(verrou){ document.body.style.top = (-cible) + "px"; VERROU_DEFILEMENT.y = cible; }
+  else window.scrollTo(0, cible);
 }
 
 document.getElementById("hMois").addEventListener("click", function(){
