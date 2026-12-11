@@ -1800,7 +1800,11 @@ function render(){
   rendreContenu(main);
   if(idFocus){
     var cible = document.querySelector('[data-focus="' + idFocus + '"]');
-    if(cible) cible.focus();
+    if(cible){
+      /* preventScroll : iOS Safari remonte la page quand il redonne le focus
+         après le redessin (bug vu dans Safari, pas dans l'app plein écran). */
+      try{ cible.focus({preventScroll:true}); }catch(e){ cible.focus(); }
+    }
   }
 }
 function jourTermine(day){
@@ -4579,22 +4583,28 @@ function rerenderKeepScroll(){
 }
 function rerenderAncre(id){
   /* Redessine sans perdre la carte sous le doigt : on mesure sa place à
-     l'écran avant, puis on recale la page sur la même place après. */
+     l'écran avant, puis on recale la page sur la même place après.
+     Safari peut décaler la page juste après le rendu (focus, barre
+     d'outils) : on refait la mesure à l'image suivante. */
   var avant = id ? document.getElementById(id) : null;
   var top = avant ? avant.getBoundingClientRect().top : null;
   var verrou = VERROU_DEFILEMENT.actif;
   var y = verrou ? VERROU_DEFILEMENT.y : window.scrollY;
   render();
-  if(top !== null){
-    var apres = document.getElementById(id);
-    if(apres){
-      var delta = apres.getBoundingClientRect().top - top;
-      if(Math.abs(delta) > 0.5) ajusterDefilement(delta);
-      return;
+  function recaler(){
+    if(top !== null){
+      var apres = document.getElementById(id);
+      if(apres){
+        var delta = apres.getBoundingClientRect().top - top;
+        if(Math.abs(delta) > 0.5) ajusterDefilement(delta);
+        return;
+      }
     }
+    if(verrou){ body.style.top = (-y) + "px"; VERROU_DEFILEMENT.y = y; }
+    else window.scrollTo(0, y);
   }
-  if(verrou){ body.style.top = (-y) + "px"; VERROU_DEFILEMENT.y = y; }
-  else window.scrollTo(0, y);
+  recaler();
+  if(typeof requestAnimationFrame === "function") requestAnimationFrame(recaler);
 }
 document.getElementById("hMois").addEventListener("click", function(){
   /* Taper le mois ouvre la vue annuelle ; retaper la referme. */
