@@ -733,6 +733,74 @@
   .maplibregl-popup-content{background:var(--carte)!important;color:var(--texte)!important;border-radius:12px!important;box-shadow:0 2px 12px rgba(0,0,0,.25)!important}
   .maplibregl-popup-tip{border-top-color:var(--carte)!important;border-bottom-color:var(--carte)!important}
 .plan-carte-legende{font-size:12.5px;color:var(--gris-texte);margin:0 2px 16px;text-align:center}
+/* ---------- Plan du jour : carte du haut, frise et cartes d'arrêt ---------- */
+.pj{padding-bottom:18px}
+.pj-hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0A84FF 0%,#5E5CE6 100%);border-radius:20px;padding:16px 18px;color:#fff;box-shadow:0 10px 24px rgba(10,132,255,.24);margin:8px 0 14px}
+.pj-hero::after{content:"";position:absolute;right:-46px;top:-64px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.13);pointer-events:none}
+.pj-hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative}
+.pj-jour{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;opacity:.92}
+.pj-badge{font-size:12px;font-weight:700;background:rgba(255,255,255,.22);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.pj-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin-top:14px;position:relative}
+.pj-met{display:flex;flex-direction:column;min-width:0}
+.pj-met b{font-size:17px;font-weight:800;letter-spacing:-.3px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pj-met span{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;opacity:.8}
+.pj-alerte{margin:12px 0 0;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.18);border-radius:10px;padding:7px 10px;position:relative}
+.pj-map{position:relative;border-radius:18px;overflow:hidden;margin:0 0 14px;background:var(--carte);box-shadow:0 1px 3px rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.06)}
+.pj-map .plan-carte-map{height:230px;margin:0;border-radius:0}
+.pj-map-cap{position:absolute;left:10px;bottom:10px;padding:4px 9px;border-radius:999px;background:rgba(28,28,30,.72);color:#fff;font-size:11px;font-weight:600;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pj-now{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:var(--carte);box-shadow:0 1px 3px rgba(0,0,0,.08);margin:0 0 14px}
+.pj-now-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.pj-now-label{font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--rouge)}
+.pj-now-title{font-size:15px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.pj-now-quand{font-size:12.5px;color:var(--gris-texte)}
+.pj-now-btn{flex:0 0 auto;display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:999px;background:var(--rouge);color:#fff;font-size:13.5px;font-weight:700;text-decoration:none}
+.pj-now-btn:active{opacity:.75}
+.pj-modes{margin:0 0 6px}
+.pj-modes-label{display:block;margin:0 2px 6px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--gris)}
+.pj .plan-deplacement{margin:0}
+.pj .plan-dep-btn{min-height:38px;border-radius:12px;font-size:13.5px}
+.pj-list{list-style:none;margin:0;padding:0}
+.pj-stop,.pj-leg{display:grid;grid-template-columns:66px 30px minmax(0,1fr)}
+.pj-time{padding:16px 8px 0 0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pj-time b{display:block;font-size:14px;font-weight:700;letter-spacing:-.2px}
+.pj-time span{display:block;font-size:11px;color:var(--gris)}
+.pj-rail{display:flex;flex-direction:column;align-items:center}
+.pj-num{flex:0 0 auto;width:26px;height:26px;margin-top:14px;border-radius:50%;background:linear-gradient(160deg,#0A84FF,#5E5CE6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;box-shadow:0 2px 6px rgba(10,132,255,.35)}
+.pj-num.premier{background:linear-gradient(160deg,#FFB300,#FF6F00);box-shadow:0 2px 6px rgba(255,140,0,.4)}
+.pj-line{flex:1;width:2px;margin-top:4px;border-radius:1px;background:var(--separateur)}
+.pj-line.pj-pointille{background:repeating-linear-gradient(to bottom,var(--separateur) 0 4px,transparent 4px 8px)}
+.pj-card{position:relative;margin:6px 0 0;background:var(--carte);border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.05)}
+.pj .plan-carte.pj-tap{display:block;width:100%;text-align:left;font:inherit;color:var(--texte);background:none;border:none;border-radius:16px;padding:12px 62px 12px 14px}
+.pj .plan-carte.pj-tap:active{background:var(--fond-doux)}
+.pj-title{display:block;font-size:15.5px;font-weight:650;line-height:1.3;letter-spacing:-.2px}
+.pj-venue{display:flex;align-items:center;gap:5px;margin-top:4px;font-size:12.5px;color:var(--gris-texte);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pj-venue svg{flex:0 0 auto;opacity:.75}
+.pj-venue-txt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pj .plan-tags{margin-top:8px}
+.pj-order{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:4px}
+.pj-order .plan-ordre-btn{width:28px;height:26px;min-height:26px;border:none;border-radius:8px;background:var(--fond-doux);color:var(--bleu-texte);font-size:12px;line-height:1}
+.pj-order .plan-ordre-btn:disabled{opacity:.3;cursor:default}
+.pj-leg-body{display:flex;flex-direction:column;gap:7px;min-width:0;padding:2px 0 12px}
+.pj-leg-info{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.pj-leg-chip{padding:4px 10px;border-radius:999px;background:var(--fond-doux);font-size:11.5px;font-weight:700;color:var(--gris-texte);white-space:nowrap}
+.pj-leg-libre{padding:4px 10px;border-radius:999px;background:#E5F7EA;color:#1E7A34;font-size:11.5px;font-weight:700}
+.pj-leg-alerte{font-size:12px;font-weight:700;color:var(--rouge)}
+.pj-leg-liens{font-size:12px;line-height:1.5}
+.pj-leg-liens .plan-lien{font-size:12px}
+.pj .plan-dep-trajet{gap:6px;margin-top:0}
+.pj .plan-dep-leg{min-height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--separateur);background:var(--carte);color:var(--gris-texte);font-size:11px;font-weight:700}
+.pj .plan-dep-leg.actif{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.pj-actions{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.pj .pj-primary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;margin:0;padding:0 18px;border:none;border-radius:16px;background:linear-gradient(135deg,#0A84FF,#5E5CE6);color:#fff;font-size:15.5px;font-weight:700;text-decoration:none;box-shadow:0 8px 20px rgba(10,132,255,.28);cursor:pointer;font-family:inherit}
+.pj .pj-primary:active{opacity:.85}
+.pj .pj-secondary{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:0;padding:0 18px;border:1px solid var(--separateur);border-radius:16px;background:var(--carte);color:var(--texte);font-size:15px;font-weight:600;text-align:center;cursor:pointer;font-family:inherit}
+.pj .pj-secondary:active{opacity:.7}
+@media (prefers-color-scheme: dark){
+  .pj-card,.pj-now{background:#2C2C2E}
+  .pj-map{background:#2C2C2E}
+  .pj-leg-libre{background:#14351F;color:#7BE39A}
+  .pj-order .plan-ordre-btn{background:#3A3A3C}
+}
 .tag.dist{background:rgba(0,122,255,.12);color:var(--bleu-texte)}
 /* ---------- Bandeau d'annulation ---------- */
 .toast{
@@ -2112,26 +2180,31 @@ function planJourHtml(day, picks){
     if(impossible) impossibles++;
     legs.push({t: t, depart: depart, libre: libre, tard: tard, impossible: impossible, retard: (a.fin !== null && b.s !== null) ? (a.fin + t - b.s) : 0, km: tr.km, mode: tr.mode});
   }
-  var html = '<div class="plan-resume"><div class="plan-date">' + esc(fullDayLabel(day)) + '</div><div class="plan-stats">';
-  html += '<span><strong>' + picks.length + '</strong> arrêt' + (picks.length > 1 ? 's' : '') + '</span>';
-  if(premier !== null && dernier !== null && dernier > premier){
-    html += '<span><strong>' + fmtMin(premier) + '</strong> → <strong>' + fmtMin(dernier) + '</strong></span>';
-  }
-  if(totalTrajet > 0) html += '<span><strong>~' + dureeTexte(totalTrajet) + '</strong> de trajet</span>';
-  html += '<span><strong>' + esc(texteCoutPlan(picks)) + '</strong></span>';
+  function met(v, l){ return '<div class="pj-met"><b>' + esc(v) + '</b><span>' + esc(l) + '</span></div>'; }
+  var cout = coutPlan(picks);
+  var coutTxt = cout.total > 0 ? cout.total.toFixed(2).replace(".", ",") + " $" : "Gratuit";
+  var html = '<div class="pj">';
+  html += '<header class="pj-hero"><div class="pj-hero-top">' +
+    '<span class="pj-jour">' + esc(fullDayLabel(day)) + '</span>' +
+    '<span class="pj-badge">' + picks.length + ' arrêt' + (picks.length > 1 ? 's' : '') + '</span></div>';
+  html += '<div class="pj-metrics">';
+  if(premier !== null) html += met(fmtMin(premier), "départ");
+  if(premier !== null && dernier !== null && dernier > premier) html += met(fmtMin(dernier), "fin");
+  if(totalTrajet > 0) html += met(dureeTexte(totalTrajet), "de trajet");
+  html += met(coutTxt, "coût");
   html += '</div>';
   if(chevauchements){
-    html += '<p class="plan-alerte" style="margin:8px 0 0;font-size:13px">' + chevauchements +
+    html += '<p class="pj-alerte">⚠ ' + chevauchements +
       ' chevauchement' + (chevauchements > 1 ? 's' : '') + ' dans la journée.</p>';
   }
   if(impossibles){
-    html += '<p class="plan-alerte" style="margin:8px 0 0;font-size:13px">' + impossibles +
+    html += '<p class="pj-alerte">⚠ ' + impossibles +
       ' trajet' + (impossibles > 1 ? 's' : '') + ' en retard dans la journée.</p>';
   }
-  html += '</div>';
+  html += '</header>';
   if(picks.length > 0){
-    html += '<div class="plan-carte-wrap">' +
-      '<div class="plan-carte-map" id="planCarteMap"></div></div>';
+    html += '<div class="pj-map"><div class="plan-carte-map" id="planCarteMap"></div>' +
+      '<span class="pj-map-cap">Aperçu du trajet</span></div>';
   }
   /* Sur le jour même : le prochain arrêt et un lien « partir maintenant ».
      Sans origine, Google Maps part de la position du téléphone. */
@@ -2145,74 +2218,73 @@ function planJourHtml(day, picks){
     if(prochain){
       var dans = prochain.s - mtn;
       var lienMtn = lienPartirMaintenant(prochain.e);
-      html += '<div class="plan-maintenant"><div>' +
-        '<span class="plan-mtn-label">Maintenant</span>' +
-        '<span class="plan-mtn-titre">' + esc(prochain.e.title) + '</span>' +
-        '<span class="plan-mtn-quand">' + fmtMin(prochain.s) +
+      html += '<div class="pj-now"><div class="pj-now-txt">' +
+        '<span class="pj-now-label">Prochain arrêt</span>' +
+        '<span class="pj-now-title">' + esc(prochain.e.title) + '</span>' +
+        '<span class="pj-now-quand">' + fmtMin(prochain.s) +
           (dans > 0 ? ' · dans ' + dureeTexte(dans) : ' · commencé') + '</span></div>' +
-        (lienMtn ? '<a class="plan-mtn-btn" href="' + lienMtn + '" target="_blank" rel="noopener">Partir maintenant</a>' : '') +
+        (lienMtn ? '<a class="pj-now-btn" href="' + lienMtn + '" target="_blank" rel="noopener">Partir</a>' : '') +
         '</div>';
     }
   }
   var arrGeocodes = picks.filter(function(e){ return coordLieu(e); }).length;
   if(picks.length > 1 && arrGeocodes > 1){
     var modeActuel = state.deplacement || "transit";
-    html += '<div class="plan-deplacement" role="group" aria-label="Moyen de déplacement">' +
+    html += '<div class="pj-modes"><span class="pj-modes-label">Se déplacer</span>' +
+      '<div class="plan-deplacement" role="group" aria-label="Moyen de déplacement">' +
       '<button type="button" class="plan-dep-btn' + (modeActuel === "transit" ? " actif" : "") + '" data-dep="transit">Transport</button>' +
       '<button type="button" class="plan-dep-btn' + (modeActuel === "marche" ? " actif" : "") + '" data-dep="marche">À pied</button>' +
       '<button type="button" class="plan-dep-btn' + (modeActuel === "auto" ? " actif" : "") + '" data-dep="auto">Auto</button>' +
-      '</div>';
+      '</div></div>';
   }
-  html += '<ol class="plan-liste">';
+  html += '<ol class="pj-list">';
   for(var k = 0; k < etapes.length; k++){
     var st = etapes[k], ev = st.e;
-    html += '<li class="plan-item plan-etape">';
-    html += '<div class="plan-heure">' + (st.s !== null ? fmtMin(st.s) : '') +
-      (st.s !== null && st.fin !== null && st.fin > st.s ? '<small>' + fmtMin(st.fin) + '</small>' : '') + '</div>';
-    html += '<div class="plan-rail"><span class="plan-dot"></span>' +
-      (k < etapes.length - 1 ? '<span class="plan-ligne"></span>' : '') + '</div>';
-    html += '<div class="plan-contenu"><div class="plan-etape-rangee"><span class="plan-ordre">' +
-      '<button type="button" class="plan-ordre-btn" data-ordre="up" data-etape="' + k + '" aria-label="Monter cet arrêt" ' + ((k === 0 || !peutPermuter(picks, k, -1)) ? 'disabled' : '') + '>↑</button>' +
-      '<button type="button" class="plan-ordre-btn" data-ordre="down" data-etape="' + k + '" aria-label="Descendre cet arrêt" ' + ((k === etapes.length - 1 || !peutPermuter(picks, k, 1)) ? 'disabled' : '') + '>↓</button>' +
-      '</span>' +
-      '</div><button type="button" class="plan-carte" data-etape="' + k + '">' +
-      '<span class="plan-titre">' + esc(ev.title) + '</span>';
-    if(ev.venue) html += '<span class="plan-lieu">' + esc(ev.venue) + '</span>';
+    html += '<li class="pj-stop">';
+    html += '<div class="pj-time">' + (st.s !== null ? '<b>' + fmtMin(st.s) + '</b>' : '<b>—</b>') +
+      (st.s !== null && st.fin !== null && st.fin > st.s ? '<span>' + fmtMin(st.fin) + '</span>' : '') + '</div>';
+    html += '<div class="pj-rail"><span class="pj-num' + (k === 0 ? ' premier' : '') + '">' + (k + 1) + '</span>' +
+      (k < etapes.length - 1 ? '<span class="pj-line"></span>' : '') + '</div>';
+    html += '<div class="pj-card"><button type="button" class="plan-carte pj-tap" data-etape="' + k + '">' +
+      '<span class="pj-title">' + esc(ev.title) + '</span>';
+    if(ev.venue) html += '<span class="pj-venue"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="2"/></svg><span class="pj-venue-txt">' + esc(ev.venue) + '</span></span>';
     var tags = '';
     if(ev.price) tags += '<span class="tag prix">' + esc(ev.price) + '</span>';
     if(dejaAuCalendrier(ev)) tags += '<span class="tag ajoute">✓ Au calendrier</span>';
     if(tags) html += '<span class="plan-tags">' + tags + '</span>';
-    html += '</button></div></li>';
+    html += '</button><div class="pj-order">' +
+      '<button type="button" class="plan-ordre-btn" data-ordre="up" data-etape="' + k + '" aria-label="Monter cet arrêt" ' + ((k === 0 || !peutPermuter(picks, k, -1)) ? 'disabled' : '') + '>↑</button>' +
+      '<button type="button" class="plan-ordre-btn" data-ordre="down" data-etape="' + k + '" aria-label="Descendre cet arrêt" ' + ((k === etapes.length - 1 || !peutPermuter(picks, k, 1)) ? 'disabled' : '') + '>↓</button>' +
+      '</div></div></li>';
     if(k < etapes.length - 1){
       var leg = legs[k];
-      html += '<li class="plan-item plan-trajet">';
-      html += '<div class="plan-heure">' + (leg && !leg.tard && !leg.impossible ? fmtMin(leg.depart) + '<small>partir</small>' : '') + '</div>';
-      html += '<div class="plan-rail"><span class="plan-ligne"></span></div>';
-      html += '<div class="plan-contenu"><div class="plan-trajet-txt">';
-      if(!leg){
-        html += '<span>Heure à confirmer</span>';
-      } else if(leg.impossible){
-        html += '<span class="plan-alerte">Tu arrives ' + dureeTexte(leg.retard) + ' après le début</span>' +
-          lienItineraire(etapes[k].e, etapes[k + 1].e);
-      } else if(leg.tard){
-        html += '<span class="plan-alerte">Chevauchement : tu arrives après le début</span>' +
-          lienItineraire(etapes[k].e, etapes[k + 1].e);
-      } else {
-        html += '<span>' + esc(texteTrajetLeg(leg)) + '</span>' + lienItineraire(etapes[k].e, etapes[k + 1].e);
-        if(leg.libre >= 20) html += ' · <span class="plan-libre">' + dureeTexte(leg.libre) + ' libre</span>';
-      }
-      html += '</div>';
+      var alerte = '';
+      if(leg && leg.impossible) alerte = "Tu arrives " + dureeTexte(leg.retard) + " après le début";
+      else if(leg && leg.tard) alerte = "Chevauchement : tu arrives après le début";
+      html += '<li class="pj-leg">';
+      html += '<div class="pj-time">' + (leg && !alerte ? '<b>' + fmtMin(leg.depart) + '</b><span>partir</span>' : '') + '</div>';
+      html += '<div class="pj-rail"><span class="pj-line pj-pointille"></span></div>';
+      html += '<div class="pj-leg-body">';
+      html += '<div class="pj-leg-info">' +
+        (alerte ? '<span class="pj-leg-alerte">' + esc(alerte) + '</span>'
+                : '<span class="pj-leg-chip">' + esc(leg ? texteTrajetLeg(leg) : "Heure à confirmer") + '</span>') +
+        (leg && !alerte && leg.libre >= 20 ? '<span class="pj-leg-libre">' + dureeTexte(leg.libre) + ' libre</span>' : '') +
+        '</div>';
+      var liensLeg = leg ? lienItineraire(etapes[k].e, etapes[k + 1].e) : '';
+      if(liensLeg) html += '<div class="pj-leg-liens">' + liensLeg.trim() + '</div>';
       if(leg) html += boutonsModeTrajet(modeTrajetEntre(etapes[k].e, etapes[k + 1].e), k);
       html += '</div></li>';
     }
   }
   html += '</ol>';
+  html += '<div class="pj-actions">';
   var route = lienItineraireComplet(picks);
-  if(route) html += '<a class="plan-route" data-route="1" href="' + route + '" target="_blank" rel="noopener">' +
-    'Itinéraire complet dans Google Maps<span aria-hidden="true">›</span></a>';
+  if(route) html += '<a class="plan-route pj-primary" data-route="1" href="' + route + '" target="_blank" rel="noopener">' +
+    '<span>Itinéraire complet</span><span aria-hidden="true">›</span></a>';
   if(navigator.share || (navigator.clipboard && navigator.clipboard.writeText)){
-    html += '<button class="plan-route plan-partager" type="button">Partager le plan<span aria-hidden="true">›</span></button>';
+    html += '<button class="plan-partager pj-secondary" type="button">Partager le plan</button>';
   }
+  html += '</div></div>';
   return html;
 }
 function initCarteMap(containerId, events, mapVar){
