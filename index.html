@@ -2407,10 +2407,11 @@ function card(e, day){
   var zone = el('<button class="case-zone" data-focus="case-' + esc(k) + '" aria-pressed="' + (picked ? "true" : "false") +
     '" aria-label="' + (picked ? "Décocher cet événement" : "Cocher cet événement") +
     '"><span class="case' + (picked ? " cochee" : "") + '" style="border-color:' + couleur + (picked ? ";background:" + couleur : "") + '"></span></button>');
+  var idCarte = "card-" + cssId(k);
   zone.addEventListener("click", function(){
     if(state.picks[k]) delete state.picks[k]; else state.picks[k] = true;
     markTouched(k);
-    saveState(); rerenderKeepScroll();
+    saveState(); rerenderAncre(idCarte);
   });
   controles.appendChild(zone);
   var bx = el('<button class="btn-x" data-focus="x-' + esc(k) + '" aria-label="Supprimer cet événement"><span>×</span></button>');
@@ -2476,7 +2477,7 @@ function card(e, day){
       else { state.picks[k] = true; toastSimple("Ajouté au plan"); }
       markTouched(k);
       saveState();
-      rerenderKeepScroll();
+      rerenderAncre(idCarte);
       try{ if(navigator.vibrate) navigator.vibrate(12); }catch(err){}
     }, 500);
   }, {passive:true});
@@ -4405,11 +4406,40 @@ function goAujourdhui(){
   render();
   window.scrollTo(0, 0);
 }
+function ajusterDefilement(delta){
+  /* Décale la page de `delta` pixels, même si le défilement est verrouillé. */
+  if(!delta) return;
+  if(VERROU_DEFILEMENT.actif){
+    VERROU_DEFILEMENT.y = Math.max(0, VERROU_DEFILEMENT.y + delta);
+    document.body.style.top = (-VERROU_DEFILEMENT.y) + "px";
+  } else {
+    window.scrollTo(0, Math.max(0, window.scrollY + delta));
+  }
+}
 function rerenderKeepScroll(){
   /* Sous verrou, window.scrollY vaut 0 : on repart de la position mémorisée. */
   var verrou = VERROU_DEFILEMENT.actif;
   var y = verrou ? VERROU_DEFILEMENT.y : window.scrollY;
   render();
+  if(verrou){ body.style.top = (-y) + "px"; VERROU_DEFILEMENT.y = y; }
+  else window.scrollTo(0, y);
+}
+function rerenderAncre(id){
+  /* Redessine sans perdre la carte sous le doigt : on mesure sa place à
+     l'écran avant, puis on recale la page sur la même place après. */
+  var avant = id ? document.getElementById(id) : null;
+  var top = avant ? avant.getBoundingClientRect().top : null;
+  var verrou = VERROU_DEFILEMENT.actif;
+  var y = verrou ? VERROU_DEFILEMENT.y : window.scrollY;
+  render();
+  if(top !== null){
+    var apres = document.getElementById(id);
+    if(apres){
+      var delta = apres.getBoundingClientRect().top - top;
+      if(Math.abs(delta) > 0.5) ajusterDefilement(delta);
+      return;
+    }
+  }
   if(verrou){ body.style.top = (-y) + "px"; VERROU_DEFILEMENT.y = y; }
   else window.scrollTo(0, y);
 }
