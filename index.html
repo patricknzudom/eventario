@@ -1363,21 +1363,11 @@ function serieJours(){
   return n;
 }
 function queteSemaineHtml(){
-  /* Nombre d'événements cochés cette semaine + série de jours.
-     Pas de barre ni de total : on ne peut pas participer à tout. */
-  var page = pageActuelle();
-  var semaine = JOURS.slice(page * 7, page * 7 + 7);
-  var choisis = 0;
-  semaine.forEach(function(d){
-    d.events.forEach(function(e){
-      if(isDismissed(e) || lieuMasque(e) || isPast(e)) return;
-      if(isPicked(e)) choisis++;
-    });
-  });
+  /* Série de jours seulement : plus de compteur d'événements. */
   var serie = serieJours();
-  var badgeSerie = serie >= 2 ? '<span class="quete-serie">🔥 ' + serie + ' jours de suite</span>' : '';
-  return '<section class="quete-semaine" aria-label="Ta semaine">' +
-    '<span class="quete-titre">🎯 <b>' + choisis + '</b> événement' + (choisis > 1 ? 's' : '') + ' cette semaine</span>' + badgeSerie + '</section>';
+  if(serie < 2) return "";
+  return '<section class="quete-semaine" aria-label="Ta série">' +
+    '<span class="quete-serie">🔥 ' + serie + ' jours de suite</span></section>';
 }
 function estPremierDuJour(e){
   /* Vrai si e est le seul événement coché de sa journée. */
@@ -1881,8 +1871,6 @@ function rendreContenu(main){
   var day = JOURS[curDay];
   var indice = indiceBalayage();
   if(indice) main.appendChild(indice);
-  var prochaine = prochaineSortieHtml();
-  if(prochaine) main.appendChild(el(prochaine));
   var quete = queteSemaineHtml();
   if(quete) main.appendChild(el(quete));
   main.appendChild(tuYVas(day));
