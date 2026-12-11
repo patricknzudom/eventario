@@ -2420,6 +2420,9 @@ function brancherPlanJour(day, picks){
       var delta = this.getAttribute("data-ordre") === "up" ? -1 : 1;
       var actuel = ordrePlanPour(day, picks);
       var nouveau = permuterOrdrePlan(day, actuel, i, delta);
+      /* « Tu y vas » et le plan restent d'accord : on redessine la page
+         derrière la feuille dès que l'ordre change. */
+      if(nouveau !== actuel) rerenderKeepScroll();
       ouvrirCarteJour(day, nouveau);
     });
   });
@@ -4586,7 +4589,7 @@ function rerenderKeepScroll(){
   var verrou = VERROU_DEFILEMENT.actif;
   var y = verrou ? VERROU_DEFILEMENT.y : window.scrollY;
   render();
-  if(verrou){ body.style.top = (-y) + "px"; VERROU_DEFILEMENT.y = y; }
+  if(verrou){ document.body.style.top = (-y) + "px"; VERROU_DEFILEMENT.y = y; }
   else window.scrollTo(0, y);
 }
 
