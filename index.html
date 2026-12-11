@@ -574,8 +574,10 @@
   .prix-chip.actif{background:var(--bleu);color:#fff;border-color:var(--bleu)}
   .prix-slider{width:100%;accent-color:var(--bleu)}
   .feuille.ouverte{transform:translateY(0)}
-  /* Feuille des filtres ouverte : la page des événements ne défile plus. */
+  /* Feuille ouverte : la page des événements ne défile plus, et elle
+     reste à la même place (body figé à la hauteur du défilement). */
   html.sans-defilement, body.sans-defilement{overflow:hidden}
+  body.sans-defilement{position:fixed;left:0;right:0;width:100%}
   button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--bleu);outline-offset:2px;border-radius:8px}
   @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
   .feuille-top{
@@ -3780,14 +3782,30 @@ function ouvrirFeuille(){
 }
 /* Une feuille ouverte bloque le défilement de la page derrière (filtres,
    détail, plan du jour, recherche). Le blocage tombe quand la dernière
-   feuille se ferme. */
+   feuille se ferme. La position de lecture est mémorisée puis remise,
+   sinon iOS remonte la page en haut et on perd l'événement tapé. */
+var VERROU_DEFILEMENT = {actif:false, y:0};
 function majDefilementFeuilles(){
   var ouvert = ["feuille", "feuilleDetail", "feuilleCarte", "feuilleRecherche", "feuilleDonnees"].some(function(id){
     var f = document.getElementById(id);
     return f && f.classList.contains("ouverte");
   });
-  document.documentElement.classList.toggle("sans-defilement", ouvert);
-  document.body.classList.toggle("sans-defilement", ouvert);
+  if(ouvert === VERROU_DEFILEMENT.actif) return;
+  var html = document.documentElement, body = document.body;
+  if(ouvert){
+    VERROU_DEFILEMENT.y = window.scrollY || window.pageYOffset || 0;
+    body.style.top = (-VERROU_DEFILEMENT.y) + "px";
+    VERROU_DEFILEMENT.actif = true;
+  } else {
+    VERROU_DEFILEMENT.actif = false;
+    html.classList.remove("sans-defilement");
+    body.classList.remove("sans-defilement");
+    body.style.top = "";
+    window.scrollTo(0, VERROU_DEFILEMENT.y);
+    return;
+  }
+  html.classList.add("sans-defilement");
+  body.classList.add("sans-defilement");
 }
 function fermerFeuille(){
   document.getElementById("btnTypes").setAttribute("aria-expanded", "false");
@@ -4388,9 +4406,12 @@ function goAujourdhui(){
   window.scrollTo(0, 0);
 }
 function rerenderKeepScroll(){
-  var y = window.scrollY;
+  /* Sous verrou, window.scrollY vaut 0 : on repart de la position mémorisée. */
+  var verrou = VERROU_DEFILEMENT.actif;
+  var y = verrou ? VERROU_DEFILEMENT.y : window.scrollY;
   render();
-  window.scrollTo(0, y);
+  if(verrou){ body.style.top = (-y) + "px"; VERROU_DEFILEMENT.y = y; }
+  else window.scrollTo(0, y);
 }
 document.getElementById("hMois").addEventListener("click", function(){
   /* Taper le mois ouvre la vue annuelle ; retaper la referme. */
