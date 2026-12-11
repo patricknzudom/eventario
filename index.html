@@ -2130,8 +2130,7 @@ function planJourHtml(day, picks){
   }
   html += '</div>';
   if(picks.length > 0){
-    var nbPts = picks.filter(function(e){ return coordLieu(e); }).length;
-    html += '<div class="plan-carte-wrap"><div class="plan-quete">🎯 Ta quête · <b>' + nbPts + '</b> étape' + (nbPts > 1 ? 's' : '') + '</div>' +
+    html += '<div class="plan-carte-wrap">' +
       '<div class="plan-carte-map" id="planCarteMap"></div></div>';
   }
   /* Sur le jour même : le prochain arrêt et un lien « partir maintenant ».
