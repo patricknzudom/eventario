@@ -637,6 +637,16 @@
 .donnee-row:active{opacity:.6}
 .prochaine-dep{display:block;font-size:13px;color:var(--texte);margin-top:4px}
 .prochaine-dep strong{font-weight:600}
+/* ---------- Récompenses : série et progression ---------- */
+.quete-semaine{background:var(--fond-doux);border-radius:14px;padding:12px 14px;margin:10px 0 2px}
+.quete-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.quete-titre{font-size:14px;font-weight:600;color:var(--texte)}
+.quete-titre b{font-weight:800}
+.quete-serie{font-size:12.5px;font-weight:700;color:#B25000;background:#FFE9D6;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.quete-barre{height:8px;border-radius:999px;background:rgba(120,120,128,.18);overflow:hidden}
+.quete-barre span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#FFB300,#FF6F00);transition:width .4s ease}
+.quete-sous{display:block;margin-top:6px;font-size:11.5px;color:var(--gris)}
+@media (prefers-color-scheme: dark){ .quete-serie{background:#3A2A16;color:#FFB340} }
 /* ---------- Plan du jour (feuille) ---------- */
 .plan-resume{background:var(--carte);border-radius:14px;padding:14px 16px;margin-bottom:16px}
 .plan-date{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--gris)}
@@ -1343,6 +1353,52 @@ function minutesDepuisPosition(e){
   var vitesses = {transit: 18, marche: 4.8, auto: 24};
   return Math.max(1, Math.round(km / (vitesses[state.deplacement] || 18) * 60));
 }
+/* ---------- Récompenses : série de jours et progression de la semaine ---------- */
+function serieJours(){
+  /* Longueur de la prochaine série de jours consécutifs avec au moins un
+     événement coché, à partir d'aujourd'hui. Aucun stockage : la série se
+     calcule sur le plan actuel. */
+  var idx = 0, t = todayToronto();
+  for(var i = 0; i < JOURS.length; i++){ if(JOURS[i].date >= t){ idx = i; break; } }
+  function nPicks(d){ return d ? d.events.filter(isPicked).length : 0; }
+  while(idx < JOURS.length && nPicks(JOURS[idx]) === 0) idx++;
+  var n = 0;
+  while(idx < JOURS.length && nPicks(JOURS[idx]) > 0){ n++; idx++; }
+  return n;
+}
+function queteSemaineHtml(){
+  /* Barre « X événements cette semaine » + série de jours. */
+  var page = pageActuelle();
+  var semaine = JOURS.slice(page * 7, page * 7 + 7);
+  var total = 0, choisis = 0;
+  semaine.forEach(function(d){
+    d.events.forEach(function(e){
+      if(isDismissed(e) || lieuMasque(e) || isPast(e)) return;
+      total++;
+      if(isPicked(e)) choisis++;
+    });
+  });
+  if(!total) return "";
+  var pct = Math.round(choisis / total * 100);
+  var serie = serieJours();
+  var badgeSerie = serie >= 2 ? '<span class="quete-serie">🔥 ' + serie + ' jours de suite</span>' : '';
+  return '<section class="quete-semaine" aria-label="Progression de la semaine">' +
+    '<div class="quete-top"><span class="quete-titre">🎯 <b>' + choisis + '</b> événement' + (choisis > 1 ? 's' : '') + ' cette semaine</span>' + badgeSerie + '</div>' +
+    '<div class="quete-barre" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="' + choisis + ' sur ' + total + ' événements cochés cette semaine"><span style="width:' + pct + '%"></span></div>' +
+    '<span class="quete-sous">sur ' + total + ' disponible' + (total > 1 ? 's' : '') + '</span></section>';
+}
+function estPremierDuJour(e){
+  /* Vrai si e est le seul événement coché de sa journée. */
+  var d = null;
+  for(var i = 0; i < JOURS.length; i++){ if(JOURS[i].date === e.date){ d = JOURS[i]; break; } }
+  if(!d) return false;
+  var n = 0;
+  d.events.forEach(function(x){ if(isPicked(x) && !isDismissed(x) && !lieuMasque(x)) n++; });
+  return n === 1 && isPicked(e);
+}
+function annoncerPremierDuJour(e){
+  if(estPremierDuJour(e)) toastSimple("🎉 Premier événement de la journée !");
+}
 function prochaineSortieHtml(){
   /* Bandeau « Prochaine sortie » visible dans la vue du jour. */
   var p = prochainChoix();
@@ -1831,6 +1887,8 @@ function rendreContenu(main){
   if(indice) main.appendChild(indice);
   var prochaine = prochaineSortieHtml();
   if(prochaine) main.appendChild(el(prochaine));
+  var quete = queteSemaineHtml();
+  if(quete) main.appendChild(el(quete));
   main.appendChild(tuYVas(day));
   /* « Toute la semaine » = les événements « toute la journée » d'Apple :
      en haut de chaque jour de la semaine concernée. */
@@ -2507,9 +2565,12 @@ function card(e, day){
     '"><span class="case' + (picked ? " cochee" : "") + '" style="border-color:' + couleur + (picked ? ";background:" + couleur : "") + '"></span></button>');
   var idCarte = "card-" + cssId(k);
   zone.addEventListener("click", function(){
-    if(state.picks[k]) delete state.picks[k]; else state.picks[k] = true;
+    var ajout = !state.picks[k];
+    if(ajout) state.picks[k] = true; else delete state.picks[k];
     markTouched(k);
-    saveState(); rerenderAncre(idCarte);
+    saveState();
+    if(ajout) annoncerPremierDuJour(e);
+    rerenderAncre(idCarte);
   });
   controles.appendChild(zone);
   var bx = el('<button class="btn-x" data-focus="x-' + esc(k) + '" aria-label="Supprimer cet événement"><span>×</span></button>');
@@ -2571,10 +2632,12 @@ function card(e, day){
     minuteurAppui = setTimeout(function(){
       if(bouge) return;
       appuiLongAt = Date.now();
-      if(state.picks[k]){ delete state.picks[k]; toastSimple("Retiré du plan"); }
-      else { state.picks[k] = true; toastSimple("Ajouté au plan"); }
+      var ajout = !state.picks[k];
+      if(ajout) state.picks[k] = true; else delete state.picks[k];
       markTouched(k);
       saveState();
+      if(ajout && estPremierDuJour(e)) toastSimple("🎉 Premier événement de la journée !");
+      else toastSimple(ajout ? "Ajouté au plan" : "Retiré du plan");
       rerenderAncre(idCarte);
       try{ if(navigator.vibrate) navigator.vibrate(12); }catch(err){}
     }, 500);
