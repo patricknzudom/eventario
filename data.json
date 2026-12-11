@@ -129,28 +129,6 @@
        ]
       },
       {
-       "id": 2500,
-       "date": "2026-12-11",
-       "title": "Yoga chaud",
-       "host": "Association générale des étudiant.e.s en psychoéducation de l'UdeM (AGÉPEUM)",
-       "venue": "8108 rue Saint-Denis",
-       "startTime": "16:00",
-       "endTime": "17:00",
-       "timeLabel": "16 h – 17 h",
-       "price": "5 $",
-       "note": "Yoga chaud entre étudiant·e·s, aucun niveau requis",
-       "sourceUrl": "https://www.zeffy.com/fr-CA/ticketing/yoga-chaud",
-       "category": "asso",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://res.cloudinary.com/hxn9dbuhd/image/upload/c_fill,g_auto,f_jpg,q_auto,w_1200,h_630/v1795023973/organizations/f/8/e/3/f8e3edb5-25e7-4dba-973c-cf73f1f3b9e6/0ab08473-43bd-4d38-bcf1-dfc2da41f8a5.png",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
        "date": "2026-12-11",
        "title": "Bachelor's Recital: Valeria Yegupov, soprano",
        "host": "Schulich School of Music (McGill)",
@@ -399,6 +377,28 @@
        ]
       },
       {
+       "id": 2500,
+       "date": "2026-12-11",
+       "title": "Yoga chaud",
+       "host": "Association générale des étudiant.e.s en psychoéducation de l'UdeM (AGÉPEUM)",
+       "venue": "8108 rue Saint-Denis",
+       "startTime": "18:30",
+       "endTime": "19:30",
+       "timeLabel": "18 h 30 – 19 h 30",
+       "price": "5 $",
+       "note": "Yoga chaud entre étudiant·e·s, aucun niveau requis",
+       "sourceUrl": "https://www.zeffy.com/fr-CA/ticketing/yoga-chaud",
+       "category": "asso",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://res.cloudinary.com/hxn9dbuhd/image/upload/c_fill,g_auto,f_jpg,q_auto,w_1200,h_630/v1795023973/organizations/f/8/e/3/f8e3edb5-25e7-4dba-973c-cf73f1f3b9e6/0ab08473-43bd-4d38-bcf1-dfc2da41f8a5.png",
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
+      },
+      {
        "id": 2374,
        "date": "2026-12-11",
        "title": "2026–2027 Wirth Vocal Prize: Semifinal",
@@ -553,29 +553,6 @@
        "alreadyInCalendar": false,
        "imageUrl": "",
        "comments": []
-      },
-      {
-       "date": "2026-12-11",
-       "title": "🏐2 COURTS VOLLEYBALL - Friday 730 - 930 PM VENDREDI - ECOLE DES METIERS $13",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "École des Métiers du Sud-Ouest-de-Montréal, 717, rue Saint-Ferdinand, Montréal",
-       "startTime": "19:30",
-       "endTime": "21:30",
-       "timeLabel": "19 h 30 – 21 h 30",
-       "price": "13 $",
-       "note": "Volleyball intérieur du vendredi soir, 2 terrains, tous niveaux.",
-       "sourceUrl": "https://moments.community/event/6e68ca18-ee12-4718-9a32-04ab3749c68c",
-       "category": "groupe",
-       "tags": [
-        "sport",
-        "social"
-       ],
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://moments.community/og/event/6e68ca18-ee12-4718-9a32-04ab3749c68c",
-       "comments": [],
-       "id": 3083
       },
       {
        "id": 2542,
@@ -736,6 +713,29 @@
        "tags": [
         "musique"
        ]
+      },
+      {
+       "date": "2026-12-11",
+       "title": "🏐2 COURTS VOLLEYBALL - Friday 730 - 930 PM VENDREDI - ECOLE DES METIERS $13",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École des Métiers du Sud-Ouest-de-Montréal, 717, rue Saint-Ferdinand, Montréal",
+       "startTime": "19:30",
+       "endTime": "21:30",
+       "timeLabel": "19 h 30 – 21 h 30",
+       "price": "13 $",
+       "note": "Volleyball intérieur du vendredi soir, 2 terrains, tous niveaux.",
+       "sourceUrl": "https://moments.community/event/6e68ca18-ee12-4718-9a32-04ab3749c68c",
+       "category": "groupe",
+       "tags": [
+        "sport",
+        "social"
+       ],
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://moments.community/og/event/6e68ca18-ee12-4718-9a32-04ab3749c68c",
+       "comments": [],
+       "id": 3083
       },
       {
        "id": 3247,
@@ -1714,28 +1714,6 @@
        ]
       },
       {
-       "id": 2714,
-       "date": "2026-12-12",
-       "title": "🔷 SATURDAY BADMINTON DOUBLE JFK 12.00@14.00 | RECREATIVE ALL LEVEL",
-       "host": "Montreal Badminton | Sport and Friends MTL",
-       "venue": "Gymnase JFK, 3030 rue Villeray, Montréal",
-       "startTime": "12:00",
-       "endTime": "14:00",
-       "timeLabel": "12:00–14:00",
-       "price": "10 $",
-       "note": "Badminton double récréatif, tous niveaux ; 1 place restante, 18 participants inscrits.",
-       "sourceUrl": "https://www.meetup.com/sports-and-friends-montreal/events/317219233/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/c/0/c/600_503919948.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
        "id": 2596,
        "date": "2026-12-12",
        "title": "Xdinary Heroes Snowboarding Sessions Event",
@@ -1755,6 +1733,28 @@
        "comments": [],
        "tags": [
         "social"
+       ]
+      },
+      {
+       "id": 2714,
+       "date": "2026-12-12",
+       "title": "🔷 SATURDAY BADMINTON DOUBLE JFK 12.00@14.00 | RECREATIVE ALL LEVEL",
+       "host": "Montreal Badminton | Sport and Friends MTL",
+       "venue": "Gymnase JFK, 3030 rue Villeray, Montréal",
+       "startTime": "12:00",
+       "endTime": "14:00",
+       "timeLabel": "12:00–14:00",
+       "price": "10 $",
+       "note": "Badminton double récréatif, tous niveaux ; 1 place restante, 18 participants inscrits.",
+       "sourceUrl": "https://www.meetup.com/sports-and-friends-montreal/events/317219233/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/c/0/c/600_503919948.jpeg",
+       "comments": [],
+       "tags": [
+        "sport"
        ]
       },
       {
@@ -1981,28 +1981,6 @@
        ]
       },
       {
-       "id": 3046,
-       "date": "2026-12-12",
-       "title": "🔷 SATURDAY BADMINTON DOUBLE JFK 14.00@16.00",
-       "host": "Montreal Badminton | Sport and Friends MTL",
-       "venue": "Gymnase JFK, 3030 rue Villeray, Montréal",
-       "startTime": "14:00",
-       "endTime": "16:00",
-       "timeLabel": "14 h 00 – 16 h 00",
-       "price": "10 $",
-       "note": "Badminton en double, tous niveaux ; volants fournis, location de raquette 2 $.",
-       "sourceUrl": "https://www.meetup.com/sports-and-friends-montreal/events/317541994/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/c/0/c/600_503919948.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
        "id": 2519,
        "date": "2026-12-12",
        "title": "Your Memo to Muscle",
@@ -2023,6 +2001,28 @@
        "tags": [
         "sport",
         "etudes"
+       ]
+      },
+      {
+       "id": 3046,
+       "date": "2026-12-12",
+       "title": "🔷 SATURDAY BADMINTON DOUBLE JFK 14.00@16.00",
+       "host": "Montreal Badminton | Sport and Friends MTL",
+       "venue": "Gymnase JFK, 3030 rue Villeray, Montréal",
+       "startTime": "14:00",
+       "endTime": "16:00",
+       "timeLabel": "14 h 00 – 16 h 00",
+       "price": "10 $",
+       "note": "Badminton en double, tous niveaux ; volants fournis, location de raquette 2 $.",
+       "sourceUrl": "https://www.meetup.com/sports-and-friends-montreal/events/317541994/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/c/0/c/600_503919948.jpeg",
+       "comments": [],
+       "tags": [
+        "sport"
        ]
       },
       {
@@ -2162,72 +2162,6 @@
        ]
       },
       {
-       "id": 3049,
-       "date": "2026-12-12",
-       "title": "🏐 Beginner / Intermediate Volleyball – Drills & Games",
-       "host": "Montréal Beavers Volleyball",
-       "venue": "École des Métiers du Sud-Ouest-de-Montréal, 717 rue Saint-Ferdinand, Montréal",
-       "startTime": "16:00",
-       "endTime": "18:00",
-       "timeLabel": "16 h 00 – 18 h 00",
-       "price": "10 $",
-       "note": "Volleyball débutant/intermédiaire : drills puis matchs, max 12 joueurs.",
-       "sourceUrl": "https://www.meetup.com/montreal-beavers-volleyball-club/events/317724575/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/3/6/c/c/600_537434028.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
-       "id": 2547,
-       "date": "2026-12-12",
-       "title": "🏐 INDOOR VOLLEYBALL - SAMEDI 4-6 PM SATURDAY St-Henri FIRE STATION",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "Centre Saint-Henri (Fire Station), 530 Rue du Couvent",
-       "startTime": "16:00",
-       "endTime": "18:00",
-       "timeLabel": "16 h – 18 h",
-       "price": "10 $",
-       "note": null,
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317485850/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/3/5/5/600_489697717.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
-       "id": 3050,
-       "date": "2026-12-12",
-       "title": "🏐 Intermediate / Semi-Competitive Volleyball – Drills & Games",
-       "host": "Montréal Beavers Volleyball",
-       "venue": "École des Métiers du Sud-Ouest-de-Montréal, 717 rue Saint-Ferdinand, Montréal",
-       "startTime": "16:00",
-       "endTime": "18:00",
-       "timeLabel": "16 h 00 – 18 h 00",
-       "price": "10 $",
-       "note": "Volleyball intermédiaire/semi-compétitif : drills puis matchs, max 12 joueurs.",
-       "sourceUrl": "https://www.meetup.com/montreal-beavers-volleyball-club/events/317724619/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/3/6/c/c/600_537434028.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
        "id": 2662,
        "date": "2026-12-12",
        "title": "Marie-Pierre Poirier et Caro Monast — MOUCHES À FRUITS",
@@ -2288,6 +2222,72 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": "https://secure.meetupstatic.com/photos/event/a/3/9/5/600_524141877.jpeg",
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
+      },
+      {
+       "id": 3049,
+       "date": "2026-12-12",
+       "title": "🏐 Beginner / Intermediate Volleyball – Drills & Games",
+       "host": "Montréal Beavers Volleyball",
+       "venue": "École des Métiers du Sud-Ouest-de-Montréal, 717 rue Saint-Ferdinand, Montréal",
+       "startTime": "16:00",
+       "endTime": "18:00",
+       "timeLabel": "16 h 00 – 18 h 00",
+       "price": "10 $",
+       "note": "Volleyball débutant/intermédiaire : drills puis matchs, max 12 joueurs.",
+       "sourceUrl": "https://www.meetup.com/montreal-beavers-volleyball-club/events/317724575/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/3/6/c/c/600_537434028.jpeg",
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
+      },
+      {
+       "id": 2547,
+       "date": "2026-12-12",
+       "title": "🏐 INDOOR VOLLEYBALL - SAMEDI 4-6 PM SATURDAY St-Henri FIRE STATION",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "Centre Saint-Henri (Fire Station), 530 Rue du Couvent",
+       "startTime": "16:00",
+       "endTime": "18:00",
+       "timeLabel": "16 h – 18 h",
+       "price": "10 $",
+       "note": null,
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317485850/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/3/5/5/600_489697717.jpeg",
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
+      },
+      {
+       "id": 3050,
+       "date": "2026-12-12",
+       "title": "🏐 Intermediate / Semi-Competitive Volleyball – Drills & Games",
+       "host": "Montréal Beavers Volleyball",
+       "venue": "École des Métiers du Sud-Ouest-de-Montréal, 717 rue Saint-Ferdinand, Montréal",
+       "startTime": "16:00",
+       "endTime": "18:00",
+       "timeLabel": "16 h 00 – 18 h 00",
+       "price": "10 $",
+       "note": "Volleyball intermédiaire/semi-compétitif : drills puis matchs, max 12 joueurs.",
+       "sourceUrl": "https://www.meetup.com/montreal-beavers-volleyball-club/events/317724619/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/3/6/c/c/600_537434028.jpeg",
        "comments": [],
        "tags": [
         "sport"
@@ -2405,28 +2405,6 @@
        ]
       },
       {
-       "id": 2548,
-       "date": "2026-12-12",
-       "title": "🏐 SEMI COMPETITIVE VOLLEYBALL - Saturday 6-8 PM - St Henri FIRE STATION",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "530 Rue du Couvent",
-       "startTime": "18:00",
-       "endTime": "20:00",
-       "timeLabel": "18 h – 20 h",
-       "price": "10 $",
-       "note": "Niveau intermédiaire ; RSVP seulement avec expérience du volleyball",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/316955487/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/3/5/5/600_489697717.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
        "id": 2616,
        "date": "2026-12-12",
        "title": "🎶Want to join our jam session?🎵",
@@ -2447,6 +2425,28 @@
        "tags": [
         "musique",
         "social"
+       ]
+      },
+      {
+       "id": 2548,
+       "date": "2026-12-12",
+       "title": "🏐 SEMI COMPETITIVE VOLLEYBALL - Saturday 6-8 PM - St Henri FIRE STATION",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "530 Rue du Couvent",
+       "startTime": "18:00",
+       "endTime": "20:00",
+       "timeLabel": "18 h – 20 h",
+       "price": "10 $",
+       "note": "Niveau intermédiaire ; RSVP seulement avec expérience du volleyball",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/316955487/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/3/5/5/600_489697717.jpeg",
+       "comments": [],
+       "tags": [
+        "sport"
        ]
       },
       {
@@ -2654,28 +2654,6 @@
        ]
       },
       {
-       "id": 2664,
-       "date": "2026-12-12",
-       "title": "Décembre — Québec Issime",
-       "host": "Québec Issime",
-       "venue": "Salle Pierre-Mercure",
-       "startTime": "19:30",
-       "endTime": "22:00",
-       "timeLabel": "19 h 30 – 22 h",
-       "price": "40,50 $",
-       "note": "Grande fresque musicale du temps des Fêtes, 2 h 30 avec entracte.",
-       "sourceUrl": "https://pierre-mercure.uqam.ca/evenement/decembre/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://services-medias.uqam.ca/media/uploads/sites/52/2025/12/25193044/Decembre2026_991x630_02-1.jpg",
-       "comments": [],
-       "tags": [
-        "musique"
-       ]
-      },
-      {
        "id": 2955,
        "date": "2026-12-12",
        "title": "Dumas — Piano voix diapos",
@@ -2692,6 +2670,28 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
+      },
+      {
+       "id": 2664,
+       "date": "2026-12-12",
+       "title": "Décembre — Québec Issime",
+       "host": "Québec Issime",
+       "venue": "Salle Pierre-Mercure",
+       "startTime": "19:30",
+       "endTime": "22:00",
+       "timeLabel": "19 h 30 – 22 h",
+       "price": "40,50 $",
+       "note": "Grande fresque musicale du temps des Fêtes, 2 h 30 avec entracte.",
+       "sourceUrl": "https://pierre-mercure.uqam.ca/evenement/decembre/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://services-medias.uqam.ca/media/uploads/sites/52/2025/12/25193044/Decembre2026_991x630_02-1.jpg",
        "comments": [],
        "tags": [
         "musique"
@@ -2742,28 +2742,6 @@
         "party",
         "plein-air"
        ]
-      },
-      {
-       "date": "2026-12-12",
-       "title": "À cœur ouvert — finissantes et finissants en Techniques professionnelles de musique et chanson",
-       "host": "Département de musique du Cégep Marie-Victorin",
-       "venue": "Théâtre Plaza, 6505, rue Saint-Hubert, Montréal",
-       "startTime": "20:00",
-       "endTime": null,
-       "timeLabel": "20 h",
-       "price": "25,11 $ (étudiant 19,84 $)",
-       "note": "Concert des finissantes et finissants, profil interprétation; première partie profil composition. Heure de fin à confirmer.",
-       "sourceUrl": "https://cegepmv.ca/a-propos/actualites/nouvelles?n=le-departement-de-musique-du-cegep-marie-victorin-invite-le-grand-public-a-ses-concerts-de-fin-de-session",
-       "category": "asso",
-       "tags": [
-        "musique"
-       ],
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://d3v2l0729gt15o.cloudfront.net/Classement/_1200x630_crop_center-center_82_none/cmv-facade-entete.jpg?mtime=1737747907",
-       "comments": [],
-       "id": 3091
       },
       {
        "id": 2468,
@@ -3072,6 +3050,28 @@
        "tags": [
         "musique"
        ]
+      },
+      {
+       "date": "2026-12-12",
+       "title": "À cœur ouvert — finissantes et finissants en Techniques professionnelles de musique et chanson",
+       "host": "Département de musique du Cégep Marie-Victorin",
+       "venue": "Théâtre Plaza, 6505, rue Saint-Hubert, Montréal",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": "25,11 $ (étudiant 19,84 $)",
+       "note": "Concert des finissantes et finissants, profil interprétation; première partie profil composition. Heure de fin à confirmer.",
+       "sourceUrl": "https://cegepmv.ca/a-propos/actualites/nouvelles?n=le-departement-de-musique-du-cegep-marie-victorin-invite-le-grand-public-a-ses-concerts-de-fin-de-session",
+       "category": "asso",
+       "tags": [
+        "musique"
+       ],
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://d3v2l0729gt15o.cloudfront.net/Classement/_1200x630_crop_center-center_82_none/cmv-facade-entete.jpg?mtime=1737747907",
+       "comments": [],
+       "id": 3091
       },
       {
        "id": 2665,
@@ -3832,6 +3832,28 @@
        ]
       },
       {
+       "id": 2389,
+       "date": "2026-12-13",
+       "title": "Projection-discussion : La richesse des ordures",
+       "host": "Bibliothèque Père-Ambroise",
+       "venue": "Bibliothèque Père-Ambroise, Montréal",
+       "startTime": "14:00",
+       "endTime": null,
+       "timeLabel": "14 h",
+       "price": "Gratuit",
+       "note": "Projection documentaire + discussion en bibliothèque.",
+       "sourceUrl": "https://townwild.com/downtown-montreal",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
+      },
+      {
        "id": 3243,
        "date": "2026-12-13",
        "title": "Práctica tango — Tango Libre",
@@ -3852,28 +3874,6 @@
        "tags": [
         "danse",
         "social"
-       ]
-      },
-      {
-       "id": 2389,
-       "date": "2026-12-13",
-       "title": "Projection-discussion : La richesse des ordures",
-       "host": "Bibliothèque Père-Ambroise",
-       "venue": "Bibliothèque Père-Ambroise, Montréal",
-       "startTime": "14:00",
-       "endTime": null,
-       "timeLabel": "14 h",
-       "price": "Gratuit",
-       "note": "Projection documentaire + discussion en bibliothèque.",
-       "sourceUrl": "https://townwild.com/downtown-montreal",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "arts"
        ]
       },
       {
@@ -4235,29 +4235,6 @@
        ]
       },
       {
-       "date": "2026-12-13",
-       "title": "🏐2 COURTS VOLLEYBALL - Sunday 6-8 PM DIMANCHE - ECOLE DES METIERS $13",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "École des Métiers du Sud-Ouest-de-Montréal, 717, rue Saint-Ferdinand, Montréal",
-       "startTime": "18:00",
-       "endTime": "20:00",
-       "timeLabel": "18 h – 20 h",
-       "price": "13 $",
-       "note": "Volleyball intérieur du dimanche soir, 2 terrains, tous niveaux.",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/wdlhbvyjcqbrb/",
-       "category": "groupe",
-       "tags": [
-        "sport",
-        "social"
-       ],
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
-       "comments": [],
-       "id": 3096
-      },
-      {
        "id": 2725,
        "date": "2026-12-13",
        "title": "Candlelight : hommage à Charles Aznavour",
@@ -4301,6 +4278,29 @@
         "musique",
         "social"
        ]
+      },
+      {
+       "date": "2026-12-13",
+       "title": "🏐2 COURTS VOLLEYBALL - Sunday 6-8 PM DIMANCHE - ECOLE DES METIERS $13",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École des Métiers du Sud-Ouest-de-Montréal, 717, rue Saint-Ferdinand, Montréal",
+       "startTime": "18:00",
+       "endTime": "20:00",
+       "timeLabel": "18 h – 20 h",
+       "price": "13 $",
+       "note": "Volleyball intérieur du dimanche soir, 2 terrains, tous niveaux.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/wdlhbvyjcqbrb/",
+       "category": "groupe",
+       "tags": [
+        "sport",
+        "social"
+       ],
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
+       "comments": [],
+       "id": 3096
       },
       {
        "date": "2026-12-13",
@@ -4987,28 +4987,6 @@
        "id": 3102
       },
       {
-       "id": 2754,
-       "date": "2026-12-14",
-       "title": "Concert – clarinette",
-       "host": "Département de musique, UQAM",
-       "venue": "Pavillon de musique (F-3560), 1440, rue Saint-Denis",
-       "startTime": "19:00",
-       "endTime": "20:00",
-       "timeLabel": "19 h – 20 h",
-       "price": "Gratuit",
-       "note": "Classe de clarinette de Gwénaëlle Ratouit, entrée libre.",
-       "sourceUrl": "https://uqam-ca.libcal.com/event/4088024",
-       "category": "asso",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://devgj00vx92jb.cloudfront.net/misc/4119/events/7961/2026_11_05_08_54_21.jpg",
-       "comments": [],
-       "tags": [
-        "musique"
-       ]
-      },
-      {
        "date": "2026-12-14",
        "title": "Concert des classes de guitares et piano",
        "host": "Département de musique du Cégep Marie-Victorin",
@@ -5029,6 +5007,28 @@
        "imageUrl": "https://d3v2l0729gt15o.cloudfront.net/Classement/_1200x630_crop_center-center_82_none/cmv-facade-entete.jpg?mtime=1737747907",
        "comments": [],
        "id": 3103
+      },
+      {
+       "id": 2754,
+       "date": "2026-12-14",
+       "title": "Concert – clarinette",
+       "host": "Département de musique, UQAM",
+       "venue": "Pavillon de musique (F-3560), 1440, rue Saint-Denis",
+       "startTime": "19:00",
+       "endTime": "20:00",
+       "timeLabel": "19 h – 20 h",
+       "price": "Gratuit",
+       "note": "Classe de clarinette de Gwénaëlle Ratouit, entrée libre.",
+       "sourceUrl": "https://uqam-ca.libcal.com/event/4088024",
+       "category": "asso",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://devgj00vx92jb.cloudfront.net/misc/4119/events/7961/2026_11_05_08_54_21.jpg",
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "date": "2026-12-14",
@@ -6722,28 +6722,6 @@
        ]
       },
       {
-       "id": 2981,
-       "date": "2026-12-17",
-       "title": "🏐2 COURTS VOLLEYBALL - Thursday 730 - 930 PM Jeudi - ECOLE DES METIERS $13",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
-       "startTime": "19:30",
-       "endTime": "21:30",
-       "timeLabel": "19 h 30 – 21 h 30",
-       "price": "13 $",
-       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317197031/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
        "id": 2780,
        "date": "2026-12-17",
        "title": "Concordia Jazz Improv Concert",
@@ -6810,6 +6788,28 @@
        "imageUrl": "https://applications-media.feverup.com/image/upload/f_auto,ar_15:8,c_fill/fever2/plan/photo/5f49ad6a-f53e-11f0-9b49-6a78e3ffe54b.png",
        "comments": [],
        "id": 3130
+      },
+      {
+       "id": 2981,
+       "date": "2026-12-17",
+       "title": "🏐2 COURTS VOLLEYBALL - Thursday 730 - 930 PM Jeudi - ECOLE DES METIERS $13",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
+       "startTime": "19:30",
+       "endTime": "21:30",
+       "timeLabel": "19 h 30 – 21 h 30",
+       "price": "13 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317197031/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "date": "2026-12-17",
@@ -7509,28 +7509,6 @@
        ]
       },
       {
-       "id": 2983,
-       "date": "2026-12-18",
-       "title": "🏐2 COURTS VOLLEYBALL - Friday 730 - 930 PM VENDREDI - ECOLE DES METIERS $13",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
-       "startTime": "19:30",
-       "endTime": "21:30",
-       "timeLabel": "19 h 30 – 21 h 30",
-       "price": "13 $",
-       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317623138/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
        "date": "2026-12-18",
        "title": "Décembre — Québec Issime",
        "host": "Québec Issime",
@@ -7597,6 +7575,28 @@
        "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1189571678%252F136745182340%252F1%252Foriginal.20260724-195001%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3D9b8a9d52d4903fe6398ca93ad170549a&amp;w=940&amp;q=75",
        "comments": [],
        "id": 2924
+      },
+      {
+       "id": 2983,
+       "date": "2026-12-18",
+       "title": "🏐2 COURTS VOLLEYBALL - Friday 730 - 930 PM VENDREDI - ECOLE DES METIERS $13",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
+       "startTime": "19:30",
+       "endTime": "21:30",
+       "timeLabel": "19 h 30 – 21 h 30",
+       "price": "13 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317623138/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "date": "2026-12-18",
@@ -8226,28 +8226,6 @@
        ]
       },
       {
-       "id": 2984,
-       "date": "2026-12-19",
-       "title": "🏐 INDOOR VOLLEYBALL - SAMEDI 4-6 PM SATURDAY St-Henri FIRE STATION",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "Centre Saint-Henri (Fire Station), 530 Rue du Couvent, Montréal",
-       "startTime": "16:00",
-       "endTime": "18:00",
-       "timeLabel": "16 h – 18 h",
-       "price": "10 $",
-       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317634091/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/3/5/5/600_489697717.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
        "date": "2026-12-19",
        "title": "Ouverture de la patinoire ROYALMOUNT",
        "host": "ROYALMOUNT",
@@ -8270,6 +8248,28 @@
        "imageUrl": "https://static.rmnt.cloud/var/site/storage/images/8/7/6/3/723678-7-eng-GB/e11b417e13f2-Site-web-resize-1-.png",
        "comments": [],
        "id": 3154
+      },
+      {
+       "id": 2984,
+       "date": "2026-12-19",
+       "title": "🏐 INDOOR VOLLEYBALL - SAMEDI 4-6 PM SATURDAY St-Henri FIRE STATION",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "Centre Saint-Henri (Fire Station), 530 Rue du Couvent, Montréal",
+       "startTime": "16:00",
+       "endTime": "18:00",
+       "timeLabel": "16 h – 18 h",
+       "price": "10 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317634091/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/3/5/5/600_489697717.jpeg",
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "id": 2977,
@@ -8368,28 +8368,6 @@
        "id": 3156
       },
       {
-       "id": 2985,
-       "date": "2026-12-19",
-       "title": "🏐 SEMI COMPETITIVE VOLLEYBALL - Saturday 6-8 PM - St Henri FIRE STATION",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "Centre Saint-Henri (Fire Station), 530 Rue du Couvent, Montréal",
-       "startTime": "18:00",
-       "endTime": "20:00",
-       "timeLabel": "18 h – 20 h",
-       "price": "10 $",
-       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/316955489/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/3/5/5/600_489697717.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
        "id": 2802,
        "date": "2026-12-19",
        "title": "Souper de Noël des cycles supérieurs et des résidences",
@@ -8411,6 +8389,28 @@
         "bouffe",
         "danse",
         "social"
+       ]
+      },
+      {
+       "id": 2985,
+       "date": "2026-12-19",
+       "title": "🏐 SEMI COMPETITIVE VOLLEYBALL - Saturday 6-8 PM - St Henri FIRE STATION",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "Centre Saint-Henri (Fire Station), 530 Rue du Couvent, Montréal",
+       "startTime": "18:00",
+       "endTime": "20:00",
+       "timeLabel": "18 h – 20 h",
+       "price": "10 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/316955489/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/3/5/5/600_489697717.jpeg",
+       "comments": [],
+       "tags": [
+        "sport"
        ]
       },
       {
@@ -9180,28 +9180,6 @@
        ]
       },
       {
-       "id": 2988,
-       "date": "2026-12-20",
-       "title": "🏐2 COURTS VOLLEYBALL - Sunday 6-8 PM DIMANCHE - ECOLE DES METIERS $13",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
-       "startTime": "18:00",
-       "endTime": "20:00",
-       "timeLabel": "18 h – 20 h",
-       "price": "13 $",
-       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317338615/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
        "id": 2810,
        "date": "2026-12-20",
        "title": "A JAYDES CHRISTMAS",
@@ -9269,6 +9247,28 @@
        "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/1200x1800.jpg?mtime=1778757202",
        "comments": [],
        "id": 3174
+      },
+      {
+       "id": 2988,
+       "date": "2026-12-20",
+       "title": "🏐2 COURTS VOLLEYBALL - Sunday 6-8 PM DIMANCHE - ECOLE DES METIERS $13",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
+       "startTime": "18:00",
+       "endTime": "20:00",
+       "timeLabel": "18 h – 20 h",
+       "price": "13 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317338615/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "date": "2026-12-20",
@@ -9842,6 +9842,28 @@
       },
       {
        "date": "2026-12-21",
+       "title": "Marc Hervieux — Noël Big Band",
+       "host": "Casino de Montréal",
+       "venue": "Cabaret du Casino",
+       "startTime": "19:30",
+       "endTime": "21:00",
+       "timeLabel": "19 h 30 – 21 h",
+       "price": "dès 69 $",
+       "note": "Chansons de Noël en big band swing avec La Sinfonia de Lanaudière; 90 min sans entracte, 18 ans et plus.",
+       "sourceUrl": "https://casinos.lotoquebec.com/fr/montreal/bars-spectacles/cabaret-du-casino/marc-hervieux-noel-big-band",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "musique"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://casinos.lotoquebec.com/.imaging/mte/casinos-theme/retinaLrg-1920w/website/casinos/montreal/bars-spectacles/cabaret-du-casino/marc-hervieux-noel-big-band/image/Marc-Hervieux-NBB-2026_Siteweb_1400x788.jpg",
+       "comments": [],
+       "id": 2820
+      },
+      {
+       "date": "2026-12-21",
        "title": "À la messe de minuit",
        "host": "Les Violons du Roy",
        "venue": "Maison symphonique, Place des Arts",
@@ -9862,28 +9884,6 @@
        "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/Alamessedeminiut_PhotoDavidMendozaHélaine_2400x1035.jpg?mtime=1774372678",
        "comments": [],
        "id": 2821
-      },
-      {
-       "date": "2026-12-21",
-       "title": "Marc Hervieux — Noël Big Band",
-       "host": "Casino de Montréal",
-       "venue": "Cabaret du Casino",
-       "startTime": "19:30",
-       "endTime": "21:00",
-       "timeLabel": "19 h 30 – 21 h",
-       "price": "dès 69 $",
-       "note": "Chansons de Noël en big band swing avec La Sinfonia de Lanaudière; 90 min sans entracte, 18 ans et plus.",
-       "sourceUrl": "https://casinos.lotoquebec.com/fr/montreal/bars-spectacles/cabaret-du-casino/marc-hervieux-noel-big-band",
-       "category": "groupe",
-       "dance": false,
-       "tags": [
-        "musique"
-       ],
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://casinos.lotoquebec.com/.imaging/mte/casinos-theme/retinaLrg-1920w/website/casinos/montreal/bars-spectacles/cabaret-du-casino/marc-hervieux-noel-big-band/image/Marc-Hervieux-NBB-2026_Siteweb_1400x788.jpg",
-       "comments": [],
-       "id": 2820
       },
       {
        "date": "2026-12-21",
@@ -11583,28 +11583,6 @@
        "id": 3205
       },
       {
-       "id": 2989,
-       "date": "2026-12-25",
-       "title": "🏐2 COURTS VOLLEYBALL - Friday 730 - 930 PM VENDREDI - ECOLE DES METIERS $13",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
-       "startTime": "19:30",
-       "endTime": "21:30",
-       "timeLabel": "19 h 30 – 21 h 30",
-       "price": "13 $",
-       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317718942/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
        "date": "2026-12-25",
        "title": "Patins Platines — DJ Yuki B sur glace",
        "host": "Quartier des spectacles",
@@ -11627,6 +11605,28 @@
        "imageUrl": null,
        "comments": [],
        "id": 2862
+      },
+      {
+       "id": 2989,
+       "date": "2026-12-25",
+       "title": "🏐2 COURTS VOLLEYBALL - Friday 730 - 930 PM VENDREDI - ECOLE DES METIERS $13",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
+       "startTime": "19:30",
+       "endTime": "21:30",
+       "timeLabel": "19 h 30 – 21 h 30",
+       "price": "13 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317718942/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "date": "2026-12-25",
@@ -12770,28 +12770,6 @@
        ]
       },
       {
-       "id": 2994,
-       "date": "2026-12-27",
-       "title": "🏐2 COURTS VOLLEYBALL - Sunday 6-8 PM DIMANCHE - ECOLE DES METIERS $13",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
-       "startTime": "18:00",
-       "endTime": "20:00",
-       "timeLabel": "18 h – 20 h",
-       "price": "13 $",
-       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317338616/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
        "date": "2026-12-27",
        "title": "New Orleans Blues — souper-spectacle",
        "host": "Espace St-Denis",
@@ -12837,6 +12815,28 @@
        "imageUrl": "https://www.olympiamontreal.com/wp-content/uploads/2026/11/NDA-2426x1365-1.jpg",
        "comments": [],
        "id": 2892
+      },
+      {
+       "id": 2994,
+       "date": "2026-12-27",
+       "title": "🏐2 COURTS VOLLEYBALL - Sunday 6-8 PM DIMANCHE - ECOLE DES METIERS $13",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
+       "startTime": "18:00",
+       "endTime": "20:00",
+       "timeLabel": "18 h – 20 h",
+       "price": "13 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317338616/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
       },
       {
        "date": "2026-12-27",
@@ -15720,29 +15720,6 @@
       },
       {
        "date": "2027-01-02",
-       "title": "LaFête 2027 — milonga hybride du samedi",
-       "host": "Projet Tango / Studio Tango Montréal",
-       "venue": "Studio Tango Montréal, 7755, boul. Saint-Laurent, #200, Montréal",
-       "startTime": "20:30",
-       "endTime": "02:00",
-       "timeLabel": "20 h 30 – 2 h",
-       "price": "42 $ à 52 $ selon la date d'achat",
-       "note": "Musique live de l'Ensemble Quinteto Nuevo (répertoire Piazzolla), DJ Bruno Afonso et performances de Pablo et Noel.",
-       "sourceUrl": "https://studiotango.ca/la-fete-fr",
-       "category": "groupe",
-       "tags": [
-        "danse",
-        "musique",
-        "party"
-       ],
-       "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": []
-      },
-      {
-       "date": "2027-01-02",
        "title": "LaFête 2027 — Milonga hybride (Quinteto Nuevo)",
        "host": "Projet Tango / Studio Tango Montréal",
        "venue": "Studio Tango Montréal, 7755 boulevard Saint-Laurent, #200",
@@ -15759,6 +15736,29 @@
         "musique",
         "social"
        ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": []
+      },
+      {
+       "date": "2027-01-02",
+       "title": "LaFête 2027 — milonga hybride du samedi",
+       "host": "Projet Tango / Studio Tango Montréal",
+       "venue": "Studio Tango Montréal, 7755, boul. Saint-Laurent, #200, Montréal",
+       "startTime": "20:30",
+       "endTime": "02:00",
+       "timeLabel": "20 h 30 – 2 h",
+       "price": "42 $ à 52 $ selon la date d'achat",
+       "note": "Musique live de l'Ensemble Quinteto Nuevo (répertoire Piazzolla), DJ Bruno Afonso et performances de Pablo et Noel.",
+       "sourceUrl": "https://studiotango.ca/la-fete-fr",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "musique",
+        "party"
+       ],
+       "dance": true,
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
@@ -18909,27 +18909,6 @@
        ]
       },
       {
-       "id": 3261,
-       "date": "2027-01-14",
-       "title": "🏐2 COURTS VOLLEYBALL - Thursday 730 - 930 PM Jeudi - ECOLE DES METIERS $13",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "École des Métiers du Sud-Ouest-de-Montréal, 717, rue Saint-Ferdinand, Montréal",
-       "startTime": "19:30",
-       "endTime": "21:30",
-       "timeLabel": "19 h 30 à 21 h 30",
-       "price": "13 $",
-       "note": "Volleyball intérieur récréatif sur deux terrains, tous niveaux bienvenus, chaque jeudi soir.",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/bvchbvykccbkb/?eventOrigin=city_sports_and_fitness_events",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
        "id": 3274,
        "date": "2027-01-14",
        "title": "Igloofest — KAYTRANADA (soirée d'ouverture)",
@@ -18993,6 +18972,27 @@
        "comments": [],
        "tags": [
         "arts"
+       ]
+      },
+      {
+       "id": 3261,
+       "date": "2027-01-14",
+       "title": "🏐2 COURTS VOLLEYBALL - Thursday 730 - 930 PM Jeudi - ECOLE DES METIERS $13",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École des Métiers du Sud-Ouest-de-Montréal, 717, rue Saint-Ferdinand, Montréal",
+       "startTime": "19:30",
+       "endTime": "21:30",
+       "timeLabel": "19 h 30 à 21 h 30",
+       "price": "13 $",
+       "note": "Volleyball intérieur récréatif sur deux terrains, tous niveaux bienvenus, chaque jeudi soir.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/bvchbvykccbkb/?eventOrigin=city_sports_and_fitness_events",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "sport"
        ]
       },
       {
