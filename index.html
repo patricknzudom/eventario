@@ -637,15 +637,11 @@
 .donnee-row:active{opacity:.6}
 .prochaine-dep{display:block;font-size:13px;color:var(--texte);margin-top:4px}
 .prochaine-dep strong{font-weight:600}
-/* ---------- Récompenses : série et progression ---------- */
-.quete-semaine{background:var(--fond-doux);border-radius:14px;padding:12px 14px;margin:10px 0 2px}
-.quete-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+/* ---------- Récompenses : série de jours ---------- */
+.quete-semaine{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--fond-doux);border-radius:14px;padding:10px 14px;margin:10px 0 2px}
 .quete-titre{font-size:14px;font-weight:600;color:var(--texte)}
 .quete-titre b{font-weight:800}
 .quete-serie{font-size:12.5px;font-weight:700;color:#B25000;background:#FFE9D6;border-radius:999px;padding:3px 9px;white-space:nowrap}
-.quete-barre{height:8px;border-radius:999px;background:rgba(120,120,128,.18);overflow:hidden}
-.quete-barre span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#FFB300,#FF6F00);transition:width .4s ease}
-.quete-sous{display:block;margin-top:6px;font-size:11.5px;color:var(--gris)}
 @media (prefers-color-scheme: dark){ .quete-serie{background:#3A2A16;color:#FFB340} }
 /* ---------- Plan du jour (feuille) ---------- */
 .plan-resume{background:var(--carte);border-radius:14px;padding:14px 16px;margin-bottom:16px}
@@ -1367,25 +1363,21 @@ function serieJours(){
   return n;
 }
 function queteSemaineHtml(){
-  /* Barre « X événements cette semaine » + série de jours. */
+  /* Nombre d'événements cochés cette semaine + série de jours.
+     Pas de barre ni de total : on ne peut pas participer à tout. */
   var page = pageActuelle();
   var semaine = JOURS.slice(page * 7, page * 7 + 7);
-  var total = 0, choisis = 0;
+  var choisis = 0;
   semaine.forEach(function(d){
     d.events.forEach(function(e){
       if(isDismissed(e) || lieuMasque(e) || isPast(e)) return;
-      total++;
       if(isPicked(e)) choisis++;
     });
   });
-  if(!total) return "";
-  var pct = Math.round(choisis / total * 100);
   var serie = serieJours();
   var badgeSerie = serie >= 2 ? '<span class="quete-serie">🔥 ' + serie + ' jours de suite</span>' : '';
-  return '<section class="quete-semaine" aria-label="Progression de la semaine">' +
-    '<div class="quete-top"><span class="quete-titre">🎯 <b>' + choisis + '</b> événement' + (choisis > 1 ? 's' : '') + ' cette semaine</span>' + badgeSerie + '</div>' +
-    '<div class="quete-barre" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="' + choisis + ' sur ' + total + ' événements cochés cette semaine"><span style="width:' + pct + '%"></span></div>' +
-    '<span class="quete-sous">sur ' + total + ' disponible' + (total > 1 ? 's' : '') + '</span></section>';
+  return '<section class="quete-semaine" aria-label="Ta semaine">' +
+    '<span class="quete-titre">🎯 <b>' + choisis + '</b> événement' + (choisis > 1 ? 's' : '') + ' cette semaine</span>' + badgeSerie + '</section>';
 }
 function estPremierDuJour(e){
   /* Vrai si e est le seul événement coché de sa journée. */
