@@ -1,4 +1,4 @@
-const CACHE_NAME = 'eventario-v31';
+const CACHE_NAME = 'eventario-v35';
 const ASSETS = ['./', './index.html', './data.json', './lieux.json', './manifest.json', './sw.js', './apple-touch-icon.png',
   'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css',
   'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js'];

@@ -310,7 +310,13 @@
    @keyframes planPop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
    @keyframes planPulse{0%{transform:scale(.9);opacity:.9}70%{transform:scale(1.7);opacity:0}100%{transform:scale(1.7);opacity:0}}
    .plan-carte-wrap{position:relative;margin:8px 0}
+   .lieu-point{width:16px;height:16px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.4);animation:planPop .45s cubic-bezier(.2,1.4,.4,1) backwards;animation-delay:min(calc(var(--i,0) * 40ms), 800ms)}
    .plan-quete{position:absolute;left:8px;top:8px;z-index:2;display:flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:rgba(10,132,255,.95);color:#fff;font-size:11px;font-weight:700;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+   .plan-quete.vcl-quete{left:50%;top:auto;bottom:calc(46px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:12px;padding:6px 12px;white-space:nowrap}
+   .plan-marker-nom.nom-cache{display:none}
+   /* Sur la grande carte, les noms ne s'animent pas : leur taille doit être
+      connue pour éviter les chevauchements. */
+   .lieu-marker .plan-marker-nom{animation:none}
    .plan-quete b{font-weight:800}
    .c-image{width:100%;height:auto;max-height:300px;object-fit:contain;border-radius:12px;margin-top:10px;display:block;background:var(--fond-doux)}
    .prochaine-sortie{background:var(--fond-doux);border-radius:14px;padding:10px 14px;margin:8px 0 10px}
@@ -2227,7 +2233,20 @@ function initCarteMap(containerId, events, mapVar){
       var dy = (nCoord > 1 && nCoord % 2 === 0) ? -38 : -14;
       marker = new maplibregl.Marker({element: mEl, anchor: "top", offset: [dx, dy]}).setLngLat([c[1], c[0]]).addTo(map);
     } else {
-      marker = new maplibregl.Marker().setLngLat([c[1], c[0]]).addTo(map);
+      /* Grande carte : point coloré par activité, nom juste en dessous. */
+      var lEl = document.createElement("div");
+      lEl.className = "plan-marker lieu-marker";
+      lEl.style.setProperty("--i", String(idx));
+      var lPt = document.createElement("span");
+      lPt.className = "lieu-point";
+      var act = activiteParId((e.tags && e.tags.length) ? e.tags[0] : "");
+      lPt.style.background = act ? act.couleur : catColor(e);
+      var lNom = document.createElement("span");
+      lNom.className = "plan-marker-nom";
+      lNom.textContent = e.title || "";
+      lEl.appendChild(lPt);
+      lEl.appendChild(lNom);
+      marker = new maplibregl.Marker({element: lEl, anchor: "top", offset: [0, -9]}).setLngLat([c[1], c[0]]).addTo(map);
     }
     ptsLngLat.push([c[1], c[0]]);
     try{ marker.getElement().setAttribute("title", e.title); }catch(err){}
@@ -2244,6 +2263,38 @@ function initCarteMap(containerId, events, mapVar){
     if(!bounds) bounds = new maplibregl.LngLatBounds([c[1], c[0]], [c[1], c[0]]);
     else bounds.extend([c[1], c[0]]);
   });
+  if(mapVar === "lieux"){
+    /* Badge de quête sur la grande carte. */
+    var nbLieux = (events || []).filter(function(e){ return coordLieu(e); }).length;
+    var q = document.getElementById("vclQuete");
+    if(!q){
+      q = document.createElement("div");
+      q.id = "vclQuete";
+      q.className = "plan-quete vcl-quete";
+      elc.parentNode.appendChild(q);
+    }
+    q.textContent = "🎯 " + nbLieux + " lieu" + (nbLieux > 1 ? "x" : "") + " à explorer";
+    /* Les noms ne se chevauchent pas : on garde le premier de chaque zone. */
+    var majNomsCarte = function(){
+      var noms = elc.querySelectorAll(".plan-marker-nom");
+      var pris = [];
+      for(var ni = 0; ni < noms.length; ni++){
+        var nn = noms[ni];
+        nn.classList.remove("nom-cache");
+        var rr = nn.getBoundingClientRect();
+        var gene = false;
+        for(var pi = 0; pi < pris.length; pi++){
+          var p = pris[pi];
+          if(!(rr.right < p.left || rr.left > p.right || rr.bottom < p.top || rr.top > p.bottom)){ gene = true; break; }
+        }
+        if(gene) nn.classList.add("nom-cache");
+        else pris.push(rr);
+      }
+    };
+    map.on("moveend", majNomsCarte);
+    map.on("idle", majNomsCarte);
+    setTimeout(majNomsCarte, 600);
+  }
   map.on("load", function(){
     if(bounds){
       var n = (events || []).filter(function(e){ return coordLieu(e); }).length;
