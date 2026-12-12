@@ -33,7 +33,7 @@ En-tête : mois/année à gauche, filtres et recherche à droite. Barre du bas :
 
 ## Partage
 
-Le plan du jour part de ta position. Le bouton **Changer**, sur la ligne du départ, laisse entrer une adresse ou un lieu : le trajet et l'itinéraire complet partent de là. Ce choix reste sur l'appareil.
+Le plan du jour part de ta position. Le bouton **Changer**, sur la ligne du départ, laisse entrer une adresse ou un lieu. Des suggestions apparaissent pendant la frappe (lieux de l'agenda, puis adresses de Montréal). Le choix ne vaut que pour ce jour : le lendemain repart de ta position. Il reste sur l'appareil.
 
 Le plan du jour se partage en lien : le lien contient les événements du plan (`#plan=…`). Ouvert sur un autre appareil, il montre le plan en lecture seule, sans toucher aux choix de cet appareil.
 
@@ -55,7 +55,7 @@ python3 tools/fetch-images.py  # affiches manquantes (og:image)
 
 ## Suivis et suggestions
 
-On suit un groupe ou un lieu depuis la fiche d'un événement. Le filtre **Mes suivis** garde ces événements, et la section **Pour toi** montre les trois prochains, hors du jour affiché. Tout reste sur l'appareil.
+On suit un groupe ou un lieu depuis la fiche d'un événement. Le filtre **Mes suivis** garde ces événements, et la section **Pour toi** montre jusqu'à trois événements suivis **du jour affiché seulement**. Tout reste sur l'appareil.
 
 ## Position actuelle
 

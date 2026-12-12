@@ -515,6 +515,45 @@
   .detail-note{margin-top:12px}
   .detail-minicarte{width:100%;height:180px;border-radius:10px;overflow:hidden;margin-top:10px;background:var(--fond-doux)}
   .detail-minicarte .maplibregl-ctrl-attrib{font-size:8px}
+  /* ---------- Fiche d'un événement : nouveau visuel ---------- */
+  #feuilleDetail .feuille-top{padding:14px 20px 6px}
+  #feuilleDetail .feuille-top h2{font-size:15px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--gris)}
+  .dt{padding-bottom:10px}
+  .dt-hero{margin:0 16px 16px;border-radius:18px;overflow:hidden;background:var(--fond-doux);aspect-ratio:16/10}
+  .dt-hero img{display:block;width:100%;height:100%;object-fit:cover}
+  .dt-entete{padding:0 20px;margin-bottom:14px}
+  .dt-pastilles{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .dt-pastille{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;background:var(--fond-doux);color:var(--texte-doux)}
+  .dt-pastille .pt{width:8px;height:8px;border-radius:50%;flex:none}
+  .dt-pastille.prix{background:#FFF4E0;color:#9A6200}
+  .dt-pastille.confirme{background:#E5F7EA;color:#1E7A34}
+  .dt-pastille.plan{background:rgba(0,122,255,.12);color:var(--bleu-texte)}
+  .dt-titre{margin:0 0 10px;font-size:26px;font-weight:800;line-height:1.15;letter-spacing:-.5px;color:var(--texte)}
+  .dt-quand{display:flex;align-items:flex-start;gap:8px;margin:0;font-size:16px;font-weight:600;line-height:1.35;color:var(--texte)}
+  .dt-quand .dt-ic{margin-top:2px;color:var(--gris);flex:none}
+  .dt-lieu{display:flex;align-items:flex-start;gap:8px;margin:8px 0 0;font-size:15px;line-height:1.35;color:var(--bleu-texte);text-decoration:none}
+  .dt-lieu .dt-ic{margin-top:2px;flex:none}
+  .dt-note{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 20px 18px;font-size:15px;line-height:1.5;color:var(--texte-doux)}
+  .dt-infos{margin:0 16px 16px;padding:2px 16px;background:var(--carte);border-radius:16px}
+  .dt-info{display:flex;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--separateur);font-size:15px}
+  .dt-info:last-child{border-bottom:none}
+  .dt-info-label{flex:0 0 76px;font-size:13px;font-weight:600;color:var(--gris)}
+  .dt-info-valeur{flex:1;min-width:0;color:var(--texte);overflow-wrap:anywhere}
+  .dt-lien{color:var(--bleu-texte);text-decoration:none;font-weight:600}
+  .dt-carte{height:170px;margin:0 16px 18px;border-radius:16px;overflow:hidden;background:var(--fond-doux)}
+  .dt-carte .maplibregl-ctrl-attrib{display:none}
+  .dt-section{margin:20px 20px 8px;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--gris)}
+  #feuilleDetail .detail-actions{margin:0 16px}
+  #feuilleDetail .detail-action{min-height:52px;padding:11px 14px;font-size:15.5px;font-weight:500}
+  #feuilleDetail .detail-action .da-icone{width:30px;height:30px;border-radius:9px;background:var(--fond-doux);color:var(--bleu);display:flex;align-items:center;justify-content:center;flex:none}
+  #feuilleDetail .detail-action.danger .da-icone{color:var(--rouge)}
+@media (prefers-color-scheme: dark){
+    .depart-item{background:#2C2C2E}
+    .dt-pastille.prix{background:#3A2E14;color:#FFD08A}
+    .dt-pastille.confirme{background:#14351F;color:#7BE39A}
+    .dt-infos{background:#2C2C2E}
+    #feuilleDetail .detail-action .da-icone{background:#3A3A3C}
+  }
   .btn-retirer{
     width:100%;min-height:50px;margin-top:14px;padding:12px 18px;border-radius:12px;cursor:pointer;
     border:none;background:var(--carte);color:var(--rouge);font-size:16px;font-weight:600;
@@ -892,9 +931,16 @@ button, a { min-height: 44px; }
 .pj-dep-edit{background:var(--carte);border-radius:16px;padding:14px;margin:0 0 14px}
 .pj-dep-label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
 .depart-champ{width:100%;box-sizing:border-box;border:1px solid var(--separateur);border-radius:10px;background:var(--fond-doux);color:var(--texte);font:inherit;font-size:15px;padding:11px 12px;min-height:44px}
+.depart-liste{list-style:none;margin:8px 0 0;padding:0;border-radius:12px;overflow:hidden;background:var(--carte);box-shadow:0 1px 0 var(--separateur) inset;max-height:250px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.depart-liste[hidden]{display:none}
+.depart-item{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:48px;padding:9px 12px;border-bottom:1px solid var(--separateur);cursor:pointer;background:var(--carte)}
+.depart-item:last-child{border-bottom:none}
+.depart-item:hover,.depart-item:focus{background:rgba(0,122,255,.09);outline:none}
+.depart-item-nom{font-size:14.5px;font-weight:600;line-height:1.25;color:var(--texte)}
+.depart-item-detail{font-size:12px;line-height:1.25;color:var(--gris-texte)}
 .pj-dep-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.pj-dep-choix{flex:1 1 auto;min-height:40px;border-radius:10px;border:1px solid var(--separateur);background:var(--carte);color:var(--texte);font:inherit;font-size:13.5px;font-weight:600;padding:0 12px;cursor:pointer}
-.pj-dep-choix.ok{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.pj-dep-choix{flex:1 1 auto;min-height:42px;border-radius:10px;border:1px solid var(--separateur);background:var(--carte);color:var(--texte);font:inherit;font-size:13.5px;font-weight:600;padding:0 12px;cursor:pointer}
+.pj-dep-choix.ok{width:100%;flex:none;margin-top:10px;background:var(--bleu);border-color:var(--bleu);color:#fff}
 .pj-dep-choix:active{opacity:.7}
 .pj-dep-erreur{margin:10px 0 0;font-size:13px;color:var(--rouge);font-weight:600}
 .pj-dep-note{margin:8px 0 0;font-size:12px;color:var(--gris-texte)}
@@ -1226,13 +1272,18 @@ function normalize(s){
     filtresCal: filtresCal,
     rapides: rapides,
     ordrePlan: (Array.isArray(s.ordrePlan) && s.ordrePlan.length) ? s.ordrePlan : {},
-    /* Départ choisi à la main pour les trajets (null = ta position). */
-    depart: (function(d){
-      if(d && typeof d === "object" && typeof d.lat === "number" && typeof d.lng === "number"){
-        return {lat: d.lat, lng: d.lng, nom: typeof d.nom === "string" ? d.nom : ""};
-      }
-      return null;
-    })(s.depart),
+    /* Départ choisi à la main, jour par jour : « 2026-12-12 » ->
+       {lat, lng, nom}. Sans entrée, le trajet part de ta position. */
+    departs: (function(v){
+      var out = {};
+      if(v && typeof v === "object" && !Array.isArray(v)) Object.keys(v).forEach(function(date){
+        var d = v[date];
+        if(d && typeof d.lat === "number" && typeof d.lng === "number"){
+          out[date] = {lat: d.lat, lng: d.lng, nom: typeof d.nom === "string" ? d.nom : ""};
+        }
+      });
+      return out;
+    })(s.departs),
     deplacement: (s.deplacement === "transit" || s.deplacement === "marche" || s.deplacement === "auto") ? s.deplacement : "transit",
     trajets: (function(t){
       /* Mode choisi trajet par trajet : « date|arrêt>arrêt » -> mode. */
@@ -1806,6 +1857,15 @@ var JOUR_COURT = {"Lundi":"lun.","Mardi":"mar.","Mercredi":"mer.","Jeudi":"jeu."
 var ICONE_CALENDRIER = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3.5" stroke="currentColor" stroke-width="1.9"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="8" cy="14.5" r="1.3" fill="currentColor"/><circle cx="12" cy="14.5" r="1.3" fill="currentColor"/><circle cx="16" cy="14.5" r="1.3" fill="currentColor"/></svg>';
 var ICONE_ACTION_CAL = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3.5" stroke="currentColor" stroke-width="1.9"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
 var ICONE_ACTION_PARTAGE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 12H4.5v8.5h15V12H18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* Icônes de la fiche d'un événement (18 px, trait 1.9). */
+var ICONE_DT_CAL = '<svg class="dt-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3.5" stroke="currentColor" stroke-width="1.9"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
+var ICONE_DT_PIN = '<svg class="dt-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.9"/></svg>';
+var ICONE_DT_PARTAGE = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 12H4.5v8.5h15V12H18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var ICONE_DT_MARQUE = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 4h11v16l-5.5-3.8L6.5 20V4Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>';
+var ICONE_DT_CLOCHE = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 4 1.5 5.5 1.5 5.5h-15S6 13 6 9Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M10 18.5a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
+var ICONE_DT_MOINS = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.9"/><path d="M8 12h8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
+var ICONE_DT_LISTE = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
+var ICONE_DT_OEIL = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12Z" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="2.6" stroke="currentColor" stroke-width="1.9"/><path d="M4 20 20 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
 var ICONE_LISTE = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="4.5" cy="6.5" r="1.7" fill="currentColor"/><circle cx="4.5" cy="12" r="1.7" fill="currentColor"/><circle cx="4.5" cy="17.5" r="1.7" fill="currentColor"/><path d="M9 6.5h11.5M9 12h11.5M9 17.5h11.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
 function jourCourt(d){
   var p = d.date.split("-");
@@ -2181,8 +2241,8 @@ function lienItineraireComplet(picks, pos){
 function ouvrirItineraireComplet(picks){
   /* Le départ est la position actuelle. Si elle manque, on la demande
      d'abord, puis on ouvre le lien (sinon le départ reste le premier arrêt). */
-  if(departPlan() || !navigator.geolocation){
-    var u = lienItineraireComplet(picks);
+  if(departPlan(PLAN_DATE) || !navigator.geolocation){
+    var u = lienItineraireComplet(picks, departPlan(PLAN_DATE));
     if(u) location.href = u;
     return;
   }
@@ -2310,31 +2370,35 @@ function planJourHtml(day, picks){
       '<button type="button" class="plan-dep-btn' + (modeActuel === "auto" ? " actif" : "") + '" data-dep="auto">Auto</button>' +
       '</div></div>';
   }
-  /* Le départ du trajet : ta position, ou un lieu choisi à la main. */
+  /* Le départ du trajet : ta position, ou un lieu choisi pour ce jour. */
+  var depDuJour = departDate(day.date);
   if(DEPART_EDITION && !PLAN_LECTURE_SEULE){
-    var depActuel = (state.depart && state.depart.nom) ? state.depart.nom : "";
+    var depActuel = depDuJour ? depDuJour.nom : "";
     html += '<div class="pj-dep-edit">' +
-      '<label class="pj-dep-label" for="departChamp">Point de départ du trajet</label>' +
-      '<input class="depart-champ" id="departChamp" type="text" autocomplete="off" spellcheck="false" placeholder="Adresse ou lieu à Montréal" value="' + esc(depActuel) + '">' +
+      '<label class="pj-dep-label" for="departChamp">Départ de ce jour</label>' +
+      '<input class="depart-champ" id="departChamp" type="text" autocomplete="off" spellcheck="false"' +
+      ' placeholder="Adresse ou lieu à Montréal" value="' + esc(depActuel) + '"' +
+      ' role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="departListe">' +
+      '<ul class="depart-liste" id="departListe" role="listbox" aria-label="Suggestions de départ" hidden></ul>' +
+      '<button type="button" class="pj-dep-choix ok" data-dep-action="ok">Utiliser cette adresse</button>' +
       '<div class="pj-dep-btns">' +
-      '<button type="button" class="pj-dep-choix ok" data-dep-action="ok">Utiliser ce départ</button>' +
       '<button type="button" class="pj-dep-choix" data-dep-action="pos">Ma position</button>' +
       '<button type="button" class="pj-dep-choix" data-dep-action="annuler">Annuler</button>' +
       '</div>' +
       '<p class="pj-dep-erreur" id="departErreur" hidden>Lieu introuvable. Essaie une adresse plus précise.</p>' +
-      '<p class="pj-dep-note">Le départ reste sur cet appareil.</p>' +
+      '<p class="pj-dep-note">Ce départ ne sert qu\'à ce jour. Sans choix, le trajet part de ta position.</p>' +
       '</div>';
   } else {
-    var versPremier = (etapes.length && departPlan()) ? trajetDepuisPosition(etapes[0].e) : null;
+    var versPremier = (etapes.length && departPlan(day.date)) ? trajetDepuisPosition(etapes[0].e, day.date) : null;
     var kmTxt = versPremier ? (versPremier.km < 1
       ? Math.max(10, Math.round(versPremier.km * 1000 / 10) * 10) + " m"
       : (versPremier.km < 10 ? versPremier.km.toFixed(1).replace(".", ",") : String(Math.round(versPremier.km))) + " km") : "";
     var heureDepart = (versPremier && etapes[0].s !== null) ? etapes[0].s - versPremier.minutes : null;
     html += '<div class="pj-start"><span class="pj-start-point" aria-hidden="true"></span>' +
-      '<div class="pj-start-txt"><span class="pj-start-label">Départ · ' + esc(nomDepart()) + '</span>' +
+      '<div class="pj-start-txt"><span class="pj-start-label">Départ · ' + esc(nomDepart(day.date)) + '</span>' +
       '<span class="pj-start-meta">' + esc(versPremier
         ? (kmTxt + " · " + dureeTexte(versPremier.minutes) + " " + modeTrajetLabel(versPremier.mode))
-        : (state.depart ? "Lieu choisi à la main" : "Position inconnue")) + '</span></div>' +
+        : (depDuJour ? "Lieu choisi pour ce jour" : "Position inconnue")) + '</span></div>' +
       (heureDepart !== null ? '<span class="pj-start-heure">' + fmtMin(heureDepart) + '</span>' : '') +
       (PLAN_LECTURE_SEULE ? '' : '<button type="button" class="pj-start-edit" data-dep-action="edit">Changer</button>') +
       '</div>';
@@ -2380,7 +2444,7 @@ function planJourHtml(day, picks){
   }
   html += '</ol>';
   html += '<div class="pj-actions">';
-  var route = lienItineraireComplet(picks);
+  var route = lienItineraireComplet(picks, departPlan(day.date));
   if(route) html += '<a class="plan-route pj-primary" data-route="1" href="' + route + '" target="_blank" rel="noopener">' +
     '<span>Itinéraire complet</span><span aria-hidden="true">›</span></a>';
   if(navigator.share || (navigator.clipboard && navigator.clipboard.writeText)){
@@ -2466,7 +2530,7 @@ function initCarteMap(containerId, events, mapVar){
     else bounds.extend([c[1], c[0]]);
   });
   /* Sur le plan, le départ peut être un lieu choisi ; ailleurs, ta position. */
-  var pDepart = mapVar === "plan" ? departPlan() : MA_POSITION;
+  var pDepart = mapVar === "plan" ? departPlan(PLAN_DATE) : MA_POSITION;
   if(pDepart){
     var pEl = document.createElement("div");
     pEl.className = "pos-marker";
@@ -2511,7 +2575,7 @@ function initCarteMap(containerId, events, mapVar){
   map.on("load", function(){
     if(bounds){
       var n = (events || []).filter(function(e){ return coordLieu(e); }).length;
-      if(n > 1 || (mapVar === "plan" ? departPlan() : MA_POSITION)) map.fitBounds(bounds, {padding: mapVar === "plan" ? {top: 52, bottom: 56, left: 40, right: 40} : 40});
+      if(n > 1 || (mapVar === "plan" ? departPlan(PLAN_DATE) : MA_POSITION)) map.fitBounds(bounds, {padding: mapVar === "plan" ? {top: 52, bottom: 56, left: 40, right: 40} : 40});
       else map.setCenter(bounds.getCenter());
     }
     if(mapVar === "plan" && ptsLngLat.length > 1){
@@ -2547,6 +2611,7 @@ function ouvrirCarteJour(day, picks){
   var titre = document.querySelector("#feuilleCarte .feuille-top h2");
   if(titre) titre.textContent = "Plan du jour";
   PLAN_LECTURE_SEULE = false;
+  PLAN_DATE = day.date;
   picks = ordrePlanPour(day, picks);
   document.getElementById("carteCorps").innerHTML = planJourHtml(day, picks);
   var boutons = document.querySelectorAll("#carteCorps .plan-carte");
@@ -2621,14 +2686,114 @@ function brancherPlanJour(day, picks){
       ouvrirCarteJour(day, ordre);
     });
   });
-  /* Choix du point de départ du trajet. */
+  /* Départ de ce jour : suggestions pendant la frappe, puis choix. */
+  var champDep = corps.querySelector("#departChamp");
+  var listeDep = corps.querySelector("#departListe");
+  function cacherSuggestions(){
+    if(listeDep){ listeDep.hidden = true; listeDep.innerHTML = ""; }
+    if(champDep) champDep.setAttribute("aria-expanded", "false");
+  }
+  function appliquerDepart(d){
+    if(!state.departs) state.departs = {};
+    state.departs[day.date] = d;
+    saveState();
+    DEPART_EDITION = false;
+    cacherSuggestions();
+    ouvrirCarteJour(day, ordrePlanPour(day, picks));
+    toastSimple("Départ du jour : " + d.nom);
+  }
+  function afficherSuggestions(items){
+    if(!listeDep || !champDep) return;
+    listeDep.innerHTML = "";
+    items.forEach(function(it){
+      var li = document.createElement("li");
+      li.className = "depart-item";
+      li.setAttribute("role", "option");
+      li.tabIndex = -1;
+      var nom = document.createElement("span");
+      nom.className = "depart-item-nom";
+      nom.textContent = it.nom;
+      li.appendChild(nom);
+      if(it.detail){
+        var det = document.createElement("span");
+        det.className = "depart-item-detail";
+        det.textContent = it.detail;
+        li.appendChild(det);
+      }
+      li.addEventListener("click", function(){ appliquerDepart({lat: it.lat, lng: it.lng, nom: it.nom}); });
+      listeDep.appendChild(li);
+    });
+    listeDep.hidden = items.length === 0;
+    champDep.setAttribute("aria-expanded", items.length ? "true" : "false");
+  }
+  function chercherSuggestions(){
+    if(!champDep) return;
+    var q = champDep.value.trim();
+    if(q.length < 2){ cacherSuggestions(); return; }
+    var locaux = [];
+    Object.keys(LIEUX || {}).forEach(function(nom){
+      if(locaux.length >= 3) return;
+      if(sansAccents(nom).indexOf(sansAccents(q)) !== -1){
+        var c = LIEUX[nom];
+        if(c && c.length === 2) locaux.push({nom: nom, detail: "Lieu de l'agenda", lat: c[0], lng: c[1]});
+      }
+    });
+    afficherSuggestions(locaux);
+    if(DEPART_ABORT) try{ DEPART_ABORT.abort(); }catch(err){}
+    DEPART_ABORT = ("AbortController" in window) ? new AbortController() : null;
+    var url = "https://nominatim.openstreetmap.org/search?format=json&limit=5&addressdetails=1&countrycodes=ca&q=" +
+      encodeURIComponent(q + ", Montréal, Québec");
+    fetch(url, DEPART_ABORT ? {signal: DEPART_ABORT.signal} : undefined)
+      .then(function(r){ return r.json(); })
+      .then(function(list){
+        if(!champDep || champDep.value.trim() !== q) return;
+        var out = locaux.slice();
+        (list || []).forEach(function(r){
+          var morceaux = String(r.display_name || "").split(",");
+          var nom = (morceaux[0] || "").trim();
+          var detail = morceaux.slice(1, 3).join(",").trim();
+          var lat = parseFloat(r.lat), lng = parseFloat(r.lon);
+          if(!nom || isNaN(lat) || isNaN(lng)) return;
+          for(var i = 0; i < out.length; i++){
+            if(Math.abs(out[i].lat - lat) < 1e-5 && Math.abs(out[i].lng - lng) < 1e-5) return;
+          }
+          out.push({nom: nom, detail: detail, lat: lat, lng: lng});
+        });
+        afficherSuggestions(out.slice(0, 6));
+      })
+      .catch(function(){});
+  }
+  if(champDep){
+    var minuteurDep = null;
+    champDep.addEventListener("input", function(){
+      clearTimeout(minuteurDep);
+      minuteurDep = setTimeout(chercherSuggestions, 280);
+    });
+    champDep.addEventListener("keydown", function(ev){
+      if(ev.key === "Escape"){ cacherSuggestions(); return; }
+      if(ev.key === "ArrowDown" && listeDep && !listeDep.hidden){
+        var premier = listeDep.querySelector(".depart-item");
+        if(premier){ ev.preventDefault(); premier.focus(); }
+      }
+    });
+    setTimeout(function(){ try{ champDep.focus(); }catch(err){} }, 150);
+  }
+  if(listeDep){
+    listeDep.addEventListener("keydown", function(ev){
+      var items = [].slice.call(listeDep.querySelectorAll(".depart-item"));
+      var i = items.indexOf(document.activeElement);
+      if(ev.key === "ArrowDown"){ ev.preventDefault(); (items[i + 1] || items[0]).focus(); }
+      else if(ev.key === "ArrowUp"){ ev.preventDefault(); if(i <= 0){ champDep.focus(); } else { items[i - 1].focus(); } }
+      else if(ev.key === "Enter" && i >= 0){ ev.preventDefault(); items[i].click(); }
+    });
+  }
   corps.querySelectorAll("[data-dep-action]").forEach(function(b){
     b.addEventListener("click", function(){
       var act = this.getAttribute("data-dep-action");
       if(act === "edit"){ DEPART_EDITION = true; ouvrirCarteJour(day, picks); return; }
       if(act === "annuler"){ DEPART_EDITION = false; ouvrirCarteJour(day, picks); return; }
       if(act === "pos"){
-        state.depart = null;
+        if(state.departs) delete state.departs[day.date];
         MA_POSITION = null;
         saveState();
         DEPART_EDITION = false;
@@ -2636,10 +2801,9 @@ function brancherPlanJour(day, picks){
         return;
       }
       if(act === "ok"){
-        var champ = corps.querySelector("#departChamp");
-        var txt = champ ? champ.value : "";
+        var txt = champDep ? champDep.value : "";
         var err = corps.querySelector("#departErreur");
-        if(!String(txt).trim()){
+        if(String(txt).trim().length < 2){
           if(err){ err.textContent = "Écris une adresse ou un lieu."; err.hidden = false; }
           return;
         }
@@ -2650,11 +2814,7 @@ function brancherPlanJour(day, picks){
             if(e2){ e2.textContent = "Lieu introuvable. Essaie une adresse plus précise."; e2.hidden = false; }
             return;
           }
-          state.depart = d;
-          saveState();
-          DEPART_EDITION = false;
-          ouvrirCarteJour(day, ordrePlanPour(day, picks));
-          toastSimple("Départ : " + d.nom);
+          appliquerDepart(d);
         });
       }
     });
@@ -3558,75 +3718,85 @@ function ouvrirDetail(e, contexte){
     if(fmtPlage(e)) quand += " · " + fmtPlage(e);
     else quand += " · Toute la journée";
   }
-  var lignes = "";
-  function ligne(label, valeur, href){
-    if(!valeur) return;
-    lignes += '<div class="detail-ligne"><span class="detail-label">' + esc(label) +
-      '</span><span class="detail-valeur">' + (href ? '<a class="c-lieu-lien" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(valeur) + "</a>" : esc(valeur)) + "</span></div>";
-  }
-  ligne("Hôte", e.host);
   var coordMini = coordLieu(e);
-  if(e.venue){
-    lignes += '<div class="detail-ligne"><span class="detail-label">Lieu</span>' +
-      '<span class="detail-valeur">' +
-      (appleMapsUrl(e) ? '<a class="c-lieu-lien" href="' + esc(appleMapsUrl(e)) + '" target="_blank" rel="noopener">' + esc(e.venue) + "</a>" : esc(e.venue)) +
-      (coordMini ? '<div class="detail-minicarte" id="detailMinicarte" aria-label="Carte du lieu"></div>' : "") +
-      "</span></div>";
+  var cat = activiteParId((e.tags && e.tags[0]) || "");
+  var html = '<div class="dt">';
+  if(e.imageUrl){
+    html += '<div class="dt-hero"><img src="' + esc(e.imageUrl) + '" alt="" loading="lazy" decoding="async"></div>';
   }
-  ligne("Prix", e.price);
+  html += '<header class="dt-entete">';
+  html += '<div class="dt-pastilles">';
+  if(cat){
+    html += '<span class="dt-pastille"><span class="pt" style="background:' + cat.couleur + '"></span>' + esc(cat.nom) + '</span>';
+  }
+  if(e.price) html += '<span class="dt-pastille prix">' + esc(e.price) + '</span>';
+  if(estConfirme(e)) html += '<span class="dt-pastille confirme">✓ Confirmé</span>';
+  else if(isPicked(e)) html += '<span class="dt-pastille plan">✓ Tu y vas</span>';
+  html += '</div>';
+  html += '<h2 class="dt-titre">' + esc(e.title) + '</h2>';
+  html += '<p class="dt-quand">' + ICONE_DT_CAL + '<span>' + esc(quand) + '</span></p>';
+  if(e.venue){
+    var lieuTxt = ICONE_DT_PIN + '<span>' + esc(e.venue) + '</span>';
+    html += appleMapsUrl(e)
+      ? '<a class="dt-lieu" href="' + esc(appleMapsUrl(e)) + '" target="_blank" rel="noopener">' + lieuTxt + '</a>'
+      : '<p class="dt-lieu">' + lieuTxt + '</p>';
+  }
+  html += '</header>';
+  if(e.note) html += '<p class="dt-note">' + esc(e.note) + '</p>';
+  var infos = "";
+  function info(label, valeur, href){
+    if(!valeur) return;
+    infos += '<div class="dt-info"><span class="dt-info-label">' + esc(label) + '</span>' +
+      '<span class="dt-info-valeur">' + (href ? '<a class="dt-lien" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(valeur) + '</a>' : esc(valeur)) + '</span></div>';
+  }
+  info("Hôte", e.host);
   var mEv = meteoDeEvenement(e);
-  if(mEv) ligne("Météo prévue", mEv.temp + " °C · " + codeMeteo(mEv.code));
-  var html =
-    '<div class="detail-carte">' +
-    '<p class="detail-quand">' + esc(quand) + "</p>" +
-    lignes +
-    (e.note ? '<div class="detail-ligne detail-note"><span class="detail-label">Note</span>' +
-      '<span class="detail-valeur">' + esc(e.note) + "</span></div>" : "") +
-    (e.sourceUrl
-      ? '<div class="detail-ligne"><span class="detail-label">Source</span>' +
-        '<span class="detail-valeur"><a class="c-source" href="' + esc(e.sourceUrl) +
-        '" target="_blank" rel="noopener">Ouvrir ↗</a></span></div>'
-      : "") +
-    "</div>";
-  /* Actions groupées, comme la feuille d'un événement iOS. */
+  if(mEv) info("Météo", mEv.temp + " °C · " + codeMeteo(mEv.code));
+  if(e.sourceUrl) info("Source", "Ouvrir la page ↗", e.sourceUrl);
+  html += '<div class="dt-infos">' + infos + '</div>';
+  if(coordMini) html += '<div class="dt-carte" id="detailMinicarte" aria-label="Carte du lieu"></div>';
+  /* Actions, en deux groupes : l'événement, puis le lieu. */
   var actions = "";
   if(navigator.share || (navigator.clipboard && navigator.clipboard.writeText)){
     actions += '<button type="button" class="detail-action" id="btnPartager">' +
-      '<span class="da-icone">' + ICONE_ACTION_PARTAGE + '</span>' +
+      '<span class="da-icone">' + ICONE_DT_PARTAGE + '</span>' +
       '<span class="da-label">Partager</span>' +
       '<span class="da-chevron" aria-hidden="true">›</span></button>';
   }
   if(!isPicked(e)){
     actions += '<button type="button" class="detail-action" id="btnWishlist">' +
-      '<span class="da-icone"></span>' +
+      '<span class="da-icone">' + ICONE_DT_MARQUE + '</span>' +
       '<span class="da-label">' + (isWishlisted(e) ? 'Retirer des gardés' : 'Garder pour plus tard') + '</span>' +
       '<span class="da-chevron" aria-hidden="true">›</span></button>';
   }
   if(e.host){
     actions += '<button type="button" class="detail-action" id="btnSuivreHote">' +
-      '<span class="da-icone"></span>' +
+      '<span class="da-icone">' + ICONE_DT_CLOCHE + '</span>' +
       '<span class="da-label">' + (suitHote(e.host) ? 'Ne plus suivre ce groupe' : 'Suivre ce groupe') + '</span>' +
-      '<span class="da-chevron" aria-hidden="true">›</span></button>';
-  }
-  if(e.venue){
-    actions += '<button type="button" class="detail-action" id="btnLieu">' +
-      '<span class="da-icone"></span>' +
-      '<span class="da-label">Voir les événements à ce lieu</span>' +
-      '<span class="da-chevron" aria-hidden="true">›</span></button>';
-    actions += '<button type="button" class="detail-action" id="btnSuivreLieu">' +
-      '<span class="da-icone"></span>' +
-      '<span class="da-label">' + (suitLieu(e.venue) ? 'Ne plus suivre ce lieu' : 'Suivre ce lieu') + '</span>' +
-      '<span class="da-chevron" aria-hidden="true">›</span></button>';
-    actions += '<button type="button" class="detail-action" id="btnMasquerLieu">' +
-      '<span class="da-icone"></span>' +
-      '<span class="da-label">' + (lieuMasque(e) ? 'Réafficher ce lieu' : 'Masquer ce lieu') + '</span>' +
       '<span class="da-chevron" aria-hidden="true">›</span></button>';
   }
   if(isPicked(e)){
     actions += '<button type="button" class="detail-action danger" id="btnRetirer">' +
-      '<span class="da-icone"></span><span class="da-label">Retirer</span></button>';
+      '<span class="da-icone">' + ICONE_DT_MOINS + '</span><span class="da-label">Retirer de « Tu y vas »</span></button>';
   }
-  if(actions) html += '<div class="detail-actions">' + actions + '</div>';
+  if(actions) html += '<div class="dt-section">Actions</div><div class="detail-actions">' + actions + '</div>';
+  if(e.venue){
+    html += '<div class="dt-section">Ce lieu</div><div class="detail-actions">';
+    html += '<button type="button" class="detail-action" id="btnLieu">' +
+      '<span class="da-icone">' + ICONE_DT_LISTE + '</span>' +
+      '<span class="da-label">Voir les événements à ce lieu</span>' +
+      '<span class="da-chevron" aria-hidden="true">›</span></button>';
+    html += '<button type="button" class="detail-action" id="btnSuivreLieu">' +
+      '<span class="da-icone">' + ICONE_DT_PIN + '</span>' +
+      '<span class="da-label">' + (suitLieu(e.venue) ? 'Ne plus suivre ce lieu' : 'Suivre ce lieu') + '</span>' +
+      '<span class="da-chevron" aria-hidden="true">›</span></button>';
+    html += '<button type="button" class="detail-action" id="btnMasquerLieu">' +
+      '<span class="da-icone">' + ICONE_DT_OEIL + '</span>' +
+      '<span class="da-label">' + (lieuMasque(e) ? 'Réafficher ce lieu' : 'Masquer ce lieu') + '</span>' +
+      '<span class="da-chevron" aria-hidden="true">›</span></button>';
+    html += '</div>';
+  }
+  html += '</div>';
   var corps = document.getElementById("detailCorps");
   corps.innerHTML = html;
   var btnPartage = document.getElementById("btnPartager");
@@ -3686,7 +3856,7 @@ function ouvrirDetail(e, contexte){
     });
   }
   var h2Detail = document.querySelector("#feuilleDetail .feuille-top h2");
-  if(h2Detail) h2Detail.textContent = e.title;
+  if(h2Detail) h2Detail.textContent = "Événement";
   document.getElementById("voileDetail").classList.add("ouvert");
   document.getElementById("feuilleDetail").classList.add("ouverte");
   majDefilementFeuilles();
@@ -4336,12 +4506,22 @@ var LIEUX = {};        // lieux.json : « lieu » -> [latitude, longitude]
 var MA_POSITION = null;
 var DEPART_EDITION = false; // le choix du départ est ouvert dans le plan
 var PLAN_LECTURE_SEULE = false; // plan reçu par lien : rien à changer
-function departPlan(){
-  /* Départ du trajet : choisi à la main, sinon la position actuelle. */
-  return state.depart || MA_POSITION;
+var PLAN_DATE = null; // jour du plan ouvert
+var DEPART_ABORT = null; // requête de suggestions en cours
+function dateCourante(){
+  return (JOURS[curDay] && JOURS[curDay].date) || todayToronto();
 }
-function nomDepart(){
-  return (state.depart && state.depart.nom) ? state.depart.nom : "ta position";
+function departDate(date){
+  var d = (state.departs || {})[date];
+  return (d && typeof d.lat === "number" && typeof d.lng === "number") ? d : null;
+}
+function departPlan(date){
+  /* Départ du trajet : choisi pour ce jour, sinon la position actuelle. */
+  return departDate(date === undefined ? dateCourante() : date) || MA_POSITION;
+}
+function nomDepart(date){
+  var d = departDate(date === undefined ? dateCourante() : date);
+  return (d && d.nom) ? d.nom : "ta position";
 }
 function geocoderDepart(texte, cb){
   /* Un lieu connu se règle sans réseau ; sinon Nominatim (OpenStreetMap)
@@ -4522,10 +4702,10 @@ function estDuWeekend(e){
   var j = nomJour(e.date);
   return (j === "Samedi" || j === "Dimanche") && String(e.date) >= todayToronto();
 }
-function trajetDepuisPosition(e){
-  /* Trajet entre le départ (position actuelle ou lieu choisi) et un arrêt,
+function trajetDepuisPosition(e, date){
+  /* Trajet entre le départ du jour (position ou lieu choisi) et un arrêt,
      avec le mode choisi. */
-  var c = coordLieu(e), dep = departPlan();
+  var c = coordLieu(e), dep = departPlan(date);
   if(!dep || !c) return null;
   var km = distanceKm(dep.lat, dep.lng, c[0], c[1]);
   var mode = state.deplacement || "transit";
@@ -4542,17 +4722,15 @@ function assurerPosition(cb){
   return true;
 }
 function pourToiHtml(day){
-  /* Les prochains événements des lieux et groupes suivis, hors du jour
+  /* Les événements des lieux et groupes suivis, seulement pour le jour
      affiché. Rien à faire : le fil se remplit tout seul. */
   var s = suivis();
   if(!s.lieux.length && !s.hotes.length) return null;
-  var t = todayToronto(), out = [];
+  var out = [];
   eachEvent(function(e, spanEnd){
-    if(out.length >= 3 || e.date === day.date) return;
+    if(out.length >= 3) return;
+    if(e.date !== day.date) return;
     if(!estSuivi(e) || isPicked(e) || isDismissed(e) || lieuMasque(e) || isPast(e, spanEnd)) return;
-    if(String(e.date) < t) return;
-    var ecart = (new Date(String(e.date) + "T00:00:00Z") - new Date(t + "T00:00:00Z")) / 86400000;
-    if(ecart > 7) return;
     out.push(e);
   });
   if(!out.length) return null;
