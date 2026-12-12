@@ -876,9 +876,31 @@ button, a { min-height: 44px; }
 .rayon-label{font-size:12px;color:#8E8E93;margin-right:2px}
 .rayon-chip{border:none;border-radius:999px;padding:6px 11px;font:inherit;font-size:13px;background:#F2F2F7;color:#3A3A3C;cursor:pointer}
 .rayon-chip.actif{background:#007AFF;color:#fff}
+/* Section fixe « Près de moi », à la place du raccourci. */
+.proche-wrap{background:var(--carte);border-radius:12px;margin:0 16px;overflow:hidden}
+.proche-ligne{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;padding:13px 16px;min-height:50px;cursor:pointer;font-family:inherit;font-size:16px;color:var(--texte)}
+.proche-ligne .proche-nom{flex:1}
+.proche-ligne .coche{color:var(--bleu);font-weight:700;font-size:17px;visibility:hidden}
+.proche-ligne.actif .coche{visibility:visible}
+.proche-ligne:active{opacity:.6}
+.proche-note{margin:0;padding:0 16px 10px;font-size:12.5px;color:var(--gris-texte)}
+.proche-wrap .rayon-wrap{padding:0 16px 10px}
+/* Choix manuel du départ du trajet. */
+.pj-start-edit{flex:none;border:none;background:rgba(10,132,255,.14);color:#0A84FF;border-radius:999px;padding:0 12px;min-height:32px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.pj-start-edit:active{opacity:.6}
+.pj-dep-edit{background:var(--carte);border-radius:16px;padding:14px;margin:0 0 14px}
+.pj-dep-label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+.depart-champ{width:100%;box-sizing:border-box;border:1px solid var(--separateur);border-radius:10px;background:var(--fond-doux);color:var(--texte);font:inherit;font-size:15px;padding:11px 12px;min-height:44px}
+.pj-dep-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pj-dep-choix{flex:1 1 auto;min-height:40px;border-radius:10px;border:1px solid var(--separateur);background:var(--carte);color:var(--texte);font:inherit;font-size:13.5px;font-weight:600;padding:0 12px;cursor:pointer}
+.pj-dep-choix.ok{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.pj-dep-choix:active{opacity:.7}
+.pj-dep-erreur{margin:10px 0 0;font-size:13px;color:var(--rouge);font-weight:600}
+.pj-dep-note{margin:8px 0 0;font-size:12px;color:var(--gris-texte)}
 @media (prefers-color-scheme: dark){
   .pour-toi-row{background:#1C1C1E}
   .rayon-chip{background:#2C2C2E;color:#EBEBF5}
+  .pj-dep-edit{background:#2C2C2E}
 }
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -930,6 +952,8 @@ button, a { min-height: 44px; }
     <div id="feuilleQuartierBox"></div>
     <h3 class="feuille-section-titre">Prix max</h3>
     <div id="feuillePrix"></div>
+    <h3 class="feuille-section-titre">Près de moi</h3>
+    <div id="feuilleProche"></div>
     <h3 class="feuille-section-titre" id="titreLieuxMasques" hidden>Lieux masqués</h3>
     <div class="feuille-liste" id="feuilleLieuxMasques"></div>
     <button class="btn-tout-afficher" id="btnToutAfficher">Tout afficher</button>
@@ -1201,6 +1225,13 @@ function normalize(s){
     filtresCal: filtresCal,
     rapides: rapides,
     ordrePlan: (Array.isArray(s.ordrePlan) && s.ordrePlan.length) ? s.ordrePlan : {},
+    /* Départ choisi à la main pour les trajets (null = ta position). */
+    depart: (function(d){
+      if(d && typeof d === "object" && typeof d.lat === "number" && typeof d.lng === "number"){
+        return {lat: d.lat, lng: d.lng, nom: typeof d.nom === "string" ? d.nom : ""};
+      }
+      return null;
+    })(s.depart),
     deplacement: (s.deplacement === "transit" || s.deplacement === "marche" || s.deplacement === "auto") ? s.deplacement : "transit",
     trajets: (function(t){
       /* Mode choisi trajet par trajet : « date|arrêt>arrêt » -> mode. */
@@ -2137,7 +2168,7 @@ function lienItineraireComplet(picks, pos){
     if(a) q.push(encodeURIComponent(a));
   }
   if(!q.length) return "";
-  var p = pos === undefined ? MA_POSITION : pos;
+  var p = pos === undefined ? departPlan() : pos;
   if(!p && q.length < 2) return "";
   var depart = p ? encodeURIComponent(p.lat.toFixed(6) + "," + p.lng.toFixed(6)) : q[0];
   var url = "https://www.google.com/maps/dir/?api=1&travelmode=" + googleTravelMode() +
@@ -2149,7 +2180,7 @@ function lienItineraireComplet(picks, pos){
 function ouvrirItineraireComplet(picks){
   /* Le départ est la position actuelle. Si elle manque, on la demande
      d'abord, puis on ouvre le lien (sinon le départ reste le premier arrêt). */
-  if(MA_POSITION || !navigator.geolocation){
+  if(departPlan() || !navigator.geolocation){
     var u = lienItineraireComplet(picks);
     if(u) location.href = u;
     return;
@@ -2278,17 +2309,33 @@ function planJourHtml(day, picks){
       '<button type="button" class="plan-dep-btn' + (modeActuel === "auto" ? " actif" : "") + '" data-dep="auto">Auto</button>' +
       '</div></div>';
   }
-  /* La position actuelle est le premier élément de l'itinéraire. */
-  var versPremier = (etapes.length && MA_POSITION) ? trajetDepuisPosition(etapes[0].e) : null;
-  if(versPremier){
-    var kmTxt = versPremier.km < 1
+  /* Le départ du trajet : ta position, ou un lieu choisi à la main. */
+  if(DEPART_EDITION && !PLAN_LECTURE_SEULE){
+    var depActuel = (state.depart && state.depart.nom) ? state.depart.nom : "";
+    html += '<div class="pj-dep-edit">' +
+      '<label class="pj-dep-label" for="departChamp">Point de départ du trajet</label>' +
+      '<input class="depart-champ" id="departChamp" type="text" autocomplete="off" spellcheck="false" placeholder="Adresse ou lieu à Montréal" value="' + esc(depActuel) + '">' +
+      '<div class="pj-dep-btns">' +
+      '<button type="button" class="pj-dep-choix ok" data-dep-action="ok">Utiliser ce départ</button>' +
+      '<button type="button" class="pj-dep-choix" data-dep-action="pos">Ma position</button>' +
+      '<button type="button" class="pj-dep-choix" data-dep-action="annuler">Annuler</button>' +
+      '</div>' +
+      '<p class="pj-dep-erreur" id="departErreur" hidden>Lieu introuvable. Essaie une adresse plus précise.</p>' +
+      '<p class="pj-dep-note">Le départ reste sur cet appareil.</p>' +
+      '</div>';
+  } else {
+    var versPremier = (etapes.length && departPlan()) ? trajetDepuisPosition(etapes[0].e) : null;
+    var kmTxt = versPremier ? (versPremier.km < 1
       ? Math.max(10, Math.round(versPremier.km * 1000 / 10) * 10) + " m"
-      : (versPremier.km < 10 ? versPremier.km.toFixed(1).replace(".", ",") : String(Math.round(versPremier.km))) + " km";
-    var heureDepart = (etapes[0].s !== null) ? etapes[0].s - versPremier.minutes : null;
+      : (versPremier.km < 10 ? versPremier.km.toFixed(1).replace(".", ",") : String(Math.round(versPremier.km))) + " km") : "";
+    var heureDepart = (versPremier && etapes[0].s !== null) ? etapes[0].s - versPremier.minutes : null;
     html += '<div class="pj-start"><span class="pj-start-point" aria-hidden="true"></span>' +
-      '<div class="pj-start-txt"><span class="pj-start-label">Départ · ta position</span>' +
-      '<span class="pj-start-meta">' + esc(kmTxt + " · " + dureeTexte(versPremier.minutes) + " " + modeTrajetLabel(versPremier.mode)) + '</span></div>' +
+      '<div class="pj-start-txt"><span class="pj-start-label">Départ · ' + esc(nomDepart()) + '</span>' +
+      '<span class="pj-start-meta">' + esc(versPremier
+        ? (kmTxt + " · " + dureeTexte(versPremier.minutes) + " " + modeTrajetLabel(versPremier.mode))
+        : (state.depart ? "Lieu choisi à la main" : "Position inconnue")) + '</span></div>' +
       (heureDepart !== null ? '<span class="pj-start-heure">' + fmtMin(heureDepart) + '</span>' : '') +
+      (PLAN_LECTURE_SEULE ? '' : '<button type="button" class="pj-start-edit" data-dep-action="edit">Changer</button>') +
       '</div>';
   }
   html += '<ol class="pj-list">';
@@ -2417,16 +2464,17 @@ function initCarteMap(containerId, events, mapVar){
     if(!bounds) bounds = new maplibregl.LngLatBounds([c[1], c[0]], [c[1], c[0]]);
     else bounds.extend([c[1], c[0]]);
   });
-  if(MA_POSITION){
-    /* Toujours montrer où on est, sur toutes les cartes. */
+  /* Sur le plan, le départ peut être un lieu choisi ; ailleurs, ta position. */
+  var pDepart = mapVar === "plan" ? departPlan() : MA_POSITION;
+  if(pDepart){
     var pEl = document.createElement("div");
     pEl.className = "pos-marker";
-    pEl.setAttribute("title", "Ma position");
-    new maplibregl.Marker({element: pEl, anchor: "center"}).setLngLat([MA_POSITION.lng, MA_POSITION.lat]).addTo(map);
-    if(!bounds) bounds = new maplibregl.LngLatBounds([MA_POSITION.lng, MA_POSITION.lat], [MA_POSITION.lng, MA_POSITION.lat]);
-    else bounds.extend([MA_POSITION.lng, MA_POSITION.lat]);
+    pEl.setAttribute("title", mapVar === "plan" ? "Départ" : "Ma position");
+    new maplibregl.Marker({element: pEl, anchor: "center"}).setLngLat([pDepart.lng, pDepart.lat]).addTo(map);
+    if(!bounds) bounds = new maplibregl.LngLatBounds([pDepart.lng, pDepart.lat], [pDepart.lng, pDepart.lat]);
+    else bounds.extend([pDepart.lng, pDepart.lat]);
   }
-  if(mapVar === "plan" && MA_POSITION) ptsLngLat.unshift([MA_POSITION.lng, MA_POSITION.lat]);
+  if(mapVar === "plan" && pDepart) ptsLngLat.unshift([pDepart.lng, pDepart.lat]);
   if(mapVar === "lieux"){
     /* Badge de quête sur la grande carte. */
     var nbLieux = (events || []).filter(function(e){ return coordLieu(e); }).length;
@@ -2462,7 +2510,7 @@ function initCarteMap(containerId, events, mapVar){
   map.on("load", function(){
     if(bounds){
       var n = (events || []).filter(function(e){ return coordLieu(e); }).length;
-      if(n > 1 || MA_POSITION) map.fitBounds(bounds, {padding: mapVar === "plan" ? {top: 52, bottom: 56, left: 40, right: 40} : 40});
+      if(n > 1 || (mapVar === "plan" ? departPlan() : MA_POSITION)) map.fitBounds(bounds, {padding: mapVar === "plan" ? {top: 52, bottom: 56, left: 40, right: 40} : 40});
       else map.setCenter(bounds.getCenter());
     }
     if(mapVar === "plan" && ptsLngLat.length > 1){
@@ -2497,6 +2545,7 @@ function cartePopupHtml(e, mapVar){
 function ouvrirCarteJour(day, picks){
   var titre = document.querySelector("#feuilleCarte .feuille-top h2");
   if(titre) titre.textContent = "Plan du jour";
+  PLAN_LECTURE_SEULE = false;
   picks = ordrePlanPour(day, picks);
   document.getElementById("carteCorps").innerHTML = planJourHtml(day, picks);
   var boutons = document.querySelectorAll("#carteCorps .plan-carte");
@@ -2571,6 +2620,44 @@ function brancherPlanJour(day, picks){
       ouvrirCarteJour(day, ordre);
     });
   });
+  /* Choix du point de départ du trajet. */
+  corps.querySelectorAll("[data-dep-action]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var act = this.getAttribute("data-dep-action");
+      if(act === "edit"){ DEPART_EDITION = true; ouvrirCarteJour(day, picks); return; }
+      if(act === "annuler"){ DEPART_EDITION = false; ouvrirCarteJour(day, picks); return; }
+      if(act === "pos"){
+        state.depart = null;
+        MA_POSITION = null;
+        saveState();
+        DEPART_EDITION = false;
+        ouvrirCarteJour(day, picks);
+        return;
+      }
+      if(act === "ok"){
+        var champ = corps.querySelector("#departChamp");
+        var txt = champ ? champ.value : "";
+        var err = corps.querySelector("#departErreur");
+        if(!String(txt).trim()){
+          if(err){ err.textContent = "Écris une adresse ou un lieu."; err.hidden = false; }
+          return;
+        }
+        toastSimple("Recherche du départ…");
+        geocoderDepart(txt, function(d){
+          if(!d){
+            var e2 = document.getElementById("departErreur");
+            if(e2){ e2.textContent = "Lieu introuvable. Essaie une adresse plus précise."; e2.hidden = false; }
+            return;
+          }
+          state.depart = d;
+          saveState();
+          DEPART_EDITION = false;
+          ouvrirCarteJour(day, ordrePlanPour(day, picks));
+          toastSimple("Départ : " + d.nom);
+        });
+      }
+    });
+  });
 }
 function ouvrirCarteLieux(){
   var day = JOURS[curDay];
@@ -2595,6 +2682,7 @@ function fermerCarteLieux(){
 }
 
 function fermerCarteJour(){
+  DEPART_EDITION = false;
   document.getElementById("voileCarte").classList.remove("ouvert");
   document.getElementById("feuilleCarte").classList.remove("ouverte");
   majDefilementFeuilles();
@@ -3816,7 +3904,6 @@ var RAPIDES = [
   {id:"gratuit", nom:"Gratuit", court:"Gratuit", couleur:"#34C759"},
   {id:"soir", nom:"Ce soir (17 h et après)", court:"Ce soir", couleur:"#FF9500"},
   {id:"bientot", nom:"Bientôt (2 h)", court:"Bientôt", couleur:"#AF52DE"},
-  {id:"proche", nom:"Près de moi", court:"Près de moi", couleur:"#007AFF"},
   {id:"weekend", nom:"Ce week-end", court:"Ce week-end", couleur:"#FF2D55"},
   {id:"suivis", nom:"Mes suivis", court:"Mes suivis", couleur:"#5856D6"},
   {id:"recurrent", nom:"Récurrents", court:"Récurrents", couleur:"#8E8E93"},
@@ -3835,6 +3922,16 @@ function basculerRapide(id){
 function basculerProche(){
   if(state.rapides.proche){
     state.rapides.proche = false;
+    saveState();
+    renderFeuille();
+    renderCarteFiltres();
+    rerenderKeepScroll();
+    refreshCarteSiOuverte();
+    return;
+  }
+  /* Position déjà connue : on active le tri tout de suite. */
+  if(departPlan()){
+    state.rapides.proche = true;
     saveState();
     renderFeuille();
     renderCarteFiltres();
@@ -3934,7 +4031,7 @@ function renderFeuille(){
   listeRapides.innerHTML = "";
   RAPIDES.forEach(function(r){
     listeRapides.appendChild(ligneFiltre(r, !!state.rapides[r.id], function(){
-      if(r.id === "proche") basculerProche(); else basculerRapide(r.id);
+      basculerRapide(r.id);
     }));
   });
   var listeTypes = document.getElementById("feuilleTypes");
@@ -3953,7 +4050,7 @@ function renderFeuille(){
   });
   renderPrixMax("feuillePrix");
   renderQuartier("feuilleQuartierBox", true);
-  renderRayon();
+  renderProche();
   renderLieuxMasques();
 }
 function renderLieuxMasques(){
@@ -4042,9 +4139,13 @@ function renderCarteFiltres(){
   rapides.innerHTML = '<div class="vcl-section">Raccourcis</div>';
   RAPIDES.forEach(function(r){
     rapides.appendChild(ligneFiltre(r, !!state.rapides[r.id], function(){
-      if(r.id === "proche") basculerProche(); else basculerRapide(r.id);
+      basculerRapide(r.id);
     }));
   });
+  /* « Près de moi » n'est plus un raccourci : sur la carte, il reste une
+     ligne à part, en bas du menu. */
+  rapides.appendChild(ligneFiltre({nom: "Près de moi", court: "Près de moi", couleur: "#007AFF"},
+    !!state.rapides.proche, basculerProche));
   var types = document.getElementById("vclTypes");
   types.innerHTML = '<div class="vcl-section">Types</div>';
   TYPES.forEach(function(t){
@@ -4199,6 +4300,8 @@ function ouvrirPlanPartage(list){
   /* Lecture seule : les choix de l'appareil ne changent pas. */
   var titre = document.querySelector("#feuilleCarte .feuille-top h2");
   if(titre) titre.textContent = "Plan partagé";
+  PLAN_LECTURE_SEULE = true;
+  DEPART_EDITION = false;
   var corps = document.getElementById("carteCorps");
   var parDate = {}, dates = [];
   list.forEach(function(e){
@@ -4361,6 +4464,37 @@ function cartePlanSvg(picks){
 /* ---------- Près de moi (position de l'appareil, jamais envoyée) ---------- */
 var LIEUX = {};        // lieux.json : « lieu » -> [latitude, longitude]
 var MA_POSITION = null;
+var DEPART_EDITION = false; // le choix du départ est ouvert dans le plan
+var PLAN_LECTURE_SEULE = false; // plan reçu par lien : rien à changer
+function departPlan(){
+  /* Départ du trajet : choisi à la main, sinon la position actuelle. */
+  return state.depart || MA_POSITION;
+}
+function nomDepart(){
+  return (state.depart && state.depart.nom) ? state.depart.nom : "ta position";
+}
+function geocoderDepart(texte, cb){
+  /* Un lieu connu se règle sans réseau ; sinon Nominatim (OpenStreetMap)
+     cherche l'adresse. Le résultat reste sur l'appareil. */
+  var q = String(texte == null ? "" : texte).trim();
+  if(!q){ cb(null); return; }
+  var cible = sansAccents(q), trouve = null;
+  Object.keys(LIEUX || {}).forEach(function(nom){
+    if(trouve) return;
+    if(sansAccents(nom).indexOf(cible) !== -1){
+      var c = LIEUX[nom];
+      if(c && c.length === 2) trouve = {lat: c[0], lng: c[1], nom: nom};
+    }
+  });
+  if(trouve){ cb(trouve); return; }
+  var url = "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" +
+    encodeURIComponent(q + ", Montréal, Québec");
+  fetch(url).then(function(r){ return r.json(); }).then(function(list){
+    if(list && list.length && list[0].lat && list[0].lon){
+      cb({lat: parseFloat(list[0].lat), lng: parseFloat(list[0].lon), nom: q});
+    } else cb(null);
+  }).catch(function(){ cb(null); });
+}
 function distanceKm(lat1, lon1, lat2, lon2){
   var r = 6371;
   var dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
@@ -4464,13 +4598,17 @@ function trierParDistance(list){
     return String(a.startTime || "99").localeCompare(String(b.startTime || "99"));
   });
 }
+var POSITION_EN_COURS = false;
 function demanderPosition(silencieux){
   if(!navigator.geolocation){
     if(!silencieux) toastSimple("Position non disponible");
     return;
   }
+  if(POSITION_EN_COURS) return;
+  POSITION_EN_COURS = true;
   if(!silencieux) toastSimple("Recherche de ta position…");
   navigator.geolocation.getCurrentPosition(function(p){
+    POSITION_EN_COURS = false;
     MA_POSITION = {lat: p.coords.latitude, lng: p.coords.longitude};
     if(!state.rapides.proche){ state.rapides.proche = true; saveState(); }
     renderFeuille();
@@ -4478,6 +4616,7 @@ function demanderPosition(silencieux){
     rerenderKeepScroll();
     refreshCarteSiOuverte();
   }, function(){
+    POSITION_EN_COURS = false;
     state.rapides.proche = false;
     MA_POSITION = null;
     saveState();
@@ -4511,10 +4650,11 @@ function estDuWeekend(e){
   return (j === "Samedi" || j === "Dimanche") && String(e.date) >= todayToronto();
 }
 function trajetDepuisPosition(e){
-  /* Trajet entre la position actuelle et un arrêt, avec le mode choisi. */
-  var c = coordLieu(e);
-  if(!MA_POSITION || !c) return null;
-  var km = distanceKm(MA_POSITION.lat, MA_POSITION.lng, c[0], c[1]);
+  /* Trajet entre le départ (position actuelle ou lieu choisi) et un arrêt,
+     avec le mode choisi. */
+  var c = coordLieu(e), dep = departPlan();
+  if(!dep || !c) return null;
+  var km = distanceKm(dep.lat, dep.lng, c[0], c[1]);
   var mode = state.deplacement || "transit";
   var v = mode === "marche" ? 4.7 : (mode === "auto" ? 24 : 18);
   return {km: km, minutes: Math.max(1, Math.round(km / v * 60)), mode: mode};
@@ -4554,28 +4694,46 @@ function pourToiHtml(day){
   });
   return box;
 }
-function renderRayon(){
-  /* Rayon de « Près de moi » : les événements trop loin sortent de la liste. */
-  var cont = document.getElementById("feuilleRapides");
-  if(!cont) return;
-  var ancien = document.getElementById("rayonBox");
-  if(ancien) ancien.remove();
-  if(!state.rapides.proche || !MA_POSITION) return;
-  var cur = typeof state.rapides.rayon === "number" ? state.rapides.rayon : null;
-  var wrap = el('<div class="rayon-wrap" id="rayonBox"><span class="rayon-label">Rayon</span></div>');
-  [[null, "Tout"], [2, "2 km"], [5, "5 km"], [10, "10 km"], [25, "25 km"]].forEach(function(o){
-    var chip = el('<button type="button" class="rayon-chip' + (cur === o[0] ? " actif" : "") + '" aria-pressed="' + (cur === o[0] ? "true" : "false") + '">' + o[1] + '</button>');
-    chip.addEventListener("click", function(){
-      state.rapides.rayon = o[0];
-      saveState();
-      renderFeuille();
-      renderCarteFiltres();
-      rerenderKeepScroll();
-      refreshCarteSiOuverte();
+function renderProche(){
+  /* Section fixe « Près de moi », comme le prix : elle ne fait pas partie
+     des raccourcis. Le rayon garde les événements proches ; la position
+     reste sur l'appareil. */
+  var box = document.getElementById("feuilleProche");
+  if(!box) return;
+  box.innerHTML = "";
+  var actif = !!state.rapides.proche;
+  var dep = departPlan();
+  /* Tri actif sans position connue : on redemande la position une fois. */
+  if(actif && !dep) demanderPosition(true);
+  var wrap = el('<div class="proche-wrap"></div>');
+  var ligne = el('<button type="button" class="proche-ligne' + (actif ? " actif" : "") +
+    '" aria-pressed="' + (actif ? "true" : "false") + '">' +
+    '<span class="proche-nom">Trier par distance</span><span class="coche">✓</span></button>');
+  ligne.addEventListener("click", basculerProche);
+  wrap.appendChild(ligne);
+  var txt = actif
+    ? (dep ? "Depuis " + nomDepart() + "." : "Recherche de ta position…")
+    : "Les événements restent dans l'ordre des heures.";
+  wrap.appendChild(el('<p class="proche-note">' + esc(txt) + '</p>'));
+  if(actif && dep){
+    var ray = el('<div class="rayon-wrap" role="group" aria-label="Rayon"></div>');
+    ray.appendChild(el('<span class="rayon-label">Rayon</span>'));
+    var cur = typeof state.rapides.rayon === "number" ? state.rapides.rayon : null;
+    [[null, "Tout"], [2, "2 km"], [5, "5 km"], [10, "10 km"], [25, "25 km"]].forEach(function(o){
+      var chip = el('<button type="button" class="rayon-chip' + (cur === o[0] ? " actif" : "") + '" aria-pressed="' + (cur === o[0] ? "true" : "false") + '">' + o[1] + '</button>');
+      chip.addEventListener("click", function(){
+        state.rapides.rayon = o[0];
+        saveState();
+        renderFeuille();
+        renderCarteFiltres();
+        rerenderKeepScroll();
+        refreshCarteSiOuverte();
+      });
+      ray.appendChild(chip);
     });
-    wrap.appendChild(chip);
-  });
-  cont.parentNode.insertBefore(wrap, cont.nextSibling);
+    wrap.appendChild(ray);
+  }
+  box.appendChild(wrap);
 }
 
 /* ---------- Recherche dans la fourchette ---------- */

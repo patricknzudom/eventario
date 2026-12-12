@@ -27,11 +27,13 @@ En-tête : mois/année à gauche, filtres et recherche à droite. Barre du bas :
 
 ## Filtres et recherche
 
-- Feuille des filtres : types, activités, et trois raccourcis — **Gratuit**, **Ce soir**, **Près de moi**.
-- **Près de moi** trie la liste du jour par distance et affiche la distance sur chaque carte. La position est demandée à l'autorisation iOS et reste sur l'appareil : elle n'est ni enregistrée ni envoyée.
+- Feuille des filtres : raccourcis (**Gratuit**, **Ce soir**, **Bientôt**, **Ce week-end**, **Mes suivis**…), types, activités, quartier, puis deux sections fixes en bas — **Prix max** et **Près de moi**.
+- **Près de moi** n'est pas un raccourci : c'est une section fixe, comme le prix. Elle trie la liste du jour par distance, affiche la distance sur chaque carte et propose un rayon (Tout, 2, 5, 10 ou 25 km). La position est demandée à l'autorisation iOS et reste sur l'appareil : elle n'est ni enregistrée ni envoyée.
 - La recherche couvre toute la fenêtre affichée (35 jours) : titre, groupe, lieu, note, prix, activités.
 
 ## Partage
+
+Le plan du jour part de ta position. Le bouton **Changer**, sur la ligne du départ, laisse entrer une adresse ou un lieu : le trajet et l'itinéraire complet partent de là. Ce choix reste sur l'appareil.
 
 Le plan du jour se partage en lien : le lien contient les événements du plan (`#plan=…`). Ouvert sur un autre appareil, il montre le plan en lecture seule, sans toucher aux choix de cet appareil.
 
