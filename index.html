@@ -4579,10 +4579,13 @@ function coordLieu(e){
   return (c && c.length === 2) ? c : null;
 }
 function distanceEvenement(e){
-  if(!MA_POSITION) return null;
+  /* Distance depuis le départ connu : lieu choisi à la main, sinon la
+     position de l'appareil. */
+  var dep = departPlan();
+  if(!dep) return null;
   var c = coordLieu(e);
   if(!c) return null;
-  return distanceKm(MA_POSITION.lat, MA_POSITION.lng, c[0], c[1]);
+  return distanceKm(dep.lat, dep.lng, c[0], c[1]);
 }
 function texteDistance(km){
   if(km < 1) return Math.max(10, Math.round(km * 1000 / 10) * 10) + " m";
