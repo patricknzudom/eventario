@@ -9,6 +9,7 @@ Site statique (GitHub Pages) : les événements étudiants et de groupes à Mont
 - `lieux.json` — coordonnées des lieux (`"nom du lieu": [latitude, longitude]`), pour « Près de moi ». Un lieu absent de ce fichier n'a pas de distance : il reste affiché, à la fin du tri. Il est rempli à partir des lieux de `data.json` (Nominatim / OpenStreetMap) quand de nouveaux lieux apparaissent.
 - `dismissed.json` — réservé au pipeline de refresh (suppressions côté serveur) ; l'app n'en dépend pas.
 - `sync-state.json` — ancien état de synchronisation calendrier. L'app ne s'en sert plus.
+- `worker/` — petit service (Cloudflare Worker + KV) qui rend le flux `.ics` des événements confirmés, un flux par code d'appareil.
 - `sw.js` — service worker (cache réseau d'abord). Enregistré par `index.html` : l'app démarre hors ligne.
 - `manifest.json` — manifeste PWA (nom, icône, mode standalone).
 - `apple-touch-icon.png` — icône 180 × 180 pour l'écran d'accueil iOS.
@@ -43,14 +44,21 @@ Un événement se partage avec sa propre page, `e/<id>.html` : elle porte les ba
 
 Deux coches : la première met un événement dans « Tu y vas » ; la seconde, dans « Tu y vas », le confirme.
 
-Le Récap donne un **abonnement** : le lien `abonnement.ics` se relit tout seul, sans téléchargement. Sur iPhone : Réglages › Calendrier › Comptes › Ajouter un compte › Autre › Ajouter un calendrier abonné, puis coller le lien du bouton « Copier le lien ». Le flux suit l'agenda complet de la fenêtre : un site statique ne peut pas préparer un flux différent par appareil.
+Le Récap donne un bouton **S'abonner** : le calendrier ne contient que les événements confirmés depuis cet appareil. Il se relit tout seul, sans téléchargement.
+
+Le flux vient du petit service `worker/` (Cloudflare Worker + KV), en ligne sur `eventario-calendrier.eventario-calendrier.workers.dev`. Chaque appareil y reçoit un code privé, créé tout seul et gardé dans son état local. Son lien est `https://…/<code>/calendrier.ics`. L'app envoie chaque confirmation et chaque retrait au service. Safari et l'app de l'écran d'accueil ont des états séparés sur iPhone : chacun a donc son code et son calendrier.
 
 À relancer après chaque refresh de `data.json` :
 
 ```sh
-python3 tools/make-ics.py      # abonnement.ics
 python3 tools/make-share.py    # e/<id>.html
 python3 tools/fetch-images.py  # affiches manquantes (og:image)
+```
+
+Pour republier le service :
+
+```sh
+cd worker && npx wrangler deploy
 ```
 
 ## Suivis et suggestions

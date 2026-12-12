@@ -1261,6 +1261,8 @@ function normalize(s){
   };
   return {
     seeded: !!s.seeded,
+    /* Code privé de cet appareil : il donne son lien d'abonnement. */
+    codeCalendrier: (typeof s.codeCalendrier === "string" && /^[a-z0-9]{12,64}$/.test(s.codeCalendrier)) ? s.codeCalendrier : "",
     picks: s.picks || {},
     /* Événements confirmés : eux seuls entrent dans le calendrier. */
     confirmes: (s.confirmes && typeof s.confirmes === "object") ? s.confirmes : (s.exported || {}),
@@ -1386,12 +1388,56 @@ function saveState(){
 function isDismissed(e){ return state.dismissed.indexOf(keyOf(e)) !== -1; }
 function isPicked(e){ return !!state.picks[keyOf(e)]; }
 function estConfirme(e){ return !!(state.confirmes && state.confirmes[keyOf(e)]); }
+/* ---------- Calendrier partagé des confirmés ----------
+   Le petit service garde un flux .ics par code d'appareil.
+   Chaque changement de confirmation est envoyé tout de suite. */
+var CAL_SERVICE = "https://eventario-calendrier.eventario-calendrier.workers.dev";
+function codeCalendrier(){
+  if(!state.codeCalendrier){
+    var h = "", i;
+    try{
+      var b = new Uint8Array(16);
+      crypto.getRandomValues(b);
+      for(i = 0; i < b.length; i++) h += (b[i] % 16).toString(16);
+    }catch(err){
+      for(i = 0; i < 32; i++) h += Math.floor(Math.random() * 16).toString(16);
+    }
+    state.codeCalendrier = h;
+    saveState();
+  }
+  return state.codeCalendrier;
+}
+function urlAbonnement(){
+  return CAL_SERVICE + "/" + codeCalendrier() + "/calendrier.ics";
+}
+function syncCalendrier(action, e){
+  try{
+    var corps = {code: codeCalendrier(), action: action, key: keyOf(e)};
+    if(action === "add") corps.event = {
+      date: e.date, startTime: e.startTime || "", endTime: e.endTime || "",
+      title: e.title, venue: e.venue || "", host: e.host || "",
+      note: e.note || "", sourceUrl: e.sourceUrl || "", uid: keyOf(e)
+    };
+    fetch(CAL_SERVICE + "/confirmes", {
+      method: "POST",
+      headers: {"content-type": "application/json"},
+      body: JSON.stringify(corps),
+      keepalive: true
+    }).catch(function(){});
+  }catch(err){}
+}
+/* Si un envoi a échoué (hors ligne), on renvoie les confirmés au chargement. */
+function resyncCalendrier(){
+  if(!navigator.onLine) return;
+  eachEvent(function(e){ if(estConfirme(e)) syncCalendrier("add", e); });
+}
 function basculerConfirme(e){
   var k = keyOf(e);
   if(state.confirmes[k]) delete state.confirmes[k];
   else { state.confirmes[k] = true; state.picks[k] = true; }
   markTouched(k);
   saveState();
+  syncCalendrier(estConfirme(e) ? "add" : "remove", e);
   return !!state.confirmes[k];
 }
 function dejaAuCalendrier(e){ return estConfirme(e); }
@@ -2945,6 +2991,7 @@ function card(e, day){
     else { delete state.picks[k]; if(state.confirmes) delete state.confirmes[k]; }
     markTouched(k);
     saveState();
+    if(!ajout) syncCalendrier("remove", e);
     if(ajout) annoncerPremierDuJour(e);
     /* La carte cochée reste pile au même endroit à l'écran. */
     rerenderKeepScroll(k);
@@ -2958,6 +3005,7 @@ function card(e, day){
     state.dismissed.push(k);
     markTouched(k);
     saveState();
+    syncCalendrier("remove", e);
     rerenderKeepScroll();
     toastRetrait(k, etaitCoche);
   });
@@ -3028,10 +3076,6 @@ function card(e, day){
   return c;
 }
 /* ---------- Abonnement au calendrier ---------- */
-function urlAbonnement(){
-  var base = location.origin + location.pathname.replace(/[^/]*$/, "");
-  return base + "abonnement.ics";
-}
 function lienWebcal(){
   return "webcal://" + urlAbonnement().replace(/^https?:\/\//, "");
 }
@@ -3066,7 +3110,7 @@ function recapView(){
     var label = fullDayLabel(jour || {date: date, dayName: nomJour(date)});
     var sec = el('<section class="recap-jour"><h2 class="section-titre">' + esc(label) + " · coût estimé " + esc(texteCoutPlan(picks).replace("Coût estimé : ", "")) + "</h2></section>");
     picks.forEach(function(e){
-      var k = keyOf(e), lk = legacyKeyOf(e); var inCal = dejaAuCalendrier(e); var row = el('<div class="recap-row"><span class="tyv-heure">' + esc(fmtPlage(e)) + "</span>" + '<span class="tyv-titre">' + esc(e.title) + "<br><small>" + esc(e.host) + "</small>" + (inCal ? ' <span class="tag ajoute">✓ Confirmé</span>' : "") + "</span>" + '<button type="button" class="btn-x" data-focus="x-' + esc(k) + '" aria-label="Retirer"><span>×</span></button>' + "</div>"); if(row.querySelector(".btn-x")){ var bx = row.querySelector(".btn-x"); if(bx){ bx.addEventListener("click", function(ev){ ev.stopPropagation(); var etaitCoche = !!state.picks[k]; delete state.picks[k]; delete state.picks[lk]; delete state.confirmes[k]; delete state.confirmes[lk]; if(state.exported){ delete state.exported[k]; delete state.exported[lk]; } markTouched(k); saveState(); rerenderKeepScroll(); toastRetrait(k, etaitCoche); }); } } row.addEventListener("click", function(){ var idx = -1; JOURS.forEach(function(d, i){ if(d.date === e.date) idx = i; }); if(idx !== -1){ curDay = idx; vue = "jour"; render(); var c = document.getElementById("card-" + cssId(k)); if(c){ defilerVers(c); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); } } }); sec.appendChild(row);
+      var k = keyOf(e), lk = legacyKeyOf(e); var inCal = dejaAuCalendrier(e); var row = el('<div class="recap-row"><span class="tyv-heure">' + esc(fmtPlage(e)) + "</span>" + '<span class="tyv-titre">' + esc(e.title) + "<br><small>" + esc(e.host) + "</small>" + (inCal ? ' <span class="tag ajoute">✓ Confirmé</span>' : "") + "</span>" + '<button type="button" class="btn-x" data-focus="x-' + esc(k) + '" aria-label="Retirer"><span>×</span></button>' + "</div>"); if(row.querySelector(".btn-x")){ var bx = row.querySelector(".btn-x"); if(bx){ bx.addEventListener("click", function(ev){ ev.stopPropagation(); var etaitCoche = !!state.picks[k]; delete state.picks[k]; delete state.picks[lk]; delete state.confirmes[k]; delete state.confirmes[lk]; if(state.exported){ delete state.exported[k]; delete state.exported[lk]; } markTouched(k); saveState(); syncCalendrier("remove", e); rerenderKeepScroll(); toastRetrait(k, etaitCoche); }); } } row.addEventListener("click", function(){ var idx = -1; JOURS.forEach(function(d, i){ if(d.date === e.date) idx = i; }); if(idx !== -1){ curDay = idx; vue = "jour"; render(); var c = document.getElementById("card-" + cssId(k)); if(c){ defilerVers(c); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); } } }); sec.appendChild(row);
     });
     wrap.appendChild(sec);
   });
@@ -3837,6 +3881,7 @@ function ouvrirDetail(e, contexte){
       if(state.confirmes) delete state.confirmes[k];
       markTouched(k);
       saveState();
+      syncCalendrier("remove", e);
       fermerDetail();
       rerenderKeepScroll(); /* reste en vue calendrier, même défilement */
     });
@@ -5463,6 +5508,7 @@ function demarrer(){
          était écrite puis remplacée par l'ancienne copie, et le message
          « nouveaux événements » revenait à chaque ouverture. */
       pruneExpiredState(t0);
+      resyncCalendrier();
       annoncerNouveaux();
       render();
       ouvrirEvenementSiHash();

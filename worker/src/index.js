@@ -1,15 +1,15 @@
 // Cloudflare Worker : calendrier d'un appareil, avec ses seuls événements confirmés.
 // GET  /<code>/calendrier.ics -> flux .ics de cet appareil.
 // POST /confirmes             -> {code, action:"add", key, event} ou {code, action:"remove", key}.
-const CORS = {
-  "access-control-allow-origin": "https://patricknzudom.github.io",
-  "access-control-allow-methods": "GET, POST, OPTIONS",
-  "access-control-allow-headers": "content-type"
-};
-
-function avecCors(res) {
+// L'app vit sur GitHub Pages ; les tests tournent sur une autre origine.
+// On renvoie l'origine appelante : rien de secret ne sort sans le code.
+function avecCors(res, req) {
+  const origine = (req && req.headers.get("origin")) || "https://patricknzudom.github.io";
   const headers = new Headers(res.headers);
-  for (const k in CORS) headers.set(k, CORS[k]);
+  headers.set("access-control-allow-origin", origine);
+  headers.set("vary", "origin");
+  headers.set("access-control-allow-methods", "GET, POST, OPTIONS");
+  headers.set("access-control-allow-headers", "content-type");
   return new Response(res.body, { status: res.status, headers });
 }
 
@@ -130,26 +130,26 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
 
-    if (req.method === "OPTIONS") return avecCors(new Response(null, { status: 204 }));
+    if (req.method === "OPTIONS") return avecCors(new Response(null, { status: 204 }), req);
 
     if (url.pathname === "/confirmes" && req.method === "POST") {
       let corps;
       try {
         corps = await req.json();
       } catch (err) {
-        return avecCors(new Response("json invalide", { status: 400 }));
+        return avecCors(new Response("json invalide", { status: 400 }), req);
       }
       const code = String((corps && corps.code) || "");
-      if (!codeValide(code)) return avecCors(new Response("code invalide", { status: 400 }));
+      if (!codeValide(code)) return avecCors(new Response("code invalide", { status: 400 }), req);
       const cle = code + "|" + String((corps && corps.key) || "").slice(0, 400);
       if (corps.action === "remove") {
         await env.CONFIRMES.delete(cle);
       } else if (corps.event && corps.event.title) {
         await env.CONFIRMES.put(cle, JSON.stringify(corps.event));
       } else {
-        return avecCors(new Response("événement manquant", { status: 400 }));
+        return avecCors(new Response("événement manquant", { status: 400 }), req);
       }
-      return avecCors(Response.json({ ok: true }));
+      return avecCors(Response.json({ ok: true }), req);
     }
 
     const m = url.pathname.match(/^\/([a-z0-9]{12,64})\/calendrier\.ics$/);
@@ -168,9 +168,9 @@ export default {
           "content-type": "text/calendar; charset=utf-8",
           "cache-control": "max-age=300"
         }
-      }));
+      }), req);
     }
 
-    return avecCors(new Response("introuvable", { status: 404 }));
+    return avecCors(new Response("introuvable", { status: 404 }), req);
   }
 };
