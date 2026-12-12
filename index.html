@@ -1263,6 +1263,8 @@ function normalize(s){
     seeded: !!s.seeded,
     /* Code privé de cet appareil : il donne son lien d'abonnement. */
     codeCalendrier: (typeof s.codeCalendrier === "string" && /^[a-z0-9]{12,64}$/.test(s.codeCalendrier)) ? s.codeCalendrier : "",
+    /* Vrai quand on a déjà appuyé sur « S'abonner » sur cet appareil. */
+    abonnement: !!s.abonnement,
     picks: s.picks || {},
     /* Événements confirmés : eux seuls entrent dans le calendrier. */
     confirmes: (s.confirmes && typeof s.confirmes === "object") ? s.confirmes : (s.exported || {}),
@@ -3081,10 +3083,26 @@ function lienWebcal(){
 }
 function abonnementBlock(){
   /* Un abonnement : Calendrier iOS relit le fichier tout seul, donc les
-     nouveaux événements arrivent sans rien télécharger. */
+     nouveaux événements arrivent sans rien télécharger.
+     Déjà abonné : le bouton ne revient pas. */
   var bloc = el('<section class="sync-bloc"></section>');
+  if(state.abonnement){
+    bloc.innerHTML = '<h2>Abonnement</h2>' +
+      '<button type="button" class="btn-sync" data-role="deja">✓ Déjà abonné</button>';
+    bloc.querySelector('[data-role="deja"]').addEventListener("click", function(){
+      state.abonnement = false;
+      saveState();
+      rerenderKeepScroll();
+    });
+    return bloc;
+  }
   bloc.innerHTML = '<h2>Abonnement</h2>' +
     '<a class="btn-sync" href="' + esc(lienWebcal()) + '">S\'abonner</a>';
+  bloc.querySelector("a.btn-sync").addEventListener("click", function(){
+    state.abonnement = true;
+    saveState();
+    setTimeout(function(){ rerenderKeepScroll(); }, 600);
+  });
   return bloc;
 }
 function recapView(){
