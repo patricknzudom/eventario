@@ -41,13 +41,14 @@ Un événement se partage avec sa propre page, `e/<id>.html` : elle porte les ba
 
 ## Calendrier
 
-Deux coches : la première met un événement dans « Tu y vas » ; la seconde, dans « Tu y vas », le confirme. **Seuls les événements confirmés** entrent dans le calendrier.
+Deux coches : la première met un événement dans « Tu y vas » ; la seconde, dans « Tu y vas », le confirme.
 
-Le Récap donne un bouton qui télécharge `evenements-confirmes.ics` (rappel 30 min sur chaque événement). Ouvre le fichier : Calendrier iOS ajoute les événements confirmés. Refais-le après chaque changement de confirmation.
+Le Récap donne un **abonnement** : le lien `abonnement.ics` se relit tout seul, sans téléchargement. Sur iPhone : Réglages › Calendrier › Comptes › Ajouter un compte › Autre › Ajouter un calendrier abonné, puis coller le lien du bouton « Copier le lien ». Le flux suit l'agenda complet de la fenêtre : un site statique ne peut pas préparer un flux différent par appareil.
 
 À relancer après chaque refresh de `data.json` :
 
 ```sh
+python3 tools/make-ics.py      # abonnement.ics
 python3 tools/make-share.py    # e/<id>.html
 python3 tools/fetch-images.py  # affiches manquantes (og:image)
 ```
