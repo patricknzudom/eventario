@@ -8,7 +8,7 @@ Site statique (GitHub Pages) : les événements étudiants et de groupes à Mont
 - `data.json` — les données : semaines, événements par jour, picks initiaux. **Ne pas éditer à la main** ; il est régénéré par le refresh (commit).
 - `lieux.json` — coordonnées des lieux (`"nom du lieu": [latitude, longitude]`), pour « Près de moi ». Un lieu absent de ce fichier n'a pas de distance : il reste affiché, à la fin du tri. Il est rempli à partir des lieux de `data.json` (Nominatim / OpenStreetMap) quand de nouveaux lieux apparaissent.
 - `dismissed.json` — réservé au pipeline de refresh (suppressions côté serveur) ; l'app n'en dépend pas.
-- `sync-state.json` — état de la synchronisation calendrier côté Muse : liste des picks déjà appliqués au calendrier « Domicile ». Mis à jour par le pipeline ; l'app le lit pour afficher « ✓ Au calendrier ».
+- `sync-state.json` — ancien état de synchronisation calendrier. L'app ne s'en sert plus.
 - `sw.js` — service worker (cache réseau d'abord). Enregistré par `index.html` : l'app démarre hors ligne.
 - `manifest.json` — manifeste PWA (nom, icône, mode standalone).
 - `apple-touch-icon.png` — icône 180 × 180 pour l'écran d'accueil iOS.
@@ -20,8 +20,8 @@ Site statique (GitHub Pages) : les événements étudiants et de groupes à Mont
 - **Calendrier 2 jours** : grille horaire façon Calendrier iOS.
 - **Mois** : taper le mois de l'en-tête ouvre l'année ; taper un mois ouvre sa grille. Seuls les événements cochés y apparaissent (légende affichée).
 - **Année** : 12 mini-mois, aujourd'hui en rouge, point sous les jours qui ont un événement, flèches `‹ année` / `année ›` et balayage horizontal.
-- **Récap** : liste des picks et export `.ics` (avec `VTIMEZONE` de Montréal).
-- **Détail d'un événement** : actions groupées comme dans Calendrier iOS — « Ajouter au calendrier » (fichier `.ics` avec rappel 30 min), « Partager », « Suivre ce groupe », « Suivre ce lieu », « Retirer ». Le lieu reste un lien vers Plans.
+- **Récap** : liste des picks et calendrier des événements confirmés (`.ics`).
+- **Détail d'un événement** : actions groupées comme dans Calendrier iOS — « Partager », « Suivre ce groupe », « Suivre ce lieu », « Retirer ». Le lieu reste un lien vers Plans.
 
 En-tête : mois/année à gauche, filtres et recherche à droite. Barre du bas : « Aujourd'hui », bascule liste/calendrier et Récap.
 
@@ -37,14 +37,15 @@ Le plan du jour se partage en lien : le lien contient les événements du plan (
 
 Un événement se partage avec sa propre page, `e/<id>.html` : elle porte les balises Open Graph (titre, description, image), donc la conversation affiche un aperçu. La page redirige aussitôt vers l'app (`#e=…`), qui ouvre la fiche.
 
-## Abonnement calendrier
+## Calendrier
 
-`abonnement.ics` est un flux de tout l'horaire, avec un rappel 30 min sur chaque événement. Le bouton du Récap ouvre le lien `webcal://` : Calendrier iOS s'abonne et relit le fichier tout seul. Sur iPhone, si le bouton ne fait rien : Réglages › Calendrier › Comptes › Ajouter un compte › Autre › Ajouter un calendrier abonné.
+Deux coches : la première met un événement dans « Tu y vas » ; la seconde, dans « Tu y vas », le confirme. **Seuls les événements confirmés** entrent dans le calendrier.
+
+Le Récap donne un bouton qui télécharge `evenements-confirmes.ics` (rappel 30 min sur chaque événement). Ouvre le fichier : Calendrier iOS ajoute les événements confirmés. Refais-le après chaque changement de confirmation.
 
 À relancer après chaque refresh de `data.json` :
 
 ```sh
-python3 tools/make-ics.py      # abonnement.ics
 python3 tools/make-share.py    # e/<id>.html
 python3 tools/fetch-images.py  # affiches manquantes (og:image)
 ```

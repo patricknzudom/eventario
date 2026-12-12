@@ -258,10 +258,20 @@
   /* ---------- Tu y vas ---------- */
   .tuyvas{margin:0 0 4px}
   .tyv-row{
-    display:flex;gap:12px;align-items:baseline;width:100%;text-align:left;
-    background:none;border:none;border-bottom:1px solid var(--separateur);
-    padding:11px 2px;min-height:44px;cursor:pointer;font-size:15px;color:var(--texte);
+    display:flex;gap:8px;align-items:center;width:100%;
+    border-bottom:1px solid var(--separateur);
   }
+  .tyv-nav{
+    display:flex;gap:12px;align-items:baseline;flex:1;min-width:0;text-align:left;
+    background:none;border:none;padding:11px 2px;min-height:44px;cursor:pointer;
+    font:inherit;font-size:15px;color:var(--texte);
+  }
+  .tyv-conf{
+    width:44px;height:44px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+    background:none;border:none;padding:0;cursor:pointer;
+  }
+  .tyv-conf .case{width:24px;height:24px;font-size:14px}
+  .tyv-row.confirme .tyv-titre{color:var(--gris-texte)}
   .tyv-heure{color:var(--gris-texte);flex:0 0 auto;min-width:86px;font-size:13px}
   .tyv-titre{flex:1}
   .tyv-chevron{color:var(--numero-voisin);font-size:18px;flex:0 0 auto}
@@ -1181,6 +1191,8 @@ function normalize(s){
   return {
     seeded: !!s.seeded,
     picks: s.picks || {},
+    /* Événements confirmés : eux seuls entrent dans le calendrier. */
+    confirmes: (s.confirmes && typeof s.confirmes === "object") ? s.confirmes : (s.exported || {}),
     dismissed: s.dismissed || [],
     touched: touched,
     exported: s.exported || {},
@@ -1290,7 +1302,16 @@ function saveState(){
 }
 function isDismissed(e){ return state.dismissed.indexOf(keyOf(e)) !== -1; }
 function isPicked(e){ return !!state.picks[keyOf(e)]; }
-function dejaAuCalendrier(e){ return !!(e.alreadyInCalendar || isEventSynced(e)); }
+function estConfirme(e){ return !!(state.confirmes && state.confirmes[keyOf(e)]); }
+function basculerConfirme(e){
+  var k = keyOf(e);
+  if(state.confirmes[k]) delete state.confirmes[k];
+  else { state.confirmes[k] = true; state.picks[k] = true; }
+  markTouched(k);
+  saveState();
+  return !!state.confirmes[k];
+}
+function dejaAuCalendrier(e){ return estConfirme(e); }
 function isWishlisted(e){ return !!state.wishlist[keyOf(e)]; }
 function toggleWishlist(e){
   var k = keyOf(e);
@@ -1694,32 +1715,9 @@ function isEventSynced(e){
 function unsyncedPicksCount(){
   var n = 0;
   eachEvent(function(e, spanEnd){
-    if(isPicked(e) && !isDismissed(e) && !isPast(e, spanEnd) && !isEventSynced(e)) n++;
+    if(isPicked(e) && !isDismissed(e) && !isPast(e, spanEnd) && !estConfirme(e)) n++;
   });
   return n;
-}
-function currentPicksList(){
-  var list = [];
-  eachEvent(function(e){
-    if(isPicked(e) && !isDismissed(e)){
-      list.push({
-        key: keyOf(e), uidKey: keyOf(e), alreadyInCalendar: isEventSynced(e),
-        date: e.date,
-        title: e.title,
-        host: e.host,
-        venue: e.venue || "",
-        startTime: e.startTime || null,
-        endTime: e.endTime || null,
-        timeLabel: e.timeLabel || "",
-        sourceUrl: e.sourceUrl || ""
-      });
-    }
-  });
-  list.sort(function(a, b){
-    return (a.date + " " + (a.startTime || "") + " " + a.title)
-      .localeCompare(b.date + " " + (b.startTime || "") + " " + b.title);
-  });
-  return list;
 }
 /* ---------- Libellés de dates ---------- */
 var MOIS_FR = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
@@ -1857,7 +1855,7 @@ function renderBarreBas(){
     badge.textContent = n;
   } else if(badge) badge.remove();
   btnRecap.setAttribute("aria-label", n
-    ? "Récap, " + n + (n > 1 ? " événements à synchroniser" : " événement à synchroniser")
+    ? "Récap, " + n + (n > 1 ? " événements à confirmer" : " événement à confirmer")
     : "Récap");
   btnRecap.classList.toggle("actif", vue === "recap");
 }
@@ -2306,7 +2304,7 @@ function planJourHtml(day, picks){
     if(ev.venue) html += '<span class="pj-venue"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="2"/></svg><span class="pj-venue-txt">' + esc(ev.venue) + '</span></span>';
     var tags = '';
     if(ev.price) tags += '<span class="tag prix">' + esc(ev.price) + '</span>';
-    if(dejaAuCalendrier(ev)) tags += '<span class="tag ajoute">✓ Au calendrier</span>';
+    if(dejaAuCalendrier(ev)) tags += '<span class="tag ajoute">✓ Confirmé</span>';
     if(tags) html += '<span class="plan-tags">' + tags + '</span>';
     html += '</button><div class="pj-order">' +
       '<button type="button" class="plan-ordre-btn" data-ordre="up" data-etape="' + k + '" aria-label="Monter cet arrêt" ' + ((k === 0 || !peutPermuter(picks, k, -1)) ? 'disabled' : '') + '>↑</button>' +
@@ -2487,7 +2485,7 @@ function cartePopupHtml(e, mapVar){
   if(e.venue) html += "<div style='font-size:12px;color:#555;margin-bottom:6px'>" + esc(e.venue) + "</div>";
   var tags = "";
   if(e.price) tags += "<span style='background:#FFF4E0;color:#9A6200;border-radius:999px;padding:2px 7px;font-size:11px;font-weight:600;margin-right:4px'>" + esc(e.price) + "</span>";
-  if(dejaAuCalendrier(e)) tags += "<span style='background:#E5F7EA;color:#1E7A34;border-radius:999px;padding:2px 7px;font-size:11px;font-weight:600'>✓ Au calendrier</span>";
+  if(dejaAuCalendrier(e)) tags += "<span style='background:#E5F7EA;color:#1E7A34;border-radius:999px;padding:2px 7px;font-size:11px;font-weight:600'>✓ Confirmé</span>";
   if(tags) html += "<div style='margin-bottom:8px'>" + tags + "</div>";
   if(mapVar === "lieux"){
     html += "<button type='button' data-carte-lieu='1' style='border:none;background:#007AFF;color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer;width:100%'>Voir l'événement</button>";
@@ -2617,16 +2615,27 @@ function tuYVas(day){
   var btnPartageJour = box.querySelector(".btn-partage-jour");
   if(btnPartageJour){ btnPartageJour.addEventListener("click", function(){ partager(textePartagePlan(day, picks), "Plan du jour"); }); }
   picks.forEach(function(e){
+    var confirme = estConfirme(e);
+    var couleur = catColor(e);
     var row = el(
-      '<button class="tyv-row"><span class="tyv-heure">' + esc(fmtPlage(e)) + "</span>" +
-      '<span class="tyv-titre">' + esc(e.title) + '</span><span class="tyv-chevron">›</span></button>'
+      '<div class="tyv-row' + (confirme ? " confirme" : "") + '">' +
+      '<button type="button" class="tyv-nav"><span class="tyv-heure">' + esc(fmtPlage(e)) + "</span>" +
+      '<span class="tyv-titre">' + esc(e.title) + '</span><span class="tyv-chevron">›</span></button>' +
+      '<button type="button" class="tyv-conf" aria-pressed="' + (confirme ? "true" : "false") +
+      '" aria-label="' + (confirme ? "Retirer la confirmation" : "Confirmer ma présence") + '">' +
+      '<span class="case' + (confirme ? " cochee" : "") + '" style="border-color:' + couleur + (confirme ? ";background:" + couleur : "") + '"></span></button></div>'
     );
-    row.addEventListener("click", function(){
+    row.querySelector(".tyv-nav").addEventListener("click", function(){
       var c = document.getElementById("card-" + cssId(keyOf(e)));
       if(c){
         defilerVers(c);
         c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash");
       }
+    });
+    row.querySelector(".tyv-conf").addEventListener("click", function(){
+      var actif = basculerConfirme(e);
+      toastSimple(actif ? "Confirmé" : "Confirmation retirée");
+      rerenderKeepScroll();
     });
     box.appendChild(row);
   });
@@ -2684,7 +2693,8 @@ function card(e, day){
     '"><span class="case' + (picked ? " cochee" : "") + '" style="border-color:' + couleur + (picked ? ";background:" + couleur : "") + '"></span></button>');
   zone.addEventListener("click", function(){
     var ajout = !state.picks[k];
-    if(ajout) state.picks[k] = true; else delete state.picks[k];
+    if(ajout) state.picks[k] = true;
+    else { delete state.picks[k]; if(state.confirmes) delete state.confirmes[k]; }
     markTouched(k);
     saveState();
     if(ajout) annoncerPremierDuJour(e);
@@ -2696,6 +2706,7 @@ function card(e, day){
     bx.addEventListener("click", function(){
     var etaitCoche = !!state.picks[k];
     delete state.picks[k];
+    if(state.confirmes) delete state.confirmes[k];
     state.dismissed.push(k);
     markTouched(k);
     saveState();
@@ -2705,7 +2716,7 @@ function card(e, day){
   controles.appendChild(bx);
   /* corps : heure à gauche, barre de couleur du type, contenu */
   var tags = "";
-  if(dejaAuCalendrier(e)) tags += '<span class="tag deja">✓ Au calendrier</span>';
+  if(dejaAuCalendrier(e)) tags += '<span class="tag deja">✓ Confirmé</span>';
   if(e.price) tags += '<span class="tag prix">' + esc(e.price) + "</span>";
   if(RECURRENTS[String(e.title || "").toLowerCase().trim()]) tags += '<span class="tag" style="background:#E5E5EA;color:#3A3A3C">Récurrent</span>';
   if(estSuivi(e)) tags += '<span class="tag" style="background:#EDEBFF;color:#4B3FCF">Suivi</span>';
@@ -2715,7 +2726,6 @@ function card(e, day){
     var a = activiteParId(id);
     if(a) tags += '<span class="tag" style="background:' + a.fond + ';color:' + a.texte + '">' + esc(a.court) + "</span>";
   });
-  if(picked && (typeof isEventSynced === "function" ? isEventSynced(e) : e.pickStatus === "ajoute") && !e.alreadyInCalendar) tags += '<span class="tag ajoute">✓ Au calendrier</span>';
   tags += etiquetteRappelUneHeure(e);
   var corps = el(
     '<div class="c-row">' +
@@ -2897,65 +2907,40 @@ function telecharger(nom, texte, type){
     document.body.removeChild(a2);
   }
 }
-function exportIcs(list){
-  /* Toujours avec l'alarme de 30 min : sans elle, un rappel ne survit pas
-     à la fermeture de l'app. */
-  telecharger("evenements.ics", icsTexte(list, true), "text/calendar;charset=utf-8");
+/* Seuls les événements confirmés entrent dans le calendrier. */
+function listeConfirmee(){
+  var list = [], vus = {};
+  eachEvent(function(e){
+    if(!estConfirme(e)) return;
+    var k = keyOf(e);
+    if(vus[k]) return;
+    vus[k] = true;
+    list.push(e);
+  });
+  list.sort(function(a, b){
+    return (a.date + " " + (a.startTime || "99")).localeCompare(b.date + " " + (b.startTime || "99"));
+  });
+  return list;
 }
-function urlAbonnement(){
-  var base = location.origin + location.pathname.replace(/[^/]*$/, "");
-  return base + "abonnement.ics";
-}
-function lienWebcal(){
-  return "webcal://" + urlAbonnement().replace(/^https?:\/\//, "");
-}
-function abonnementBlock(){
-  /* Un abonnement : Calendrier iOS relit le fichier tout seul, donc les
-     nouveaux événements arrivent sans rien télécharger. */
+function calendrierBlock(){
   var bloc = el('<section class="sync-bloc"></section>');
-  var url = urlAbonnement();
-  bloc.innerHTML = '<h2>Abonnement</h2>' +
-    '<p class="detail-note">Le calendrier se met à jour tout seul. Sur iPhone : Réglages › Calendrier › Comptes › Ajouter un compte › Autre › Ajouter un calendrier abonné, puis colle le lien.</p>' +
-    '<a class="btn-sync" href="' + esc(lienWebcal()) + '">S\'abonner</a>' +
-    '<button type="button" class="btn-sync btn-copier-abonnement" style="margin-top:8px">Copier le lien</button>';
-  var btn = bloc.querySelector(".btn-copier-abonnement");
-  if(btn){
-    btn.addEventListener("click", function(){
-      if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(url).then(function(){ toastSimple("Lien copié"); },
-          function(){ toastSimple("Copie impossible"); });
-      } else { toastSimple(url); }
-    });
-  }
-  return bloc;
-}
-function syncBlock(){
-  var bloc = el('<section class="sync-bloc"></section>');
-  var list = currentPicksList();
-  var toAdd = list.filter(function(e){ return !dejaAuCalendrier(e); });
-  var html = "<h2>Calendrier</h2>";
-  html += '<p class="detail-note">Chaque événement arrive avec un rappel 30 minutes avant.</p>';
-  html += '<button type="button" class="btn-sync"' + (list.length ? "" : " disabled") + '>Ajouter au calendrier (.ics)</button>';
-
-  bloc.innerHTML = html;
+  var list = listeConfirmee();
+  var n = list.length;
+  bloc.innerHTML = '<h2>Calendrier</h2>' +
+    '<p class="detail-note">Seuls les événements confirmés entrent dans le calendrier. ' +
+    (n ? n + " événement" + (n > 1 ? "s" : "") + " confirmé" + (n > 1 ? "s" : "") + "." : "Aucun événement confirmé pour le moment.") + '</p>' +
+    '<p class="detail-note">Confirme un événement dans « Tu y vas ». Puis télécharge le fichier et ouvre-le : Calendrier ajoute les événements confirmés, avec un rappel 30 minutes avant.</p>' +
+    '<button type="button" class="btn-sync"' + (n ? "" : " disabled") + '>Télécharger le calendrier (.ics)</button>';
   bloc.querySelector(".btn-sync").addEventListener("click", function(){
     if(!list.length) return;
-    var target = toAdd.length ? toAdd : list;
-    exportIcs(target);
-    if(!state.exported) state.exported = {};
-    target.forEach(function(e){
-      state.exported[e.key] = true;
-      if(e.uidKey) state.exported[e.uidKey] = true;
-    });
-    saveState();
-    rerenderKeepScroll();
+    telecharger("evenements-confirmes.ics", icsTexte(list, true), "text/calendar;charset=utf-8");
+    toastSimple("Calendrier téléchargé");
   });
   return bloc;
 }
 function recapView(){
   var wrap = el("<div></div>");
-  wrap.appendChild(syncBlock());
-  wrap.appendChild(abonnementBlock());
+  wrap.appendChild(calendrierBlock());
   var any = false;
   /* Tous les événements cochés, même si leur heure est passée ou si leur
      lieu est masqué : le récap montre exactement ce que contient l'export
@@ -2977,7 +2962,7 @@ function recapView(){
     var label = fullDayLabel(jour || {date: date, dayName: nomJour(date)});
     var sec = el('<section class="recap-jour"><h2 class="section-titre">' + esc(label) + " · coût estimé " + esc(texteCoutPlan(picks).replace("Coût estimé : ", "")) + "</h2></section>");
     picks.forEach(function(e){
-      var k = keyOf(e), lk = legacyKeyOf(e); var inCal = !!(e.alreadyInCalendar || isEventSynced(e)); var row = el('<div class="recap-row"><span class="tyv-heure">' + esc(fmtPlage(e)) + "</span>" + '<span class="tyv-titre">' + esc(e.title) + "<br><small>" + esc(e.host) + "</small>" + (inCal ? ' <span class="tag ajoute">✓ Au calendrier</span>' : "") + "</span>" + (!dejaAuCalendrier(e) ? '<button type="button" class="btn-x" data-focus="x-' + esc(k) + '" aria-label="Retirer"><span>×</span></button>' : "") + "</div>"); if(!dejaAuCalendrier(e)){ var bx = row.querySelector(".btn-x"); if(bx){ bx.addEventListener("click", function(ev){ ev.stopPropagation(); var etaitCoche = !!state.picks[k]; delete state.picks[k]; delete state.picks[lk]; if(state.exported){ delete state.exported[k]; delete state.exported[lk]; } markTouched(k); saveState(); rerenderKeepScroll(); toastRetrait(k, etaitCoche); }); } } row.addEventListener("click", function(){ var idx = -1; JOURS.forEach(function(d, i){ if(d.date === e.date) idx = i; }); if(idx !== -1){ curDay = idx; vue = "jour"; render(); var c = document.getElementById("card-" + cssId(k)); if(c){ defilerVers(c); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); } } }); sec.appendChild(row);
+      var k = keyOf(e), lk = legacyKeyOf(e); var inCal = dejaAuCalendrier(e); var row = el('<div class="recap-row"><span class="tyv-heure">' + esc(fmtPlage(e)) + "</span>" + '<span class="tyv-titre">' + esc(e.title) + "<br><small>" + esc(e.host) + "</small>" + (inCal ? ' <span class="tag ajoute">✓ Confirmé</span>' : "") + "</span>" + '<button type="button" class="btn-x" data-focus="x-' + esc(k) + '" aria-label="Retirer"><span>×</span></button>' + "</div>"); if(row.querySelector(".btn-x")){ var bx = row.querySelector(".btn-x"); if(bx){ bx.addEventListener("click", function(ev){ ev.stopPropagation(); var etaitCoche = !!state.picks[k]; delete state.picks[k]; delete state.picks[lk]; delete state.confirmes[k]; delete state.confirmes[lk]; if(state.exported){ delete state.exported[k]; delete state.exported[lk]; } markTouched(k); saveState(); rerenderKeepScroll(); toastRetrait(k, etaitCoche); }); } } row.addEventListener("click", function(){ var idx = -1; JOURS.forEach(function(d, i){ if(d.date === e.date) idx = i; }); if(idx !== -1){ curDay = idx; vue = "jour"; render(); var c = document.getElementById("card-" + cssId(k)); if(c){ defilerVers(c); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); } } }); sec.appendChild(row);
     });
     wrap.appendChild(sec);
   });
@@ -3647,12 +3632,6 @@ function ouvrirDetail(e, contexte){
     "</div>";
   /* Actions groupées, comme la feuille d'un événement iOS. */
   var actions = "";
-  if(!dejaAuCalendrier(e)){
-    actions += '<button type="button" class="detail-action" id="btnCalendrier">' +
-      '<span class="da-icone">' + ICONE_ACTION_CAL + '</span>' +
-      '<span class="da-label">Ajouter au calendrier</span>' +
-      '<span class="da-chevron" aria-hidden="true">›</span></button>';
-  }
   if(navigator.share || (navigator.clipboard && navigator.clipboard.writeText)){
     actions += '<button type="button" class="detail-action" id="btnPartager">' +
       '<span class="da-icone">' + ICONE_ACTION_PARTAGE + '</span>' +
@@ -3698,21 +3677,6 @@ function ouvrirDetail(e, contexte){
       partager(textePartageEvenement(e, quand), e.title);
     });
   }
-  var btnCalendrier = document.getElementById("btnCalendrier");
-  if(btnCalendrier){
-    btnCalendrier.addEventListener("click", function(){
-      var nom = (String(e.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48) || "evenement") + ".ics";
-      telecharger(nom, icsTexte([e], true), "text/calendar;charset=utf-8");
-      if(!state.exported) state.exported = {};
-      state.exported[e.key] = true;
-      if(e.uidKey) state.exported[e.uidKey] = true;
-      saveState();
-      var label = btnCalendrier.querySelector(".da-label");
-      if(label) label.textContent = "Ajouté au calendrier";
-      toastSimple("Ajouté au calendrier");
-      rerenderKeepScroll();
-    });
-  }
   var btnSuivreHote = document.getElementById("btnSuivreHote");
   if(btnSuivreHote){
     btnSuivreHote.addEventListener("click", function(){
@@ -3756,6 +3720,7 @@ function ouvrirDetail(e, contexte){
     btn.addEventListener("click", function(){
       var k = keyOf(e);
       delete state.picks[k];
+      if(state.confirmes) delete state.confirmes[k];
       markTouched(k);
       saveState();
       fermerDetail();
@@ -5096,7 +5061,7 @@ document.addEventListener("keydown", function(ev){
     }
   }, true);
 })();
-function pruneExpiredState(t0){ var keep = {}; eachEvent(function(e){ keep[keyOf(e)] = true; }); var changed = false; [state.picks, state.dismissed, state.exported, state.touched].forEach(function(obj){ if(!obj) return; Object.keys(obj).forEach(function(k){ if(!keep[k]){ delete obj[k]; changed = true; } }); }); if(changed) saveState(); }
+function pruneExpiredState(t0){ var keep = {}; eachEvent(function(e){ keep[keyOf(e)] = true; }); var changed = false; [state.picks, state.dismissed, state.confirmes, state.exported, state.touched].forEach(function(obj){ if(!obj) return; Object.keys(obj).forEach(function(k){ if(!keep[k]){ delete obj[k]; changed = true; } }); }); if(changed) saveState(); }
   
 /* ---------- Démarrage ---------- */
 var JOURS_FR = ["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
