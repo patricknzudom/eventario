@@ -1,0 +1,8 @@
+name = "eventario-calendrier"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+# Rempli après la création de l'espace KV (wrangler kv namespace create CONFIRMES).
+# [[kv_namespaces]]
+# binding = "CONFIRMES"
+# id = "…"
