@@ -848,6 +848,28 @@
 *:focus-visible{outline:2px solid #007AFF;outline-offset:2px}
 button, a { min-height: 44px; }
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+/* ---------- Position actuelle, départ du plan, suivis, rayon ---------- */
+.pos-marker{position:relative;width:16px;height:16px;border-radius:50%;background:#0A84FF;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 2px 6px rgba(0,0,0,.28)}
+.pos-marker::after{content:"";position:absolute;inset:-9px;border-radius:50%;background:rgba(10,132,255,.16)}
+.pj-start{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:11px 13px;border-radius:16px;background:rgba(10,132,255,.1)}
+.pj-start-point{width:11px;height:11px;flex:none;border-radius:50%;background:#0A84FF;box-shadow:0 0 0 4px rgba(10,132,255,.18)}
+.pj-start-txt{display:flex;flex-direction:column;min-width:0;flex:1}
+.pj-start-label{font-size:13px;font-weight:700}
+.pj-start-meta{font-size:12px;opacity:.75}
+.pj-start-heure{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.pour-toi{margin:0 0 18px}
+.pour-toi-row{display:flex;flex-direction:column;align-items:flex-start;width:100%;gap:2px;text-align:left;padding:11px 13px;margin-bottom:8px;border:none;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08);font:inherit;color:inherit;cursor:pointer}
+.pt-quand{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#8E8E93}
+.pt-titre{font-size:15px;font-weight:600;line-height:1.25}
+.pt-meta{font-size:12px;color:#6C6C70}
+.rayon-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:2px 12px 10px}
+.rayon-label{font-size:12px;color:#8E8E93;margin-right:2px}
+.rayon-chip{border:none;border-radius:999px;padding:6px 11px;font:inherit;font-size:13px;background:#F2F2F7;color:#3A3A3C;cursor:pointer}
+.rayon-chip.actif{background:#007AFF;color:#fff}
+@media (prefers-color-scheme: dark){
+  .pour-toi-row{background:#1C1C1E}
+  .rayon-chip{background:#2C2C2E;color:#EBEBF5}
+}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -1151,7 +1173,10 @@ function normalize(s){
     bientot: !!(s.rapides && s.rapides.bientot),
     recurrent: !!(s.rapides && s.rapides.recurrent),
     prixMax: (s.rapides && typeof s.rapides.prixMax === "number") ? s.rapides.prixMax : null,
-    triPrix: !!(s.rapides && s.rapides.triPrix)
+    triPrix: !!(s.rapides && s.rapides.triPrix),
+    weekend: !!(s.rapides && s.rapides.weekend),
+    suivis: !!(s.rapides && s.rapides.suivis),
+    rayon: (s.rapides && typeof s.rapides.rayon === "number" && s.rapides.rayon > 0) ? s.rapides.rayon : null
   };
   return {
     seeded: !!s.seeded,
@@ -1179,6 +1204,16 @@ function normalize(s){
       return typeof v === "string" && v;
     }) : [],
     hintSwipe: !!s.hintSwipe,
+    /* Lieux et groupes suivis : ils nourrissent « Pour toi » et le filtre
+       « Mes suivis ». Rien ne sort de l'appareil. */
+    suivis: (function(v){
+      var out = {lieux: [], hotes: []};
+      if(v && typeof v === "object"){
+        if(Array.isArray(v.lieux)) out.lieux = v.lieux.filter(function(x){ return typeof x === "string" && x; });
+        if(Array.isArray(v.hotes)) out.hotes = v.hotes.filter(function(x){ return typeof x === "string" && x; });
+      }
+      return out;
+    })(s.suivis),
     wishlist: s.wishlist || {},
     /* Clés des événements déjà montrés (date|titre|hôte), et version des
        données déjà annoncée. Les anciens états gardent leur liste `seen`
@@ -1639,6 +1674,12 @@ function matchFilter(e, filtres){
   if(r.gratuit && !estGratuit(e)) return false;
   if(r.soir && !estCeSoir(e)) return false;
   if(r.bientot && !estBientot(e)) return false;
+  if(r.weekend && !estDuWeekend(e)) return false;
+  if(r.suivis && !estSuivi(e)) return false;
+  if(r.proche && typeof state.rapides.rayon === "number"){
+    var dRay = distanceEvenement(e);
+    if(dRay !== null && dRay > state.rapides.rayon) return false;
+  }
   if(r.recurrent && !RECURRENTS[String(e.title || "").toLowerCase().trim()]) return false;
   if(typeof r.prixMax === "number" && prixEvenement(e) > r.prixMax) return false;
   if(filtres && filtres.quartier && quartierEvenement(e) !== filtres.quartier) return false;
@@ -1929,6 +1970,8 @@ function rendreContenu(main){
   var indice = indiceBalayage();
   if(indice) main.appendChild(indice);
   main.appendChild(tuYVas(day));
+  var pt = pourToiHtml(day);
+  if(pt) main.appendChild(pt);
   /* « Toute la semaine » = les événements « toute la journée » d'Apple :
      en haut de chaque jour de la semaine concernée. */
   var semaine = day.semaine ? visibleEvents(day.semaine.allWeek, day.semaine.weekEnd).filter(function(e){ return matchFilter(e, state.filtres); }) : [];
@@ -2237,6 +2280,19 @@ function planJourHtml(day, picks){
       '<button type="button" class="plan-dep-btn' + (modeActuel === "auto" ? " actif" : "") + '" data-dep="auto">Auto</button>' +
       '</div></div>';
   }
+  /* La position actuelle est le premier élément de l'itinéraire. */
+  var versPremier = (etapes.length && MA_POSITION) ? trajetDepuisPosition(etapes[0].e) : null;
+  if(versPremier){
+    var kmTxt = versPremier.km < 1
+      ? Math.max(10, Math.round(versPremier.km * 1000 / 10) * 10) + " m"
+      : (versPremier.km < 10 ? versPremier.km.toFixed(1).replace(".", ",") : String(Math.round(versPremier.km))) + " km";
+    var heureDepart = (etapes[0].s !== null) ? etapes[0].s - versPremier.minutes : null;
+    html += '<div class="pj-start"><span class="pj-start-point" aria-hidden="true"></span>' +
+      '<div class="pj-start-txt"><span class="pj-start-label">Départ · ta position</span>' +
+      '<span class="pj-start-meta">' + esc(kmTxt + " · " + dureeTexte(versPremier.minutes) + " " + modeTrajetLabel(versPremier.mode)) + '</span></div>' +
+      (heureDepart !== null ? '<span class="pj-start-heure">' + fmtMin(heureDepart) + '</span>' : '') +
+      '</div>';
+  }
   html += '<ol class="pj-list">';
   for(var k = 0; k < etapes.length; k++){
     var st = etapes[k], ev = st.e;
@@ -2363,6 +2419,16 @@ function initCarteMap(containerId, events, mapVar){
     if(!bounds) bounds = new maplibregl.LngLatBounds([c[1], c[0]], [c[1], c[0]]);
     else bounds.extend([c[1], c[0]]);
   });
+  if(MA_POSITION){
+    /* Toujours montrer où on est, sur toutes les cartes. */
+    var pEl = document.createElement("div");
+    pEl.className = "pos-marker";
+    pEl.setAttribute("title", "Ma position");
+    new maplibregl.Marker({element: pEl, anchor: "center"}).setLngLat([MA_POSITION.lng, MA_POSITION.lat]).addTo(map);
+    if(!bounds) bounds = new maplibregl.LngLatBounds([MA_POSITION.lng, MA_POSITION.lat], [MA_POSITION.lng, MA_POSITION.lat]);
+    else bounds.extend([MA_POSITION.lng, MA_POSITION.lat]);
+  }
+  if(mapVar === "plan" && MA_POSITION) ptsLngLat.unshift([MA_POSITION.lng, MA_POSITION.lat]);
   if(mapVar === "lieux"){
     /* Badge de quête sur la grande carte. */
     var nbLieux = (events || []).filter(function(e){ return coordLieu(e); }).length;
@@ -2398,7 +2464,7 @@ function initCarteMap(containerId, events, mapVar){
   map.on("load", function(){
     if(bounds){
       var n = (events || []).filter(function(e){ return coordLieu(e); }).length;
-      if(n > 1) map.fitBounds(bounds, {padding: mapVar === "plan" ? {top: 52, bottom: 56, left: 40, right: 40} : 40});
+      if(n > 1 || MA_POSITION) map.fitBounds(bounds, {padding: mapVar === "plan" ? {top: 52, bottom: 56, left: 40, right: 40} : 40});
       else map.setCenter(bounds.getCenter());
     }
     if(mapVar === "plan" && ptsLngLat.length > 1){
@@ -2451,6 +2517,10 @@ function ouvrirCarteJour(day, picks){
     });
   }
   brancherPlanJour(day, picks);
+  assurerPosition(function(){
+    var f = document.getElementById("feuilleCarte");
+    if(f && f.classList.contains("ouverte")) ouvrirCarteJour(day, ordrePlanPour(day, picks));
+  });
   document.getElementById("voileCarte").classList.add("ouvert");
   document.getElementById("feuilleCarte").classList.add("ouverte");
   majDefilementFeuilles();
@@ -2510,6 +2580,10 @@ function ouvrirCarteLieux(){
   var vue = document.getElementById("vueCarteLieux");
   vue.hidden = false;
   vue.classList.add("ouvert");
+  assurerPosition(function(){
+    var v = document.getElementById("vueCarteLieux");
+    if(v && v.classList.contains("ouvert")) refreshCarteSiOuverte();
+  });
   setTimeout(function(){ initCarteMap("carteLieuxMap", list, "lieux"); }, 50);
 }
 
@@ -2634,6 +2708,7 @@ function card(e, day){
   if(dejaAuCalendrier(e)) tags += '<span class="tag deja">✓ Au calendrier</span>';
   if(e.price) tags += '<span class="tag prix">' + esc(e.price) + "</span>";
   if(RECURRENTS[String(e.title || "").toLowerCase().trim()]) tags += '<span class="tag" style="background:#E5E5EA;color:#3A3A3C">Récurrent</span>';
+  if(estSuivi(e)) tags += '<span class="tag" style="background:#EDEBFF;color:#4B3FCF">Suivi</span>';
   var dist = distanceEvenement(e);
   if(dist !== null) tags += '<span class="tag dist">' + esc(texteDistance(dist)) + "</span>";
   ((e.tags && e.tags.length) ? e.tags : ["social"]).forEach(function(id){
@@ -2823,14 +2898,44 @@ function telecharger(nom, texte, type){
   }
 }
 function exportIcs(list){
-  telecharger("evenements.ics", icsTexte(list), "text/calendar;charset=utf-8");
+  /* Toujours avec l'alarme de 30 min : sans elle, un rappel ne survit pas
+     à la fermeture de l'app. */
+  telecharger("evenements.ics", icsTexte(list, true), "text/calendar;charset=utf-8");
+}
+function urlAbonnement(){
+  var base = location.origin + location.pathname.replace(/[^/]*$/, "");
+  return base + "abonnement.ics";
+}
+function lienWebcal(){
+  return "webcal://" + urlAbonnement().replace(/^https?:\/\//, "");
+}
+function abonnementBlock(){
+  /* Un abonnement : Calendrier iOS relit le fichier tout seul, donc les
+     nouveaux événements arrivent sans rien télécharger. */
+  var bloc = el('<section class="sync-bloc"></section>');
+  var url = urlAbonnement();
+  bloc.innerHTML = '<h2>Abonnement</h2>' +
+    '<p class="detail-note">Le calendrier se met à jour tout seul. Sur iPhone : Réglages › Calendrier › Comptes › Ajouter un compte › Autre › Ajouter un calendrier abonné, puis colle le lien.</p>' +
+    '<a class="btn-sync" href="' + esc(lienWebcal()) + '">S\'abonner</a>' +
+    '<button type="button" class="btn-sync btn-copier-abonnement" style="margin-top:8px">Copier le lien</button>';
+  var btn = bloc.querySelector(".btn-copier-abonnement");
+  if(btn){
+    btn.addEventListener("click", function(){
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){ toastSimple("Lien copié"); },
+          function(){ toastSimple("Copie impossible"); });
+      } else { toastSimple(url); }
+    });
+  }
+  return bloc;
 }
 function syncBlock(){
   var bloc = el('<section class="sync-bloc"></section>');
   var list = currentPicksList();
   var toAdd = list.filter(function(e){ return !dejaAuCalendrier(e); });
-  var html = "<h2>Calendrier « Domicile »</h2>";
-  html += '<button type="button" class="btn-sync"' + (list.length ? "" : " disabled") + '>Ajouter au Calendrier (.ics)</button>';
+  var html = "<h2>Calendrier</h2>";
+  html += '<p class="detail-note">Chaque événement arrive avec un rappel 30 minutes avant.</p>';
+  html += '<button type="button" class="btn-sync"' + (list.length ? "" : " disabled") + '>Ajouter au calendrier (.ics)</button>';
 
   bloc.innerHTML = html;
   bloc.querySelector(".btn-sync").addEventListener("click", function(){
@@ -2850,6 +2955,7 @@ function syncBlock(){
 function recapView(){
   var wrap = el("<div></div>");
   wrap.appendChild(syncBlock());
+  wrap.appendChild(abonnementBlock());
   var any = false;
   /* Tous les événements cochés, même si leur heure est passée ou si leur
      lieu est masqué : le récap montre exactement ce que contient l'export
@@ -3559,16 +3665,20 @@ function ouvrirDetail(e, contexte){
       '<span class="da-label">' + (isWishlisted(e) ? 'Retirer des gardés' : 'Garder pour plus tard') + '</span>' +
       '<span class="da-chevron" aria-hidden="true">›</span></button>';
   }
-  if(e.startTime){
-    actions += '<button type="button" class="detail-action" id="btnRappel">' +
-      '<span class="da-icone">' + ICONE_ACTION_CAL + '</span>' +
-      '<span class="da-label">Rappel 30 min avant</span>' +
+  if(e.host){
+    actions += '<button type="button" class="detail-action" id="btnSuivreHote">' +
+      '<span class="da-icone"></span>' +
+      '<span class="da-label">' + (suitHote(e.host) ? 'Ne plus suivre ce groupe' : 'Suivre ce groupe') + '</span>' +
       '<span class="da-chevron" aria-hidden="true">›</span></button>';
   }
   if(e.venue){
     actions += '<button type="button" class="detail-action" id="btnLieu">' +
       '<span class="da-icone"></span>' +
       '<span class="da-label">Voir les événements à ce lieu</span>' +
+      '<span class="da-chevron" aria-hidden="true">›</span></button>';
+    actions += '<button type="button" class="detail-action" id="btnSuivreLieu">' +
+      '<span class="da-icone"></span>' +
+      '<span class="da-label">' + (suitLieu(e.venue) ? 'Ne plus suivre ce lieu' : 'Suivre ce lieu') + '</span>' +
       '<span class="da-chevron" aria-hidden="true">›</span></button>';
     actions += '<button type="button" class="detail-action" id="btnMasquerLieu">' +
       '<span class="da-icone"></span>' +
@@ -3603,9 +3713,23 @@ function ouvrirDetail(e, contexte){
       rerenderKeepScroll();
     });
   }
-  var btnRappel = document.getElementById("btnRappel");
-  if(btnRappel){
-    btnRappel.addEventListener("click", function(){ programmerRappel(e); });
+  var btnSuivreHote = document.getElementById("btnSuivreHote");
+  if(btnSuivreHote){
+    btnSuivreHote.addEventListener("click", function(){
+      var ajout = basculerSuivi("hotes", e.host);
+      toastSimple(ajout ? "Groupe suivi" : "Groupe retiré");
+      ouvrirDetail(e, {jour: JOURS[curDay]});
+      rerenderKeepScroll();
+    });
+  }
+  var btnSuivreLieu = document.getElementById("btnSuivreLieu");
+  if(btnSuivreLieu){
+    btnSuivreLieu.addEventListener("click", function(){
+      var ajout = basculerSuivi("lieux", e.venue);
+      toastSimple(ajout ? "Lieu suivi" : "Lieu retiré");
+      ouvrirDetail(e, {jour: JOURS[curDay]});
+      rerenderKeepScroll();
+    });
   }
   var btnWishlist = document.getElementById("btnWishlist");
   if(btnWishlist){
@@ -3661,6 +3785,17 @@ function initMinicarteDetail(c, e){
   });
   DETAIL_MAP = map;
   new maplibregl.Marker().setLngLat([c[1], c[0]]).addTo(map);
+  if(MA_POSITION){
+    var pp = document.createElement("div");
+    pp.className = "pos-marker";
+    pp.setAttribute("title", "Ma position");
+    new maplibregl.Marker({element: pp, anchor: "center"}).setLngLat([MA_POSITION.lng, MA_POSITION.lat]).addTo(map);
+    map.on("load", function(){
+      var b = new maplibregl.LngLatBounds([MA_POSITION.lng, MA_POSITION.lat], [MA_POSITION.lng, MA_POSITION.lat]);
+      b.extend([c[1], c[0]]);
+      try{ map.fitBounds(b, {padding: 30, maxZoom: 14}); }catch(err){}
+    });
+  }
   map.on("load", function(){ try{ map.resize(); }catch(err){} });
   setTimeout(function(){ try{ map.resize(); }catch(err){} }, 150);
 }
@@ -3671,28 +3806,7 @@ function fermerDetail(){
   majDefilementFeuilles();
 }
 
-function programmerRappel(e){
-  if(!('Notification' in window)){ toastSimple("Rappels non disponibles"); return; }
-  function planifier(){
-    var s = parseMin(e.startTime);
-    if(s === null){ toastSimple("Heure inconnue"); return; }
-    var now = nowToronto();
-    var mins = now.getHours() * 60 + now.getMinutes();
-    var jour = e.date === todayToronto();
-    var diffMin = jour ? (s - 30 - mins) : null;
-    if(diffMin === null){ toastSimple("Rappel le jour même seulement"); return; }
-    if(diffMin < 0){ toastSimple("Trop tard pour un rappel"); return; }
-    var ms = diffMin * 60 * 1000;
-    setTimeout(function(){
-      try{ new Notification(e.title, {body: (e.venue || "") + " · dans 30 min", icon: "icon-192.png"}); }catch(err){}
-    }, ms);
-    toastSimple("Rappel prévu " + dureeTexte(diffMin) + " avant");
-  }
-  if(Notification.permission === "granted") planifier();
-  else if(Notification.permission !== "denied"){
-    Notification.requestPermission().then(function(p){ if(p === "granted") planifier(); else toastSimple("Permission refusée"); });
-  } else { toastSimple("Notifications bloquées"); }
-}
+
 
 function ouvrirLieu(venue){
   if(!venue) return;
@@ -3738,6 +3852,8 @@ var RAPIDES = [
   {id:"soir", nom:"Ce soir (17 h et après)", court:"Ce soir", couleur:"#FF9500"},
   {id:"bientot", nom:"Bientôt (2 h)", court:"Bientôt", couleur:"#AF52DE"},
   {id:"proche", nom:"Près de moi", court:"Près de moi", couleur:"#007AFF"},
+  {id:"weekend", nom:"Ce week-end", court:"Ce week-end", couleur:"#FF2D55"},
+  {id:"suivis", nom:"Mes suivis", court:"Mes suivis", couleur:"#5856D6"},
   {id:"recurrent", nom:"Récurrents", court:"Récurrents", couleur:"#8E8E93"},
   {id:"triPrix", nom:"Tri par prix", court:"Tri par prix", couleur:"#FF9500"}
 ];
@@ -3872,6 +3988,7 @@ function renderFeuille(){
   });
   renderPrixMax("feuillePrix");
   renderQuartier("feuilleQuartierBox", true);
+  renderRayon();
   renderLieuxMasques();
 }
 function renderLieuxMasques(){
@@ -4067,9 +4184,27 @@ function partager(texte, titre){
       function(){ toastSimple("Copie impossible"); });
   }
 }
+function lienEvenement(e){
+  /* Page de partage de l'événement : un aperçu avec titre et image, au lieu
+     d'une adresse nue dans la conversation. */
+  var base = location.origin + location.pathname.replace(/[^/]*$/, "");
+  if(e && e.id) return base + "e/" + e.id + ".html";
+  return location.origin + location.pathname + "#e=" + encodeURIComponent(keyOf(e));
+}
 function textePartageEvenement(e, quand){
-  /* Lien seul vers le plan contenant cet événement, comme le plan complet. */
-  return lienPlan([e]);
+  return lienEvenement(e);
+}
+function ouvrirEvenementSiHash(){
+  /* Lien direct vers un événement (#e=...) : on ouvre sa fiche. */
+  var m = String(location.hash || "").match(/^#e=(.*)$/);
+  if(!m || typeof DATA === "undefined" || !DATA) return false;
+  var cle = m[1];
+  try{ cle = decodeURIComponent(cle); }catch(err){}
+  var trouve = null;
+  eachEvent(function(e){ if(!trouve && keyOf(e) === cle) trouve = e; });
+  if(!trouve) return false;
+  ouvrirDetail(trouve, {jour: JOURS[curDay]});
+  return true;
 }
 function textePartagePlan(day, picks){
   return lienPlan(picks);
@@ -4188,7 +4323,10 @@ function ouvrirPlanPartage(list){
   document.getElementById("feuilleCarte").classList.add("ouverte");
   majDefilementFeuilles();
 }
-window.addEventListener("hashchange", function(){ ouvrirPlanPartageSiHash(); });
+window.addEventListener("hashchange", function(){
+  if(ouvrirEvenementSiHash()) return;
+  ouvrirPlanPartageSiHash();
+});
 function ouvrirPlanPartageSiHash(){
   var list = planPartageDepuisHash();
   if(list === null) return;
@@ -4384,6 +4522,95 @@ function demanderPosition(silencieux){
     refreshCarteSiOuverte();
     if(!silencieux) toastSimple("Position refusée");
   }, {enableHighAccuracy: false, timeout: 12000, maximumAge: 300000});
+}
+
+/* ---------- Suivis, week-end, départ de la position ---------- */
+function suivis(){
+  if(!state.suivis || typeof state.suivis !== "object") state.suivis = {lieux: [], hotes: []};
+  if(!Array.isArray(state.suivis.lieux)) state.suivis.lieux = [];
+  if(!Array.isArray(state.suivis.hotes)) state.suivis.hotes = [];
+  return state.suivis;
+}
+function suitLieu(v){ return !!v && suivis().lieux.indexOf(v) !== -1; }
+function suitHote(h){ return !!h && suivis().hotes.indexOf(h) !== -1; }
+function estSuivi(e){ return suitLieu(e && e.venue) || suitHote(e && e.host); }
+function basculerSuivi(type, valeur){
+  if(!valeur) return false;
+  var s = suivis(), i = s[type].indexOf(valeur);
+  if(i === -1) s[type].push(valeur); else s[type].splice(i, 1);
+  saveState();
+  return i === -1;
+}
+function estDuWeekend(e){
+  var j = nomJour(e.date);
+  return (j === "Samedi" || j === "Dimanche") && String(e.date) >= todayToronto();
+}
+function trajetDepuisPosition(e){
+  /* Trajet entre la position actuelle et un arrêt, avec le mode choisi. */
+  var c = coordLieu(e);
+  if(!MA_POSITION || !c) return null;
+  var km = distanceKm(MA_POSITION.lat, MA_POSITION.lng, c[0], c[1]);
+  var mode = state.deplacement || "transit";
+  var v = mode === "marche" ? 4.7 : (mode === "auto" ? 24 : 18);
+  return {km: km, minutes: Math.max(1, Math.round(km / v * 60)), mode: mode};
+}
+function assurerPosition(cb){
+  /* Demande la position une seule fois, sans toucher aux filtres. */
+  if(MA_POSITION || !navigator.geolocation) return false;
+  navigator.geolocation.getCurrentPosition(function(p){
+    MA_POSITION = {lat: p.coords.latitude, lng: p.coords.longitude};
+    if(cb) cb();
+  }, function(){}, {enableHighAccuracy: false, timeout: 8000, maximumAge: 300000});
+  return true;
+}
+function pourToiHtml(day){
+  /* Les prochains événements des lieux et groupes suivis, hors du jour
+     affiché. Rien à faire : le fil se remplit tout seul. */
+  var s = suivis();
+  if(!s.lieux.length && !s.hotes.length) return null;
+  var t = todayToronto(), out = [];
+  eachEvent(function(e, spanEnd){
+    if(out.length >= 3 || e.date === day.date) return;
+    if(!estSuivi(e) || isPicked(e) || isDismissed(e) || lieuMasque(e) || isPast(e, spanEnd)) return;
+    if(String(e.date) < t) return;
+    var ecart = (new Date(String(e.date) + "T00:00:00Z") - new Date(t + "T00:00:00Z")) / 86400000;
+    if(ecart > 7) return;
+    out.push(e);
+  });
+  if(!out.length) return null;
+  var box = el('<section class="pour-toi"><h2 class="section-titre">Pour toi</h2></section>');
+  out.forEach(function(e){
+    var row = el('<button type="button" class="pour-toi-row">' +
+      '<span class="pt-quand">' + esc(jourCourt({date: e.date, dayName: nomJour(e.date)})) + '</span>' +
+      '<span class="pt-titre">' + esc(e.title) + '</span>' +
+      '<span class="pt-meta">' + esc([fmtPlage(e), e.venue].filter(Boolean).join(" · ")) + '</span></button>');
+    row.addEventListener("click", function(){ ouvrirDetail(e, {jour: JOURS[curDay]}); });
+    box.appendChild(row);
+  });
+  return box;
+}
+function renderRayon(){
+  /* Rayon de « Près de moi » : les événements trop loin sortent de la liste. */
+  var cont = document.getElementById("feuilleRapides");
+  if(!cont) return;
+  var ancien = document.getElementById("rayonBox");
+  if(ancien) ancien.remove();
+  if(!state.rapides.proche || !MA_POSITION) return;
+  var cur = typeof state.rapides.rayon === "number" ? state.rapides.rayon : null;
+  var wrap = el('<div class="rayon-wrap" id="rayonBox"><span class="rayon-label">Rayon</span></div>');
+  [[null, "Tout"], [2, "2 km"], [5, "5 km"], [10, "10 km"], [25, "25 km"]].forEach(function(o){
+    var chip = el('<button type="button" class="rayon-chip' + (cur === o[0] ? " actif" : "") + '" aria-pressed="' + (cur === o[0] ? "true" : "false") + '">' + o[1] + '</button>');
+    chip.addEventListener("click", function(){
+      state.rapides.rayon = o[0];
+      saveState();
+      renderFeuille();
+      renderCarteFiltres();
+      rerenderKeepScroll();
+      refreshCarteSiOuverte();
+    });
+    wrap.appendChild(chip);
+  });
+  cont.parentNode.insertBefore(wrap, cont.nextSibling);
 }
 
 /* ---------- Recherche dans la fourchette ---------- */
@@ -5083,6 +5310,7 @@ function demarrer(){
       pruneExpiredState(t0);
       annoncerNouveaux();
       render();
+      ouvrirEvenementSiHash();
       ouvrirPlanPartageSiHash();
     });
     if(state.rapides.proche) demanderPosition(true);

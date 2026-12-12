@@ -21,7 +21,7 @@ Site statique (GitHub Pages) : les événements étudiants et de groupes à Mont
 - **Mois** : taper le mois de l'en-tête ouvre l'année ; taper un mois ouvre sa grille. Seuls les événements cochés y apparaissent (légende affichée).
 - **Année** : 12 mini-mois, aujourd'hui en rouge, point sous les jours qui ont un événement, flèches `‹ année` / `année ›` et balayage horizontal.
 - **Récap** : liste des picks et export `.ics` (avec `VTIMEZONE` de Montréal).
-- **Détail d'un événement** : actions groupées comme dans Calendrier iOS — « Ajouter au calendrier » (fichier `.ics` avec rappel 30 min), « Partager », « Retirer ». Le lieu reste un lien vers Plans.
+- **Détail d'un événement** : actions groupées comme dans Calendrier iOS — « Ajouter au calendrier » (fichier `.ics` avec rappel 30 min), « Partager », « Suivre ce groupe », « Suivre ce lieu », « Retirer ». Le lieu reste un lien vers Plans.
 
 En-tête : mois/année à gauche, filtres et recherche à droite. Barre du bas : « Aujourd'hui », bascule liste/calendrier et Récap.
 
@@ -33,7 +33,29 @@ En-tête : mois/année à gauche, filtres et recherche à droite. Barre du bas :
 
 ## Partage
 
-Le plan du jour se partage en texte **et en lien** : le lien contient les événements du plan (`#plan=…`). Ouvert sur un autre appareil, il montre le plan en lecture seule, sans toucher aux choix de cet appareil.
+Le plan du jour se partage en lien : le lien contient les événements du plan (`#plan=…`). Ouvert sur un autre appareil, il montre le plan en lecture seule, sans toucher aux choix de cet appareil.
+
+Un événement se partage avec sa propre page, `e/<id>.html` : elle porte les balises Open Graph (titre, description, image), donc la conversation affiche un aperçu. La page redirige aussitôt vers l'app (`#e=…`), qui ouvre la fiche.
+
+## Abonnement calendrier
+
+`abonnement.ics` est un flux de tout l'horaire, avec un rappel 30 min sur chaque événement. Le bouton du Récap ouvre le lien `webcal://` : Calendrier iOS s'abonne et relit le fichier tout seul. Sur iPhone, si le bouton ne fait rien : Réglages › Calendrier › Comptes › Ajouter un compte › Autre › Ajouter un calendrier abonné.
+
+À relancer après chaque refresh de `data.json` :
+
+```sh
+python3 tools/make-ics.py      # abonnement.ics
+python3 tools/make-share.py    # e/<id>.html
+python3 tools/fetch-images.py  # affiches manquantes (og:image)
+```
+
+## Suivis et suggestions
+
+On suit un groupe ou un lieu depuis la fiche d'un événement. Le filtre **Mes suivis** garde ces événements, et la section **Pour toi** montre les trois prochains, hors du jour affiché. Tout reste sur l'appareil.
+
+## Position actuelle
+
+Elle s'affiche sur toutes les cartes (plan du jour, grande carte, mini-carte du détail) et devient le premier élément de l'itinéraire du plan : heure de départ, distance et durée jusqu'au premier arrêt. Elle n'est jamais envoyée.
 
 ## Navigation
 
