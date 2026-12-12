@@ -2385,8 +2385,7 @@ function planJourHtml(day, picks){
       '<button type="button" class="pj-dep-choix" data-dep-action="pos">Ma position</button>' +
       '<button type="button" class="pj-dep-choix" data-dep-action="annuler">Annuler</button>' +
       '</div>' +
-      '<p class="pj-dep-erreur" id="departErreur" hidden>Lieu introuvable. Essaie une adresse plus précise.</p>' +
-      '<p class="pj-dep-note">Ce départ ne sert qu\'à ce jour. Sans choix, le trajet part de ta position.</p>' +
+      '<p class="pj-dep-erreur" id="departErreur" hidden>Lieu introuvable.</p>' +
       '</div>';
   } else {
     var versPremier = (etapes.length && departPlan(day.date)) ? trajetDepuisPosition(etapes[0].e, day.date) : null;
@@ -3040,21 +3039,8 @@ function abonnementBlock(){
   /* Un abonnement : Calendrier iOS relit le fichier tout seul, donc les
      nouveaux événements arrivent sans rien télécharger. */
   var bloc = el('<section class="sync-bloc"></section>');
-  var url = urlAbonnement();
   bloc.innerHTML = '<h2>Abonnement</h2>' +
-    '<p class="detail-note">Le calendrier se met à jour tout seul : l\'abonnement suit l\'agenda complet de Eventario.</p>' +
-    '<a class="btn-sync" href="' + esc(lienWebcal()) + '">S\'abonner</a>' +
-    '<button type="button" class="btn-sync btn-copier-abonnement" style="margin-top:8px">Copier le lien</button>' +
-    '<p class="detail-note" style="margin-top:8px">Sur iPhone : Réglages › Calendrier › Comptes › Ajouter un compte › Autre › Ajouter un calendrier abonné, puis colle le lien.</p>';
-  var btn = bloc.querySelector(".btn-copier-abonnement");
-  if(btn){
-    btn.addEventListener("click", function(){
-      if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(url).then(function(){ toastSimple("Lien copié"); },
-          function(){ toastSimple("Copie impossible"); });
-      } else { toastSimple(url); }
-    });
-  }
+    '<a class="btn-sync" href="' + esc(lienWebcal()) + '">S\'abonner</a>';
   return bloc;
 }
 function recapView(){
@@ -4147,7 +4133,6 @@ function renderDonnees(){
     if(e.venue && /à confirmer|a confirmer/i.test(e.venue)) lieuVague.push(e);
   });
   corps.innerHTML = "";
-  corps.appendChild(el('<p class="detail-note" style="margin:0 0 8px">Ces événements restent visibles dans l\'app. Taper un titre ouvre son détail.</p>'));
   function section(titre, list){
     if(!list.length) return;
     corps.appendChild(el('<h3 class="donnee-section">' + esc(titre) + ' · ' + list.length + '</h3>'));
@@ -4762,10 +4747,6 @@ function renderProche(){
     '<span class="proche-nom">Trier par distance</span><span class="coche">✓</span></button>');
   ligne.addEventListener("click", basculerProche);
   wrap.appendChild(ligne);
-  var txt = actif
-    ? (dep ? "Depuis " + nomDepart() + "." : "Recherche de ta position…")
-    : "Les événements restent dans l'ordre des heures.";
-  wrap.appendChild(el('<p class="proche-note">' + esc(txt) + '</p>'));
   if(actif && dep){
     var ray = el('<div class="rayon-wrap" role="group" aria-label="Rayon"></div>');
     ray.appendChild(el('<span class="rayon-label">Rayon</span>'));
