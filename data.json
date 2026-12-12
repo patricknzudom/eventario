@@ -7397,28 +7397,6 @@
        "id": 3156
       },
       {
-       "id": 2985,
-       "date": "2026-12-19",
-       "title": "🏐 SEMI COMPETITIVE VOLLEYBALL - Saturday 6-8 PM - St Henri FIRE STATION",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "Centre Saint-Henri (Fire Station), 530 Rue du Couvent, Montréal",
-       "startTime": "18:00",
-       "endTime": "20:00",
-       "timeLabel": "18 h – 20 h",
-       "price": "10 $",
-       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/316955489/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/3/5/5/600_489697717.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
        "id": 2802,
        "date": "2026-12-19",
        "title": "Souper de Noël des cycles supérieurs et des résidences",
@@ -7440,6 +7418,28 @@
         "bouffe",
         "danse",
         "social"
+       ]
+      },
+      {
+       "id": 2985,
+       "date": "2026-12-19",
+       "title": "🏐 SEMI COMPETITIVE VOLLEYBALL - Saturday 6-8 PM - St Henri FIRE STATION",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "Centre Saint-Henri (Fire Station), 530 Rue du Couvent, Montréal",
+       "startTime": "18:00",
+       "endTime": "20:00",
+       "timeLabel": "18 h – 20 h",
+       "price": "10 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/316955489/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/3/5/5/600_489697717.jpeg",
+       "comments": [],
+       "tags": [
+        "sport"
        ]
       },
       {
@@ -7489,6 +7489,29 @@
         "musique",
         "social"
        ]
+      },
+      {
+       "date": "2026-12-19",
+       "title": "Christmas Potluck & Charity Social — Bachata Salsa Montréal",
+       "host": "Bachata Salsa Montréal (BSM)",
+       "venue": "1530 boul. Curé-Labelle, Laval",
+       "startTime": "19:00",
+       "endTime": "01:00",
+       "timeLabel": "19 h – 1 h",
+       "price": "Gratuit (dons bienvenus)",
+       "note": "Cours de salsa gratuit 19 h–20 h, puis potluck et sociale salsa/bachata/kizomba jusqu'à 1 h. Apporte un plat à partager. Collecte pour enfants en convalescence avec @backtoback.project.",
+       "sourceUrl": "https://www.instagram.com/p/DgovNTWxtc8/",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "bouffe",
+        "social"
+       ],
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": null,
+       "comments": []
       },
       {
        "id": 3349,
