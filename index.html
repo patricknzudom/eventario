@@ -333,8 +333,24 @@
    .prochaine-label{display:block;font-size:11px;font-weight:600;text-transform:uppercase;color:var(--gris);letter-spacing:.4px}
    .prochaine-titre{display:block;font-size:16px;font-weight:600;margin:2px 0 1px}
    .prochaine-quand{display:block;font-size:13px;color:var(--gris-texte)}
-   .tag.rappel{background:#FFE9E7;color:#D70015}
-   @media (prefers-color-scheme: dark){ .tag.rappel{background:#3A1F1D;color:#FF6961} }
+       .tag.rappel{background:#FFE9E7;color:#D70015}
+    .tag.nouveau{background:#E5F0FF;color:#0057B8}
+    .tag.alerte{background:#FFE9E7;color:#D70015}
+    @media (prefers-color-scheme: dark){
+      .tag.rappel{background:#3A1F1D;color:#FF6961}
+      .tag.nouveau{background:#12263F;color:#8AB9FF}
+      .tag.alerte{background:#3A1F1D;color:#FF6961}
+    }
+    .alerte-jour{margin:8px 2px 0;font-size:13px;line-height:1.4;color:#D70015}
+    @media (prefers-color-scheme: dark){ .alerte-jour{color:#FF6961} }
+    .dt-souvenir{padding:0 16px 16px}
+    .dt-note-champ{
+      width:100%;box-sizing:border-box;border:1px solid var(--separateur);border-radius:12px;
+      background:var(--carte);color:inherit;font:inherit;font-size:15px;line-height:1.4;
+      padding:10px 12px;resize:vertical;
+    }
+    .souvenir-row{cursor:default}
+    .souvenir-note{color:var(--texte-doux);font-style:italic}
    .plan-etape-rangee{display:flex;justify-content:flex-end;margin-bottom:2px}
    .plan-ordre{display:inline-flex;gap:6px}
    .plan-ordre-btn{width:36px;height:32px;border-radius:8px;border:1px solid var(--separateur);background:var(--carte);color:var(--bleu-texte);font-size:15px;cursor:pointer}
@@ -1260,6 +1276,9 @@ function normalize(s){
     triPrix: !!(s.rapides && s.rapides.triPrix),
     weekend: !!(s.rapides && s.rapides.weekend),
     suivis: !!(s.rapides && s.rapides.suivis),
+    anglais: !!(s.rapides && s.rapides.anglais),
+    dixhuit: !!(s.rapides && s.rapides.dixhuit),
+    accessible: !!(s.rapides && s.rapides.accessible),
     rayon: (s.rapides && typeof s.rapides.rayon === "number" && s.rapides.rayon > 0) ? s.rapides.rayon : null
   };
   return {
@@ -1317,6 +1336,22 @@ function normalize(s){
       return out;
     })(s.suivis),
     wishlist: s.wishlist || {},
+    /* Souvenirs des sorties passées : « clé d'événement » -> {date, titre,
+       lieu, note}. La fiche garde une copie, car l'événement quitte les
+       données au bout de quelques semaines. */
+    souvenirs: (function(v){
+      var out = {};
+      if(v && typeof v === "object" && !Array.isArray(v)) Object.keys(v).forEach(function(k){
+        var x = v[k];
+        if(x && typeof x === "object" && typeof x.date === "string" && typeof x.titre === "string"){
+          out[k] = {date: x.date, titre: x.titre, lieu: typeof x.lieu === "string" ? x.lieu : "", note: typeof x.note === "string" ? x.note : ""};
+        }
+      });
+      return out;
+    })(s.souvenirs),
+    /* Clés des événements arrivés au dernier rafraîchissement : elles
+       portent l'étiquette « Nouveau » jusqu'à ce qu'on ouvre la fiche. */
+    nouveaux: Array.isArray(s.nouveaux) ? s.nouveaux.filter(function(v){ return typeof v === "string"; }) : [],
     /* Clés des événements déjà montrés (date|titre|hôte), et version des
        données déjà annoncée. Les anciens états gardent leur liste `seen`
        mais repartent sans message. */
@@ -1667,6 +1702,40 @@ function etiquetteRappelUneHeure(e){
   var ecart = Math.max(1, Math.round((d - nowToronto()) / 60000));
   return '<span class="tag rappel">Commence dans ' + dureeTexte(ecart) + '</span>';
 }
+function etiquetteCompteARebours(e){
+  /* Le jour J : « Dans 3 h 10 » dès une heure avant le début. Au-delà de
+     douze heures, le décompte ne dit plus rien. */
+  if(e.date !== todayToronto()) return "";
+  var d = debutEvenement(e);
+  if(!d) return "";
+  var ecart = (d - nowToronto()) / 60000;
+  if(ecart < 60 || ecart > 12 * 60) return "";
+  return '<span class="tag rappel">Dans ' + dureeTexte(Math.round(ecart)) + '</span>';
+}
+/* ---------- Deux événements cochés à la même heure ---------- */
+function creneauEvenement(e){
+  var s = parseMin(e.startTime);
+  if(s === null) return null;
+  var f = estEndMin(e, s);
+  if(f === null) return null;
+  if(f <= s) f += 1440;
+  return {debut: s, fin: f};
+}
+function chevauchementAvec(e, day){
+  /* Renvoie un autre événement coché du même jour qui occupe la même
+     plage horaire, ou null. */
+  if(!day || !day.events) return null;
+  var a = creneauEvenement(e);
+  if(!a) return null;
+  for(var i = 0; i < day.events.length; i++){
+    var x = day.events[i];
+    if(x === e || keyOf(x) === keyOf(e)) continue;
+    if(!isPicked(x) || isDismissed(x)) continue;
+    var b = creneauEvenement(x);
+    if(b && a.debut < b.fin && b.debut < a.fin) return x;
+  }
+  return null;
+}
 /* ---------- Ordre du plan du jour (boutons ↑ ↓, persisté) ---------- */
 function cleJourPlan(date){
   return "plan:" + date;
@@ -1821,6 +1890,19 @@ function estBientot(e){
   /* Dans les 2 prochaines heures, et pas encore terminé. */
   return s >= mins - 30 && s <= mins + 120;
 }
+function enAnglais(e){
+  /* Anglais : mots anglais courants dans le titre, la note ou l'hôte. */
+  var s = ((e.title || "") + " " + (e.note || "") + " " + (e.host || "")).toLowerCase();
+  return /\b(the|and|with|night|party|free|join|meet|talk|movies|games|workshop|book club)\b/.test(s);
+}
+function pourAdultes(e){
+  var s = ((e.title || "") + " " + (e.note || "") + " " + (e.price || "")).toLowerCase();
+  return /(18|19)\s*\+|\bmineur|\binterdit/.test(s);
+}
+function lieuAccessible(e){
+  var s = ((e.note || "") + " " + (e.venue || "")).toLowerCase();
+  return /accessib|rampe|fauteuil roulant/.test(s);
+}
 function matchFilter(e, filtres){
   if(filtres.types.indexOf(e.category) === -1) return false;
   var tags = (e.tags && e.tags.length) ? e.tags : ["social"];
@@ -1836,6 +1918,9 @@ function matchFilter(e, filtres){
     if(dRay !== null && dRay > state.rapides.rayon) return false;
   }
   if(r.recurrent && !RECURRENTS[String(e.title || "").toLowerCase().trim()]) return false;
+  if(r.anglais && !enAnglais(e)) return false;
+  if(r.dixhuit && !pourAdultes(e)) return false;
+  if(r.accessible && !lieuAccessible(e)) return false;
   if(typeof r.prixMax === "number" && prixEvenement(e) > r.prixMax) return false;
   if(filtres && filtres.quartier && quartierEvenement(e) !== filtres.quartier) return false;
   return true;
@@ -1984,7 +2069,8 @@ function renderBarreBas(){
   var btnTypes = document.getElementById("btnTypes");
   /* Icône teintée quand des filtres sont actifs dans la vue courante. */
   var f = filtresCourants();
-  var actifs = !tousFiltresActifs(f) || state.rapides.gratuit || state.rapides.soir || state.rapides.proche;
+  var actifs = !tousFiltresActifs(f) || state.rapides.gratuit || state.rapides.soir || state.rapides.proche ||
+    state.rapides.anglais || state.rapides.dixhuit || state.rapides.accessible;
   btnTypes.classList.toggle("filtres-actifs", actifs);
   btnTypes.setAttribute("aria-label", actifs ? "Filtres actifs" : "Filtres");
   var n = unsyncedPicksCount();
@@ -2938,6 +3024,15 @@ function tuYVas(day){
     });
     box.appendChild(row);
   });
+  var conflits = [];
+  for(var ci = 0; ci < picks.length; ci++){
+    var autre = chevauchementAvec(picks[ci], day);
+    if(autre) conflits.push([picks[ci], autre]);
+  }
+  if(conflits.length){
+    box.appendChild(el('<p class="alerte-jour">⚠︎ « ' + esc(conflits[0][0].title) + ' » et « ' +
+      esc(conflits[0][1].title) + ' » en même temps</p>'));
+  }
   return box;
 }
 var appuiLongAt = 0;
@@ -3028,6 +3123,11 @@ function card(e, day){
     if(a) tags += '<span class="tag" style="background:' + a.fond + ';color:' + a.texte + '">' + esc(a.court) + "</span>";
   });
   tags += etiquetteRappelUneHeure(e);
+  tags += etiquetteCompteARebours(e);
+  if(state.nouveaux && state.nouveaux.indexOf(k) !== -1) tags += '<span class="tag nouveau">Nouveau</span>';
+  /* L'alerte ne s'affiche que sur un événement coché : elle signale deux
+     choix à la même heure, pas un simple voisin dans la liste. */
+  if(picked && chevauchementAvec(e, day)) tags += '<span class="tag alerte">⚠︎ En même temps</span>';
   var corps = el(
     '<div class="c-row">' +
     '<div class="c-heure">' + esc(fmtPlage(e)) + "</div>" +
@@ -3131,6 +3231,20 @@ function recapView(){
     });
     wrap.appendChild(sec);
   });
+  /* Sorties passées : les notes gardées sur cet appareil. Elles restent
+     là même quand l'événement quitte les données. */
+  var souvList = Object.keys(state.souvenirs || {}).map(function(k){ return state.souvenirs[k]; })
+    .sort(function(a, b){ return String(b.date).localeCompare(String(a.date)); });
+  if(souvList.length){
+    var ssec = el('<section class="recap-jour"><h2 class="section-titre">Sorties passées</h2></section>');
+    souvList.forEach(function(s){
+      var row = el('<div class="recap-row souvenir-row"><span class="tyv-titre">' + esc(s.titre) +
+        '<br><small>' + esc(jourCourt({date: s.date, dayName: nomJour(s.date)}) + (s.lieu ? " · " + s.lieu : "")) + '</small>' +
+        (s.note ? '<br><small class="souvenir-note">' + esc(s.note) + '</small>' : '') + '</span></div>');
+      ssec.appendChild(row);
+    });
+    wrap.appendChild(ssec);
+  }
   /* Statistiques simples */
   var statPicks = [];
   eachEvent(function(e){ if(isPicked(e) && !isPast(e)) statPicks.push(e); });
@@ -3754,6 +3868,18 @@ function goMois(delta){
 }
 
 /* ---------- Détail d'un événement (tap sur un bloc) ---------- */
+/* ---------- Souvenir d'une sortie (note gardée sur l'appareil) ---------- */
+function souvenirDe(e){
+  return (state.souvenirs && state.souvenirs[keyOf(e)]) || null;
+}
+function enregistrerSouvenir(e, texte){
+  if(!state.souvenirs) state.souvenirs = {};
+  var k = keyOf(e);
+  var t = String(texte || "").trim();
+  if(!t){ delete state.souvenirs[k]; saveState(); return; }
+  state.souvenirs[k] = {date: e.date, titre: e.title, lieu: e.venue || "", note: t};
+  saveState();
+}
 function ouvrirDetail(e, contexte){
   contexte = contexte || {};
   var quand;
@@ -3827,6 +3953,12 @@ function ouvrirDetail(e, contexte){
       '<span class="da-icone">' + ICONE_DT_MOINS + '</span><span class="da-label">Retirer de « Tu y vas »</span></button>';
   }
   if(actions) html += '<div class="dt-section">Actions</div><div class="detail-actions">' + actions + '</div>';
+  if(isPast(e) || isPicked(e)){
+    var souv = souvenirDe(e);
+    html += '<div class="dt-section">Ma note</div>' +
+      '<div class="dt-souvenir"><textarea id="dtNoteChamp" class="dt-note-champ" rows="2" placeholder="Souvenir, note…">' +
+      esc(souv ? souv.note : "") + '</textarea></div>';
+  }
   if(e.venue){
     html += '<div class="dt-section">Ce lieu</div><div class="detail-actions">';
     html += '<button type="button" class="detail-action" id="btnLieu">' +
@@ -3846,6 +3978,15 @@ function ouvrirDetail(e, contexte){
   html += '</div>';
   var corps = document.getElementById("detailCorps");
   corps.innerHTML = html;
+  var champNote = document.getElementById("dtNoteChamp");
+  if(champNote){
+    champNote.addEventListener("change", function(){ enregistrerSouvenir(e, champNote.value); });
+  }
+  var kDetail = keyOf(e);
+  if(state.nouveaux && state.nouveaux.indexOf(kDetail) !== -1){
+    state.nouveaux.splice(state.nouveaux.indexOf(kDetail), 1);
+    saveState();
+  }
   var btnPartage = document.getElementById("btnPartager");
   if(btnPartage){
     btnPartage.addEventListener("click", function(){
@@ -3995,8 +4136,27 @@ var RAPIDES = [
   {id:"weekend", nom:"Ce week-end", court:"Ce week-end", couleur:"#FF2D55"},
   {id:"suivis", nom:"Mes suivis", court:"Mes suivis", couleur:"#5856D6"},
   {id:"recurrent", nom:"Récurrents", court:"Récurrents", couleur:"#8E8E93"},
+  {id:"anglais", nom:"En anglais", court:"En anglais", couleur:"#007AFF"},
+  {id:"dixhuit", nom:"18 ans et plus", court:"18 ans +", couleur:"#FF2D55"},
+  {id:"accessible", nom:"Accessible", court:"Accessible", couleur:"#5AC8FA"},
   {id:"triPrix", nom:"Tri par prix", court:"Tri par prix", couleur:"#FF9500"}
 ];
+/* Les raccourcis « En anglais », « 18 ans + » et « Accessible » viennent
+   du texte des événements : on ne les affiche que si la fenêtre en
+   contient au moins un. */
+var RAPIDE_CACHE = {};
+function rapideVisible(r){
+  if(r.id !== "anglais" && r.id !== "dixhuit" && r.id !== "accessible") return true;
+  if(RAPIDE_CACHE[r.id] === undefined){
+    var trouve = false;
+    eachEvent(function(e){
+      if(trouve) return;
+      if(r.id === "anglais" ? enAnglais(e) : (r.id === "dixhuit" ? pourAdultes(e) : lieuAccessible(e))) trouve = true;
+    });
+    RAPIDE_CACHE[r.id] = trouve;
+  }
+  return RAPIDE_CACHE[r.id];
+}
 function basculerRapide(id){
   state.rapides[id] = !state.rapides[id];
   saveState();
@@ -4117,7 +4277,7 @@ function renderFeuille(){
   var f = filtresCourants();
   var listeRapides = document.getElementById("feuilleRapides");
   listeRapides.innerHTML = "";
-  RAPIDES.forEach(function(r){
+  RAPIDES.filter(rapideVisible).forEach(function(r){
     listeRapides.appendChild(ligneFiltre(r, !!state.rapides[r.id], function(){
       basculerRapide(r.id);
     }));
@@ -4224,7 +4384,7 @@ function renderCarteFiltres(){
   var rapides = document.getElementById("vclRapides");
   if(!rapides) return;
   rapides.innerHTML = '<div class="vcl-section">Raccourcis</div>';
-  RAPIDES.forEach(function(r){
+  RAPIDES.filter(rapideVisible).forEach(function(r){
     rapides.appendChild(ligneFiltre(r, !!state.rapides[r.id], function(){
       basculerRapide(r.id);
     }));
@@ -5375,6 +5535,7 @@ function annoncerNouveaux(){
   if(vus.length && nouveaux.length){
     toastSimple(nouveaux.length === 1 ? "1 nouvel événement" : nouveaux.length + " nouveaux événements");
   }
+  state.nouveaux = nouveaux;
   state.seenCles = cles;
   state.versionData = version;
   saveState();
