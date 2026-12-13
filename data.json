@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T16:53:39-05:00",
+ "generatedAt": "2026-12-13T07:31:12-05:00",
  "weeks": [
   {
    "weekStart": "2026-12-07",
@@ -8,1879 +8,9 @@
    "rangeLabel": "Du lundi 7 décembre au dimanche 13 décembre",
    "shortLabel": "7 déc. – 13 déc.",
    "windowStart": "2026-12-07",
-   "lastRefreshAt": "2026-12-12T16:53:39-05:00",
+   "lastRefreshAt": "2026-12-13T07:31:12-05:00",
    "allWeek": [],
    "days": [
-    {
-     "date": "2026-12-12",
-     "dayName": "Samedi",
-     "isWeekend": true,
-     "events": [
-      {
-       "id": 2381,
-       "date": "2026-12-12",
-       "title": "Marché des Fêtes à l'auditorium de Verdun (12 décembre)",
-       "host": "Collectif Créatif MTL",
-       "venue": "Auditorium de Verdun",
-       "startTime": "10:00",
-       "endTime": "17:00",
-       "timeLabel": "10 h – 17 h",
-       "price": "Gratuit",
-       "note": "Marché des Fêtes : 110+ créateur·rices et designers locaux ; aussi les 5, 6 et 13 déc.",
-       "sourceUrl": "https://roammontreal.com/events/events-in-verdun/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "img/insta/2381.png",
-       "comments": [],
-       "tags": [
-        "arts",
-        "social"
-       ]
-      },
-      {
-       "id": 2598,
-       "date": "2026-12-12",
-       "title": "Emerald Expo Montréal — Pokémon Cards & Gaming",
-       "host": "MGC : Gaming & Card Collectibles",
-       "venue": "Hôtel Europa, Best Western, 1240 rue Drummond",
-       "startTime": "11:00",
-       "endTime": "18:00",
-       "timeLabel": "11 h – 18 h",
-       "price": "Gratuit",
-       "note": "Cartes Pokémon, TCG One Piece et autres, jeux vidéo et objets de collection ; entrée gratuite selon l'affiche.",
-       "sourceUrl": "https://www.instagram.com/p/DfsfPQEKa_l/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "img/insta/2598.jpg",
-       "comments": [],
-       "tags": [
-        "jeux"
-       ]
-      },
-      {
-       "id": 2440,
-       "date": "2026-12-12",
-       "title": "Anahita Norouzi — Rift (exposition)",
-       "host": "Galerie de l'UQAM",
-       "venue": "Galerie de l'UQAM",
-       "startTime": "12:00",
-       "endTime": null,
-       "timeLabel": "Dès 12 h (exposition en cours)",
-       "price": null,
-       "note": "Exposition en cours, visite du samedi",
-       "sourceUrl": "https://evenements.uqam.ca/evenements?page=9",
-       "category": "asso",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://uqam.ca/wp-content/uploads/uqam_social_fb-e1521748234231.png",
-       "comments": [],
-       "tags": [
-        "arts"
-       ]
-      },
-      {
-       "date": "2026-12-12",
-       "title": "J'm le Blues",
-       "host": "Montreal Swing Dance",
-       "venue": "4445, boul. Saint-Laurent, Montréal",
-       "startTime": "12:00",
-       "endTime": "20:30",
-       "timeLabel": "12 h – 20 h 30",
-       "price": null,
-       "note": "Journée de danse blues ; prix à confirmer.",
-       "sourceUrl": "https://www.montrealswingdance.com/events/af25bea2-46b3-4040-942a-ee788245d921&2026-12-12",
-       "category": "groupe",
-       "tags": [
-        "danse",
-        "social"
-       ],
-       "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://www.montrealswingdance.com/_next/static/media/splotch.dabc8b0e.svg",
-       "comments": [],
-       "id": 3090
-      },
-      {
-       "id": 2439,
-       "date": "2026-12-12",
-       "title": "Lucia Choulakian — Le ciel était d'un bleu éclatant (exposition)",
-       "host": "Galerie de l'UQAM",
-       "venue": "Galerie de l'UQAM",
-       "startTime": "12:00",
-       "endTime": null,
-       "timeLabel": "Dès 12 h (exposition en cours)",
-       "price": null,
-       "note": "Exposition en cours, visite du samedi",
-       "sourceUrl": "https://evenements.uqam.ca/evenements?page=9",
-       "category": "asso",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://uqam.ca/wp-content/uploads/uqam_social_fb-e1521748234231.png",
-       "comments": [],
-       "tags": [
-        "arts"
-       ]
-      },
-      {
-       "id": 2596,
-       "date": "2026-12-12",
-       "title": "Xdinary Heroes Snowboarding Sessions Event",
-       "host": "Xdinary Heroes Montreal",
-       "venue": "MEET FRESH, 1805 rue Sainte-Catherine Ouest",
-       "startTime": "12:00",
-       "endTime": "17:00",
-       "timeLabel": "12 h – 17 h",
-       "price": "À confirmer",
-       "note": "Rencontre de fans sur le thème de l'hiver pour célébrer l'anniversaire de Xdinary Heroes (KFM — Kpop Fandom Montreal).",
-       "sourceUrl": "https://www.instagram.com/p/DgXCQUaFZj7/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "img/insta/2596.jpg",
-       "comments": [],
-       "tags": [
-        "social"
-       ]
-      },
-      {
-       "id": 2953,
-       "date": "2026-12-12",
-       "title": "HEREDIS, un spectacle Assassin's Creed",
-       "host": "Les 7 Doigts",
-       "venue": "Théâtre Maisonneuve, Place des Arts",
-       "startTime": "14:00",
-       "endTime": null,
-       "timeLabel": "14 h",
-       "price": "dès 180,56 $",
-       "note": "Cirque et parkour inspirés d'Assassin's Creed, 17 artistes; aussi en soirée et d'autres dates jusqu'au 31 déc. (pas de représentation le 28 déc.).",
-       "sourceUrl": "https://www.placedesarts.com/evenement/heredis-spectacle-assassins-creed",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/Heredis_2400x1035.jpg?mtime=1792510501",
-       "comments": [],
-       "tags": [
-        "arts"
-       ]
-      },
-      {
-       "id": 3240,
-       "date": "2026-12-12",
-       "title": "Práctica tango — Las Piernas",
-       "host": "Las Piernas — école de tango argentin",
-       "venue": "Las Piernas, Montréal",
-       "startTime": "14:30",
-       "endTime": "17:30",
-       "timeLabel": "14 h 30 – 17 h 30",
-       "price": null,
-       "note": "Práctica tango du samedi après-midi.",
-       "sourceUrl": "https://www.buscatango.com/en/canada/quebec/montreal/",
-       "category": "groupe",
-       "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "",
-       "comments": [],
-       "tags": [
-        "danse",
-        "social"
-       ]
-      },
-      {
-       "id": 2545,
-       "date": "2026-12-12",
-       "title": "4 Courts -Badminton Doubles #montreal # Saturday 3:00-5:00 PM $13 CAD",
-       "host": "Montreal Badminton Meetup Group",
-       "venue": "Complexe sportif du collège André-Grasset, 1001 boul. Crémazie Est",
-       "startTime": "15:00",
-       "endTime": "17:00",
-       "timeLabel": "15 h – 17 h",
-       "price": "13 $",
-       "note": "Doubles en rotation",
-       "sourceUrl": "https://www.meetup.com/montreal-badminton-meetup-group/events/317444227/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/d/4/1/b/600_536094299.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
-       "id": 2509,
-       "date": "2026-12-12",
-       "title": "Concert des Fêtes",
-       "host": "Orchestre des jeunes du mont Royal",
-       "venue": "Université Concordia, 7141 rue Sherbrooke Ouest",
-       "startTime": "15:00",
-       "endTime": "17:30",
-       "timeLabel": "15 h – 17 h 30",
-       "price": "40 $ / 20 $ étudiant / 10 $ enfant",
-       "note": "Ensembles jeunes, Pierre et le loup après l'entracte",
-       "sourceUrl": "https://www.zeffy.com/fr-CA/ticketing/concert-des-fetes-3",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://res.cloudinary.com/hxn9dbuhd/image/upload/c_fill,g_auto,f_jpg,q_auto,w_1200,h_630/v1792594919/organizations/4/0/7/2/407217c0-1ac8-4206-8154-602ecb1d653f/33151191-b6d2-4fcf-8a27-d8354a0c15d6.png",
-       "comments": [],
-       "tags": [
-        "musique"
-       ]
-      },
-      {
-       "date": "2026-12-12",
-       "title": "Grease — La comédie musicale (matinée)",
-       "host": "Espace St-Denis",
-       "venue": "Théâtre St-Denis, 1594, rue Saint-Denis, Montréal",
-       "startTime": "15:00",
-       "endTime": null,
-       "timeLabel": "15 h",
-       "price": "59,50 $ à 181,50 $",
-       "note": "Comédie musicale Grease, représentation en après-midi.",
-       "sourceUrl": "https://allevents.in/montreal/grease-montréal/200030057976219",
-       "category": "groupe",
-       "tags": [
-        "arts",
-        "musique",
-        "danse"
-       ],
-       "dance": true,
-       "pickStatus": null,
-       "alreadyInCalendar": false,
-       "imageUrl": "",
-       "comments": []
-      },
-      {
-       "id": 3047,
-       "date": "2026-12-12",
-       "title": "Let's get together to talk music!",
-       "host": "Musicians Wanted",
-       "venue": "La Boite Gourmande, 445 avenue Laurier Est, Montréal",
-       "startTime": "15:00",
-       "endTime": "17:00",
-       "timeLabel": "15 h 00 – 17 h 00",
-       "price": "À confirmer",
-       "note": "Rencontre mensuelle pour discuter musique entre passionnés.",
-       "sourceUrl": "https://www.meetup.com/musicians-wanted/events/317589854/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/b/b/6/b/600_536627979.jpeg",
-       "comments": [],
-       "tags": [
-        "musique",
-        "social"
-       ]
-      },
-      {
-       "id": 3048,
-       "date": "2026-12-12",
-       "title": "Beginner Friendly Games 🎲🎉/ Jeux convivials pour les Débutants 🎲🎉",
-       "host": "Le Games Club",
-       "venue": "Bacaro Pizzeria - Plateau Mont-Royal, 1302 avenue Mont-Royal Est, Montréal",
-       "startTime": "16:00",
-       "endTime": "20:00",
-       "timeLabel": "16 h 00 – 20 h 00",
-       "price": "10 $ (5 $ étudiants)",
-       "note": "Soirée jeux de société pour débutants, règles expliquées.",
-       "sourceUrl": "https://www.meetup.com/le-games-club/events/317714043/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/a/8/c/3/600_535663203.jpeg",
-       "comments": [],
-       "tags": [
-        "jeux",
-        "social"
-       ]
-      },
-      {
-       "id": 3049,
-       "date": "2026-12-12",
-       "title": "🏐 Beginner / Intermediate Volleyball – Drills & Games",
-       "host": "Montréal Beavers Volleyball",
-       "venue": "École des Métiers du Sud-Ouest-de-Montréal, 717 rue Saint-Ferdinand, Montréal",
-       "startTime": "16:00",
-       "endTime": "18:00",
-       "timeLabel": "16 h 00 – 18 h 00",
-       "price": "10 $",
-       "note": "Volleyball débutant/intermédiaire : drills puis matchs, max 12 joueurs.",
-       "sourceUrl": "https://www.meetup.com/montreal-beavers-volleyball-club/events/317724575/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/3/6/c/c/600_537434028.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
-       "id": 2547,
-       "date": "2026-12-12",
-       "title": "🏐 INDOOR VOLLEYBALL - SAMEDI 4-6 PM SATURDAY St-Henri FIRE STATION",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "Centre Saint-Henri (Fire Station), 530 Rue du Couvent",
-       "startTime": "16:00",
-       "endTime": "18:00",
-       "timeLabel": "16 h – 18 h",
-       "price": "10 $",
-       "note": null,
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317485850/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/3/5/5/600_489697717.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
-       "id": 3050,
-       "date": "2026-12-12",
-       "title": "🏐 Intermediate / Semi-Competitive Volleyball – Drills & Games",
-       "host": "Montréal Beavers Volleyball",
-       "venue": "École des Métiers du Sud-Ouest-de-Montréal, 717 rue Saint-Ferdinand, Montréal",
-       "startTime": "16:00",
-       "endTime": "18:00",
-       "timeLabel": "16 h 00 – 18 h 00",
-       "price": "10 $",
-       "note": "Volleyball intermédiaire/semi-compétitif : drills puis matchs, max 12 joueurs.",
-       "sourceUrl": "https://www.meetup.com/montreal-beavers-volleyball-club/events/317724619/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/3/6/c/c/600_537434028.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
-       "id": 3335,
-       "date": "2026-12-12",
-       "title": "Japanese Tea Time / 日本語ティータイム",
-       "host": "Language Tea Time",
-       "venue": "Centre St Jax, 1439 Sainte-Catherine O, Montréal, QC",
-       "startTime": "16:00",
-       "endTime": "18:00",
-       "timeLabel": "4:00 PM – 6:00 PM",
-       "price": "10 $",
-       "note": "Pratique du japonais autour d'un thé, tous niveaux; thé et biscuits inclus, RSVP sur Meetup.",
-       "sourceUrl": "https://www.meetup.com/languageteatime/events/317560405/?eventOrigin=group_upcoming_events",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
-       "tags": [
-        "social",
-        "etudes"
-       ],
-       "imageUrl": "img/insta/3335.jpg"
-      },
-      {
-       "id": 3294,
-       "date": "2026-12-12",
-       "title": "La Onda Social — Bachata & Salsa Romántica",
-       "host": "La Onda Social",
-       "venue": "Espaces des Arts, 9 rue Sainte-Catherine Est, Montréal",
-       "startTime": "16:00",
-       "endTime": "20:00",
-       "timeLabel": "16 h à 20 h",
-       "price": "10 $",
-       "note": "Social de jour bachata et salsa romántica : cours de bachata puis danse sociale.",
-       "sourceUrl": "https://mambo.dance/montreal/",
-       "category": "groupe",
-       "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
-       "tags": [
-        "danse",
-        "social"
-       ]
-      },
-      {
-       "id": 2662,
-       "date": "2026-12-12",
-       "title": "Marie-Pierre Poirier et Caro Monast — MOUCHES À FRUITS",
-       "host": "Le Terminal Comédie Club",
-       "venue": "Le Terminal Comédie Club",
-       "startTime": "16:00",
-       "endTime": "17:15",
-       "timeLabel": "16 h – 17 h 15",
-       "price": "",
-       "note": "Soixante minutes d'humour sans filtre par deux humoristes qui occupent l'espace.",
-       "sourceUrl": "https://lepointdevente.com/billets/erz261212002",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://tpos.s3.amazonaws.com/events/ERZ/26/12/12/002/erz261212002-1152x648-en-6aa30e65.png",
-       "comments": [],
-       "tags": [
-        "arts"
-       ]
-      },
-      {
-       "id": 2382,
-       "date": "2026-12-12",
-       "title": "Sing-along Messiah",
-       "host": "Christ Church Cathedral",
-       "venue": "Christ Church Cathedral, 635 rue Sainte-Catherine O",
-       "startTime": "16:00",
-       "endTime": null,
-       "timeLabel": "16 h",
-       "price": "25 $ (10 $ étudiant·es)",
-       "note": "Chantez le Messie de Haendel avec chœur et orchestre ; partitions fournies ; billets via Zeffy.",
-       "sourceUrl": "https://www.westmountmag.ca/westmount-events/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://www.westmountmag.ca/wp-content/uploads/st-catherine_170428_1048.jpg",
-       "comments": [],
-       "tags": [
-        "musique"
-       ]
-      },
-      {
-       "id": 3051,
-       "date": "2026-12-12",
-       "title": "ST HENRI PICKLEBALL(raquet included) Saturday 4-6 PM SAMEDI- ECOLE DES METIERS",
-       "host": "Badminton Montreal",
-       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 rue Saint-Ferdinand, Montréal",
-       "startTime": "16:00",
-       "endTime": "18:00",
-       "timeLabel": "16 h 00 – 18 h 00",
-       "price": "12 $",
-       "note": "Pickleball du samedi, raquette et balles fournies ; série hebdomadaire.",
-       "sourceUrl": "https://www.meetup.com/badminton-montreal/events/317542875/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/a/3/9/5/600_524141877.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
-       "id": 2954,
-       "date": "2026-12-12",
-       "title": "Bachelor's Recital: Jessica Dubuc Palumbi, voice",
-       "host": "École de musique Schulich (McGill)",
-       "venue": "École de musique Schulich, McGill",
-       "startTime": "17:00",
-       "endTime": "18:30",
-       "timeLabel": "17 h – 18 h 30",
-       "price": null,
-       "note": "Récital de fin de baccalauréat, classe d'Aline Kutan.",
-       "sourceUrl": "https://www.mcgill.ca/music/channels_item/4?page=1",
-       "category": "asso",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "musique"
-       ]
-      },
-      {
-       "date": "2026-12-12",
-       "title": "Before 10 PM Club : Montréal (30+)",
-       "host": "Make Parties Fun Again",
-       "venue": "Le Belmont, 4483, boul. Saint-Laurent",
-       "startTime": "17:00",
-       "endTime": null,
-       "timeLabel": "17 h",
-       "price": "Dès 7 $",
-       "note": "Party nostalgique en formule tôt au Belmont.",
-       "sourceUrl": "https://urba.now/canada/montreal/nightlife",
-       "category": "groupe",
-       "tags": [
-        "party",
-        "danse",
-        "musique"
-       ],
-       "dance": true,
-       "pickStatus": null,
-       "alreadyInCalendar": false,
-       "imageUrl": "",
-       "comments": []
-      },
-      {
-       "id": 2379,
-       "date": "2026-12-12",
-       "title": "Master's Recital: Benjamin Pastrana Mankovitz, double bass",
-       "host": "Schulich School of Music (McGill)",
-       "venue": "",
-       "startTime": "17:00",
-       "endTime": "18:30",
-       "timeLabel": "17 h – 18 h 30",
-       "price": null,
-       "note": "Source : McGill Channels ; lieu et prix non indiqués.",
-       "sourceUrl": "https://www.mcgill.ca/music/channels/event/masters-recital-benjamin-pastrana-mankovitz-double-bass-375117",
-       "category": "asso",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://www.mcgill.ca/music/files/music/styles/wysiwyg_large/public/channels/bio/mankovitz-benjamin_1271.jpeg?itok=hZl8k0GO",
-       "comments": [],
-       "tags": [
-        "musique"
-       ]
-      },
-      {
-       "date": "2026-12-12",
-       "title": "9Mania",
-       "host": "La Toscadura",
-       "venue": "La Toscadura, 4388, boul. Saint-Laurent",
-       "startTime": "18:00",
-       "endTime": null,
-       "timeLabel": "18 h",
-       "price": "3 $",
-       "note": "Concert en début de soirée à la Toscadura.",
-       "sourceUrl": "https://casadelpopolo.com/fr",
-       "category": "groupe",
-       "tags": [
-        "musique"
-       ],
-       "dance": false,
-       "pickStatus": null,
-       "alreadyInCalendar": false,
-       "imageUrl": "",
-       "comments": []
-      },
-      {
-       "id": 3244,
-       "date": "2026-12-12",
-       "title": "La vie, la mort, le dessert",
-       "host": "Société des arts technologiques (SAT)",
-       "venue": "Satosphère, SAT, 1201 boul. Saint-Laurent, Montréal",
-       "startTime": "18:00",
-       "endTime": "21:00",
-       "timeLabel": "18 h – 21 h",
-       "price": "dès 190 $",
-       "note": "Banquet immersif en cinq services sous le dôme de la SAT, avec performances de l'Opéra de Montréal. Taxes et frais en sus.",
-       "sourceUrl": "https://monpetitmontreal.com/e/la-vie-la-mort-le-dessert-2026-12-12/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "",
-       "comments": [],
-       "tags": [
-        "bouffe",
-        "arts"
-       ]
-      },
-      {
-       "id": 2548,
-       "date": "2026-12-12",
-       "title": "🏐 SEMI COMPETITIVE VOLLEYBALL - Saturday 6-8 PM - St Henri FIRE STATION",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "530 Rue du Couvent",
-       "startTime": "18:00",
-       "endTime": "20:00",
-       "timeLabel": "18 h – 20 h",
-       "price": "10 $",
-       "note": "Niveau intermédiaire ; RSVP seulement avec expérience du volleyball",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/316955487/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/3/5/5/600_489697717.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
-       "id": 3288,
-       "date": "2026-12-12",
-       "title": "Soirée Noël d'Antan",
-       "host": "LA RELEVE DE LA ROSEE",
-       "venue": "LA PROVIDENCE, Salle Château Royal, 6566 rue Jarry, Montréal",
-       "startTime": "18:00",
-       "endTime": "00:00",
-       "timeLabel": "18 h 00 – 0 h 00",
-       "price": "75 $",
-       "note": "Soirée-bénéfice pour apporter art, culture et musique en CHSLD et milieux communautaires (Eventbrite).",
-       "sourceUrl": "https://www.eventbrite.ca/e/soiree-noel-dantan-tickets-2003566333839?aff=ebdssbdestsearch",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
-       "tags": [
-        "party",
-        "musique",
-        "social"
-       ],
-       "imageUrl": "img/insta/3288.jpg"
-      },
-      {
-       "id": 2616,
-       "date": "2026-12-12",
-       "title": "🎶Want to join our jam session?🎵",
-       "host": "Montréal Music Jam Hangout",
-       "venue": "Dragon Jam, 1088 Rue Clark",
-       "startTime": "18:00",
-       "endTime": "20:00",
-       "timeLabel": "18 h – 20 h",
-       "price": "10 $",
-       "note": "Jam acoustique et écriture de chansons au centre-ville (Chinatown) : on apporte son instrument ou sa voix, débutants bienvenus.",
-       "sourceUrl": "https://www.meetup.com/montreal-music-jam-hangout/events/317431937/?eventOrigin=city_live_music_events",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/d/8/9/2/600_535675442.jpeg",
-       "comments": [],
-       "tags": [
-        "musique",
-        "social"
-       ]
-      },
-      {
-       "id": 3249,
-       "date": "2026-12-12",
-       "title": "Emo Christmas — Suckerpunch!, Naked Burn, Slackin' Idle",
-       "host": "SUCKERPUNCH!",
-       "venue": "Cabaret Fouf, 87 rue Sainte-Catherine Est, Montréal",
-       "startTime": "18:30",
-       "endTime": "21:00",
-       "timeLabel": "18 h 30 – 21 h",
-       "price": "24,89 $",
-       "note": "Party emo de Noël. Portes 17 h 30, 18+.",
-       "sourceUrl": "https://www.eventbrite.fr/e/emo-christmas-w-suckerpunch-naked-burn-slackin-idle-tickets-2004033005667?aff=ebdssbdestsearch",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "img/insta/3249.jpg",
-       "comments": [],
-       "tags": [
-        "musique",
-        "party"
-       ]
-      },
-      {
-       "id": 3355,
-       "date": "2026-12-12",
-       "title": "Industrie | 1er anniversaire Empire Montréal présenté par The North Face",
-       "host": "Empire Montréal",
-       "venue": "Empire Montréal, 1275 rue Berri",
-       "startTime": "18:30",
-       "endTime": "22:00",
-       "timeLabel": "18 h 30 – 22 h",
-       "price": "Gratuit (RSVP)",
-       "note": "Première du film Bullwheel, DJ, nourriture et breuvages gratuits, prix de présence. Réservation requise.",
-       "sourceUrl": "https://www.eventbrite.ca/e/industrie-1er-anniversaire-empire-montreal-presente-par-the-north-face-tickets-2004678015910",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
-       "tags": [
-        "social",
-        "musique",
-        "bouffe"
-       ]
-      },
-      {
-       "id": 2455,
-       "date": "2026-12-12",
-       "title": "2026–2027 Golden Violin Award: Final",
-       "host": "Schulich School of Music",
-       "venue": "Pollack Concert Hall",
-       "startTime": "19:00",
-       "endTime": "21:00",
-       "timeLabel": "19 h – 21 h",
-       "price": "Gratuit",
-       "note": "Finale du prix Golden Violin ; aussi webdiffusé",
-       "sourceUrl": "https://www.mcgill.ca/music/channels_item/4?page=4&BIGipServer%7ECCS_Sties%7EDRUPAL=884070532.20480.0000&BIGipServer%7ECCS_Sties%7EDRUPAL-443=884070532.47873.0000",
-       "category": "asso",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "musique"
-       ]
-      },
-      {
-       "date": "2026-12-12",
-       "title": "Hammer Drop + Criminal Mind + Skullgate + Reality Denied",
-       "host": "Turbo Haüs",
-       "venue": "Turbo Haüs, 2040, rue Saint-Denis",
-       "startTime": "19:00",
-       "endTime": null,
-       "timeLabel": "19 h",
-       "price": "Prix à confirmer",
-       "note": "Hardcore punk au Turbo Haüs.",
-       "sourceUrl": "https://poudingchomeur.com/en/venue/turbo-haus",
-       "category": "groupe",
-       "tags": [
-        "musique"
-       ],
-       "dance": false,
-       "pickStatus": null,
-       "alreadyInCalendar": false,
-       "imageUrl": "",
-       "comments": []
-      },
-      {
-       "id": 2592,
-       "date": "2026-12-12",
-       "title": "INNER TURMOIL / DAEDALEAN COMPLEX / SUICIDE NATION / DIVINE BLOODLINE",
-       "host": "Café Campus",
-       "venue": "Petit Campus, 57 rue Prince-Arthur E",
-       "startTime": "19:00",
-       "endTime": null,
-       "timeLabel": "19 h",
-       "price": "20 $ – 25 $",
-       "note": "Concert metal (death mélodique) ; 18 ans et plus.",
-       "sourceUrl": "https://poudingchomeur.com/en/venue/cafe-campus",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://poudingchomeur.com/media/2026/12/f1f2d434ffe48f0874e7ccc2.jpg",
-       "comments": [],
-       "tags": [
-        "musique"
-       ]
-      },
-      {
-       "id": 2315,
-       "date": "2026-12-12",
-       "title": "Jazz Hot Live - Swing Dancing + FREE INTRO CLASS",
-       "host": "Swing Dancing in Montreal",
-       "venue": "Espace 215, 215 rue Jean-Talon O, Montréal",
-       "startTime": "19:00",
-       "endTime": "01:00",
-       "timeLabel": "19 h – 1 h",
-       "price": "20 $ (prévente)",
-       "note": "Cours d'intro gratuit à 20 h ; 25 $ à la porte ; 3 sets live (21 h 15, 22 h 20, 23 h 30) ; soirée du week-end MTL Holiday X-change",
-       "sourceUrl": "https://www.meetup.com/swing-dancing-in-montreal/events/316516082/",
-       "category": "groupe",
-       "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/c/8/0/5/600_536091205.jpeg",
-       "comments": [],
-       "tags": [
-        "danse",
-        "musique",
-        "party"
-       ]
-      },
-      {
-       "id": 2511,
-       "date": "2026-12-12",
-       "title": "Monday Night Choir — Winter Concert « Skies / Ciels »",
-       "host": "Monday Night Choir",
-       "venue": "5039 rue Saint-Dominique",
-       "startTime": "19:00",
-       "endTime": "20:15",
-       "timeLabel": "19 h – 20 h 15",
-       "price": "Contribution volontaire (10 $ suggéré)",
-       "note": "Concert d'hiver de la chorale communautaire",
-       "sourceUrl": "https://www.zeffy.com/en-CA/ticketing/monday-night-choir-winter-concert-hivernal-skies-ciels",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://res.cloudinary.com/hxn9dbuhd/image/upload/c_fill,g_auto,f_jpg,q_auto,w_1200,h_630/v1793849746/organizations/a/e/a/7/aea75cb4-5cff-4e84-bbad-6a9de1e3fae4/b5f94f5c-f904-4268-b9f0-fcaf7e9aeafd.png",
-       "comments": [],
-       "tags": [
-        "musique"
-       ]
-      },
-      {
-       "id": 2549,
-       "date": "2026-12-12",
-       "title": "Samedi Dansante - Saturday Dance Night!",
-       "host": "Petite Révolution Montréal",
-       "venue": "Restaurant Le 514, 3509 boul. Saint-Laurent, Montréal",
-       "startTime": "19:00",
-       "endTime": "23:00",
-       "timeLabel": "19 h – 23 h",
-       "price": "20 $",
-       "note": "10 $ social seul ; salsa, bachata, kizomba, merengue, konpa, cumbia, blues, tango ; cours 19 h et 20 h, social 21 h",
-       "sourceUrl": "https://www.meetup.com/petiterevmtl/events/317446501/",
-       "category": "groupe",
-       "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/4/e/f/7/600_537200215.jpeg",
-       "comments": [],
-       "tags": [
-        "danse",
-        "party",
-        "social"
-       ]
-      },
-      {
-       "id": 2513,
-       "date": "2026-12-12",
-       "title": "Twistmas Party",
-       "host": "Accès Swing et JiveStudio Dance School",
-       "venue": "Centre Saint-Barthélemy, 7111 av. des Érables",
-       "startTime": "19:00",
-       "endTime": "02:00",
-       "timeLabel": "19 h – 2 h",
-       "price": "25 $",
-       "note": "Soirée rock'n'roll : initiation Rockabilly Jive à 19 h, puis Jive, Boogie et Stroll ; gratuit moins de 15 ans",
-       "sourceUrl": "https://www.zeffy.com/en-CA/ticketing/twistmas-party",
-       "category": "groupe",
-       "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://res.cloudinary.com/hxn9dbuhd/image/upload/c_pad,b_auto,f_jpg,q_auto,w_1200,h_630/v1793222678/organizations/4/b/4/f/4b4f473e-9d06-48dd-a2c6-27ba7606ce75/0a6bb012-a37f-4baf-bd0d-c58e11e3fa7e.png",
-       "comments": [],
-       "tags": [
-        "danse",
-        "party"
-       ]
-      },
-      {
-       "id": 2663,
-       "date": "2026-12-12",
-       "title": "Casse-Noisette — Les Grands Ballets",
-       "host": "Les Grands Ballets",
-       "venue": "Salle Wilfrid-Pelletier, Place des Arts",
-       "startTime": "19:30",
-       "endTime": null,
-       "timeLabel": "19 h 30",
-       "price": "194 $",
-       "note": "Le grand ballet classique de Noël des Grands Ballets Canadiens.",
-       "sourceUrl": "https://www.lavitrine.com/en/event/les-grands-ballets-casse-noisette/36124/1715011",
-       "category": "groupe",
-       "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://storage.googleapis.com/lvc-dev-attachments/nc%2Fuploads%2Fnoco%2Fp_vjbjov41wuashn%2Fmd_obchnm7vt30rnl%2Fcl_31xp84kh103cla%2FCN2026_2400x1035_-NLjT.jpeg",
-       "comments": [],
-       "tags": [
-        "danse",
-        "arts"
-       ]
-      },
-      {
-       "id": 2664,
-       "date": "2026-12-12",
-       "title": "Décembre — Québec Issime",
-       "host": "Québec Issime",
-       "venue": "Salle Pierre-Mercure",
-       "startTime": "19:30",
-       "endTime": "22:00",
-       "timeLabel": "19 h 30 – 22 h",
-       "price": "40,50 $",
-       "note": "Grande fresque musicale du temps des Fêtes, 2 h 30 avec entracte.",
-       "sourceUrl": "https://pierre-mercure.uqam.ca/evenement/decembre/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://services-medias.uqam.ca/media/uploads/sites/52/2025/12/25193044/Decembre2026_991x630_02-1.jpg",
-       "comments": [],
-       "tags": [
-        "musique"
-       ]
-      },
-      {
-       "id": 2955,
-       "date": "2026-12-12",
-       "title": "Dumas — Piano voix diapos",
-       "host": "Place des Arts",
-       "venue": "Cinquième Salle, Place des Arts",
-       "startTime": "19:30",
-       "endTime": null,
-       "timeLabel": "19 h 30",
-       "price": null,
-       "note": "Concert piano-voix de Dumas avec diapositives.",
-       "sourceUrl": "https://www.placedesarts.com/programmation",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "musique"
-       ]
-      },
-      {
-       "id": 2956,
-       "date": "2026-12-12",
-       "title": "Requiem de Brahms",
-       "host": "Place des Arts",
-       "venue": "Maison symphonique, Place des Arts",
-       "startTime": "19:30",
-       "endTime": null,
-       "timeLabel": "19 h 30",
-       "price": null,
-       "note": "Requiem allemand de Brahms à la Maison symphonique.",
-       "sourceUrl": "https://www.placedesarts.com/programmation",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "musique"
-       ]
-      },
-      {
-       "id": 3231,
-       "date": "2026-12-12",
-       "title": "Super Plage — Noël dans le parc",
-       "host": "Festival Noël dans le parc",
-       "venue": "Parc La Fontaine, 3819 av. Calixa-Lavallée, Montréal",
-       "startTime": "19:30",
-       "endTime": "21:00",
-       "timeLabel": "19 h 30 – 21 h",
-       "price": null,
-       "note": "Électro et nu-disco, en plein air au parc La Fontaine.",
-       "sourceUrl": "https://noeldansleparc.com/parc-lafontaine/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "",
-       "comments": [],
-       "tags": [
-        "musique",
-        "party",
-        "plein-air"
-       ]
-      },
-      {
-       "date": "2026-12-12",
-       "title": "À cœur ouvert — finissantes et finissants en Techniques professionnelles de musique et chanson",
-       "host": "Département de musique du Cégep Marie-Victorin",
-       "venue": "Théâtre Plaza, 6505, rue Saint-Hubert, Montréal",
-       "startTime": "20:00",
-       "endTime": null,
-       "timeLabel": "20 h",
-       "price": "25,11 $ (étudiant 19,84 $)",
-       "note": "Concert des finissantes et finissants, profil interprétation; première partie profil composition. Heure de fin à confirmer.",
-       "sourceUrl": "https://cegepmv.ca/a-propos/actualites/nouvelles?n=le-departement-de-musique-du-cegep-marie-victorin-invite-le-grand-public-a-ses-concerts-de-fin-de-session",
-       "category": "asso",
-       "tags": [
-        "musique"
-       ],
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://d3v2l0729gt15o.cloudfront.net/Classement/_1200x630_crop_center-center_82_none/cmv-facade-entete.jpg?mtime=1737747907",
-       "comments": [],
-       "id": 3091
-      },
-      {
-       "id": 2468,
-       "date": "2026-12-12",
-       "title": "Concert de piano — Classe de Mehdi Ghazi",
-       "host": "Faculté de musique de l'UdeM",
-       "venue": "Faculté de musique, UdeM",
-       "startTime": "20:00",
-       "endTime": "22:00",
-       "timeLabel": "20 h – 22 h",
-       "price": null,
-       "note": "Concert de classe, samedi soir",
-       "sourceUrl": "https://musique.umontreal.ca/en/concerts-and-events/on-the-bill/unp/4/",
-       "category": "asso",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://musique.umontreal.ca/fileadmin/news_import/eac65490700881c6ee91b08c8115a7404e822a29.png",
-       "comments": [],
-       "tags": [
-        "musique"
-       ]
-      },
-      {
-       "id": 2512,
-       "date": "2026-12-12",
-       "title": "Concert Noël 2026",
-       "host": "Chœur de l'Art Neuf",
-       "venue": "Église Saint-Pierre-Apôtre, 1201 rue de la Visitation",
-       "startTime": "20:00",
-       "endTime": "22:00",
-       "timeLabel": "20 h – 22 h",
-       "price": "40 $ / 20 $ 16-25 ans et étudiants",
-       "note": "Première du Magnificat d'Enrico O. Dastous",
-       "sourceUrl": "https://www.zeffy.com/fr-CA/ticketing/concert-noel--2026-2",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://res.cloudinary.com/hxn9dbuhd/image/upload/c_fill,g_auto,f_jpg,q_auto,w_1200,h_630/v1793641727/organizations/b/a/f/2/baf28ed5-6f3f-47ca-8681-3adf5d6ff058/5096b763-1674-41c8-a4ab-e1869d12f57c.png",
-       "comments": [],
-       "tags": [
-        "musique"
-       ]
-      },
-      {
-       "date": "2026-12-12",
-       "title": "Dounia Batma",
-       "host": "RCM",
-       "venue": "L'Olympia, 1004, rue Sainte-Catherine Est",
-       "startTime": "20:00",
-       "endTime": null,
-       "timeLabel": "20 h",
-       "price": "dès 70 $",
-       "note": "Concert de la chanteuse marocaine Dounia Batma; portes 19 h, heure de fin à confirmer.",
-       "sourceUrl": "https://www.olympiamontreal.com/en/show/dounia-batma/?date=2026-12-12&show_start=20:00",
-       "category": "groupe",
-       "tags": [
-        "musique"
-       ],
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://www.olympiamontreal.com/wp-content/uploads/2026/06/DOUNIA_2426x1365-v2.jpg",
-       "comments": [],
-       "id": 3092
-      },
-      {
-       "date": "2026-12-12",
-       "title": "Francbâtards",
-       "host": "Casa del Popolo",
-       "venue": "Casa del Popolo, 4873, boul. Saint-Laurent",
-       "startTime": "20:00",
-       "endTime": null,
-       "timeLabel": "20 h",
-       "price": "17 $",
-       "note": "Afrobeat, reggae et musiques du monde à la Casa del Popolo.",
-       "sourceUrl": "https://casadelpopolo.com/fr",
-       "category": "groupe",
-       "tags": [
-        "musique",
-        "danse"
-       ],
-       "dance": true,
-       "pickStatus": null,
-       "alreadyInCalendar": false,
-       "imageUrl": "",
-       "comments": []
-      },
-      {
-       "date": "2026-12-12",
-       "title": "Grease — La comédie musicale",
-       "host": "Espace St-Denis",
-       "venue": "Théâtre St-Denis, 1594, rue Saint-Denis, Montréal",
-       "startTime": "20:00",
-       "endTime": null,
-       "timeLabel": "20 h",
-       "price": "59,50 $ à 181,50 $",
-       "note": "Comédie musicale Grease, chansons en version originale anglaise.",
-       "sourceUrl": "https://allevents.in/montreal/grease-montréal/200030057976219",
-       "category": "groupe",
-       "tags": [
-        "arts",
-        "musique",
-        "danse"
-       ],
-       "dance": true,
-       "pickStatus": null,
-       "alreadyInCalendar": false,
-       "imageUrl": "",
-       "comments": []
-      },
-      {
-       "id": 2492,
-       "date": "2026-12-12",
-       "title": "Histoire Comédie Club — 10e édition",
-       "host": "Histoire Comédie Club",
-       "venue": "Bar le Jockey",
-       "startTime": "20:00",
-       "endTime": "22:00",
-       "timeLabel": "20 h – 22 h",
-       "price": "17 $ en prévente / 25 $ à la porte",
-       "note": "6 humoristes racontent l'histoire en jokes",
-       "sourceUrl": "https://lepointdevente.com/billets/ykn261212001",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://tpos.s3.amazonaws.com/events/YKN/26/12/12/001/ykn261212001-1152x648-fr-6aeccfbd.png",
-       "comments": [],
-       "tags": [
-        "arts"
-       ]
-      },
-      {
-       "id": 2550,
-       "date": "2026-12-12",
-       "title": "Indoor Volleyball | Intermediate Level!",
-       "host": "Montréal Indoor Volleyball Meetup Group",
-       "venue": "530 rue du Couvent, Montréal",
-       "startTime": "20:00",
-       "endTime": "22:00",
-       "timeLabel": "20 h – 22 h",
-       "price": "10 $",
-       "note": "Niveau intermédiaire requis ; 6v6",
-       "sourceUrl": "https://www.meetup.com/montreal-indoor-volleyball-meetup-group/events/317335098/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/8/6/a/3/600_517594467.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
-       ]
-      },
-      {
-       "id": 3289,
-       "date": "2026-12-12",
-       "title": "JAMIN SE DEVOILE",
-       "host": "Théâtre La Comédie de Montréal",
-       "venue": "Théâtre La Comédie de Montréal, 1113 boulevard De Maisonneuve Est, Montréal",
-       "startTime": "20:00",
-       "endTime": "21:30",
-       "timeLabel": "20 h 00 – 21 h 30",
-       "price": "Prix à confirmer",
-       "note": "Comédie de et avec Jamin Chtouki, 30 ans de carrière ; durée 1 h 15 (Lepointdevente).",
-       "sourceUrl": "https://lepointdevente.com/billets/jaminsedevoile",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
-       "tags": [
-        "arts"
-       ],
-       "imageUrl": "img/insta/3289.png"
-      },
-      {
-       "date": "2026-12-12",
-       "title": "John of Sound Album Release Party",
-       "host": "La Sala Rossa",
-       "venue": "La Sala Rossa, 4848, boul. Saint-Laurent",
-       "startTime": "20:00",
-       "endTime": null,
-       "timeLabel": "20 h",
-       "price": "14,88 $",
-       "note": "Lancement d'album à la Sala Rossa.",
-       "sourceUrl": "https://casadelpopolo.com/fr",
-       "category": "groupe",
-       "tags": [
-        "musique",
-        "party"
-       ],
-       "dance": false,
-       "pickStatus": null,
-       "alreadyInCalendar": false,
-       "imageUrl": "",
-       "comments": []
-      },
-      {
-       "id": 2494,
-       "date": "2026-12-12",
-       "title": "Michelle Desrochers — Mi-cuit !",
-       "host": "Le Terminal Comédie Club",
-       "venue": "1875 av. du Mont-Royal Est",
-       "startTime": "20:00",
-       "endTime": "21:15",
-       "timeLabel": "20 h – 21 h 15",
-       "price": null,
-       "note": "Humour en rodage, 18 ans et plus",
-       "sourceUrl": "https://lepointdevente.com/billets/erz261212001",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://tpos.s3.amazonaws.com/events/ERZ/26/01/14/002/erz260114002-1152x648-fr-691baa70.png",
-       "comments": [],
-       "tags": [
-        "arts"
-       ]
-      },
-      {
-       "date": "2026-12-12",
-       "title": "Noise for Society Night 2",
-       "host": "La Sotterenea",
-       "venue": "La Sotterenea, 4848, boul. Saint-Laurent",
-       "startTime": "20:00",
-       "endTime": null,
-       "timeLabel": "20 h",
-       "price": "20 $",
-       "note": "Deuxième soirée Noise for Society à la Sotterenea.",
-       "sourceUrl": "https://casadelpopolo.com/fr",
-       "category": "groupe",
-       "tags": [
-        "musique"
-       ],
-       "dance": false,
-       "pickStatus": null,
-       "alreadyInCalendar": false,
-       "imageUrl": "",
-       "comments": []
-      },
-      {
-       "id": 3356,
-       "date": "2026-12-12",
-       "title": "SAMEDI HochelaGAG Comédie | Spectacle d'humour à Montréal",
-       "host": "Laugh It Off MTL",
-       "venue": "Taverne Lady Davidson, 3400 rue Ontario Est",
-       "startTime": "20:00",
-       "endTime": "21:30",
-       "timeLabel": "20 h – 21 h 30",
-       "price": "15 $ – 20 $",
-       "note": "Stand-up en français dans la taverne d'Hochelaga.",
-       "sourceUrl": "https://spectaculos.ca/spectacle/hochelagag-comedie-montreal",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
-       "tags": [
-        "arts",
-        "social"
-       ]
-      },
-      {
-       "date": "2026-12-12",
-       "title": "Shakey Graves",
-       "host": "evenko",
-       "venue": "Théâtre Beanfield, 2490, rue Notre-Dame Ouest",
-       "startTime": "20:00",
-       "endTime": null,
-       "timeLabel": "20 h",
-       "price": null,
-       "note": "Fondness, Etc. Tour, avec Jobi Riccio; portes 19 h, tous âges. Prix à confirmer.",
-       "sourceUrl": "https://evenko.ca/fr/evenements/theatre-beanfield/shakey-graves?code=e008385",
-       "category": "groupe",
-       "tags": [
-        "musique"
-       ],
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://images.ctfassets.net/3yxl57nu0yl4/3Oed2mVJbddbtpo0EKreay/cc5620f54dde8f18be659c973d791bc2/shakey_graves_2026.jpg",
-       "comments": [],
-       "id": 3093
-      },
-      {
-       "date": "2026-12-12",
-       "title": "TALK",
-       "host": "evenko",
-       "venue": "MTELUS, 59, rue Sainte-Catherine Est",
-       "startTime": "20:00",
-       "endTime": null,
-       "timeLabel": "20 h",
-       "price": null,
-       "note": "Concert — prix à confirmer sur la billetterie.",
-       "sourceUrl": "https://evenko.ca/fr/salles/mtelus",
-       "category": "groupe",
-       "tags": [
-        "musique"
-       ],
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://images.ctfassets.net/3yxl57nu0yl4/eMJcUWmQWo5KVC4STrkKs/19b78a34ee26c8ba9c2c891b6e31f47e/talk_2026.jpg?w=500&h=300",
-       "comments": [],
-       "id": 3094
-      },
-      {
-       "id": 2723,
-       "date": "2026-12-12",
-       "title": "The Rock Show aux Foufounes Électriques",
-       "host": "The Rock Show - Event (Productions Bel-Mont)",
-       "venue": "Foufounes Électriques, 87 rue Sainte-Catherine Est",
-       "startTime": "20:00",
-       "endTime": null,
-       "timeLabel": "20 h (portes 19 h)",
-       "price": null,
-       "note": "Rétrospective pop-punk / emo / rock années 2000 en live band : Blink-182, Billy Talent, Good Charlotte, Sum 41, Simple Plan… Billets via Lepointdevente.",
-       "sourceUrl": "https://www.therockshowevent.com/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://www.therockshowevent.com/web/image/1397-92a7cff0/title%20trs.png",
-       "comments": [],
-       "tags": [
-        "musique"
-       ]
-      },
-      {
-       "id": 2380,
-       "date": "2026-12-12",
-       "title": "Un piano pour Noël — Marie Michèle Desrosiers & Stéphane Aubin",
-       "host": "Marie Michèle Desrosiers & Stéphane Aubin",
-       "venue": "Salle Pauline-Julien, 15615 boul. Gouin O, Sainte-Geneviève",
-       "startTime": "20:00",
-       "endTime": "21:50",
-       "timeLabel": "20 h – 21 h 50",
-       "price": null,
-       "note": "Concert de Noël hommage à André Gagnon ; orchestre à cordes de 14 musiciens ; 1 h 50 ; prix non indiqué (promo 2 billets 80 $ sur une sélection).",
-       "sourceUrl": "https://woow.city:443/en/montreal/p/un-piano-pour-noel-marie-michele-desrosiers-stephane-aubin-salle-pauline-julien-12-december-2026",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "img/insta/2380.png",
-       "comments": [],
-       "tags": [
-        "musique"
-       ]
-      },
-      {
-       "id": 2665,
-       "date": "2026-12-12",
-       "title": "CÉLÉBRATION – Le meilleur party dansant Motown, Pop, Soul, Funk & Disco",
-       "host": "Le Balcon",
-       "venue": "Le Balcon",
-       "startTime": "20:30",
-       "endTime": null,
-       "timeLabel": "20 h 30",
-       "price": "65 $",
-       "note": "Party dansant de Noël avec le Freddie James Project, hits soul, Motown et disco.",
-       "sourceUrl": "https://www.lebalcon.ca/celebration",
-       "category": "groupe",
-       "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://static.wixstatic.com/media/c9128a_03d24fd5af004d2fa7cd170075c20fac~mv2.png/v1/fill/w_2500,h_1406,al_c/c9128a_03d24fd5af004d2fa7cd170075c20fac~mv2.png",
-       "comments": [],
-       "tags": [
-        "danse",
-        "musique",
-        "party"
-       ]
-      },
-      {
-       "id": 3357,
-       "date": "2026-12-12",
-       "title": "Jazz'n Geek | Lancement d'album : Anime Grooves",
-       "host": "Productions Orchestrales Jazz'n Geek",
-       "venue": "Cabaret Jazz L'Entracte, 1112 rue Sainte-Catherine Ouest",
-       "startTime": "20:30",
-       "endTime": "22:30",
-       "timeLabel": "20 h 30 – 22 h 30",
-       "price": "20 $",
-       "note": "Big band et orchestre : thèmes d'anime (Naruto, Dragon Ball, One Piece) en jazz symphonique.",
-       "sourceUrl": "https://www.zeffy.com/fr-CA/ticketing/jazzn-geek-ou-lancement-dalbum-anime-grooves",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
-       "tags": [
-        "musique",
-        "arts"
-       ]
-      },
-      {
-       "id": 2943,
-       "date": "2026-12-12",
-       "title": "Montreal – Mix N Mingle! Meet New People",
-       "host": "National Social Networking Group - Montreal (20s and 30s)",
-       "venue": "Downstairs Terrace - Winston Churchill Pub, 1455 Rue Crescent, Montréal",
-       "startTime": "20:30",
-       "endTime": "23:00",
-       "timeLabel": "8:30 PM – 11:00 PM",
-       "price": "15 $ +",
-       "note": "Mixer social 20s et 30s (pas un événement de dating) ; billets en ligne.",
-       "sourceUrl": "https://tickets.nationalsocialnetworking.com/events/tommehra/2559535",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https&#x3A;&#x2F;&#x2F;uploads.tickettailorassets.com&#x2F;c_scale,w_800&#x2F;v1&#x2F;production&#x2F;userfiles&#x2F;ianson2c3qtf7i4gzmws.jpg&#x3F;_a&#x3D;BAAAEvGY",
-       "comments": [],
-       "tags": [
-        "social",
-        "party"
-       ]
-      },
-      {
-       "date": "2026-12-12",
-       "title": "Shalabi / Charuest / Caloia, eLm, Stan K, fdg. + Myfanwy",
-       "host": "Interzone Editions",
-       "venue": "Le P'tit Ours, 5589, av. du Parc",
-       "startTime": "20:30",
-       "endTime": null,
-       "timeLabel": "20 h 30",
-       "price": "23,33 $",
-       "note": "Soirée expérimentale au P'tit Ours.",
-       "sourceUrl": "https://casadelpopolo.com/fr",
-       "category": "groupe",
-       "tags": [
-        "musique",
-        "arts"
-       ],
-       "dance": false,
-       "pickStatus": null,
-       "alreadyInCalendar": false,
-       "imageUrl": "",
-       "comments": []
-      },
-      {
-       "id": 3368,
-       "date": "2026-12-12",
-       "title": "50e anniversaire d'Edson + Saltimambo Year-End Celebration",
-       "host": "Saltimambo",
-       "venue": "Espace des Arts",
-       "startTime": "20:45",
-       "endTime": "02:00",
-       "timeLabel": "20 h 45 – 2 h",
-       "price": "20 $ en prévente, 25 $ à la porte",
-       "note": "Soirée salsa/mambo : workshop, performances et danse sociale jusqu'à 2 h, DJ G-Star.",
-       "sourceUrl": "https://danzina.com/fr/evenements/50e-anniversaire-de-edson-saltimambo-year-end-celebration-montreal-2026",
-       "category": "groupe",
-       "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
-       "tags": [
-        "danse",
-        "party",
-        "social"
-       ]
-      },
-      {
-       "date": "2026-12-12",
-       "title": "Bachata All in Black",
-       "host": "Bachata Nights Montreal",
-       "venue": "Alliance Studio, 2529, rue Ontario Est, Montréal",
-       "startTime": "21:00",
-       "endTime": "02:00",
-       "timeLabel": "21 h – 2 h",
-       "price": "15 $",
-       "note": "Cours intermédiaire gratuit 21 h – 22 h, DJ KOKO ; vestiaire 3 $, 18+.",
-       "sourceUrl": "https://abcdancer.com/events/event/bachata-all-in-black-bachata-in-montreal-7ceae938",
-       "category": "groupe",
-       "tags": [
-        "danse",
-        "party"
-       ],
-       "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://media.abcdancer.com/events/og/7ceae938-c33176014e.jpg",
-       "comments": [],
-       "id": 3095
-      },
-      {
-       "id": 2666,
-       "date": "2026-12-12",
-       "title": "Candlelight : Hommage à Céline Dion",
-       "host": "Candlelight (Fever)",
-       "venue": "Église Saint-Jean-Baptiste",
-       "startTime": "21:00",
-       "endTime": null,
-       "timeLabel": "21 h",
-       "price": "39,42 $",
-       "note": "Quatuor à cordes reprenant les plus grands succès de Céline Dion à la lueur des chandelles.",
-       "sourceUrl": "https://feverup.com/m/776190/en",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://applications-media.feverup.com/image/upload/f_auto,ar_15:8,c_fill/fever2/plan/photo/4bb3fe06-0f9b-11f0-8ecf-6a3ffe809068.jpg",
-       "comments": [],
-       "tags": [
-        "musique"
-       ]
-      },
-      {
-       "id": 2526,
-       "date": "2026-12-12",
-       "title": "KIZ AT THE MAFA — Christmas Party",
-       "host": "Groove N Kizomba",
-       "venue": "MAFA Studio Ouest, 5275 rue Ferrier, Montréal",
-       "startTime": "21:00",
-       "endTime": null,
-       "timeLabel": "21 h",
-       "price": null,
-       "note": "Party de Noël annuel de kizomba : cours et soirée dansante, deux salles, code vestimentaire or et vert.",
-       "sourceUrl": "https://www.instagram.com/p/Dfs4edKDGX-/",
-       "category": "groupe",
-       "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "img/insta/2526.jpg",
-       "comments": [],
-       "tags": [
-        "danse",
-        "party"
-       ]
-      },
-      {
-       "id": 3369,
-       "date": "2026-12-12",
-       "title": "Milonga du samedi — TSC (Tango Social Club)",
-       "host": "Studio Tango Montréal",
-       "venue": "Studio Tango Montréal, 7755 boul. Saint-Laurent",
-       "startTime": "21:00",
-       "endTime": "02:00",
-       "timeLabel": "21 h – 2 h",
-       "price": "16 $",
-       "note": "Milonga hebdomadaire du samedi soir (instance du 12 décembre confirmée dans la série).",
-       "sourceUrl": "https://www.buscatango.com/en/events/2026-11-28-milonga-studio-tango",
-       "category": "groupe",
-       "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
-       "tags": [
-        "danse",
-        "social"
-       ]
-      },
-      {
-       "id": 3232,
-       "date": "2026-12-12",
-       "title": "Papagroove — Noël dans le parc",
-       "host": "Festival Noël dans le parc",
-       "venue": "Parc La Fontaine, 3819 av. Calixa-Lavallée, Montréal",
-       "startTime": "21:00",
-       "endTime": "22:30",
-       "timeLabel": "21 h – 22 h 30",
-       "price": null,
-       "note": "Afro funk, en plein air au parc La Fontaine.",
-       "sourceUrl": "https://noeldansleparc.com/parc-lafontaine/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "",
-       "comments": [],
-       "tags": [
-        "musique",
-        "party",
-        "plein-air"
-       ]
-      },
-      {
-       "id": 3358,
-       "date": "2026-12-12",
-       "title": "Reggae Uprising Band",
-       "host": "Club Balattou / Nuits d'Afrique",
-       "venue": "Club Balattou, 4372 boul. Saint-Laurent",
-       "startTime": "21:00",
-       "endTime": null,
-       "timeLabel": "21 h",
-       "price": "15 $",
-       "note": "Cabaret acoustique Nuits d'Afrique : reggae live.",
-       "sourceUrl": "https://www.festivalnuitsdafrique.com/concerts/reggae-uprising-band-22/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
-       "tags": [
-        "musique",
-        "party"
-       ]
-      },
-      {
-       "date": "2026-12-12",
-       "title": "CUPIDON AU CLUB SODA",
-       "host": "Club Soda",
-       "venue": "Club Soda, 1225, boul. Saint-Laurent",
-       "startTime": "21:15",
-       "endTime": "00:15",
-       "timeLabel": "21 h 15 – 0 h 15",
-       "price": "25,25 $",
-       "note": "Rap québécois au Club Soda.",
-       "sourceUrl": "https://poudingchomeur.com/lieu/club-soda",
-       "category": "groupe",
-       "tags": [
-        "musique"
-       ],
-       "dance": false,
-       "pickStatus": null,
-       "alreadyInCalendar": false,
-       "imageUrl": "",
-       "comments": []
-      },
-      {
-       "date": "2026-12-12",
-       "title": "Les Samedis X-Larges du Café Campus",
-       "host": "Café Campus",
-       "venue": "Café Campus, 57, rue Prince-Arthur Est, Montréal",
-       "startTime": "21:30",
-       "endTime": "03:00",
-       "timeLabel": "21 h 30 – 3 h",
-       "price": null,
-       "note": "Soirée DJ et piste de danse : Top 40, EDM, urbain et latin. 18 ans et plus.",
-       "sourceUrl": "https://lepointdevente.com/billets/cafecampus",
-       "category": "groupe",
-       "tags": [
-        "danse",
-        "party",
-        "musique"
-       ],
-       "dance": true,
-       "pickStatus": null,
-       "alreadyInCalendar": false,
-       "imageUrl": "",
-       "comments": []
-      },
-      {
-       "id": 2495,
-       "date": "2026-12-12",
-       "title": "80s Night (Reload)",
-       "host": "Les Soirées Reload",
-       "venue": "Cabaret Berlin",
-       "startTime": "22:00",
-       "endTime": "03:00",
-       "timeLabel": "22 h – 3 h",
-       "price": null,
-       "note": "Soirée dansante années 80",
-       "sourceUrl": "https://lepointdevente.com/billets/01n261212001",
-       "category": "groupe",
-       "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://tpos.s3.amazonaws.com/events/01N/26/12/12/001/01n261212001-1152x648-fr-6b01b249.png",
-       "comments": [],
-       "tags": [
-        "danse",
-        "party"
-       ]
-      },
-      {
-       "date": "2026-12-12",
-       "title": "Avicii Tribute Night",
-       "host": "Make Parties Fun Again",
-       "venue": "Le Belmont, 4483, boul. Saint-Laurent",
-       "startTime": "22:00",
-       "endTime": null,
-       "timeLabel": "22 h",
-       "price": "Dès 10 $",
-       "note": "Hommage EDM à Avicii au Belmont.",
-       "sourceUrl": "https://urba.now/canada/montreal/nightlife",
-       "category": "groupe",
-       "tags": [
-        "party",
-        "danse",
-        "musique"
-       ],
-       "dance": true,
-       "pickStatus": null,
-       "alreadyInCalendar": false,
-       "imageUrl": "",
-       "comments": []
-      },
-      {
-       "id": 2724,
-       "date": "2026-12-12",
-       "title": "Baky en concert à HANGOVER MONTRÉAL",
-       "host": "HANGOVER / Blackbird Entertainment",
-       "venue": "Hall Est du Stade olympique, 4545 avenue Pierre-De Coubertin",
-       "startTime": "22:00",
-       "endTime": "03:00",
-       "timeLabel": "22 h – 3 h",
-       "price": "72 $ à 150 $",
-       "note": "Baky présente son 286 Tour (première partie montréalaise, puis Tony Mix aux platines). 18 ans et +, pièce d'identité à l'entrée. Billets sur Ticketmaster.",
-       "sourceUrl": "https://www.ticketmaster.com/baky-tickets/artist/2665134",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": [],
-       "tags": [
-        "musique"
-       ]
-      },
-      {
-       "id": 3359,
-       "date": "2026-12-12",
-       "title": "Caché Montréal Takes Over Muzique Saturdays",
-       "host": "Muzique / Caché Montréal",
-       "venue": "Muzique, 3781 boul. Saint-Laurent",
-       "startTime": "22:00",
-       "endTime": "03:00",
-       "timeLabel": "22 h – 3 h",
-       "price": "22,94 $ – 33,64 $",
-       "note": "Afrobeats, amapiano, dancehall, latin et hip-hop. 18+.",
-       "sourceUrl": "https://www.eventbrite.com/e/cache-montreal-takes-over-muzique-saturdays-tickets-2006103556741",
-       "category": "groupe",
-       "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
-       "tags": [
-        "party",
-        "danse",
-        "musique"
-       ]
-      },
-      {
-       "date": "2026-12-12",
-       "title": "Conrad Taylor",
-       "host": "îLESONIQ",
-       "venue": "Newspeak, 1403, rue Sainte-Élisabeth",
-       "startTime": "22:00",
-       "endTime": "03:00",
-       "timeLabel": "22 h – 3 h",
-       "price": "31,50 $",
-       "note": "Nuit électronique au Newspeak.",
-       "sourceUrl": "http://newspeaksound.squarespace.com",
-       "category": "groupe",
-       "tags": [
-        "party",
-        "danse",
-        "musique"
-       ],
-       "dance": true,
-       "pickStatus": null,
-       "alreadyInCalendar": false,
-       "imageUrl": "",
-       "comments": []
-      },
-      {
-       "date": "2026-12-12",
-       "title": "Stoned Level",
-       "host": "Le Studio TD",
-       "venue": "Le Studio TD, 305, rue Sainte-Catherine Ouest, Montréal",
-       "startTime": "22:00",
-       "endTime": null,
-       "timeLabel": "22 h",
-       "price": null,
-       "note": "Soirée musique électronique / dubstep avec Stoned Level.",
-       "sourceUrl": "https://www.ticketmaster.com/le-studio-td-tickets-montreal/venue/402290",
-       "category": "groupe",
-       "tags": [
-        "musique",
-        "party"
-       ],
-       "dance": false,
-       "pickStatus": null,
-       "alreadyInCalendar": false,
-       "imageUrl": "",
-       "comments": []
-      },
-      {
-       "date": "2026-12-12",
-       "title": "AFROLUX — Bring Your Girl Out Edition",
-       "host": "Madtrixperience",
-       "venue": "ALUR, 3426, rue Notre-Dame Ouest, Montréal",
-       "startTime": "22:30",
-       "endTime": "03:00",
-       "timeLabel": "22 h 30 – 3 h",
-       "price": "0 $ – 28,79 $",
-       "note": "Soirée afro-caribéenne 18 ans et plus : rap US, afrobeats, shatta, bouyon, amapiano, dancehall, zouk et konpa.",
-       "sourceUrl": "https://www.eventbrite.ca/e/afrolux-bring-your-girl-out-edition-tickets-2005497134917",
-       "category": "groupe",
-       "dance": true,
-       "tags": [
-        "party",
-        "danse",
-        "musique"
-       ],
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1198725844%252F2189149039633%252F1%252Foriginal.20261126-061559%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3D1982c518ae5a543c7f74e976d1152691&amp;w=940&amp;q=75",
-       "comments": [],
-       "id": 2917
-      },
-      {
-       "date": "2026-12-12",
-       "title": "ACID DREAMS — 100 % vinyle + live",
-       "host": "Bar Le Ritz PDB",
-       "venue": "Bar Le Ritz PDB, 179, rue Jean-Talon Ouest",
-       "startTime": "23:59",
-       "endTime": null,
-       "timeLabel": "23 h 59",
-       "price": "Prix à confirmer",
-       "note": "Acid, house, électro et techno en vinyle au Ritz PDB.",
-       "sourceUrl": "https://palaner.com/montreal/live-music",
-       "category": "groupe",
-       "tags": [
-        "party",
-        "danse",
-        "musique"
-       ],
-       "dance": true,
-       "pickStatus": null,
-       "alreadyInCalendar": false,
-       "imageUrl": "",
-       "comments": []
-      },
-      {
-       "id": 3227,
-       "date": "2026-12-12",
-       "title": "DSIGN TV Vol. 12 — Nycky Ghost + DSIGN",
-       "host": "DSIGN TV (@dsigntv)",
-       "venue": "APT 200, 3643 boul. Saint-Laurent, Montréal",
-       "startTime": null,
-       "endTime": null,
-       "timeLabel": "Heure à confirmer",
-       "price": null,
-       "note": "Rap, jersey club, hip-hop, R&B, afrobeats, reggaeton et dancehall. Entrée gratuite pour les filles toute la nuit selon l'affiche ; heure non publiée.",
-       "sourceUrl": "https://www.instagram.com/reel/Dgve6g5KKXr/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "img/insta/3227.jpg",
-       "comments": [],
-       "tags": [
-        "musique",
-        "party"
-       ]
-      },
-      {
-       "id": 3354,
-       "date": "2026-12-12",
-       "title": "Midnight Mass",
-       "host": "Hardest Frequencies (@hardestfrequencies)",
-       "venue": "Le Red Room, 2037 rue Saint-Denis, Montréal",
-       "startTime": null,
-       "endTime": null,
-       "timeLabel": "Heure à confirmer",
-       "price": null,
-       "note": "Soirée hard techno / hardcore ce samedi au Red Room (programmation hebdo du lieu, post du 7 déc.; spotlight artiste Massot chez l'organisateur le 10 déc.). Heure et prix non indiqués dans les légendes; billets via le site du Red Room.",
-       "sourceUrl": "https://www.instagram.com/p/Dgp6mCdpXF2/",
-       "category": "groupe",
-       "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
-       "tags": [
-        "party",
-        "musique",
-        "danse"
-       ]
-      }
-     ]
-    },
     {
      "date": "2026-12-13",
      "dayName": "Dimanche",
@@ -3373,7 +1503,7 @@
    "rangeLabel": "Du lundi 14 décembre au dimanche 20 décembre",
    "shortLabel": "14 déc. – 20 déc.",
    "windowStart": "2026-12-14",
-   "lastRefreshAt": "2026-12-12T16:53:39-05:00",
+   "lastRefreshAt": "2026-12-13T07:31:12-05:00",
    "allWeek": [],
    "days": [
     {
@@ -3695,6 +1825,28 @@
        ]
       },
       {
+       "id": 3382,
+       "date": "2026-12-14",
+       "title": "Lecture et levée de fonds — COCO, de Nathalie Doummar",
+       "host": "Casa del Popolo / La Sala Rossa",
+       "venue": "La Sala Rossa, 4848 boul. Saint-Laurent",
+       "startTime": "19:00",
+       "endTime": null,
+       "timeLabel": "19 h",
+       "price": "Voir billetterie",
+       "note": "Lecture et levée de fonds.",
+       "sourceUrl": "https://casadelpopolo.com/fr",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
        "date": "2026-12-14",
        "title": "POUR TOI EN DIRECT, présenté par TikTok et la TD",
        "host": "TikTok et la TD / evenko",
@@ -3809,6 +1961,28 @@
        ]
       },
       {
+       "id": 3383,
+       "date": "2026-12-14",
+       "title": "Feed Your Friends: fundraiser for Santropol Roulant",
+       "host": "Casa Del Popolo",
+       "venue": "Casa Del Popolo, 4873 boul. Saint-Laurent",
+       "startTime": "19:30",
+       "endTime": null,
+       "timeLabel": "19 h 30",
+       "price": "12 $",
+       "note": "Levée de fonds pour Santropol Roulant.",
+       "sourceUrl": "https://casadelpopolo.com/fr",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "musique",
+        "social"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
        "date": "2026-12-14",
        "title": "Nina Roza — ciné-club",
        "host": "L'Entrepôt, maison de la culture de Lachine",
@@ -3921,6 +2095,28 @@
        "id": 3107
       },
       {
+       "id": 3453,
+       "date": "2026-12-14",
+       "title": "Atelier des fêtes Solo Jazz — Big Apple",
+       "host": "Studio 88 Swing (@studio88swing)",
+       "venue": "Studio 88 Swing, 7243 rue St-Hubert, Montréal",
+       "startTime": "20:30",
+       "endTime": null,
+       "timeLabel": "20 h 30",
+       "price": "Prix à confirmer",
+       "note": "Atelier des fêtes Solo Jazz : découvrir ou approfondir le Big Apple, routine mythique du swing. Prix à confirmer (non indiqué dans le post).",
+       "sourceUrl": "https://www.instagram.com/p/DgvaQjTCSVl/",
+       "category": "groupe",
+       "dance": true,
+       "tags": [
+        "danse",
+        "social"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
        "date": "2026-12-14",
        "title": "Dips, Drops, Tricks (WCS)",
        "host": "Westie Montréal",
@@ -3985,6 +2181,27 @@
         "sport"
        ],
        "imageUrl": "img/insta/3281.jpg"
+      },
+      {
+       "id": 3372,
+       "date": "2026-12-14",
+       "title": "Tibao Leborgne Chordless Trio",
+       "host": "Cabaret Jazz L'Entracte O.S.B.L.",
+       "venue": "Cabaret Jazz L'Entracte, 1112 rue Sainte-Catherine Ouest, Montréal",
+       "startTime": "20:30",
+       "endTime": "23:55",
+       "timeLabel": "20 h 30 – 23 h 55",
+       "price": "15 $ (étudiant 10 $)",
+       "note": "Portes 20 h ; deux sets puis jam ouverte à tous dès 22 h 30. Billetterie Zeffy.",
+       "sourceUrl": "https://www.zeffy.com/en-CA/ticketing/tibao-leborgne-chordless-trio",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "musique"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
       },
       {
        "id": 3365,
@@ -4552,6 +2769,27 @@
        ]
       },
       {
+       "id": 3384,
+       "date": "2026-12-15",
+       "title": "PET LION — The Holiday Show, avec Julie Neff",
+       "host": "P'tit Ours",
+       "venue": "P'tit Ours, 5589 av. du Parc",
+       "startTime": "20:30",
+       "endTime": null,
+       "timeLabel": "20 h 30",
+       "price": "Voir billetterie",
+       "note": "Concert des Fêtes.",
+       "sourceUrl": "https://casadelpopolo.com/fr",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "musique"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
        "date": "2026-12-15",
        "title": "Soirée Westie du Mardi à l'Espace des Arts - 100% West Coast Swing!",
        "host": "Westie Montréal",
@@ -4573,6 +2811,27 @@
        "imageUrl": "https://poudingchomeur.com/media/2026/10/f7fa552bce1c1dcd8b0af1e8.jpg",
        "comments": [],
        "id": 3114
+      },
+      {
+       "id": 3385,
+       "date": "2026-12-15",
+       "title": "Himbo Boobini + Vraiment Désolé + Golems",
+       "host": "La Sotterenea",
+       "venue": "La Sotterenea, 4848 boul. Saint-Laurent",
+       "startTime": "21:00",
+       "endTime": null,
+       "timeLabel": "21 h",
+       "price": "12,25 $",
+       "note": "Concert.",
+       "sourceUrl": "https://casadelpopolo.com/fr",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "musique"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
       },
       {
        "id": 3367,
@@ -4737,6 +2996,28 @@
        "tags": [
         "social"
        ]
+      },
+      {
+       "id": 3435,
+       "date": "2026-12-16",
+       "title": "🍜 Montreal Asian Meetup · Make Friends, Feel at Home | Lounge Asia",
+       "host": "Lounge Asia Americas | Asian Socials",
+       "venue": "Le Cheval Blanc, 809, rue Ontario Est, Montréal",
+       "startTime": "18:00",
+       "endTime": "22:00",
+       "timeLabel": "18 h – 22 h",
+       "price": "Gratuit si RSVP plus de 48 h d'avance, sinon 7 $",
+       "note": "Rencontre sociale asiatique et internationale, tous bienvenus; demander la table Lounge Asia au personnel. Pièce d'identité avec photo requise.",
+       "sourceUrl": "https://www.meetup.com/loungeasiaamericas/events/317347277/",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "social",
+        "bouffe"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
       },
       {
        "date": "2026-12-16",
@@ -5055,6 +3336,50 @@
        "id": 3121
       },
       {
+       "id": 3387,
+       "date": "2026-12-16",
+       "title": "Marie Chouinard — Henri Michaux : Mouvements + Solos et duos",
+       "host": "Danse Danse / Compagnie Marie Chouinard",
+       "venue": "Salle Ludger-Duvernay, Monument-National",
+       "startTime": "20:00",
+       "endTime": "21:30",
+       "timeLabel": "20 h – 21 h 30",
+       "price": "Dès 75 $",
+       "note": "Danse contemporaine, 1 h 30 avec entracte.",
+       "sourceUrl": "https://www.placedesarts.com/en/event/marie-chouinard-henri-michaux",
+       "category": "groupe",
+       "dance": true,
+       "tags": [
+        "danse",
+        "arts"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3386,
+       "date": "2026-12-16",
+       "title": "PHLIP — Première mondiale",
+       "host": "P'tit Ours",
+       "venue": "P'tit Ours, 5589 av. du Parc",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": "14,88 $",
+       "note": "Première mondiale.",
+       "sourceUrl": "https://casadelpopolo.com/fr",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "arts",
+        "musique"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
        "date": "2026-12-16",
        "title": "QUEEN by Candlelight",
        "host": "L'Olympia",
@@ -5098,6 +3423,28 @@
        "tags": [
         "musique"
        ]
+      },
+      {
+       "id": 3388,
+       "date": "2026-12-16",
+       "title": "BIGDAWGFEST",
+       "host": "La Sotterenea",
+       "venue": "La Sotterenea, 4848 boul. Saint-Laurent",
+       "startTime": "20:30",
+       "endTime": null,
+       "timeLabel": "20 h 30",
+       "price": "14,88 $",
+       "note": "Festival / concert.",
+       "sourceUrl": "https://casadelpopolo.com/fr",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "musique",
+        "party"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
       },
       {
        "date": "2026-12-16",
@@ -5360,6 +3707,28 @@
        "id": 2905
       },
       {
+       "id": 3373,
+       "date": "2026-12-17",
+       "title": "Atelier festif : décoration de biscuits",
+       "host": "Vie étudiante, Université de Montréal",
+       "venue": "Pavillon 3200 Jean-Brillant, local B-2375, Université de Montréal",
+       "startTime": "17:00",
+       "endTime": "19:00",
+       "timeLabel": "17 h – 19 h",
+       "price": "Gratuit",
+       "note": "Pour la communauté étudiante internationale de l'UdeM ; fin de trimestre et congé des Fêtes.",
+       "sourceUrl": "https://vieetudiante.umontreal.ca/activites/atelier-festif-decoration-de-biscuits/16650",
+       "category": "asso",
+       "dance": false,
+       "tags": [
+        "bouffe",
+        "social"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
        "id": 2777,
        "date": "2026-12-17",
        "title": "Miettes, poussière, tracas — vernissage du deuxième volet",
@@ -5566,6 +3935,27 @@
        ]
       },
       {
+       "id": 3389,
+       "date": "2026-12-17",
+       "title": "Charles Brunet — Très Très Bon Show",
+       "host": "Charles Brunet",
+       "venue": "L'Olympia, 1004 rue Sainte-Catherine Est",
+       "startTime": "19:00",
+       "endTime": null,
+       "timeLabel": "19 h",
+       "price": "Voir billetterie",
+       "note": "Humour.",
+       "sourceUrl": "https://www.ticketmaster.ca/discover/arts-theater?classificationId=KnvZfZ7vAe1&language=fr-ca",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "arts"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
        "date": "2026-12-17",
        "title": "Free Blitz Tourney",
        "host": "Blitz Bishops",
@@ -5723,6 +4113,49 @@
        "id": 2906
       },
       {
+       "id": 3394,
+       "date": "2026-12-17",
+       "title": "Christmas Smackdown",
+       "host": "La Sotterenea",
+       "venue": "La Sotterenea, 4848 boul. Saint-Laurent",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": "13 $",
+       "note": "Soirée des Fêtes.",
+       "sourceUrl": "https://casadelpopolo.com/fr",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "party",
+        "arts"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3391,
+       "date": "2026-12-17",
+       "title": "Joel Betts with Lauryn Macfarlane",
+       "host": "Casa Del Popolo",
+       "venue": "Casa Del Popolo, 4873 boul. Saint-Laurent",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": "13,19 $",
+       "note": "Concert.",
+       "sourceUrl": "https://casadelpopolo.com/fr",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "musique"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
        "date": "2026-12-17",
        "title": "Le sapin a des boules — projection participative",
        "host": "Festival SPASM",
@@ -5747,6 +4180,49 @@
        "id": 3131
       },
       {
+       "id": 3390,
+       "date": "2026-12-17",
+       "title": "Marie Chouinard — Henri Michaux : Mouvements + Solos et duos",
+       "host": "Danse Danse / Compagnie Marie Chouinard",
+       "venue": "Salle Ludger-Duvernay, Monument-National",
+       "startTime": "20:00",
+       "endTime": "21:30",
+       "timeLabel": "20 h – 21 h 30",
+       "price": "Dès 75 $",
+       "note": "Danse contemporaine, 1 h 30 avec entracte.",
+       "sourceUrl": "https://www.placedesarts.com/en/event/marie-chouinard-henri-michaux",
+       "category": "groupe",
+       "dance": true,
+       "tags": [
+        "danse",
+        "arts"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3393,
+       "date": "2026-12-17",
+       "title": "Ramures (et Lézart) — Lancement de single",
+       "host": "La Sala Rossa",
+       "venue": "La Sala Rossa, 4848 boul. Saint-Laurent",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": "12 $",
+       "note": "Lancement de single.",
+       "sourceUrl": "https://casadelpopolo.com/fr",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "musique"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
        "id": 2781,
        "date": "2026-12-17",
        "title": "SOIRÉE DANSE AVEC GLAMOUR",
@@ -5768,6 +4244,27 @@
         "danse",
         "party"
        ]
+      },
+      {
+       "id": 3392,
+       "date": "2026-12-17",
+       "title": "X + Hayley Bleho + Steora",
+       "host": "P'tit Ours",
+       "venue": "P'tit Ours, 5589 av. du Parc",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": "6,44 $",
+       "note": "Concert.",
+       "sourceUrl": "https://casadelpopolo.com/fr",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "musique"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
       },
       {
        "date": "2026-12-17",
@@ -6465,6 +4962,28 @@
        "id": 2923
       },
       {
+       "id": 3396,
+       "date": "2026-12-18",
+       "title": "Good Question: A Christmas Party",
+       "host": "La Sotterenea",
+       "venue": "La Sotterenea, 4848 boul. Saint-Laurent",
+       "startTime": "19:30",
+       "endTime": null,
+       "timeLabel": "19 h 30",
+       "price": "10 $",
+       "note": "Party de Noël.",
+       "sourceUrl": "https://casadelpopolo.com/fr",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "party",
+        "social"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
        "id": 2790,
        "date": "2026-12-18",
        "title": "Le Noël de Buzz Cuivres",
@@ -6507,6 +5026,27 @@
         "musique",
         "arts"
        ]
+      },
+      {
+       "id": 3395,
+       "date": "2026-12-18",
+       "title": "Raquel and friends — stand-up comedy (early show)",
+       "host": "P'tit Ours",
+       "venue": "P'tit Ours, 5589 av. du Parc",
+       "startTime": "19:30",
+       "endTime": null,
+       "timeLabel": "19 h 30",
+       "price": "10,11 $",
+       "note": "Stand-up en anglais.",
+       "sourceUrl": "https://casadelpopolo.com/fr",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "arts"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
       },
       {
        "date": "2026-12-18",
@@ -6552,6 +5092,27 @@
        "imageUrl": "img/insta/2908.jpg",
        "comments": [],
        "id": 2908
+      },
+      {
+       "id": 3398,
+       "date": "2026-12-18",
+       "title": "Charles Brunet — Très Très Bon Show",
+       "host": "Charles Brunet",
+       "venue": "L'Olympia, 1004 rue Sainte-Catherine Est",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": "Voir billetterie",
+       "note": "Humour.",
+       "sourceUrl": "https://www.ticketmaster.ca/discover/arts-theater?classificationId=KnvZfZ7vAe1&language=fr-ca",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "arts"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
       },
       {
        "id": 2976,
@@ -6622,6 +5183,28 @@
        "imageUrl": "https://cms.quartierdesspectacles.com/files/images/vitrine/_1600x1066_crop_center-center_none/922214/61047f56-9d5b-52a5-bb96-b08d32fd8954.webp",
        "comments": [],
        "id": 3143
+      },
+      {
+       "id": 3397,
+       "date": "2026-12-18",
+       "title": "Marie Chouinard — Henri Michaux : Mouvements + Solos et duos",
+       "host": "Danse Danse / Compagnie Marie Chouinard",
+       "venue": "Salle Ludger-Duvernay, Monument-National",
+       "startTime": "20:00",
+       "endTime": "21:30",
+       "timeLabel": "20 h – 21 h 30",
+       "price": "Dès 75 $",
+       "note": "Danse contemporaine, 1 h 30 avec entracte.",
+       "sourceUrl": "https://www.placedesarts.com/en/event/marie-chouinard-henri-michaux",
+       "category": "groupe",
+       "dance": true,
+       "tags": [
+        "danse",
+        "arts"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
       },
       {
        "id": 2792,
@@ -6759,6 +5342,27 @@
        ]
       },
       {
+       "id": 3401,
+       "date": "2026-12-18",
+       "title": "Montalbán + Caro. D + Norm Dionne",
+       "host": "Casa Del Popolo",
+       "venue": "Casa Del Popolo, 4873 boul. Saint-Laurent",
+       "startTime": "21:00",
+       "endTime": null,
+       "timeLabel": "21 h",
+       "price": "14,88 $",
+       "note": "Concert.",
+       "sourceUrl": "https://casadelpopolo.com/fr",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "musique"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
        "id": 2795,
        "date": "2026-12-18",
        "title": "Party de fin de session après-ski",
@@ -6780,6 +5384,49 @@
         "danse",
         "party"
        ]
+      },
+      {
+       "id": 3400,
+       "date": "2026-12-18",
+       "title": "Punch Club 163 MTL",
+       "host": "Punch Club MTL",
+       "venue": "La Sala Rossa, 4848 boul. Saint-Laurent",
+       "startTime": "21:00",
+       "endTime": null,
+       "timeLabel": "21 h",
+       "price": "Voir billetterie",
+       "note": "Improvisation 3 contre 3.",
+       "sourceUrl": "https://casadelpopolo.com/fr",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "arts",
+        "jeux"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3399,
+       "date": "2026-12-18",
+       "title": "The Roast Of 2026",
+       "host": "P'tit Ours",
+       "venue": "P'tit Ours, 5589 av. du Parc",
+       "startTime": "21:00",
+       "endTime": null,
+       "timeLabel": "21 h",
+       "price": "22 $",
+       "note": "Humour.",
+       "sourceUrl": "https://casadelpopolo.com/fr",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "arts"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
       },
       {
        "date": "2026-12-18",
@@ -6923,6 +5570,29 @@
        "imageUrl": "https://www.eventbrite.com/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1198653805%252F2361154045013%252F1%252Foriginal.20261125-012050%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.515%26fp-y%3D0.135%26s%3D37e9ebc00765c03462820c4b6b8f0278&amp;w=940&amp;q=75",
        "comments": [],
        "id": 2925
+      },
+      {
+       "id": 3402,
+       "date": "2026-12-18",
+       "title": "TroyBoi — Hear 2 Move, avec Ladji Mouflet",
+       "host": "Société des arts technologiques (SAT)",
+       "venue": "SAT, 1201 boul. Saint-Laurent",
+       "startTime": "22:00",
+       "endTime": "02:00",
+       "timeLabel": "22 h – 2 h",
+       "price": "Dès 35,99 $ + tx et frais",
+       "note": "Soirée électro / trap, 18+.",
+       "sourceUrl": "https://sat.qc.ca/fr/evenements/2026-hear-2-move/",
+       "category": "groupe",
+       "dance": true,
+       "tags": [
+        "musique",
+        "party",
+        "danse"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
       },
       {
        "date": "2026-12-18",
@@ -7070,6 +5740,28 @@
        ]
       },
       {
+       "id": 3403,
+       "date": "2026-12-19",
+       "title": "CANICULE TROPICALE",
+       "host": "La Sala Rossa",
+       "venue": "La Sala Rossa, 4848 boul. Saint-Laurent",
+       "startTime": "10:00",
+       "endTime": null,
+       "timeLabel": "10 h",
+       "price": "13,05 $",
+       "note": "Événement de jour à la Sala Rossa.",
+       "sourceUrl": "https://casadelpopolo.com/fr",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "party",
+        "musique"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
        "date": "2026-12-19",
        "title": "Sentier des patineurs — parc Jean-Drapeau",
        "host": "Parc Jean-Drapeau",
@@ -7091,6 +5783,28 @@
        "imageUrl": "https://www.parcjeandrapeau.com/medias/images/header/patinoire-patin-glace-activite-hiver-montreal-1920x700.jpg",
        "comments": [],
        "id": 3150
+      },
+      {
+       "id": 3454,
+       "date": "2026-12-19",
+       "title": "Atelier des fêtes Solo Jazz — Mama Lu Parks et le Mama Stew",
+       "host": "Studio 88 Swing (@studio88swing)",
+       "venue": "Studio 88 Swing, 7243 rue St-Hubert, Montréal",
+       "startTime": "13:00",
+       "endTime": null,
+       "timeLabel": "13 h",
+       "price": "Prix à confirmer",
+       "note": "Atelier mêlant danse, histoire et culture swing : découvrir Mama Lu Parks et apprendre le Mama Stew, routine de Solo Jazz. Prix à confirmer (non indiqué dans le post).",
+       "sourceUrl": "https://www.instagram.com/p/Dg0wt1BGSQl/",
+       "category": "groupe",
+       "dance": true,
+       "tags": [
+        "danse",
+        "social"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
       },
       {
        "date": "2026-12-19",
@@ -7138,6 +5852,28 @@
        "imageUrl": "https://assets.tohu.ca/production/files/_1200x630_crop_center-center_82_none_ns/TOHU_28022026_-36_2026-11-16-175914_vaxm.jpg?mtime=1794851954",
        "comments": [],
        "id": 3152
+      },
+      {
+       "id": 3404,
+       "date": "2026-12-19",
+       "title": "ImprovContact — Atelier d'improvisation collective musicale mensuel",
+       "host": "La Sala Rossa",
+       "venue": "La Sala Rossa, 4848 boul. Saint-Laurent",
+       "startTime": "13:30",
+       "endTime": null,
+       "timeLabel": "13 h 30",
+       "price": "Gratuit",
+       "note": "Atelier participatif, sans public.",
+       "sourceUrl": "https://casadelpopolo.com/fr",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "musique",
+        "social"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
       },
       {
        "id": 2799,
@@ -7397,6 +6133,28 @@
        "id": 3156
       },
       {
+       "id": 2985,
+       "date": "2026-12-19",
+       "title": "🏐 SEMI COMPETITIVE VOLLEYBALL - Saturday 6-8 PM - St Henri FIRE STATION",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "Centre Saint-Henri (Fire Station), 530 Rue du Couvent, Montréal",
+       "startTime": "18:00",
+       "endTime": "20:00",
+       "timeLabel": "18 h – 20 h",
+       "price": "10 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/316955489/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/3/5/5/600_489697717.jpeg",
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
+      },
+      {
        "id": 2802,
        "date": "2026-12-19",
        "title": "Souper de Noël des cycles supérieurs et des résidences",
@@ -7418,28 +6176,6 @@
         "bouffe",
         "danse",
         "social"
-       ]
-      },
-      {
-       "id": 2985,
-       "date": "2026-12-19",
-       "title": "🏐 SEMI COMPETITIVE VOLLEYBALL - Saturday 6-8 PM - St Henri FIRE STATION",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "Centre Saint-Henri (Fire Station), 530 Rue du Couvent, Montréal",
-       "startTime": "18:00",
-       "endTime": "20:00",
-       "timeLabel": "18 h – 20 h",
-       "price": "10 $",
-       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/316955489/",
-       "category": "groupe",
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/3/5/5/600_489697717.jpeg",
-       "comments": [],
-       "tags": [
-        "sport"
        ]
       },
       {
@@ -7538,6 +6274,52 @@
        "imageUrl": "img/insta/3349.jpg"
       },
       {
+       "id": 3455,
+       "date": "2026-12-19",
+       "title": "Samedi Dansante — Salsa Caleña",
+       "host": "Petite Révolution de Montréal (@petiterevolutiondemontreal)",
+       "venue": "Restaurant Le 514, 3509 boul. Saint-Laurent, Montréal",
+       "startTime": "19:00",
+       "endTime": null,
+       "timeLabel": "19 h cours débutant, 20 h intermédiaire, 21 h danse sociale",
+       "price": "20 $ / cours, 30 $ les deux, 10 $ social seulement",
+       "note": "Samedi Dansante thématique Salsa Caleña (série des samedis de décembre : konpa le 5, rueda de casino le 12, salsa caleña le 19) ; styles salsa, bachata, kizomba, konpa, cumbia selon l'affiche.",
+       "sourceUrl": "https://www.instagram.com/p/DgbDcGzj2x7/",
+       "category": "groupe",
+       "dance": true,
+       "tags": [
+        "danse",
+        "party",
+        "social"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3405,
+       "date": "2026-12-19",
+       "title": "Souper Stompin' Sing Along avec Lake of Stew",
+       "host": "Sala Resto",
+       "venue": "Sala Resto, 4848 boul. Saint-Laurent",
+       "startTime": "19:00",
+       "endTime": null,
+       "timeLabel": "19 h",
+       "price": "23,33 $",
+       "note": "Souper et chant en groupe.",
+       "sourceUrl": "https://casadelpopolo.com/fr",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "bouffe",
+        "musique",
+        "social"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
        "id": 2803,
        "date": "2026-12-19",
        "title": "Au cœur de l'hiver",
@@ -7628,6 +6410,27 @@
        ]
       },
       {
+       "id": 3407,
+       "date": "2026-12-19",
+       "title": "Charles Brunet — Très Très Bon Show",
+       "host": "Charles Brunet",
+       "venue": "L'Olympia, 1004 rue Sainte-Catherine Est",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": "Voir billetterie",
+       "note": "Humour.",
+       "sourceUrl": "https://www.ticketmaster.ca/discover/arts-theater?classificationId=KnvZfZ7vAe1&language=fr-ca",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "arts"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
        "id": 2804,
        "date": "2026-12-19",
        "title": "Indoor Volleyball — Intermediate Level",
@@ -7672,6 +6475,28 @@
        "imageUrl": null,
        "comments": [],
        "id": 3157
+      },
+      {
+       "id": 3406,
+       "date": "2026-12-19",
+       "title": "Marie Chouinard — Henri Michaux : Mouvements + Solos et duos",
+       "host": "Danse Danse / Compagnie Marie Chouinard",
+       "venue": "Salle Ludger-Duvernay, Monument-National",
+       "startTime": "20:00",
+       "endTime": "21:30",
+       "timeLabel": "20 h – 21 h 30",
+       "price": "Dès 75 $",
+       "note": "Danse contemporaine, 1 h 30 avec entracte.",
+       "sourceUrl": "https://www.placedesarts.com/en/event/marie-chouinard-henri-michaux",
+       "category": "groupe",
+       "dance": true,
+       "tags": [
+        "danse",
+        "arts"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
       },
       {
        "date": "2026-12-19",
@@ -7741,6 +6566,27 @@
        "imageUrl": "https://casinos.lotoquebec.com/.imaging/mte/casinos-theme/retinaLrg-1920w/website/casinos/montreal/bars-spectacles/cabaret-du-casino/michael-jackson-legacy/image/MJL-2026_Casino_1400x788.jpg",
        "comments": [],
        "id": 3159
+      },
+      {
+       "id": 3408,
+       "date": "2026-12-19",
+       "title": "SEAVER + SHE CAME TO QUIT + MORT D'HOMME",
+       "host": "Casa Del Popolo",
+       "venue": "Casa Del Popolo, 4873 boul. Saint-Laurent",
+       "startTime": "20:30",
+       "endTime": null,
+       "timeLabel": "20 h 30",
+       "price": "18 $",
+       "note": "Concert.",
+       "sourceUrl": "https://casadelpopolo.com/fr",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "musique"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
       },
       {
        "date": "2026-12-19",
@@ -7929,6 +6775,29 @@
        ]
       },
       {
+       "id": 3409,
+       "date": "2026-12-19",
+       "title": "AFROTONIK DANCE PARTY — Detty December",
+       "host": "AFROTONIK / SAT",
+       "venue": "SAT, 1201 boul. Saint-Laurent",
+       "startTime": "23:00",
+       "endTime": "04:00",
+       "timeLabel": "23 h – 4 h",
+       "price": "16 $ à 40 $",
+       "note": "Dance party afro, dernière de l'année.",
+       "sourceUrl": "https://poudingchomeur.com/lieu/societe-des-arts-technologiques-sat",
+       "category": "groupe",
+       "dance": true,
+       "tags": [
+        "danse",
+        "party",
+        "musique"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
        "date": "2026-12-19",
        "title": "Le Cid de Corneille",
        "host": "École supérieure de théâtre de l'UQAM",
@@ -8094,6 +6963,28 @@
        "imageUrl": "https://noeldansleparc.com/wp-content/uploads/2025/12/ambiance-noel3.jpg",
        "comments": [],
        "id": 3169
+      },
+      {
+       "id": 3436,
+       "date": "2026-12-20",
+       "title": "🏓 PING-PONG - ALL LEVELS",
+       "host": "Volley Urbain",
+       "venue": "Frontenac Ping Pong, 2376, rue d'Iberville, Montréal",
+       "startTime": "13:30",
+       "endTime": "16:30",
+       "timeLabel": "13 h 30 – 16 h 30",
+       "price": "10 $ comptant",
+       "note": "Ping-pong ouvert à tous les niveaux; raquette et balle fournies, souliers d'intérieur sans semelles noires.",
+       "sourceUrl": "https://www.meetup.com/volley-urbain/events/prgtbvyjcqbbc/",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "sport",
+        "social"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
       },
       {
        "date": "2026-12-20",
@@ -8485,6 +7376,27 @@
        ]
       },
       {
+       "id": 3410,
+       "date": "2026-12-20",
+       "title": "A Very Lensky Christmas",
+       "host": "P'tit Ours",
+       "venue": "P'tit Ours, 5589 av. du Parc",
+       "startTime": "19:00",
+       "endTime": null,
+       "timeLabel": "19 h",
+       "price": "14,88 $",
+       "note": "Concert des Fêtes.",
+       "sourceUrl": "https://casadelpopolo.com/fr",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "musique"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
        "date": "2026-12-20",
        "title": "Concert de Noël « Bethléem résonne en nous » — Chorale Vox Dei",
        "host": "Chorale Vox Dei",
@@ -8600,6 +7512,28 @@
        "id": 3179
       },
       {
+       "id": 3411,
+       "date": "2026-12-20",
+       "title": "McGill Med's Got Talent",
+       "host": "Étudiants en médecine de McGill",
+       "venue": "La Sala Rossa, 4848 boul. Saint-Laurent",
+       "startTime": "19:15",
+       "endTime": null,
+       "timeLabel": "19 h 15",
+       "price": "16 $",
+       "note": "Spectacle de talents étudiants.",
+       "sourceUrl": "https://casadelpopolo.com/fr",
+       "category": "asso",
+       "dance": false,
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
        "id": 2812,
        "date": "2026-12-20",
        "title": "L'ensemble d'oscillateurs et la Chorale de l'UdeM en concert",
@@ -8644,6 +7578,27 @@
         "social"
        ],
        "imageUrl": "img/insta/3352.jpg"
+      },
+      {
+       "id": 3412,
+       "date": "2026-12-20",
+       "title": "Mafuba & Tommy Crane",
+       "host": "Casa Del Popolo",
+       "venue": "Casa Del Popolo, 4873 boul. Saint-Laurent",
+       "startTime": "20:30",
+       "endTime": null,
+       "timeLabel": "20 h 30",
+       "price": "15 $",
+       "note": "Concert.",
+       "sourceUrl": "https://casadelpopolo.com/fr",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "musique"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
       },
       {
        "date": "2026-12-20",
@@ -8723,7 +7678,7 @@
    "rangeLabel": "Du lundi 21 décembre au dimanche 27 décembre",
    "shortLabel": "21 déc. – 27 déc.",
    "windowStart": "2026-12-21",
-   "lastRefreshAt": "2026-12-12T16:53:39-05:00",
+   "lastRefreshAt": "2026-12-13T07:31:12-05:00",
    "allWeek": [],
    "days": [
     {
@@ -12135,7 +11090,7 @@
    "rangeLabel": "Du lundi 28 décembre au dimanche 3 janvier",
    "shortLabel": "28 déc. – 3 janv.",
    "windowStart": "2026-12-28",
-   "lastRefreshAt": "2026-12-12T16:53:39-05:00",
+   "lastRefreshAt": "2026-12-13T07:31:12-05:00",
    "allWeek": [],
    "days": [
     {
@@ -14755,6 +13710,27 @@
        "comments": []
       },
       {
+       "id": 3437,
+       "date": "2027-01-02",
+       "title": "🏐 SEMI COMPETITIVE VOLLEYBALL - Saturday 6-8 PM - St Henri FIRE STATION",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "Centre Saint-Henri (Fire Station), 530, rue du Couvent, Montréal",
+       "startTime": "18:00",
+       "endTime": "20:00",
+       "timeLabel": "18 h – 20 h",
+       "price": "Prix à confirmer sur Meetup",
+       "note": "Volleyball semi-compétitif, niveau intermédiaire; expérience requise.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317197039/",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "sport"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
        "date": "2027-01-02",
        "title": "Patinage libre — Aréna Raymond-Bourque",
        "host": "Ville de Montréal",
@@ -15244,7 +14220,7 @@
    "rangeLabel": "Du lundi 4 janvier au dimanche 10 janvier",
    "shortLabel": "4 janv. – 10 janv.",
    "windowStart": "2027-01-04",
-   "lastRefreshAt": "2026-12-12T16:53:39-05:00",
+   "lastRefreshAt": "2026-12-13T07:31:12-05:00",
    "allWeek": [],
    "days": [
     {
@@ -15360,6 +14336,28 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
+       "comments": []
+      },
+      {
+       "id": 3438,
+       "date": "2027-01-04",
+       "title": "JFK St-Michel 🏐 INDOOR VOLLEYBALL - Monday 830 - 1030 PM LUNDI",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "John F. Kennedy High School, 3030, rue Villeray, Montréal",
+       "startTime": "20:30",
+       "endTime": "22:30",
+       "timeLabel": "20 h 30 – 22 h 30",
+       "price": "10 $",
+       "note": "Volleyball intérieur du lundi soir à JFK St-Michel, partie ouverte à tous.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/bhwkbvykccbgb/",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "sport",
+        "social"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
        "comments": []
       },
       {
@@ -16111,6 +15109,28 @@
        "pickStatus": null,
        "imageUrl": null,
        "comments": []
+      },
+      {
+       "id": 3439,
+       "date": "2027-01-07",
+       "title": "⚽️ SOCCER FUTSAL - JFK St Michel JEUDI 8:30 - 10:30 PM - THURSDAY 5 VS 5 $13",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "John F. Kennedy High School, 3030, rue Villeray, Montréal",
+       "startTime": "20:30",
+       "endTime": "22:30",
+       "timeLabel": "20 h 30 – 22 h 30",
+       "price": "13 $",
+       "note": "Futsal intérieur du jeudi soir à JFK St-Michel, partie ouverte à tous.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/kjlhbvykccbkb/",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "sport",
+        "social"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
       }
      ]
     },
@@ -16528,6 +15548,28 @@
        "comments": []
       },
       {
+       "id": 3440,
+       "date": "2027-01-09",
+       "title": "🏐 INDOOR VOLLEYBALL - SAMEDI 4-6 PM SATURDAY St-Henri FIRE STATION",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "Centre Saint-Henri (Fire Station), 530, rue du Couvent, Montréal",
+       "startTime": "16:00",
+       "endTime": "18:00",
+       "timeLabel": "16 h – 18 h",
+       "price": "10 $",
+       "note": "Volleyball intérieur du samedi après-midi, partie amicale ouverte à tous.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/gbmqxtykccbmb/",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "sport",
+        "social"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
        "date": "2027-01-09",
        "title": "Japanese Tea Time / 日本語ティータイム",
        "host": "Language Tea Time",
@@ -16546,6 +15588,27 @@
        "pickStatus": null,
        "alreadyInCalendar": false,
        "imageUrl": "",
+       "comments": []
+      },
+      {
+       "id": 3441,
+       "date": "2027-01-09",
+       "title": "🏐 SEMI COMPETITIVE VOLLEYBALL - Saturday 6-8 PM - St Henri FIRE STATION",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "Centre Saint-Henri (Fire Station), 530, rue du Couvent, Montréal",
+       "startTime": "18:00",
+       "endTime": "20:00",
+       "timeLabel": "18 h – 20 h",
+       "price": "Prix à confirmer sur Meetup",
+       "note": "Volleyball semi-compétitif, niveau intermédiaire; expérience requise.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/btqfbvykccbmb/",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "sport"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
        "comments": []
       },
       {
@@ -16932,6 +15995,27 @@
        "comments": []
       },
       {
+       "id": 3442,
+       "date": "2027-01-10",
+       "title": "🏐 VOLLEYBALL - Sunday 2-4 PM DIMANCHE - Ecole Des Metiers",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École des Métiers du Sud-Ouest-de-Montréal, 717, rue Saint-Ferdinand, Montréal",
+       "startTime": "14:00",
+       "endTime": "16:00",
+       "timeLabel": "14 h – 16 h",
+       "price": "Prix à confirmer sur Meetup",
+       "note": "Volleyball du dimanche après-midi, niveau intermédiaire; expérience requise.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/hdfvbvykccbnb/",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "sport"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
        "date": "2027-01-10",
        "title": "Grease — la comédie musicale (14 h 30)",
        "host": "Espace St-Denis",
@@ -17019,6 +16103,27 @@
        "comments": []
       },
       {
+       "id": 3443,
+       "date": "2027-01-10",
+       "title": "🏐 VOLLEYBALL - Sunday 4-6 PM DIMANCHE - Ecole Des Metiers",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École des Métiers du Sud-Ouest-de-Montréal, 717, rue Saint-Ferdinand, Montréal",
+       "startTime": "16:00",
+       "endTime": "18:00",
+       "timeLabel": "16 h – 18 h",
+       "price": "Prix à confirmer sur Meetup",
+       "note": "Volleyball du dimanche, niveau intermédiaire; expérience requise.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/xtrzbvykccbnb/",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "sport"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
        "date": "2027-01-10",
        "title": "Sunday Night Improv",
        "host": "Théâtre Sainte-Catherine",
@@ -17095,7 +16200,7 @@
    "rangeLabel": "Du lundi 11 janvier au dimanche 17 janvier",
    "shortLabel": "11 janv. – 17 janv.",
    "windowStart": "2027-01-11",
-   "lastRefreshAt": "2026-12-12T16:53:39-05:00",
+   "lastRefreshAt": "2026-12-13T07:31:12-05:00",
    "allWeek": [],
    "days": [
     {
@@ -17188,6 +16293,28 @@
        "alreadyInCalendar": false,
        "pickStatus": null,
        "imageUrl": null,
+       "comments": []
+      },
+      {
+       "id": 3444,
+       "date": "2027-01-11",
+       "title": "JFK St-Michel 🏐 INDOOR VOLLEYBALL - Monday 830 - 1030 PM LUNDI",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "John F. Kennedy High School, 3030, rue Villeray, Montréal",
+       "startTime": "20:30",
+       "endTime": "22:30",
+       "timeLabel": "20 h 30 – 22 h 30",
+       "price": "10 $",
+       "note": "Volleyball intérieur du lundi soir à JFK St-Michel, partie ouverte à tous.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/bhwkbvykccbpb/",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "sport",
+        "social"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
        "comments": []
       }
      ]
@@ -17722,6 +16849,28 @@
        "alreadyInCalendar": false,
        "imageUrl": "",
        "comments": []
+      },
+      {
+       "id": 3445,
+       "date": "2027-01-13",
+       "title": "⚽️ SOCCER FUTSAL - JFK St Michel WEDNESDAY 8:30 - 10:30PM - Mercredi $13",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "John F. Kennedy High School, 3030, rue Villeray, Montréal",
+       "startTime": "20:30",
+       "endTime": "22:30",
+       "timeLabel": "20 h 30 – 22 h 30",
+       "price": "13 $",
+       "note": "Futsal intérieur du mercredi soir à JFK St-Michel, partie ouverte à tous.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/zhlhbvykccbrb/",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "sport",
+        "social"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
       }
      ]
     },
@@ -18246,6 +17395,28 @@
         "party"
        ],
        "imageUrl": "img/insta/3265.jpg"
+      },
+      {
+       "id": 3446,
+       "date": "2027-01-14",
+       "title": "⚽️ SOCCER FUTSAL - JFK St Michel JEUDI 8:30 - 10:30 PM - THURSDAY 5 VS 5 $13",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "John F. Kennedy High School, 3030, rue Villeray, Montréal",
+       "startTime": "20:30",
+       "endTime": "22:30",
+       "timeLabel": "20 h 30 – 22 h 30",
+       "price": "13 $",
+       "note": "Futsal intérieur du jeudi soir à JFK St-Michel, partie ouverte à tous.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/kjlhbvykccbsb/",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "sport",
+        "social"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
       },
       {
        "id": 3278,
@@ -19126,9 +18297,796 @@
        "imageUrl": "img/insta/3327.jpg"
       }
      ]
+    },
+    {
+     "date": "2027-01-16",
+     "dayName": "Samedi",
+     "isWeekend": true,
+     "events": [
+      {
+       "id": 3374,
+       "date": "2027-01-16",
+       "title": "PokeKon-Fest - All Pokemon Show - Montreal",
+       "host": "PokeKon-Fest",
+       "venue": "Radisson Hotel Montreal Airport, 6500 chemin de la Côte-de-Liesse, Montréal",
+       "startTime": "10:00",
+       "endTime": "17:00",
+       "timeLabel": "10 h – 17 h",
+       "price": "20 $ (VIP 50 $)",
+       "note": "Convention Pokémon : cartes, gaming et invités ; billets en ligne et à la porte.",
+       "sourceUrl": "https://pokekon.ca/montreal/",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "jeux",
+        "social"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3418,
+       "date": "2027-01-16",
+       "title": "Salon de l'Auto de Montréal 2027",
+       "host": "Salon de l'Auto de Montréal",
+       "venue": "Palais des congrès de Montréal, 1001 place Jean-Paul-Riopelle",
+       "startTime": "10:00",
+       "endTime": "20:30",
+       "timeLabel": "10 h – 20 h 30",
+       "price": "16 $ en prévente jusqu'au 3 janv., 20 $ ensuite",
+       "note": "82e édition, 15 au 24 janvier. Essais routiers électriques 10 h à 20 h.",
+       "sourceUrl": "https://www.salonautomontreal.com/fr/informations/faq/",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3447,
+       "date": "2027-01-16",
+       "title": "🔷 SATURDAY BADMINTON DOUBLE JFK 12.00@14.00 | RECREATIVE ALL LEVEL",
+       "host": "Montreal Badminton | Sport and Friends MTL",
+       "venue": "Gymnase JFK, 3030, rue Villeray, Montréal",
+       "startTime": "12:00",
+       "endTime": "14:00",
+       "timeLabel": "12 h – 14 h",
+       "price": "10 $",
+       "note": "Badminton double récréatif, tous niveaux; volants fournis, location de raquette 2 $.",
+       "sourceUrl": "https://www.meetup.com/sports-and-friends-montreal/events/qgfxztykccbvb/",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "sport",
+        "social"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3419,
+       "date": "2027-01-16",
+       "title": "Atelier Carnet 04 — Le cyanotype avec Alexandra Pelletier",
+       "host": "Maison de la culture Marie-Uguay",
+       "venue": "Maison de la culture Marie-Uguay, 6052 boul. Monk",
+       "startTime": "12:30",
+       "endTime": "14:00",
+       "timeLabel": "12 h 30 – 14 h",
+       "price": "Gratuit",
+       "note": "Atelier d'art; billets gratuits disponibles deux semaines avant.",
+       "sourceUrl": "https://montreal.ca/lieux/maison-de-la-culture-marie-uguay",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "arts",
+        "etudes"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3420,
+       "date": "2027-01-16",
+       "title": "Visite accompagnée — Topographie du chaos (Michel Martineau)",
+       "host": "Maison de la culture de Parc-Extension",
+       "venue": "Maison de la culture de Parc-Extension, 421 rue Saint-Roch",
+       "startTime": "13:30",
+       "endTime": null,
+       "timeLabel": "13 h 30",
+       "price": "Gratuit",
+       "note": "Visite accompagnée de l'exposition.",
+       "sourceUrl": "https://montreal.ca/lieux/maison-de-la-culture-de-parc-extension",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "arts"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3448,
+       "date": "2027-01-16",
+       "title": "6 COURTS - BADMINTON - Saturday 2-4 PM SAMEDI- ECOLE DES METIERS St henri",
+       "host": "Badminton Montreal",
+       "venue": "École des Métiers du Sud-Ouest-de-Montréal, 717, rue Saint-Ferdinand, Montréal",
+       "startTime": "14:00",
+       "endTime": "16:00",
+       "timeLabel": "14 h – 16 h",
+       "price": "10 $",
+       "note": "Badminton sur 6 terrains; volants et filets fournis, location de raquette 2 $.",
+       "sourceUrl": "https://www.meetup.com/badminton-montreal/events/fvfhbvykccbvb/",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "sport",
+        "social"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3375,
+       "date": "2027-01-16",
+       "title": "Lalo et Debussy : éclats ibériques",
+       "host": "Orchestre symphonique de Montréal",
+       "venue": "Maison symphonique de Montréal, 1600 rue Saint-Urbain, Montréal",
+       "startTime": "14:30",
+       "endTime": "16:15",
+       "timeLabel": "14 h 30 – 16 h 15",
+       "price": "À partir de 40 $",
+       "note": "Rafael Payare dirige ; Kerson Leong, violon. López, Lalo, Sohy et Debussy (Ibéria).",
+       "sourceUrl": "https://osm.ca/fr/concert/lalo-et-debussy-eclats-iberiques/",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "musique",
+        "arts"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3449,
+       "date": "2027-01-16",
+       "title": "🏐 INDOOR VOLLEYBALL - SAMEDI 4-6 PM SATURDAY St-Henri FIRE STATION",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "Centre Saint-Henri (Fire Station), 530, rue du Couvent, Montréal",
+       "startTime": "16:00",
+       "endTime": "18:00",
+       "timeLabel": "16 h – 18 h",
+       "price": "10 $",
+       "note": "Volleyball intérieur du samedi après-midi, partie amicale ouverte à tous.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/gbmqxtykccbvb/",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "sport",
+        "social"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3450,
+       "date": "2027-01-16",
+       "title": "ST HENRI PICKLEBALL(raquet included) Saturday 4-6 PM SAMEDI- ECOLE DES METIERS",
+       "host": "Badminton Montreal",
+       "venue": "École des Métiers du Sud-Ouest-de-Montréal, 717, rue Saint-Ferdinand, Montréal",
+       "startTime": "16:00",
+       "endTime": "18:00",
+       "timeLabel": "16 h – 18 h",
+       "price": "12 $",
+       "note": "Pickleball, raquette et balles fournies.",
+       "sourceUrl": "https://www.meetup.com/badminton-montreal/events/cxfhbvykccbvb/",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "sport",
+        "social"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3421,
+       "date": "2027-01-16",
+       "title": "Candlelight : le meilleur de Hans Zimmer",
+       "host": "Candlelight (Fever)",
+       "venue": "Église Saint-Jean-Baptiste, 309 rue Rachel Est",
+       "startTime": "18:30",
+       "endTime": "19:30",
+       "timeLabel": "18 h 30 – 19 h 30",
+       "price": "Dès 55 $ + frais",
+       "note": "Quatuor à cordes aux chandelles, 60 minutes.",
+       "sourceUrl": "https://feverup.com/m/261386/de",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "musique"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3422,
+       "date": "2027-01-16",
+       "title": "Chet Doxas — DONNY LIVES III",
+       "host": "Dièse Onze",
+       "venue": "Dièse Onze, 4115 rue Saint-Denis",
+       "startTime": "19:00",
+       "endTime": null,
+       "timeLabel": "19 h",
+       "price": "Voir billetterie",
+       "note": "Jazz; deuxième set annoncé à 21 h 30.",
+       "sourceUrl": "https://www.bandsintown.com/v/10028526-diese-onze-live-jazz-bar?came_from=900&utm_medium=web&utm_source=artist_event_page&utm_campaign=venue",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "musique"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3423,
+       "date": "2027-01-16",
+       "title": "Samedi Dansante — cours et sociale salsa/bachata/kizomba",
+       "host": "Petite Révolution Montréal",
+       "venue": "Restaurant Le 514, 3509 boul. Saint-Laurent",
+       "startTime": "19:00",
+       "endTime": "23:00",
+       "timeLabel": "19 h – 23 h",
+       "price": "10 $ sociale seule, 15 $ un cours + sociale, 25 $ deux cours + sociale",
+       "note": "Série hebdomadaire du samedi : cours débutant 19 h, salsa intermédiaire 20 h, sociale 21 h à 23 h. Sans partenaire.",
+       "sourceUrl": "https://mambo.dance/montreal/",
+       "category": "groupe",
+       "dance": true,
+       "tags": [
+        "danse",
+        "social"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3377,
+       "date": "2027-01-16",
+       "title": "Igloofest — Chris Lorenzo",
+       "host": "Igloofest Montréal",
+       "venue": "Quai Jacques-Cartier, Vieux-Port de Montréal",
+       "startTime": "19:30",
+       "endTime": "00:30",
+       "timeLabel": "19 h 30 – 0 h 30",
+       "price": "À partir de 49 $ + taxes",
+       "note": "Samedi du 1er week-end d'Igloofest 2027 ; Chris Lorenzo en tête d'affiche, avec SAPIAN, Anna Wilder, SALOME, Xia et No Police.",
+       "sourceUrl": "https://www.vividseats.com/igloofest-tickets/performer/122304",
+       "category": "groupe",
+       "dance": true,
+       "tags": [
+        "musique",
+        "party",
+        "danse"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3425,
+       "date": "2027-01-16",
+       "title": "Samedis nostalgie — patinoire de l'esplanade Tranquille",
+       "host": "Quartier des spectacles",
+       "venue": "Esplanade Tranquille, 1442 rue Clark",
+       "startTime": "19:30",
+       "endTime": "23:00",
+       "timeLabel": "19 h 30 – 23 h",
+       "price": "Gratuit (location de patins sur place)",
+       "note": "Série hebdomadaire du samedi soir sur la glace, saison jusqu'au début avril 2027.",
+       "sourceUrl": "https://www.mavieamontreal.ca/actualites/i/98897732/patinoire-esplanade-tranquille-2026-2027-horaires-location",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "sport",
+        "plein-air",
+        "musique"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3376,
+       "date": "2027-01-16",
+       "title": "Schulich in Concert | Beethoven, familiar and surprising — Ilya Poletaev",
+       "host": "École de musique Schulich (McGill)",
+       "venue": "Salle de concert Pollack, 555 rue Sherbrooke Ouest, Montréal",
+       "startTime": "19:30",
+       "endTime": "21:30",
+       "timeLabel": "19 h 30 – 21 h 30",
+       "price": "30 $ / 20 $ / 15 $",
+       "note": "Ilya Poletaev, piano et pianoforte ; Beethoven. Billets en ligne ou à la billetterie 1 h avant.",
+       "sourceUrl": "https://www.mcgill.ca/music/channels/event/schulich-concert-beethoven-familiar-and-surprising-374024",
+       "category": "asso",
+       "dance": false,
+       "tags": [
+        "musique",
+        "arts"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3424,
+       "date": "2027-01-16",
+       "title": "Simon King — Live in Montreal",
+       "host": "Théâtre Sainte-Catherine",
+       "venue": "Théâtre Sainte-Catherine, 264 rue Sainte-Catherine Est",
+       "startTime": "19:30",
+       "endTime": "21:00",
+       "timeLabel": "19 h 30 – 21 h",
+       "price": "44,39 $",
+       "note": "Stand-up en anglais.",
+       "sourceUrl": "https://theatresaintecatherine.com/event/simon-king-live-in-montreal/",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "arts"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3429,
+       "date": "2027-01-16",
+       "title": "Adlen Fergani en concert — malouf de Constantine",
+       "host": "Lez'Arts Productions",
+       "venue": "Le National, 1220 rue Sainte-Catherine Est",
+       "startTime": "20:00",
+       "endTime": "22:30",
+       "timeLabel": "20 h – 22 h 30 (portes 19 h)",
+       "price": "54,99 $ à 64,99 $",
+       "note": "121 ans de l'héritage musical de la famille Fergani. Note : certaines listes indiquent La Tulipe — vérifier le lieu sur la billetterie.",
+       "sourceUrl": "https://dzdia.com/event/adlen-fergani-en-concert-a-montreal/",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "musique"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3378,
+       "date": "2027-01-16",
+       "title": "Broue",
+       "host": "Diffusion Momentum",
+       "venue": "Monument-National, salle Ludger-Duvernay, 1182 boul. Saint-Laurent, Montréal",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": "À partir de 79,95 $",
+       "note": "Pièce culte avec Benoît Brière, Luc Guérin et Martin Drainville.",
+       "sourceUrl": "https://www.lavitrine.com/en/event/broue/808/1751594",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "arts"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3426,
+       "date": "2027-01-16",
+       "title": "Dan Bigras — Cette voix : Dan et Gerry, notre histoire",
+       "host": "Dan Bigras",
+       "venue": "Théâtre Outremont, 1240 av. Bernard Ouest",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": "Voir billetterie",
+       "note": "Hommage à Gerry Boulet.",
+       "sourceUrl": "https://artist.family/fr/theatre-outremont",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "musique"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3379,
+       "date": "2027-01-16",
+       "title": "Gary Owen : No Hard Feelings Tour",
+       "host": "L'Olympia",
+       "venue": "L'Olympia, 1004 rue Sainte-Catherine Est, Montréal",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": "Voir billetterie",
+       "note": "Stand-up en anglais ; billetterie Ticketmaster.",
+       "sourceUrl": "https://www.ticketmaster.ca/gary-owen-tickets/artist/897989",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "arts"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3432,
+       "date": "2027-01-16",
+       "title": "Hommage à Muse et The Killers",
+       "host": "Foufounes Électriques",
+       "venue": "Foufounes Électriques, 87 rue Sainte-Catherine Est",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": "Voir billetterie",
+       "note": "Concert hommage.",
+       "sourceUrl": "https://poudingchomeur.com/lieu/foufounes-electriques",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "musique",
+        "party"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3451,
+       "date": "2027-01-16",
+       "title": "Indoor Volleyball | Intermediate Level!",
+       "host": "Montréal Indoor Volleyball Meetup Group",
+       "venue": "530, rue du Couvent, Montréal",
+       "startTime": "20:00",
+       "endTime": "22:00",
+       "timeLabel": "20 h – 22 h",
+       "price": "10 $",
+       "note": "Volleyball intermédiaire (AB/LI, B, C+), 3 équipes de 7, 6 contre 6 avec un remplaçant par équipe.",
+       "sourceUrl": "https://www.meetup.com/montreal-indoor-volleyball-meetup-group/events/kdhtbvykccbvb/",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "sport"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3430,
+       "date": "2027-01-16",
+       "title": "Li'l Andy (full band & album launch) avec Erika Angell",
+       "host": "La Sala Rossa",
+       "venue": "La Sala Rossa, 4848 boul. Saint-Laurent",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": "19,10 $",
+       "note": "Lancement d'album.",
+       "sourceUrl": "https://casadelpopolo.com/fr",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "musique"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3427,
+       "date": "2027-01-16",
+       "title": "Michel Barrette — Drôle depuis 1957",
+       "host": "Michel Barrette",
+       "venue": "Salle Pauline-Julien, 15615 boul. Gouin Ouest (Sainte-Geneviève)",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h (portes 19 h)",
+       "price": "Voir billetterie",
+       "note": "Humour.",
+       "sourceUrl": "https://michelbarrette.ca/",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "arts"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3428,
+       "date": "2027-01-16",
+       "title": "Renée Robitaille — Hommes de pioche",
+       "host": "Théâtre Desjardins",
+       "venue": "Théâtre Desjardins, 1111 rue Lapierre (LaSalle)",
+       "startTime": "20:00",
+       "endTime": "21:30",
+       "timeLabel": "20 h – 21 h 30",
+       "price": "25 $ à 35 $",
+       "note": "Contes, 20e anniversaire du spectacle, 90 minutes.",
+       "sourceUrl": "https://poudingchomeur.com/en/venue/theatre-desjardins",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "arts"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3431,
+       "date": "2027-01-16",
+       "title": "The Boo Radley Project",
+       "host": "Quai des Brumes",
+       "venue": "Quai des Brumes, 4481 rue Saint-Denis",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": "Voir billetterie",
+       "note": "Concert.",
+       "sourceUrl": "https://www.bandsintown.com/all-dates/genre/alternative?came_from=274&latitude=45.51098289999999&longitude=-73.5631224&utm_medium=web&utm_source=artist_event_page&utm_campaign=city_link&page=2",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "musique"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3380,
+       "date": "2027-01-16",
+       "title": "The Musical Box — …and then there was… PHIL",
+       "host": "Place des Arts",
+       "venue": "Salle Wilfrid-Pelletier, 175 rue Sainte-Catherine Ouest, Montréal",
+       "startTime": "20:00",
+       "endTime": "23:00",
+       "timeLabel": "20 h – 23 h",
+       "price": "Voir billetterie",
+       "note": "Hommage à Phil Collins / Genesis ; portes 19 h.",
+       "sourceUrl": "https://evenko.ca/en/events/salle-wilfrid-pelletier-place-des-arts/the-musical-box?code=e009161",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "musique"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3381,
+       "date": "2027-01-16",
+       "title": "L'Ultime Soirée Disco Chic",
+       "host": "Le Balcon",
+       "venue": "Le Balcon, 463 rue Sainte-Catherine Ouest, Montréal",
+       "startTime": "20:30",
+       "endTime": "23:00",
+       "timeLabel": "20 h 30 – 23 h",
+       "price": "Voir billetterie",
+       "note": "Soirée disco / soul / Motown au cabaret Le Balcon ; billetterie Ticketmaster.",
+       "sourceUrl": "https://nightout.com/events/v/lultime-soiree-disco-chic-le-balcon-montreal-2027-01-16/tickets",
+       "category": "groupe",
+       "dance": true,
+       "tags": [
+        "danse",
+        "party",
+        "musique"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3433,
+       "date": "2027-01-16",
+       "title": "DUB PERMANENCE — 4e anniversaire",
+       "host": "Dub Permanence",
+       "venue": "La Sotterenea, 4848 boul. Saint-Laurent",
+       "startTime": "21:00",
+       "endTime": "03:00",
+       "timeLabel": "21 h – 3 h",
+       "price": "Voir billetterie",
+       "note": "Reggae dub, culture sound system.",
+       "sourceUrl": "https://poudingchomeur.com/en/venue/la-sotterenea",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "musique",
+        "party"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3452,
+       "date": "2027-01-16",
+       "title": "DAJJET LEIL - MONTREAL",
+       "host": "Laymoun",
+       "venue": "L'Hémisphère Gauche, 221, rue Beaubien Est, Montréal",
+       "startTime": "22:00",
+       "endTime": "02:00",
+       "timeLabel": "22 h – 2 h",
+       "price": "34,75 $",
+       "note": "Soirée dansante de musique arabe alternative avec DJ Mina (Mashrou' Leila, Cairokee, Elyanna, Saint Levant).",
+       "sourceUrl": "https://www.laymoun.ca/event-details/dajjet-leil-montreal",
+       "category": "groupe",
+       "dance": true,
+       "tags": [
+        "danse",
+        "party",
+        "musique"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3434,
+       "date": "2027-01-16",
+       "title": "Dômesicle x Homegrown Harvest — Ciel, Lia Plutonic",
+       "host": "Société des arts technologiques (SAT)",
+       "venue": "Satosphère, SAT, 1201 boul. Saint-Laurent",
+       "startTime": "22:00",
+       "endTime": "03:00",
+       "timeLabel": "22 h – 3 h",
+       "price": "18,09 $ à 32,95 $",
+       "note": "Party immersif house/techno/bass sous le dôme.",
+       "sourceUrl": "https://pl.ra.co/events/2594016",
+       "category": "groupe",
+       "dance": true,
+       "tags": [
+        "musique",
+        "party",
+        "danse"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3414,
+       "date": "2027-01-16",
+       "title": "Attente lourde x Weighting — Alexandra Pelletier (premier jour d'exposition)",
+       "host": "Maison de la culture Marie-Uguay",
+       "venue": "Maison de la culture Marie-Uguay, 6052 boul. Monk",
+       "startTime": null,
+       "endTime": null,
+       "timeLabel": "Premier jour d'exposition",
+       "price": "Gratuit",
+       "note": "Exposition du 16 janvier au 13 février 2027.",
+       "sourceUrl": "https://montreal.ca/evenements?dc_relation.url=/lieux/maison-de-la-culture-marie-uguay",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "arts"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3413,
+       "date": "2027-01-16",
+       "title": "Guérir de ce qu'on peut — Guillaume Brisson-Darveau (premier jour d'exposition)",
+       "host": "Maison de la culture Marie-Uguay",
+       "venue": "Maison de la culture Marie-Uguay, 6052 boul. Monk",
+       "startTime": null,
+       "endTime": null,
+       "timeLabel": "Premier jour d'exposition",
+       "price": "Gratuit",
+       "note": "Exposition du 16 janvier au 20 mars 2027.",
+       "sourceUrl": "https://montreal.ca/evenements?dc_relation.url=/lieux/maison-de-la-culture-marie-uguay",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "arts"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3417,
+       "date": "2027-01-16",
+       "title": "Igloofête — party de jour gratuit d'Igloofest",
+       "host": "Igloofest Montréal",
+       "venue": "Quai Jacques-Cartier, Vieux-Port de Montréal",
+       "startTime": null,
+       "endTime": null,
+       "timeLabel": "Jour — horaire à confirmer",
+       "price": "Gratuit",
+       "note": "Party de jour gratuit les samedis d'Igloofest; programmation et heures à confirmer sur igloofest.ca.",
+       "sourceUrl": "https://mailchi.mp/infamouspr/igloofest-montreal-announces-kaytranada-deadmau5-fatboy-slim-ninajirachi-fcukers-frost-children-mgna-crrrta-more-for-2027-edition-15816516",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "musique",
+        "party",
+        "plein-air"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3415,
+       "date": "2027-01-16",
+       "title": "Il était une fois Malaika — Moridja Kitenge Banza (premier jour d'exposition)",
+       "host": "Maison de la culture Mercier",
+       "venue": "Maison de la culture Mercier, 8105 rue Hochelaga",
+       "startTime": null,
+       "endTime": null,
+       "timeLabel": "Premier jour d'exposition",
+       "price": "Gratuit",
+       "note": "Exposition du 16 janvier au 14 mars 2027.",
+       "sourceUrl": "https://montreal.ca/lieux/maison-de-la-culture-mercier",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "arts"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      },
+      {
+       "id": 3416,
+       "date": "2027-01-16",
+       "title": "Métamorphose — Aralia Maxwell (premier jour d'exposition)",
+       "host": "Maison de la culture de Rosemont–La Petite-Patrie",
+       "venue": "Maison de la culture de Rosemont–La Petite-Patrie",
+       "startTime": null,
+       "endTime": null,
+       "timeLabel": "Premier jour d'exposition",
+       "price": "Gratuit",
+       "note": "Exposition du 16 janvier au 14 mars 2027.",
+       "sourceUrl": "https://montreal.ca/evenements?dc_coverage.boroughs.code=RPP&orderBy=dc_temporal.start",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "arts"
+       ],
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": []
+      }
+     ]
     }
    ]
   }
  ],
- "lastRefreshAt": "2026-12-12T16:53:39-05:00"
+ "lastRefreshAt": "2026-12-13T07:31:12-05:00"
 }
