@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-14T07:34:53-05:00",
+ "generatedAt": "2026-12-14T16:55:00-05:00",
  "weeks": [
   {
    "weekStart": "2026-12-14",
@@ -8,7 +8,7 @@
    "rangeLabel": "Du lundi 14 décembre au dimanche 20 décembre",
    "shortLabel": "14 déc. – 20 déc.",
    "windowStart": "2026-12-14",
-   "lastRefreshAt": "2026-12-14T07:34:53-05:00",
+   "lastRefreshAt": "2026-12-14T16:55:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -37,52 +37,6 @@
        "tags": [
         "arts"
        ]
-      },
-      {
-       "date": "2026-12-14",
-       "title": "Study Days — ECOLE Project",
-       "host": "ECOLE Project (McGill) (@ecoleproject)",
-       "venue": "3559 rue University, Montréal",
-       "startTime": "10:00",
-       "endTime": "13:00",
-       "timeLabel": "10 h – 13 h",
-       "price": null,
-       "note": "Espace d'étude convivial avec thé, popcorn et jeux de cartes pour les pauses. Prix à confirmer.",
-       "sourceUrl": "https://www.instagram.com/reel/DgXhWH7AX-0/",
-       "category": "asso",
-       "tags": [
-        "etudes",
-        "bouffe",
-        "social"
-       ],
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "img/insta/3100.jpg",
-       "comments": [],
-       "id": 3100
-      },
-      {
-       "date": "2026-12-14",
-       "title": "Focus Hours — séances d'étude accompagnées",
-       "host": "Concordia Student Experience (@custudentexperience)",
-       "venue": "Webster Library, local LB-207, Concordia",
-       "startTime": "13:00",
-       "endTime": "16:00",
-       "timeLabel": "13 h – 16 h",
-       "price": null,
-       "note": "Séance d'étude accompagnée à la bibliothèque Webster. Prix à confirmer.",
-       "sourceUrl": "https://www.instagram.com/reel/Dgsyn_FuNd6/",
-       "category": "asso",
-       "tags": [
-        "etudes"
-       ],
-       "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": "img/insta/3101.jpg",
-       "comments": [],
-       "id": 3101
       },
       {
        "id": 3468,
@@ -218,6 +172,28 @@
        "imageUrl": "https://secure.meetupstatic.com/photos/event/3/e/f/f/600_532036127.jpeg",
        "comments": [],
        "id": 2934
+      },
+      {
+       "id": 3594,
+       "date": "2026-12-14",
+       "title": "L’art de parler en public | The art of public speaking",
+       "host": "Club des Collaborateurs du CN (Toastmasters)",
+       "venue": "Édifice CN, 935 rue de la Gauchetière Ouest, Montréal",
+       "startTime": "18:00",
+       "endTime": "20:00",
+       "timeLabel": "18 h – 20 h",
+       "price": "Gratuit",
+       "note": "Réunion Toastmasters du lundi, inscription gratuite; souper/verre informel après.",
+       "sourceUrl": "https://www.eventbrite.ca/e/lart-de-parler-en-public-the-art-of-public-speaking-tickets-900727348747?aff=ebdssbdestsearch",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "etudes",
+        "social"
+       ]
       },
       {
        "id": 2752,
@@ -574,6 +550,28 @@
        ]
       },
       {
+       "id": 3595,
+       "date": "2026-12-14",
+       "title": "Le Rire Vert - Open Mic d'humour",
+       "host": "Le Rire Vert",
+       "venue": "Café La Ligne Verte, 2531 rue Ontario Est, Montréal",
+       "startTime": "19:30",
+       "endTime": null,
+       "timeLabel": "19 h 30",
+       "price": "Gratuit",
+       "note": "Open mic d'humour gratuit, plus de 8 humoristes; pichets 15 $.",
+       "sourceUrl": "https://www.eventbrite.com/e/le-rire-vert-open-mic-dhumour-tickets-1999277053486?aff=ebdssbdestsearch",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "arts",
+        "social"
+       ]
+      },
+      {
        "date": "2026-12-14",
        "title": "Eight Hours Don't Make a Day — marathon Fassbinder (1/3)",
        "host": "Peel Street Cinema",
@@ -751,6 +749,28 @@
        "imageUrl": "https://images.ctfassets.net/3yxl57nu0yl4/5d9DpeVEgqGkieoqLAZZfz/d2b7c1867cd7e6dfdaf718ab1b764015/unkle_2026.jpg",
        "comments": [],
        "id": 3107
+      },
+      {
+       "id": 3596,
+       "date": "2026-12-14",
+       "title": "HUMOUR lundi drôle - STAND UP COMÉDIE- Rire Gratuit [DROLEDELUNDI.COM]",
+       "host": "Vrai Open Mic",
+       "venue": "Taverne La Chic Régal Inc, 2567 rue Centre, Montréal",
+       "startTime": "20:00",
+       "endTime": "21:00",
+       "timeLabel": "20 h – 21 h",
+       "price": "Gratuit",
+       "note": "Stand-up gratuit 18+, portes 19 h; places le soir même selon la page.",
+       "sourceUrl": "https://www.eventbrite.ca/e/billets-humour-lundi-drole-stand-up-comedie-rire-gratuit-droledelundicom-1003757855767?aff=ebdssbdestsearch",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "arts",
+        "social"
+       ]
       },
       {
        "id": 3453,
@@ -1287,6 +1307,28 @@
        "comments": [],
        "tags": [
         "social"
+       ]
+      },
+      {
+       "id": 3597,
+       "date": "2026-12-15",
+       "title": "A Holiday Episode",
+       "host": "Théâtre La Comédie de Montréal",
+       "venue": "Théâtre La Comédie de Montréal, 1113 boul. De Maisonneuve Est, Montréal",
+       "startTime": "19:00",
+       "endTime": null,
+       "timeLabel": "19 h",
+       "price": "43 $ (2 pour 43 $)",
+       "note": "Comédie musicale des Fêtes façon sitcom années 90, en anglais; bouton Réserver affiché sur atuvu.",
+       "sourceUrl": "https://atuvu.ca/billets/piece-de-theatre/a-holiday-episode-la-comedie-de-montreal-15-decembre-2026-2-pour-1",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "arts",
+        "musique"
        ]
       },
       {
@@ -2103,6 +2145,28 @@
        ]
       },
       {
+       "id": 3598,
+       "date": "2026-12-16",
+       "title": "Soirée d'humour gratuite à Rosemont (Bar La Petite Boîte)",
+       "host": "Tristan Dugan",
+       "venue": "Bar Karaoke La Petite Boîte, 2001 boulevard Rosemont, Montréal",
+       "startTime": "19:00",
+       "endTime": "20:30",
+       "timeLabel": "19 h – 20 h 30",
+       "price": "Gratuit",
+       "note": "8 humoristes invités, tous niveaux, 18+.",
+       "sourceUrl": "https://www.eventbrite.com/e/soiree-dhumour-gratuite-a-rosemont-bar-la-petite-boite-tickets-2004596117951?aff=ebdssbdestsearch",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "arts",
+        "social"
+       ]
+      },
+      {
        "id": 2770,
        "date": "2026-12-16",
        "title": "Chamber Ensembles Concert",
@@ -2396,6 +2460,28 @@
        "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1197639738%252F2868175296431%252F1%252Foriginal.20261109-233629%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3D746f8a84a31b8b3687dd11a6f5c41fce&w=1880&q=75"
       },
       {
+       "id": 3599,
+       "date": "2026-12-16",
+       "title": "Soirée d'humour MERCREDHILARANT au Petit 26",
+       "host": "Amine Sahed",
+       "venue": "Bar Le petit 26, 694 rue Jarry Est, Montréal",
+       "startTime": "20:00",
+       "endTime": "22:00",
+       "timeLabel": "20 h – 22 h",
+       "price": "6,87 $",
+       "note": "Open mic hebdomadaire, 10 humoristes, portes 19 h 30, 18+.",
+       "sourceUrl": "https://www.eventbrite.com/e/soiree-dhumour-mercredhilarant-au-petit-26-tickets-1415264346759?aff=ebdssbdestsearch",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "arts",
+        "social"
+       ]
+      },
+      {
        "id": 3548,
        "date": "2026-12-16",
        "title": "Milonga — Studio Tango Montréal",
@@ -2528,6 +2614,28 @@
        "comments": [],
        "tags": [
         "sport"
+       ]
+      },
+      {
+       "id": 3600,
+       "date": "2026-12-16",
+       "title": "DTP Auditions for 2027 – Salsa and Bachata in Montréal",
+       "host": "DTP",
+       "venue": "Disstorsion Studio, 372 rue Sainte-Catherine Ouest, Montréal",
+       "startTime": "21:00",
+       "endTime": "22:30",
+       "timeLabel": "21 h – 22 h 30",
+       "price": "10 $ avec inscription, 15 $ à la porte",
+       "note": "Auditions salsa/bachata pour les équipes DTP 2027 (warm-up bachata, partnerwork, shines salsa); tenue noire et souliers de salsa demandés.",
+       "sourceUrl": "https://danzina.com/fr/evenements/dtp-auditions-for-2027-salsa-and-bachata-in-montreal-montreal-2026",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "danse",
+        "social"
        ]
       },
       {
@@ -2744,6 +2852,29 @@
        ]
       },
       {
+       "id": 3601,
+       "date": "2026-12-17",
+       "title": "Sip and Chill",
+       "host": "Sip and Chill (@sipandchill.mtl)",
+       "venue": "KENZA MONTREAL, 1242 rue Crescent, Montréal",
+       "startTime": "17:00",
+       "endTime": "23:59",
+       "timeLabel": "17 h – 23 h 59",
+       "price": "Gratuit",
+       "note": "Jeudi social afro-lounge/R&B, cocktails et réseautage, 18+.",
+       "sourceUrl": "https://www.eventbrite.ca/e/sip-and-chill-tickets-1975061655579?aff=ebdssbdestsearch",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "social",
+        "musique",
+        "party"
+       ]
+      },
+      {
        "id": 2778,
        "date": "2026-12-17",
        "title": "Board game night at Randolph Pub Ludique Quartier Latin",
@@ -2901,6 +3032,28 @@
        "imageUrl": "https://res.cloudinary.com/villemontreal/image/upload/w_1200,h_630,c_fill/f_auto,dpr_auto,q_auto/v1/portail/lhvtxh5vu013k4oulgki.jpg",
        "comments": [],
        "id": 3129
+      },
+      {
+       "id": 3602,
+       "date": "2026-12-17",
+       "title": "Toastmasters - Club Leaders en Action",
+       "host": "Club Toastmasters Leaders en action",
+       "venue": "680 rue Sherbrooke Ouest, 15e étage, salle 1559, Montréal (McGill)",
+       "startTime": "18:00",
+       "endTime": "19:45",
+       "timeLabel": "18 h – 19 h 45",
+       "price": "Gratuit",
+       "note": "Club francophone d'art oratoire; invités gratuits aux 3 premières réunions.",
+       "sourceUrl": "https://www.eventbrite.ca/e/billets-toastmasters-club-leaders-en-action-1567656525869?aff=ebdssbdestsearch",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "etudes",
+        "social"
+       ]
       },
       {
        "id": 2779,
@@ -3309,7 +3462,7 @@
       {
        "id": 3392,
        "date": "2026-12-17",
-       "title": "X + Hayley Bleho + Steora",
+       "title": "Hayley Bleho + Paradise Sprites + A Few Lights Away",
        "host": "P'tit Ours",
        "venue": "P'tit Ours, 5589 av. du Parc",
        "startTime": "20:00",
@@ -3348,6 +3501,28 @@
        "imageUrl": "https://tpos.s3.amazonaws.com/events/B4Z/26/12/17/001/261217-zach-scott-en-spectacle-petit-campus-17-dec-2026-1152x648-fr-6abbd823.png",
        "comments": [],
        "id": 2921
+      },
+      {
+       "id": 3603,
+       "date": "2026-12-17",
+       "title": "Práctica tango — La Tangueria",
+       "host": "La Tangueria de Montréal",
+       "venue": "La Tangueria de Montréal, 6394, rue Saint-Hubert, Montréal",
+       "startTime": "20:00",
+       "endTime": "23:00",
+       "timeLabel": "20 h – 23 h",
+       "price": "Prix non précisé",
+       "note": "Práctica de tango argentin du jeudi soir à La Tangueria.",
+       "sourceUrl": "https://www.buscatango.com/en/canada/quebec/montreal/",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "danse",
+        "social"
+       ]
       },
       {
        "date": "2026-12-17",
@@ -7279,7 +7454,7 @@
    "rangeLabel": "Du lundi 21 décembre au dimanche 27 décembre",
    "shortLabel": "21 déc. – 27 déc.",
    "windowStart": "2026-12-21",
-   "lastRefreshAt": "2026-12-14T07:34:53-05:00",
+   "lastRefreshAt": "2026-12-14T16:55:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -11028,7 +11203,7 @@
    "rangeLabel": "Du lundi 28 décembre au dimanche 3 janvier",
    "shortLabel": "28 déc. – 3 janv.",
    "windowStart": "2026-12-28",
-   "lastRefreshAt": "2026-12-14T07:34:53-05:00",
+   "lastRefreshAt": "2026-12-14T16:55:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -14467,7 +14642,7 @@
    "rangeLabel": "Du lundi 4 janvier au dimanche 10 janvier",
    "shortLabel": "4 janv. – 10 janv.",
    "windowStart": "2027-01-04",
-   "lastRefreshAt": "2026-12-14T07:34:53-05:00",
+   "lastRefreshAt": "2026-12-14T16:55:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -16863,7 +17038,7 @@
    "rangeLabel": "Du lundi 11 janvier au dimanche 17 janvier",
    "shortLabel": "11 janv. – 17 janv.",
    "windowStart": "2027-01-11",
-   "lastRefreshAt": "2026-12-14T07:34:53-05:00",
+   "lastRefreshAt": "2026-12-14T16:55:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -20549,5 +20724,5 @@
    ]
   }
  ],
- "lastRefreshAt": "2026-12-14T07:34:53-05:00"
+ "lastRefreshAt": "2026-12-14T16:55:00-05:00"
 }
