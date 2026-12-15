@@ -134,6 +134,12 @@ def attribuer_ids(data):
         b = cle.rsplit("|", 1)[0]
         index_base.setdefault(b, set()).add(ident)
 
+    # Les ids deja ecrits par Muse sont reserves : un id du registre ne
+    # peut jamais voler l'id d'un autre evenement.
+    reserves = set()
+    for e in evenements(data):
+        if isinstance(e.get("id"), int):
+            reserves.add(e["id"])
     vus_ids = set()
     nouveaux = 0
     for e in evenements(data):
@@ -145,15 +151,17 @@ def attribuer_ids(data):
             vus_ids.add(ident)
             continue
         # Pas d'id, ou id deja pris par un autre evenement : on cherche
-        # dans le registre, parmi les ids encore libres dans ce passage.
+        # dans le registre, parmi les ids libres (ni reserves par Muse,
+        # ni deja utilises dans ce passage).
         if isinstance(ident, int):
             ident = None
         if ident is None:
             candidat = None
-            if par_cle.get(cle) is not None and par_cle[cle] not in vus_ids:
+            if par_cle.get(cle) is not None and par_cle[cle] not in reserves and par_cle[cle] not in vus_ids:
                 candidat = par_cle[cle]
             else:
-                libres = [i for i in (index_base.get(base_cle(e)) or set()) if i not in vus_ids]
+                libres = [i for i in (index_base.get(base_cle(e)) or set())
+                          if i not in reserves and i not in vus_ids]
                 if len(libres) == 1:
                     candidat = libres[0]
             if candidat is None:
