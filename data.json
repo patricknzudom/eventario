@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-15T07:32:47-05:00",
+ "generatedAt": "2026-12-15T16:54:27-05:00",
  "weeks": [
   {
    "weekStart": "2026-12-14",
@@ -8,7 +8,7 @@
    "rangeLabel": "Du lundi 14 décembre au dimanche 20 décembre",
    "shortLabel": "14 déc. – 20 déc.",
    "windowStart": "2026-12-14",
-   "lastRefreshAt": "2026-12-15T07:32:47-05:00",
+   "lastRefreshAt": "2026-12-15T16:54:27-05:00",
    "allWeek": [],
    "days": [
     {
@@ -32,25 +32,6 @@
        "dance": false,
        "tags": [
         "arts",
-        "social"
-       ]
-      },
-      {
-       "id": 3031,
-       "date": "2026-12-15",
-       "title": "Spirituali-tea",
-       "host": "Centre multiconfessionnel et de spiritualité (MfSC, Concordia)",
-       "venue": "Pavillon Henry F. Hall, salle H-608.02, Concordia",
-       "startTime": "14:00",
-       "endTime": "16:00",
-       "timeLabel": "14 h – 16 h",
-       "price": "Gratuit",
-       "note": "Pause thé et café, conversation et connexion ; passage libre, communauté Concordia.",
-       "sourceUrl": "https://www.concordia.ca/cuevents/offices/provost/mfsc/2026/12/08/spirituali-tea.html",
-       "category": "asso",
-       "dance": false,
-       "imageUrl": "https://www.concordia.ca/content/shared/en/events/offices/provost/mfsc/2026/12/08/spirituali-tea.img.png/1784730323428.jpg",
-       "tags": [
         "social"
        ]
       },
@@ -541,6 +522,28 @@
         "social"
        ],
        "imageUrl": "https://www.eventbrite.fr/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1197542920%252F3005297083680%252F1%252Foriginal.20261108-185911%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.502%26fp-y%3D0.412%26s%3Deaa9c501174b47a7f134645ddcdb806d&w=1880&q=75"
+      },
+      {
+       "id": 3834,
+       "date": "2026-12-15",
+       "title": "PAFE Academy Winter Recital",
+       "host": "PAFE (Performing Arts For Everyone)",
+       "venue": "L'Espace La Risée, 1258 rue Bélanger, Montréal",
+       "startTime": "20:00",
+       "endTime": "21:00",
+       "timeLabel": "20 h – 21 h",
+       "price": "10 $",
+       "note": "Récital d'hiver : théâtre musical (medley Broadway) et solos vocaux. Portes 19 h 30.",
+       "sourceUrl": "https://www.eventbrite.ca/e/pafe-academy-winter-recital-tickets-2004567851405?aff=ebdssbdestsearch",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "arts",
+        "musique"
+       ]
       },
       {
        "date": "2026-12-15",
@@ -1117,6 +1120,28 @@
        ]
       },
       {
+       "id": 3835,
+       "date": "2026-12-16",
+       "title": "5 à Set présente: Solange sur vinyle - Séance d'écoute - Listening Party",
+       "host": "5 à Set",
+       "venue": "Cafe Cantinova x Audiophonie réparation Audio HiFi, 4035 rue Saint-Ambroise, local 102, Montréal",
+       "startTime": "19:30",
+       "endTime": "21:30",
+       "timeLabel": "19 h 30 – 21 h 30",
+       "price": "19,73 $",
+       "note": "Séance d'écoute sur vinyle de l'album A Seat at the Table de Solange; breuvages non alcoolisés fournis.",
+       "sourceUrl": "https://www.eventbrite.com/e/5-a-set-presente-solange-sur-vinyle-seance-decoute-listening-party-tickets-2006627115720",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "musique",
+        "social"
+       ]
+      },
+      {
        "id": 2770,
        "date": "2026-12-16",
        "title": "Chamber Ensembles Concert",
@@ -1394,6 +1419,28 @@
        "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1197639738%252F2868175296431%252F1%252Foriginal.20261109-233629%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3D746f8a84a31b8b3687dd11a6f5c41fce&w=1880&q=75"
       },
       {
+       "id": 3836,
+       "date": "2026-12-16",
+       "title": "The Comedy Lab Show - Wednesday December 16th, 2026, 8pm",
+       "host": "The Comedy Nest",
+       "venue": "The Comedy Nest, 2313 rue Sainte-Catherine Ouest, 3e étage (Forum de Montréal), Montréal",
+       "startTime": "20:00",
+       "endTime": "21:30",
+       "timeLabel": "20 h – 21 h 30",
+       "price": "6 $",
+       "note": "Stand-up en anglais animé par Sean Carson; nouvelles blagues sur le thème des Fêtes, le public choisit le gagnant. 18 ans et plus, portes 19 h 15.",
+       "sourceUrl": "https://comedynest.com/shows/the-comedy-lab-show-december-16/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "arts",
+        "social"
+       ]
+      },
+      {
        "id": 3548,
        "date": "2026-12-16",
        "title": "Milonga — Studio Tango Montréal",
@@ -1566,6 +1613,29 @@
        "category": "asso",
        "dance": true,
        "imageUrl": "https://evelya-lexya-images.s3.amazonaws.com/9a94da0c-3779-4255-90a3-3839a056c3fc",
+       "tags": [
+        "danse",
+        "musique",
+        "party"
+       ]
+      },
+      {
+       "id": 3837,
+       "date": "2026-12-16",
+       "title": "Roots & Riddim Wednesdays @caché Mtl",
+       "host": "Roots and Riddim",
+       "venue": "Caché, 3614 boulevard Saint-Laurent, Montréal",
+       "startTime": "22:00",
+       "endTime": null,
+       "timeLabel": "22 h",
+       "price": "0 à 12,23 $",
+       "note": "Soirée hebdomadaire dancehall/caribéenne au club Caché. 19 ans et plus.",
+       "sourceUrl": "https://www.eventbrite.ca/e/roots-riddim-wednesdays-cache-mtl-tickets-2006236345917?aff=ebdssbdestsearch",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
        "tags": [
         "danse",
         "musique",
@@ -1898,6 +1968,28 @@
         "social"
        ],
        "imageUrl": "img/insta/3602.jpg"
+      },
+      {
+       "id": 3840,
+       "date": "2026-12-17",
+       "title": "Les Jeudis El Barrio",
+       "host": "École de danse Caroline Paré",
+       "venue": "École de danse Caroline Paré, 7755 boul. Saint-Laurent, suite 200, Montréal",
+       "startTime": "18:30",
+       "endTime": null,
+       "timeLabel": "18 h 30",
+       "price": "15 $ (cours + practica)",
+       "note": "Salsa pasitos 18 h 30, cha-cha-cha 19 h 30, practica/baile libre dès 20 h 30. Instance du 17 déc. listée par MAMBO (vérifié 5 nov.); page ABCDancer du programme hebdomadaire.",
+       "sourceUrl": "https://abcdancer.com/events/event/les-jeudis-el-barrio-5d8bf15e",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "danse",
+        "social"
+       ]
       },
       {
        "id": 2779,
@@ -2921,26 +3013,6 @@
        "id": 3141
       },
       {
-       "category": "asso",
-       "dance": false,
-       "date": "2026-12-18",
-       "endTime": null,
-       "host": "ODÉNUM (UdeM)",
-       "imageUrl": "https://evelya-lexya-images.s3.amazonaws.com/56652b3d-2e74-4714-8925-1a63c712a1ad",
-       "note": "Soirée jeux de l'Organisation des étudiant.e.s Noir.e.s de l'UdeM, dès 18 h 30.",
-       "price": "Gratuit",
-       "sourceUrl": "https://evelya.co/en/universite-de-montreal/organisation-des-etudiant-e-s-noir-e-s-de-l-universite-de-montreal/game-night-7759",
-       "startTime": "18:30",
-       "tags": [
-        "jeux",
-        "social"
-       ],
-       "timeLabel": "Dès 18 h 30",
-       "title": "Game night 🧩",
-       "venue": "3744 rue Jean-Brillant",
-       "id": 2941
-      },
-      {
        "id": 3807,
        "date": "2026-12-18",
        "title": "Atelier des fêtes Solo Jazz — Découverte des styles du Solo Jazz",
@@ -3319,6 +3391,50 @@
        "imageUrl": "img/insta/3397.jpg"
       },
       {
+       "id": 3842,
+       "date": "2026-12-18",
+       "title": "Milonga Las Piernas (néo_Longa)",
+       "host": "Las Piernas Tango",
+       "venue": "Las Piernas, 2019 rue Moreau, Montréal",
+       "startTime": "20:00",
+       "endTime": "23:00",
+       "timeLabel": "20 h – 23 h",
+       "price": "15 $ (membres 12 $)",
+       "note": "Milonga néo, 1er et 3e vendredis du mois; instance du 18 déc. confirmée par Buscatango et le calendrier tango de Montréal.",
+       "sourceUrl": "https://www.buscatango.com/en/events/2026-12-04-milonga-las-piernas-neo-longa",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "danse",
+        "social"
+       ]
+      },
+      {
+       "id": 3843,
+       "date": "2026-12-18",
+       "title": "Milonga — Tango Libre",
+       "host": "Tango Libre",
+       "venue": "Tango Libre, 1650 rue Marie-Anne Est, Montréal",
+       "startTime": "20:15",
+       "endTime": "00:00",
+       "timeLabel": "20 h 15 – 0 h",
+       "price": "15 $",
+       "note": "Milonga du vendredi; instance du 18 déc. listée par Buscatango.",
+       "sourceUrl": "https://www.buscatango.com/en/events/2026-11-27-milonga-tango-libre",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "danse",
+        "social"
+       ]
+      },
+      {
        "id": 2792,
        "date": "2026-12-18",
        "title": "IMPRO INCUBATEUR APPRENTI – Spectacle de fin de session",
@@ -3454,6 +3570,28 @@
        "tags": [
         "danse",
         "party"
+       ]
+      },
+      {
+       "id": 3844,
+       "date": "2026-12-18",
+       "title": "Milonga — Cosy Montréal",
+       "host": "Cosy Montréal",
+       "venue": "Cosy Montréal, 1483 avenue du Mont-Royal Est, Montréal",
+       "startTime": "21:00",
+       "endTime": "01:00",
+       "timeLabel": "21 h – 1 h",
+       "price": null,
+       "note": "Milonga du vendredi; instance du 18 déc. listée par Buscatango (horaire 21 h–1 h des instances du vendredi).",
+       "sourceUrl": "https://www.buscatango.com/en/canada/quebec/montreal/",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "danse",
+        "social"
        ]
       },
       {
@@ -3616,6 +3754,29 @@
        "imageUrl": "img/insta/3283.jpg"
       },
       {
+       "id": 3839,
+       "date": "2026-12-18",
+       "title": "EN CACHETTE — 2 ans entre nous",
+       "host": "Wyland Group",
+       "venue": "8575 boulevard Saint-Laurent, Montréal",
+       "startTime": "22:00",
+       "endTime": "02:00",
+       "timeLabel": "22 h – 2 h",
+       "price": "25,61 à 65,75 $",
+       "note": "R&B, zouk et kompa avec Boom x Monty. Réservation requise, aucun billet à la porte; BYOB pour la bouteille, jus/eau/glace vendus sur place.",
+       "sourceUrl": "https://www.eventbrite.ca/e/en-cachette-2-ans-entre-nous-tickets-2005604944378?aff=ebdssbdestsearch",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "danse",
+        "musique",
+        "party"
+       ]
+      },
+      {
        "date": "2026-12-18",
        "title": "INCOGNITO au 200 — party de fin de session en droit",
        "host": "Club Social de Droit UdeM (@club.social.droit)",
@@ -3760,6 +3921,29 @@
        "imageUrl": "img/insta/3347.jpg"
       },
       {
+       "id": 3838,
+       "date": "2026-12-18",
+       "title": "TEMPO LOVE Zouk - Cabo - Kompa",
+       "host": "TEMPO LOVE",
+       "venue": "ALUR, 3426 rue Notre-Dame Ouest, Montréal",
+       "startTime": "23:00",
+       "endTime": "03:00",
+       "timeLabel": "23 h – 3 h",
+       "price": "22,94 $",
+       "note": "Soirée zouk, cabo et kompa. 21 ans et plus.",
+       "sourceUrl": "https://www.eventbrite.ca/e/tempo-love-zouk-cabo-kompa-tickets-2005434541699?aff=ebdssbdestsearch",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "danse",
+        "musique",
+        "party"
+       ]
+      },
+      {
        "id": 3462,
        "date": "2026-12-18",
        "title": "40e anniversaire du programme de recherche et de formation clinique en psychologie — Concordia",
@@ -3778,6 +3962,28 @@
         "social"
        ],
        "imageUrl": "img/insta/3462.jpg"
+      },
+      {
+       "id": 3841,
+       "date": "2026-12-18",
+       "title": "El Encuentro Vol.1",
+       "host": "El Encuentro",
+       "venue": "Cabaret Jazz L'Entracte, 1112 rue Sainte-Catherine Ouest, Montréal",
+       "startTime": null,
+       "endTime": null,
+       "timeLabel": "Heure à confirmer",
+       "price": null,
+       "note": "Soirée salsa/bachata. Heure non publiée sur Danzina (un agrégateur indique 20 h, à confirmer).",
+       "sourceUrl": "https://danzina.com/fr/evenements/el-encuentro-vol-1-montreal-2026",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "danse",
+        "social"
+       ]
       },
       {
        "id": 3461,
@@ -4396,25 +4602,6 @@
        "dance": false,
        "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/1200x1800.jpg?mtime=1778757202",
        "id": 3156
-      },
-      {
-       "id": 2985,
-       "date": "2026-12-19",
-       "title": "🏐 SEMI COMPETITIVE VOLLEYBALL - Saturday 6-8 PM - St Henri FIRE STATION",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "Centre Saint-Henri (Fire Station), 530 Rue du Couvent, Montréal",
-       "startTime": "18:00",
-       "endTime": "20:00",
-       "timeLabel": "18 h – 20 h",
-       "price": "10 $",
-       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/316955489/",
-       "category": "groupe",
-       "dance": false,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/3/5/5/600_489697717.jpeg",
-       "tags": [
-        "sport"
-       ]
       },
       {
        "id": 3465,
@@ -5999,7 +6186,7 @@
    "rangeLabel": "Du lundi 21 décembre au dimanche 27 décembre",
    "shortLabel": "21 déc. – 27 déc.",
    "windowStart": "2026-12-21",
-   "lastRefreshAt": "2026-12-15T07:32:47-05:00",
+   "lastRefreshAt": "2026-12-15T16:54:27-05:00",
    "allWeek": [],
    "days": [
     {
@@ -9092,25 +9279,6 @@
        "imageUrl": "img/insta/3486.jpg"
       },
       {
-       "id": 2994,
-       "date": "2026-12-27",
-       "title": "🏐2 COURTS VOLLEYBALL - Sunday 6-8 PM DIMANCHE - ECOLE DES METIERS $13",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
-       "startTime": "18:00",
-       "endTime": "20:00",
-       "timeLabel": "18 h – 20 h",
-       "price": "13 $",
-       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317338616/",
-       "category": "groupe",
-       "dance": false,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
-       "tags": [
-        "sport"
-       ]
-      },
-      {
        "id": 3520,
        "date": "2026-12-27",
        "title": "2026 — Le Débrief (18 h)",
@@ -9323,7 +9491,7 @@
    "rangeLabel": "Du lundi 28 décembre au dimanche 3 janvier",
    "shortLabel": "28 déc. – 3 janv.",
    "windowStart": "2026-12-28",
-   "lastRefreshAt": "2026-12-15T07:32:47-05:00",
+   "lastRefreshAt": "2026-12-15T16:54:27-05:00",
    "allWeek": [],
    "days": [
     {
@@ -12479,7 +12647,7 @@
    "rangeLabel": "Du lundi 4 janvier au dimanche 10 janvier",
    "shortLabel": "4 janv. – 10 janv.",
    "windowStart": "2027-01-04",
-   "lastRefreshAt": "2026-12-15T07:32:47-05:00",
+   "lastRefreshAt": "2026-12-15T16:54:27-05:00",
    "allWeek": [],
    "days": [
     {
@@ -14676,7 +14844,7 @@
    "rangeLabel": "Du lundi 11 janvier au dimanche 17 janvier",
    "shortLabel": "11 janv. – 17 janv.",
    "windowStart": "2027-01-11",
-   "lastRefreshAt": "2026-12-15T07:32:47-05:00",
+   "lastRefreshAt": "2026-12-15T16:54:27-05:00",
    "allWeek": [],
    "days": [
     {
@@ -17978,7 +18146,7 @@
    "rangeLabel": "Du lundi 18 janvier au dimanche 24 janvier",
    "shortLabel": "18 janv. – 24 janv.",
    "windowStart": "2027-01-18",
-   "lastRefreshAt": "2026-12-15T07:32:47-05:00",
+   "lastRefreshAt": "2026-12-15T16:54:27-05:00",
    "allWeek": [],
    "days": [
     {
@@ -18184,5 +18352,5 @@
    ]
   }
  ],
- "lastRefreshAt": "2026-12-15T07:32:47-05:00"
+ "lastRefreshAt": "2026-12-15T16:54:27-05:00"
 }
