@@ -48,12 +48,21 @@ Le Récap donne un bouton **S'abonner** : le calendrier ne contient que les év�
 
 Le flux vient du petit service `worker/` (Cloudflare Worker + KV), en ligne sur `eventario-calendrier.eventario-calendrier.workers.dev`. Chaque appareil y reçoit un code privé, créé tout seul et gardé dans son état local. Son lien est `https://…/<code>/calendrier.ics`. L'app envoie chaque confirmation et chaque retrait au service. Safari et l'app de l'écran d'accueil ont des états séparés sur iPhone : chacun a donc son code et son calendrier.
 
-À relancer après chaque refresh de `data.json` :
+Après chaque refresh de `data.json` (Muse), une seule commande fait toute la chaîne :
 
 ```sh
-python3 tools/make-share.py    # e/<id>.html
-python3 tools/fetch-images.py  # affiches manquantes (og:image)
+python3 tools/apres-refresh.py           # tout
+python3 tools/apres-refresh.py --rapide  # sans réseau (partage seulement)
 ```
+
+Elle enchaîne : `prune.py` (jours passés), contrôle de `data.json` (structure, champs requis, aucune date passée ; en cas d'échec rien n'est écrit), retrait des champs morts (`comments`, `alreadyInCalendar`, `pickStatus`), dédoublonnage (même source, date, heure et titre), identifiants stables (`tools/ids.json`), `fetch-images.py` (affiches manquantes), `mirror-images.py` (copie des images distantes dans `img/affiches/`), `make-share.py` (`e/<id>.html`) et `geocode-lieux.py` (coordonnées des lieux nouveaux).
+
+Pour Muse :
+
+- **`id`** — un entier stable par événement. L'app s'en sert pour retrouver un événement ; une correction de titre ou de date ne fait plus perdre la coche ni la confirmation. Le pipeline en donne un à tout événement qui n'en a pas (registre `tools/ids.json`).
+- **`statut`** — optionnel : `annule` (l'app le masque et le retire du calendrier), `reporte` (étiquette « Reporté »), `complet` (étiquette « Complet »).
+- **`sourceUrl`** — la page de l'événement, pas une page liste.
+- Ne pas écrire `comments`, `alreadyInCalendar` ni `pickStatus` : ils sont retirés.
 
 Pour republier le service :
 

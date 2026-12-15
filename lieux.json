@@ -55,6 +55,10 @@
   45.5071794,
   -73.5776487
  ],
+ "3590, rue Jeanne-Mance, Montréal": [
+  45.510525,
+  -73.573689
+ ],
  "3744 rue Jean-Brillant": [
   45.49835,
   -73.61797
@@ -115,9 +119,17 @@
   45.49604,
   -73.62329
  ],
+ "555, rue Sherbrooke Ouest, Montréal": [
+  45.505726,
+  -73.573296
+ ],
  "8108 rue Saint-Denis": [
   45.54255,
   -73.62957
+ ],
+ "8370 boul. Lacordaire": [
+  45.585447,
+  -73.597091
  ],
  "8446 boul. Saint-Laurent": [
   45.54007,
@@ -247,6 +259,10 @@
   45.51705,
   -73.57994
  ],
+ "Basilique Notre-Dame de Montréal": [
+  45.504436,
+  -73.55599
+ ],
  "Basilique Notre-Dame, 110 rue Notre-Dame Ouest": [
   45.50444,
   -73.55599
@@ -278,6 +294,10 @@
  "Brasserie L'Espace Public": [
   45.543,
   -73.554
+ ],
+ "CHI, 3977 boul. Saint-Laurent, Montréal": [
+  45.498533,
+  -73.707115
  ],
  "CRBLM, 2001 av. McGill College, 6e étage": [
   45.5038241,
@@ -343,6 +363,14 @@
   45.5145413,
   -73.5721828
  ],
+ "Café Campus, 57 rue Prince-Arthur Est": [
+  45.514541,
+  -73.572183
+ ],
+ "Café Campus, 57 rue Prince-Arthur Est, Montréal": [
+  45.514541,
+  -73.572183
+ ],
  "Café Campus, 57, rue Prince-Arthur Est": [
   45.51454,
   -73.57218
@@ -402,6 +430,10 @@
  "Campus SGW, pavillon Molson, 9e étage, Concordia, Montréal": [
   45.497,
   -73.5784
+ ],
+ "Casa del Popolo, 4873 boul. Saint-Laurent, Montréal": [
+  45.522171,
+  -73.590564
  ],
  "Casa del Popolo, 4873, boul. Saint-Laurent, Montréal": [
   45.52217,
@@ -495,6 +527,10 @@
   45.52193,
   -73.57782
  ],
+ "Chapelle Notre-Dame-de-Bon-Secours, 400 rue Saint-Paul Est": [
+  45.509812,
+  -73.551073
+ ],
  "Chapelle Notre-Dame-du-Sacré-Cœur, 110 rue Notre-Dame Ouest": [
   45.50444,
   -73.55599
@@ -535,6 +571,10 @@
   45.63118,
   -73.507
  ],
+ "Cinéma du Musée": [
+  45.498693,
+  -73.580021
+ ],
  "Cinéma du Musée, 1379-A, rue Sherbrooke Ouest": [
   45.4986932,
   -73.5800213
@@ -542,6 +582,10 @@
  "Cinémathèque québécoise, 335 boul. de Maisonneuve Est": [
   45.51403,
   -73.56271
+ ],
+ "Cinémathèque québécoise, 335, boul. De Maisonneuve Est, Montréal": [
+  45.514033,
+  -73.562708
  ],
  "Club Balattou, 4372 boul. Saint-Laurent": [
   45.51913,
@@ -606,6 +650,10 @@
  "Coveo, 1100 av. des Canadiens-de-Montréal #401": [
   45.4973,
   -73.56828
+ ],
+ "Cégep du Vieux Montréal, 255 rue Ontario Est, Montréal": [
+  45.514539,
+  -73.566621
  ],
  "DEN Studio, 1390, boul. Rosemont, Montréal": [
   45.5378197,
@@ -778,6 +826,10 @@
  "Hôtel Place d'Armes, 55, rue Saint-Jacques, Montréal": [
   45.5055,
   -73.55737
+ ],
+ "Il Teatro (1250, rue Jeanne-Mance)": [
+  45.506603,
+  -73.565437
  ],
  "Impro Montréal / Montreal Improv, 3716 rue Notre-Dame Ouest, Montréal": [
   45.47912,
@@ -971,6 +1023,14 @@
   45.5163218,
   -73.5658759
  ],
+ "Le Rendez-Vous du Thé": [
+  45.560279,
+  -73.65769
+ ],
+ "Le Studio TD, 305 rue Sainte-Catherine Ouest": [
+  45.506662,
+  -73.566806
+ ],
  "Le Studio TD, 305, rue Sainte-Catherine Ouest": [
   45.5066619,
   -73.5668057
@@ -1071,6 +1131,10 @@
   45.5248812,
   -73.5824623
  ],
+ "Maison symphonique, 1600, rue Saint-Urbain, Montréal": [
+  45.509315,
+  -73.566817
+ ],
  "Maison symphonique, Place des Arts": [
   45.509315,
   -73.5668172
@@ -1139,6 +1203,10 @@
   45.50318,
   -73.56981
  ],
+ "Montréal CoWork (4388, rue Saint-Denis)": [
+  45.52313,
+  -73.581457
+ ],
  "Métro Saint-Laurent / Esplanade Tranquille (voir page Meetup)": [
   45.509,
   -73.566
@@ -1146,6 +1214,10 @@
  "New City Gas, 950 rue Ottawa, Montréal": [
   45.49513,
   -73.55752
+ ],
+ "Newspeak, 1403 rue Sainte-Élisabeth": [
+  45.51246,
+  -73.562149
  ],
  "Newspeak, 1403, rue Sainte-Élisabeth, Montréal": [
   45.51246,
@@ -1158,6 +1230,18 @@
  "Oscar Peterson Concert Hall, 7141, rue Sherbrooke Ouest": [
   45.4574322,
   -73.6368579
+ ],
+ "P'tit Ours, 5589 av. du Parc, Montréal": [
+  45.522644,
+  -73.602695
+ ],
+ "Palais des congrès de Montréal": [
+  45.505125,
+  -73.560705
+ ],
+ "Palais des congrès de Montréal, 1001 place Jean-Paul-Riopelle": [
+  45.505125,
+  -73.560705
  ],
  "Palazo, Montréal": [
   45.5,
@@ -1350,6 +1434,10 @@
  "Robin des Bois, 3933 av. du Parc-La Fontaine": [
   45.52519,
   -73.56953
+ ],
+ "Robin des Bois, 3933 avenue du Parc-La Fontaine": [
+  45.525193,
+  -73.569527
  ],
  "Robin des Bois, 3933, av. du Parc-La Fontaine, Montréal": [
   45.5251927,
@@ -1587,6 +1675,10 @@
   45.5104646,
   -73.5750036
  ],
+ "Théâtre Aux écuries, 7285 rue Chabot": [
+  45.550096,
+  -73.607871
+ ],
  "Théâtre Beanfield, 2490, rue Notre-Dame Ouest": [
   45.4828925,
   -73.5750666
@@ -1594,6 +1686,10 @@
  "Théâtre Beanfield, 2490, rue Notre-Dame Ouest, Montréal": [
   45.48289,
   -73.57507
+ ],
+ "Théâtre Desjardins, 1111 rue Lapierre, LaSalle": [
+  45.435873,
+  -73.605308
  ],
  "Théâtre Fairmount, 5240, avenue du Parc": [
   45.5204765,
@@ -1637,6 +1733,10 @@
  ],
  "Théâtre Sainte-Catherine": [
   45.51236,
+  -73.56146
+ ],
+ "Théâtre Sainte-Catherine, 264 rue Sainte-Catherine Est": [
+  45.512357,
   -73.56146
  ],
  "Théâtre Sainte-Catherine, 264, rue Sainte-Catherine Est, Montréal": [

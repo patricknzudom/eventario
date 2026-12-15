@@ -336,10 +336,12 @@
        .tag.rappel{background:#FFE9E7;color:#D70015}
     .tag.nouveau{background:#E5F0FF;color:#0057B8}
     .tag.alerte{background:#FFE9E7;color:#D70015}
+    .tag.reporte{background:#FFF3D6;color:#8A5A00}
     @media (prefers-color-scheme: dark){
       .tag.rappel{background:#3A1F1D;color:#FF6961}
       .tag.nouveau{background:#12263F;color:#8AB9FF}
       .tag.alerte{background:#3A1F1D;color:#FF6961}
+      .tag.reporte{background:#3A2E14;color:#FFD08A}
     }
     .alerte-jour{margin:8px 2px 0;font-size:13px;line-height:1.4;color:#D70015}
     @media (prefers-color-scheme: dark){ .alerte-jour{color:#FF6961} }
@@ -547,6 +549,9 @@
   .dt-pastille.prix{background:#FFF4E0;color:#9A6200}
   .dt-pastille.confirme{background:#E5F7EA;color:#1E7A34}
   .dt-pastille.plan{background:rgba(0,122,255,.12);color:var(--bleu-texte)}
+  .dt-pastille.reporte{background:#FFF3D6;color:#8A5A00}
+  .dt-pastille.annule{background:#FFE9E7;color:#D70015}
+  .dt-pastille.complet{background:#E5E5EA;color:#3A3A3C}
   .dt-titre{margin:0 0 10px;font-size:26px;font-weight:800;line-height:1.15;letter-spacing:-.5px;color:var(--texte)}
   .dt-quand{display:flex;align-items:flex-start;gap:8px;margin:0;font-size:16px;font-weight:600;line-height:1.35;color:var(--texte)}
   .dt-quand .dt-ic{margin-top:2px;color:var(--gris);flex:none}
@@ -570,6 +575,9 @@
     .depart-item{background:#2C2C2E}
     .dt-pastille.prix{background:#3A2E14;color:#FFD08A}
     .dt-pastille.confirme{background:#14351F;color:#7BE39A}
+    .dt-pastille.reporte{background:#3A2E14;color:#FFD08A}
+    .dt-pastille.annule{background:#3A1F1D;color:#FF6961}
+    .dt-pastille.complet{background:#3A3A3C;color:#D1D1D6}
     .dt-infos{background:#2C2C2E}
     #feuilleDetail .detail-action .da-icone{background:#3A3A3C}
   }
@@ -1216,7 +1224,10 @@ var moisAffiche = null;       // {annee, mois 0-11} en vue mensuelle
 var anneeAffichee = null;     // année (nombre) en vue annuelle
 var vueAvantAnnee = "jour";   // vue d'où l'annuelle a été ouverte
 
-function keyOf(e){ return e.date + "|" + e.title + "|" + e.host; }
+/* Clé stable d'un événement : son identifiant quand Muse en a donné un,
+   sinon l'ancienne clé date|titre|hôte. Une correction de titre ou de
+   date ne fait donc plus perdre la coche ni la confirmation. */
+function keyOf(e){ return (e.id !== undefined && e.id !== null && e.id !== "") ? "id:" + e.id : (e.date + "|" + e.title + "|" + e.host); }
 function loadState(){
   try{
     var s = JSON.parse(localStorage.getItem(LS_KEY) || "null");
@@ -1425,7 +1436,16 @@ function saveState(){
     return false;
   }
 }
-function isDismissed(e){ return state.dismissed.indexOf(keyOf(e)) !== -1; }
+/* Statut venu de Muse : « annule », « reporte » ou « complet ». */
+function statutEvenement(e){
+  var s = String((e && e.statut) || "").toLowerCase().trim();
+  if(!s && e && (e.annule === true || e.cancelled === true)) s = "annule";
+  if(/annul|cancel/.test(s)) return "annule";
+  if(/report|déplac|deplac|modifi/.test(s)) return "reporte";
+  if(/complet|sold/.test(s)) return "complet";
+  return "";
+}
+function isDismissed(e){ return statutEvenement(e) === "annule" || state.dismissed.indexOf(keyOf(e)) !== -1; }
 function isPicked(e){ return !!state.picks[keyOf(e)]; }
 function estConfirme(e){ return !!(state.confirmes && state.confirmes[keyOf(e)]); }
 /* ---------- Calendrier partagé des confirmés ----------
@@ -1450,13 +1470,14 @@ function codeCalendrier(){
 function urlAbonnement(){
   return CAL_SERVICE + "/" + codeCalendrier() + "/calendrier.ics";
 }
-function syncCalendrier(action, e){
+function syncCalendrier(action, e, cle){
   try{
-    var corps = {code: codeCalendrier(), action: action, key: keyOf(e)};
+    var k = cle || keyOf(e);
+    var corps = {code: codeCalendrier(), action: action, key: k};
     if(action === "add") corps.event = {
       date: e.date, startTime: e.startTime || "", endTime: e.endTime || "",
       title: e.title, venue: e.venue || "", host: e.host || "",
-      note: e.note || "", sourceUrl: e.sourceUrl || "", uid: keyOf(e)
+      note: e.note || "", sourceUrl: e.sourceUrl || "", uid: k
     };
     fetch(CAL_SERVICE + "/confirmes", {
       method: "POST",
@@ -1815,33 +1836,6 @@ function permuterOrdrePlan(day, picks, i, delta){
 }
 
 
-function seedPicks(){
-  if(state.seeded) return;
-  eachEvent(function(e){
-    if(e.pickStatus === "ajoute" || e.pickStatus === "choisi") state.picks[keyOf(e)] = true;
-  });
-  state.seeded = true;
-  saveState();
-}
-/* Adoption des picks serveur : un événement dont le pickStatus est
-   « ajoute » dans data.json (déjà appliqué au calendrier par une sync)
-   est coché localement, sauf si cet appareil l'a déjà touché
-   (coché, décoché ou supprimé par ×) — le choix local gagne toujours.
-   Les « choisi » ne sont pas adoptés. Appelé à chaque chargement,
-   après le fetch de data.json, pour rattraper les picks venus d'un
-   autre appareil. */
-function adoptServerPicks(){
-  var changed = false;
-  eachEvent(function(e){
-    if(e.pickStatus !== "ajoute") return;
-    var k = keyOf(e);
-    if(state.touched.indexOf(k) !== -1) return;
-    if(state.picks[k]) return;
-    state.picks[k] = true;
-    changed = true;
-  });
-  if(changed) saveState();
-}
 function semainesFenetre(){
   var vues = [], out = [];
   JOURS.forEach(function(d){
@@ -1926,6 +1920,69 @@ function matchFilter(e, filtres){
   return true;
 }
 function legacyKeyOf(e){ return e.date + "|" + e.title + "|" + (e.host || ""); }
+/* Déplace les choix de l'appareil de l'ancienne clé (date|titre|hôte)
+   vers la clé stable id:<id>. Une seule fois : ensuite les clés sont
+   déjà les bonnes. */
+function migrerClesEtat(){
+  var changed = false;
+  var retirer = [];
+  function deplacer(obj, de, vers){
+    if(obj && obj[de] !== undefined){
+      if(obj[vers] === undefined) obj[vers] = obj[de];
+      delete obj[de];
+      changed = true;
+    }
+  }
+  function deplacerListe(liste, de, vers){
+    if(!Array.isArray(liste)) return;
+    var i = liste.indexOf(de);
+    if(i !== -1){
+      liste.splice(i, 1);
+      if(liste.indexOf(vers) === -1) liste.push(vers);
+      changed = true;
+    }
+  }
+  eachEvent(function(e){
+    var neu = keyOf(e), anc = legacyKeyOf(e);
+    if(neu === anc) return;
+    if(state.confirmes && state.confirmes[anc]) retirer.push({e: e, cle: anc});
+    deplacer(state.picks, anc, neu);
+    deplacer(state.confirmes, anc, neu);
+    deplacer(state.exported, anc, neu);
+    deplacer(state.wishlist, anc, neu);
+    deplacer(state.souvenirs, anc, neu);
+    deplacerListe(state.dismissed, anc, neu);
+    deplacerListe(state.touched, anc, neu);
+    deplacerListe(state.nouveaux, anc, neu);
+    deplacerListe(state.seenCles, anc, neu);
+    if(state.ordrePlan){
+      Object.keys(state.ordrePlan).forEach(function(j){
+        var arr = state.ordrePlan[j];
+        if(Array.isArray(arr)){
+          var i = arr.indexOf(anc);
+          if(i !== -1){ arr[i] = neu; changed = true; }
+        }
+      });
+    }
+  });
+  if(changed) saveState();
+  /* L'ancienne clé confirmée sort du calendrier du service. */
+  retirer.forEach(function(x){ syncCalendrier("remove", x.e, x.cle); });
+}
+/* Un événement annulé quitte les choix et le calendrier. */
+function nettoyerStatuts(){
+  var changed = false;
+  eachEvent(function(e){
+    if(statutEvenement(e) !== "annule") return;
+    var k = keyOf(e), lk = legacyKeyOf(e);
+    [k, lk].forEach(function(kk){
+      if(state.picks && state.picks[kk]){ delete state.picks[kk]; changed = true; }
+      if(state.wishlist && state.wishlist[kk]){ delete state.wishlist[kk]; changed = true; }
+      if(state.confirmes && state.confirmes[kk]){ delete state.confirmes[kk]; changed = true; syncCalendrier("remove", e, kk); }
+    });
+  });
+  if(changed) saveState();
+}
 function isEventSynced(e){
   /* Chaque appareil gère son propre calendrier : on ne tient compte
      que des exports faits sur cet appareil, pas des données serveur. */
@@ -3125,6 +3182,9 @@ function card(e, day){
   tags += etiquetteRappelUneHeure(e);
   tags += etiquetteCompteARebours(e);
   if(state.nouveaux && state.nouveaux.indexOf(k) !== -1) tags += '<span class="tag nouveau">Nouveau</span>';
+  var statutCarte = statutEvenement(e);
+  if(statutCarte === "reporte") tags += '<span class="tag reporte">Reporté</span>';
+  if(statutCarte === "complet") tags += '<span class="tag" style="background:#E5E5EA;color:#3A3A3C">Complet</span>';
   /* L'alerte ne s'affiche que sur un événement coché : elle signale deux
      choix à la même heure, pas un simple voisin dans la liste. */
   if(picked && chevauchementAvec(e, day)) tags += '<span class="tag alerte">⚠︎ En même temps</span>';
@@ -3337,7 +3397,7 @@ function accepte(e, spanEnd){
   /* Seulement les engagements de Patrick ; la grille applique ensuite
      les filtres propres au calendrier (state.filtresCal), indépendants
      de ceux de la liste. */
-  return (isPicked(e) || !!e.alreadyInCalendar) && !isDismissed(e) && !lieuMasque(e) && !isPast(e, spanEnd);
+  return isPicked(e) && !isDismissed(e) && !lieuMasque(e) && !isPast(e, spanEnd);
 }
 function fondType(e){
   return e.category === "groupe" ? "rgba(52,199,89,.17)" : "rgba(0,122,255,.14)";
@@ -3905,6 +3965,10 @@ function ouvrirDetail(e, contexte){
   if(e.price) html += '<span class="dt-pastille prix">' + esc(e.price) + '</span>';
   if(estConfirme(e)) html += '<span class="dt-pastille confirme">✓ Confirmé</span>';
   else if(isPicked(e)) html += '<span class="dt-pastille plan">✓ Tu y vas</span>';
+  var statutDetail = statutEvenement(e);
+  if(statutDetail === "annule") html += '<span class="dt-pastille annule">Annulé</span>';
+  else if(statutDetail === "reporte") html += '<span class="dt-pastille reporte">Reporté</span>';
+  else if(statutDetail === "complet") html += '<span class="dt-pastille complet">Complet</span>';
   html += '</div>';
   html += '<h2 class="dt-titre">' + esc(e.title) + '</h2>';
   html += '<p class="dt-quand">' + ICONE_DT_CAL + '<span>' + esc(quand) + '</span></p>';
@@ -4514,7 +4578,7 @@ function ouvrirEvenementSiHash(){
   var cle = m[1];
   try{ cle = decodeURIComponent(cle); }catch(err){}
   var trouve = null;
-  eachEvent(function(e){ if(!trouve && keyOf(e) === cle) trouve = e; });
+  eachEvent(function(e){ if(!trouve && (keyOf(e) === cle || legacyKeyOf(e) === cle || ("id:" + e.id) === cle)) trouve = e; });
   if(!trouve) return false;
   ouvrirDetail(trouve, {jour: JOURS[curDay]});
   return true;
@@ -4537,7 +4601,7 @@ function planPartageDepuisHash(){
     try{ return decodeURIComponent(s); }catch(err){ return s; }
   });
   var out = [];
-  eachEvent(function(e){ if(cles.indexOf(keyOf(e)) !== -1) out.push(e); });
+  eachEvent(function(e){ if(cles.indexOf(keyOf(e)) !== -1 || cles.indexOf(legacyKeyOf(e)) !== -1 || cles.indexOf("id:" + e.id) !== -1) out.push(e); });
   out.sort(function(a, b){
     return String(a.date + " " + (a.startTime || "99")).localeCompare(String(b.date + " " + (b.startTime || "99")));
   });
@@ -5685,7 +5749,9 @@ function demarrer(){
       /* Après la lecture du stockage : sinon la liste des événements vus
          était écrite puis remplacée par l'ancienne copie, et le message
          « nouveaux événements » revenait à chaque ouverture. */
+      migrerClesEtat();
       pruneExpiredState(t0);
+      nettoyerStatuts();
       resyncCalendrier();
       annoncerNouveaux();
       render();

@@ -72,8 +72,9 @@ def main():
     SORTIE.mkdir(exist_ok=True)
     n = 0
     for e in evenements(data):
-        cle = urllib.parse.quote("%s|%s|%s" % (e.get("date"), e.get("title"), e.get("host") or ""), safe="")
-        lien = BASE + "#e=" + cle
+        # Cle stable id:<id> : un lien de partage reste valable meme si
+        # Muse corrige le titre ou deplace l'evenement.
+        lien = BASE + "#e=" + urllib.parse.quote("id:%s" % e["id"], safe="")
         img = e.get("imageUrl")
         image = ""
         if img:
