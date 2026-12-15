@@ -55,7 +55,7 @@ python3 tools/apres-refresh.py           # tout
 python3 tools/apres-refresh.py --rapide  # sans réseau (partage seulement)
 ```
 
-Elle enchaîne : `prune.py` (jours passés), contrôle de `data.json` (structure, champs requis, aucune date passée ; en cas d'échec rien n'est écrit), retrait des champs morts (`comments`, `alreadyInCalendar`, `pickStatus`), dédoublonnage (même source, date, heure et titre), identifiants stables (`tools/ids.json`), `fetch-images.py` (affiches manquantes), `mirror-images.py` (copie des images distantes dans `img/affiches/`), `make-share.py` (`e/<id>.html`) et `geocode-lieux.py` (coordonnées des lieux nouveaux).
+Elle enchaîne : `prune.py` (jours passés), contrôle de `data.json` (structure, champs requis, aucune date passée ; en cas d'échec rien n'est écrit), retrait des champs morts (`comments`, `alreadyInCalendar`, `pickStatus`), dédoublonnage (même source, date, heure et titre), identifiants stables (`tools/ids.json`), `fetch-images.py` (affiches manquantes, copiées dans `img/insta/`), `make-share.py` (`e/<id>.html`) et `geocode-lieux.py` (coordonnées des lieux nouveaux).
 
 Pour Muse :
 

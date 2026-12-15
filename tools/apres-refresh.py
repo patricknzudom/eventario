@@ -8,9 +8,8 @@ Etapes :
 4. Dédoublonne (même source, date, heure et titre).
 5. Donne un id stable a chaque evenement (registre tools/ids.json).
 6. fetch-images.py     : affiches manquantes (og:image).
-7. mirror-images.py    : copie les images distantes dans img/affiches/.
-8. make-share.py       : e/<id>.html.
-9. geocode-lieux.py    : coordonnees des lieux nouveaux dans lieux.json.
+7. make-share.py       : e/<id>.html.
+8. geocode-lieux.py    : coordonnees des lieux nouveaux dans lieux.json.
 
 Si un controle echoue, le script s'arrete sans ecrire data.json.
 
@@ -238,7 +237,6 @@ def main():
     # 6 a 9. Reseau puis partage.
     if not args.rapide:
         lancer("fetch-images.py")
-        lancer("mirror-images.py")
     lancer("make-share.py")
     if not args.rapide:
         lancer("geocode-lieux.py")

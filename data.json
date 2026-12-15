@@ -108,7 +108,7 @@
        "sourceUrl": "https://www.mcgill.ca/morsl/connect/religious-celebrations",
        "category": "asso",
        "dance": false,
-       "imageUrl": "img/affiches/3030.png",
+       "imageUrl": "https://www.mcgill.ca/sites/all/themes/moriarty/images/mcgill_crest.png",
        "tags": [
         "social",
         "party"
@@ -128,7 +128,7 @@
        "sourceUrl": "https://calendrier.umontreal.ca/activite/concert-de-flute-traversiere-classe-caroline-seguin-6",
        "category": "asso",
        "dance": false,
-       "imageUrl": "img/affiches/2751.png",
+       "imageUrl": "https://calendrier.umontreal.ca/public/calendrier/images_activites_MUSIQUE/flute-traversiere-1000x1000.png",
        "tags": [
         "musique"
        ]
@@ -150,7 +150,7 @@
         "jeux",
         "social"
        ],
-       "imageUrl": "img/affiches/2934.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/3/e/f/f/600_532036127.jpeg",
        "id": 2934
       },
       {
@@ -187,7 +187,7 @@
        "sourceUrl": "https://moments.community/event/b65eca55-2563-4b7e-849e-061e3ed99ee2",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2752.jpg",
+       "imageUrl": "https://moments.community/og/event/b65eca55-2563-4b7e-849e-061e3ed99ee2",
        "tags": [
         "sport"
        ]
@@ -206,7 +206,7 @@
        "sourceUrl": "https://www.couchsurfing.com/c/events/monthly-montreal-cs-meetup-decembre-2026-3LExMSditmJ5hPPxeSP0kSeK0eC_ho?latitude=45.538725&longitude=-73.60834",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2753.jpg",
+       "imageUrl": "https://production-origin-cdn.couchsurfing.com/DXAVwH9BIIkqd6_hMhnE8hlHReA=/525x330/filters:quality(90):upscale()/3LEx74FZs8Fa3IBw56NejStRJUl_up",
        "tags": [
         "social"
        ]
@@ -227,7 +227,7 @@
         "musique"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3030.png",
+       "imageUrl": "https://www.mcgill.ca/sites/all/themes/moriarty/images/mcgill_crest.png",
        "id": 3102
       },
       {
@@ -244,7 +244,7 @@
        "sourceUrl": "https://uqam-ca.libcal.com/event/4088024",
        "category": "asso",
        "dance": false,
-       "imageUrl": "img/affiches/2754.jpg",
+       "imageUrl": "https://devgj00vx92jb.cloudfront.net/misc/4119/events/7961/2026_11_05_08_54_21.jpg",
        "tags": [
         "musique"
        ]
@@ -265,7 +265,7 @@
         "musique"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3103.jpg",
+       "imageUrl": "https://d3v2l0729gt15o.cloudfront.net/Classement/_1200x630_crop_center-center_82_none/cmv-facade-entete.jpg?mtime=1737747907",
        "id": 3103
       },
       {
@@ -304,7 +304,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3104.jpg",
+       "imageUrl": "https://images.ctfassets.net/3yxl57nu0yl4/6nvAD21wf9ngKYaOnkGxaH/ca1f1bdbdd9b97dc1b6055ecff4e2722/mel27_katrine_sansregret.jpg",
        "id": 3104
       },
       {
@@ -321,7 +321,7 @@
        "sourceUrl": "https://montreal.ca/evenements/tour-des-mondes-mes-coups-de-coeur-vie-de-claude-pilote-118284",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2755.jpg",
+       "imageUrl": "https://res.cloudinary.com/villemontreal/image/upload/w_1200,h_630,c_fill/f_auto,dpr_auto,q_auto/v1/portail/afetc7zjviw7ljcp8grg.png",
        "tags": [
         "arts"
        ]
@@ -340,7 +340,7 @@
        "sourceUrl": "https://latindancemtl.ca/series/lundi-salsa-loma-2/",
        "category": "groupe",
        "dance": true,
-       "imageUrl": "img/affiches/2944.png",
+       "imageUrl": "https://latindancemtl.ca/wp-content/uploads/2026/12/ldm-filler-lundi-loma.png",
        "tags": [
         "danse",
         "party"
@@ -398,7 +398,7 @@
        "sourceUrl": "https://www.zeffy.com/en-CA/ticketing/ddln-danser-dans-lnoir",
        "category": "groupe",
        "dance": true,
-       "imageUrl": "img/affiches/3029.jpg",
+       "imageUrl": "https://res.cloudinary.com/hxn9dbuhd/image/upload/c_fill,g_auto,f_jpg,q_auto,w_1200,h_630/v1788449847/organizations/0/5/0/7/05079fa3-4069-4060-9ce4-eae3d63f1bff/cb4fccfd-0bdb-481c-8fd7-5540b3a98c49.png",
        "tags": [
         "danse",
         "social"
@@ -459,7 +459,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3105.jpg",
+       "imageUrl": "https://res.cloudinary.com/villemontreal/image/upload/w_1200,h_630,c_fill/f_auto,dpr_auto,q_auto/v1/portail/lfdj3kzypytwluc3zyy3.jpg",
        "id": 3105
       },
       {
@@ -616,7 +616,7 @@
         "arts",
         "social"
        ],
-       "imageUrl": "img/affiches/3541.png"
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1191206056%252F572190804177%252F1%252Foriginal.20260817-001530%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.717%26fp-y%3D0.491%26s%3D7f4ca2158e2753688830bff9791e2082&w=1880&q=75"
       },
       {
        "id": 3559,
@@ -653,7 +653,7 @@
         "party"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3107.jpg",
+       "imageUrl": "https://images.ctfassets.net/3yxl57nu0yl4/5d9DpeVEgqGkieoqLAZZfz/d2b7c1867cd7e6dfdaf718ab1b764015/unkle_2026.jpg",
        "id": 3107
       },
       {
@@ -729,7 +729,7 @@
        "sourceUrl": "https://lepointdevente.com/billets/spectacle-improvisation-incubateur1",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2756.png",
+       "imageUrl": "https://tpos.s3.amazonaws.com/events/1NH/25/12/15/001/1nh251215001-1152x648-fr-6924e6db.png",
        "tags": [
         "arts"
        ]
@@ -829,7 +829,7 @@
        "sourceUrl": "https://www.concordia.ca/cuevents/offices/provost/mfsc/2026/12/08/spirituali-tea.html",
        "category": "asso",
        "dance": false,
-       "imageUrl": "img/affiches/3031.jpg",
+       "imageUrl": "https://www.concordia.ca/content/shared/en/events/offices/provost/mfsc/2026/12/08/spirituali-tea.img.png/1784730323428.jpg",
        "tags": [
         "social"
        ]
@@ -848,7 +848,7 @@
        "sourceUrl": "https://ieim.uqam.ca/activites/seminaires-et-conferences/",
        "category": "asso",
        "dance": false,
-       "imageUrl": "img/affiches/2962.png",
+       "imageUrl": "https://ieim.uqam.ca/wp-content/uploads/2022/02/ieim-facebook.png",
        "tags": [
         "etudes"
        ]
@@ -1008,7 +1008,7 @@
         "social",
         "etudes"
        ],
-       "imageUrl": "img/affiches/2935.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/5/c/1/c/600_526223580.jpeg",
        "id": 2935
       },
       {
@@ -1047,7 +1047,7 @@
         "musique"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3030.png",
+       "imageUrl": "https://www.mcgill.ca/sites/all/themes/moriarty/images/mcgill_crest.png",
        "id": 3108
       },
       {
@@ -1064,7 +1064,7 @@
        "sourceUrl": "https://www.meetup.com/montreal-get-in-shape-meetup-group/events/317029469/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2758.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/f/4/600_523322548.jpeg",
        "tags": [
         "sport"
        ]
@@ -1083,7 +1083,7 @@
        "sourceUrl": "https://moments.community/event/6a9fd162-2fe2-4941-bb5f-dc4ce5a05530",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2759.jpg",
+       "imageUrl": "https://moments.community/og/event/6a9fd162-2fe2-4941-bb5f-dc4ce5a05530",
        "tags": [
         "sport",
         "plein-air"
@@ -1105,7 +1105,7 @@
         "musique"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3103.jpg",
+       "imageUrl": "https://d3v2l0729gt15o.cloudfront.net/Classement/_1200x630_crop_center-center_82_none/cmv-facade-entete.jpg?mtime=1737747907",
        "id": 3109
       },
       {
@@ -1122,7 +1122,7 @@
        "sourceUrl": "https://moments.community/event/ae662ede-9d6a-4b12-a1e8-190c2b9af6d4",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2760.jpg",
+       "imageUrl": "https://moments.community/og/event/ae662ede-9d6a-4b12-a1e8-190c2b9af6d4",
        "tags": [
         "social"
        ]
@@ -1179,7 +1179,7 @@
        "sourceUrl": "https://montreal.ca/evenements/contes-dhiver-camille-deslauriers-menard-118285",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2761.jpg",
+       "imageUrl": "https://res.cloudinary.com/villemontreal/image/upload/w_1200,h_630,c_fill/f_auto,dpr_auto,q_auto/v1/portail/ek1jokfikobjpy2jmhrl.png",
        "tags": [
         "arts"
        ]
@@ -1237,7 +1237,7 @@
        "sourceUrl": "https://montreal.ca/evenements/mouvements-nomades-truko-117899",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2763.jpg",
+       "imageUrl": "https://res.cloudinary.com/villemontreal/image/upload/w_1200,h_630,c_fill/f_auto,dpr_auto,q_auto/v1/portail/grflqebjwaxqsxny8ozy.png",
        "tags": [
         "musique",
         "arts"
@@ -1257,7 +1257,7 @@
        "sourceUrl": "https://montreal.ca/evenements/noel-chez-rainbow-118887",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2764.jpg",
+       "imageUrl": "https://res.cloudinary.com/villemontreal/image/upload/w_1200,h_630,c_fill/f_auto,dpr_auto,q_auto/v1/portail/ara0xe0bt17laxrpyszf.jpg",
        "tags": [
         "arts",
         "musique"
@@ -1320,7 +1320,7 @@
         "arts",
         "social"
        ],
-       "imageUrl": "img/affiches/3543.jpg"
+       "imageUrl": "https://www.eventbrite.fr/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1197542920%252F3005297083680%252F1%252Foriginal.20261108-185911%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.502%26fp-y%3D0.412%26s%3Deaa9c501174b47a7f134645ddcdb806d&w=1880&q=75"
       },
       {
        "date": "2026-12-15",
@@ -1339,7 +1339,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3111.jpg",
+       "imageUrl": "https://res.cloudinary.com/hxn9dbuhd/image/upload/c_fill,g_auto,f_jpg,q_auto,w_1200,h_630/v1765204886/organizations/f/2/a/9/f2a92517-1e99-49a1-92e6-aa8a20ab6863/281fe8d1-fa75-46f7-87b1-e0a7650175de.jpg",
        "id": 3111
       },
       {
@@ -1359,7 +1359,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3112.png",
+       "imageUrl": "https://theatredaujourdhui.qc.ca/uploads/359_065_Cohen_Sans-texte_1500x1875.png",
        "id": 3112
       },
       {
@@ -1376,7 +1376,7 @@
        "sourceUrl": "https://moments.community/event/92e4950e-2593-4dc5-85c4-ce7e059e0ac4",
        "category": "groupe",
        "dance": true,
-       "imageUrl": "img/affiches/2765.jpg",
+       "imageUrl": "https://moments.community/og/event/92e4950e-2593-4dc5-85c4-ce7e059e0ac4",
        "tags": [
         "danse",
         "party"
@@ -1399,7 +1399,7 @@
         "social"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3113.jpg",
+       "imageUrl": "https://danzina.com/api/og/cover?src=https%3A%2F%2Fqorebeat.com%2Fmedia%2Fevents%2Fdd3dd4a2625b9b4e4642f3a7ba1e2e270d8039ca9df6de4314b7a90cc56ae20d.jpg&amp;title=Bachata+Nights+Montreal&amp;subtitle=Your+weekly+dance+obsession+featuring+Bachata%2C+Salsa%2C+and+Kizomba.+Weekly+Schedule+Tuesdays%3A+8%3A15+PM+%E2%80%93+12%3A30+A",
        "id": 3113
       },
       {
@@ -1416,7 +1416,7 @@
        "sourceUrl": "https://lepointdevente.com/billets/spectacle-improvisation-incubateur2",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2756.png",
+       "imageUrl": "https://tpos.s3.amazonaws.com/events/1NH/25/12/15/001/1nh251215001-1152x648-fr-6924e6db.png",
        "tags": [
         "arts"
        ]
@@ -1551,7 +1551,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3115.jpg",
+       "imageUrl": "https://theatre.uqam.ca/wp-content/uploads/sites/60/banniere-web_2560x974_est_cid_1-scaled.jpg",
        "id": 3115
       }
      ]
@@ -1693,7 +1693,7 @@
        "sourceUrl": "https://www.loungeasia.com.au/montreal",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2767.webp",
+       "imageUrl": "https://www.loungeasia.com.au/images/community-hello-display.webp",
        "tags": [
         "social"
        ]
@@ -1736,7 +1736,7 @@
         "party"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3118.jpg",
+       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/1200x1800.jpg?mtime=1778757202",
        "id": 3118
       },
       {
@@ -1813,7 +1813,7 @@
        "sourceUrl": "https://calendrier.umontreal.ca/activite/ultrasons-6",
        "category": "asso",
        "dance": false,
-       "imageUrl": "img/affiches/2768.jpg",
+       "imageUrl": "https://calendrier.umontreal.ca/public/calendrier/images_activites_MUSIQUE/Ultrasons_1000x1000px_saison_2026_2027-13.jpg",
        "tags": [
         "musique"
        ]
@@ -1834,7 +1834,7 @@
         "musique"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3103.jpg",
+       "imageUrl": "https://d3v2l0729gt15o.cloudfront.net/Classement/_1200x630_crop_center-center_82_none/cmv-facade-entete.jpg?mtime=1737747907",
        "id": 3119
       },
       {
@@ -1851,7 +1851,7 @@
        "sourceUrl": "https://www.meetup.com/mtlownw/events/zbnqztyjcnbsb/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2769.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/c/8/6/600_535540070.jpeg",
        "tags": [
         "social"
        ]
@@ -1989,7 +1989,7 @@
        "sourceUrl": "https://uqam-ca.libcal.com/event/4095483",
        "category": "asso",
        "dance": false,
-       "imageUrl": "img/affiches/2773.png",
+       "imageUrl": "https://devgj00vx92jb.cloudfront.net/misc/4119/events/7961/2026_12_03_12_57_42.png",
        "tags": [
         "musique"
        ]
@@ -2032,7 +2032,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3121.jpg",
+       "imageUrl": "https://img.casadelpopolo.com/qkc_0x6ZwBcUkbmaxlAqe9hG1_7fBXUiAUgHipWku6E/el:1/aHR0cHM6Ly90ZXNz/ZWxsYXRpb24uczMu/dXMtd2VzdC0wMDEu/YmFja2JsYXplYjIu/Y29tL3c5ZnB2NWRk/cmlhbnpubGZma3No/cHgybWY5cGk",
        "id": 3121
       },
       {
@@ -2073,7 +2073,7 @@
         "arts",
         "musique"
        ],
-       "imageUrl": "img/affiches/3547.jpg"
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1186315910%252F132598715839%252F1%252Foriginal.20260606-195221%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3Dd3f2c2730e4f3406d45036a04602c12e&w=1880&q=75"
       },
       {
        "id": 3386,
@@ -2128,7 +2128,7 @@
        "sourceUrl": "https://calendrier.umontreal.ca/activite/recital-de-piano-fin-baccalaureat-chen-chen",
        "category": "asso",
        "dance": false,
-       "imageUrl": "img/affiches/2774.png",
+       "imageUrl": "https://calendrier.umontreal.ca/public/calendrier/images_activites_MUSIQUE/Piano-1000x1000.png",
        "tags": [
         "musique"
        ]
@@ -2151,7 +2151,7 @@
         "arts",
         "social"
        ],
-       "imageUrl": "img/affiches/3546.jpg"
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1197639738%252F2868175296431%252F1%252Foriginal.20261109-233629%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3D746f8a84a31b8b3687dd11a6f5c41fce&w=1880&q=75"
       },
       {
        "id": 3599,
@@ -2246,7 +2246,7 @@
        "sourceUrl": "https://lepointdevente.com/billets/spectacle-improvisation-incubateur3",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2756.png",
+       "imageUrl": "https://tpos.s3.amazonaws.com/events/1NH/25/12/15/001/1nh251215001-1152x648-fr-6924e6db.png",
        "tags": [
         "arts"
        ]
@@ -2268,7 +2268,7 @@
         "danse"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3124.jpg",
+       "imageUrl": "https://casinos.lotoquebec.com/.imaging/mte/casinos-theme/retinaLrg-1920w/website/casinos/montreal/bars-spectacles/cabaret-du-casino/michael-jackson-legacy/image/MJL-2026_Casino_1400x788.jpg",
        "id": 3124
       },
       {
@@ -2285,7 +2285,7 @@
        "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317601452/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2980.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/1/6/2/600_536197218.jpeg",
        "tags": [
         "sport"
        ]
@@ -2328,7 +2328,7 @@
         "danse"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3125.png",
+       "imageUrl": "https://tpos.s3.amazonaws.com/events/DS6/26/12/16/001/ds6261216001-1152x648-fr-6b087842.png",
        "id": 3125
       },
       {
@@ -2345,7 +2345,7 @@
        "sourceUrl": "http://evelya.co/universite-du-quebec-a-montreal/aeesg/party-de-fin-de-session-boiler-room-8205",
        "category": "asso",
        "dance": true,
-       "imageUrl": "img/affiches/2776.webp",
+       "imageUrl": "https://evelya-lexya-images.s3.amazonaws.com/9a94da0c-3779-4255-90a3-3839a056c3fc",
        "tags": [
         "danse",
         "musique",
@@ -2368,7 +2368,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3115.jpg",
+       "imageUrl": "https://theatre.uqam.ca/wp-content/uploads/sites/60/banniere-web_2560x974_est_cid_1-scaled.jpg",
        "id": 3126
       }
      ]
@@ -2411,7 +2411,7 @@
        "sourceUrl": "https://calendrier.umontreal.ca/activite/udem-en-fete-2026",
        "category": "asso",
        "dance": false,
-       "imageUrl": "img/affiches/3032.jpg",
+       "imageUrl": "https://calendrier.umontreal.ca/public/calendrier/images_activites_BCRP/IM-Calendrier-UdeM_f%C3%AAte2025.jpg",
        "tags": [
         "party",
         "musique",
@@ -2532,7 +2532,7 @@
        "sourceUrl": "https://moments.community/event/46c3d6bf-c0a8-446b-bf9b-c600a8a9c5da",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2778.jpg",
+       "imageUrl": "https://moments.community/og/event/46c3d6bf-c0a8-446b-bf9b-c600a8a9c5da",
        "tags": [
         "jeux"
        ]
@@ -2615,7 +2615,7 @@
         "party"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3118.jpg",
+       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/1200x1800.jpg?mtime=1778757202",
        "id": 3128
       },
       {
@@ -2656,7 +2656,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3129.jpg",
+       "imageUrl": "https://res.cloudinary.com/villemontreal/image/upload/w_1200,h_630,c_fill/f_auto,dpr_auto,q_auto/v1/portail/lhvtxh5vu013k4oulgki.jpg",
        "id": 3129
       },
       {
@@ -2693,7 +2693,7 @@
        "sourceUrl": "https://app.amilia.com/store/en/cats-corner/shop/activities/7236516",
        "category": "groupe",
        "dance": true,
-       "imageUrl": "img/affiches/2779.png",
+       "imageUrl": "https://6efc3dd45ad626511c8a-ef0e6b4126858e8a79b31f28d691f350.ssl.cf2.rackcdn.com//347472b2-f4c9-454e-8b94-8e1a7bf09ed1_Social_Hangout.png",
        "tags": [
         "danse",
         "party",
@@ -2714,7 +2714,7 @@
        "sourceUrl": "https://www.meetup.com/the-sunshine-squad/events/317739730/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/3052.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/5/3/3/1/600_537201297.jpeg",
        "tags": [
         "jeux",
         "social",
@@ -2793,7 +2793,7 @@
        "sourceUrl": "https://evelya.co/en/mc-gill-university/whole-person-care-interest-group/trauma-and-violence-informed-care-workshop-0509",
        "category": "asso",
        "dance": false,
-       "imageUrl": "img/affiches/3062.webp",
+       "imageUrl": "https://evelya-lexya-images.s3.amazonaws.com/5e2b4e8e-f0b5-4715-8735-bf8608aad086",
        "tags": [
         "etudes",
         "social"
@@ -2813,7 +2813,7 @@
        "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317197031/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2981.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
        "tags": [
         "sport"
        ]
@@ -2832,7 +2832,7 @@
        "sourceUrl": "https://www.concordia.ca/cuevents/finearts/music/2026/12/17/arranging_ii_concert.html",
        "category": "asso",
        "dance": false,
-       "imageUrl": "img/affiches/2780.jpg",
+       "imageUrl": "https://www.concordia.ca/content/shared/en/events/finearts/music/2026/12/17/arranging_ii_concert.social.png/1795628205672.jpg",
        "tags": [
         "musique"
        ]
@@ -2854,7 +2854,7 @@
         "musique",
         "arts"
        ],
-       "imageUrl": "img/affiches/2920.jpg",
+       "imageUrl": "https://services-medias.uqam.ca/media/uploads/sites/52/2025/12/25193044/Decembre2026_991x630_02-1.jpg",
        "id": 2920
       },
       {
@@ -2874,7 +2874,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3130.jpg",
+       "imageUrl": "https://applications-media.feverup.com/image/upload/f_auto,ar_15:8,c_fill/fever2/plan/photo/5f49ad6a-f53e-11f0-9b49-6a78e3ffe54b.png",
        "id": 3130
       },
       {
@@ -2971,7 +2971,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3131.webp",
+       "imageUrl": "https://cms.quartierdesspectacles.com/files/images/vitrine/_1600x1066_crop_center-center_none/922214/61047f56-9d5b-52a5-bb96-b08d32fd8954.webp",
        "id": 3131
       },
       {
@@ -3066,7 +3066,7 @@
        "tags": [
         "musique"
        ],
-       "imageUrl": "img/affiches/2921.png",
+       "imageUrl": "https://tpos.s3.amazonaws.com/events/B4Z/26/12/17/001/261217-zach-scott-en-spectacle-petit-campus-17-dec-2026-1152x648-fr-6abbd823.png",
        "id": 2921
       },
       {
@@ -3106,7 +3106,7 @@
         "social"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3132.jpg",
+       "imageUrl": "https://qorebeat.com/og/events/1709?v=2026-10-18T04%3A09%3A37.592604%2B00%3A00",
        "id": 3132
       },
       {
@@ -3144,7 +3144,7 @@
        "sourceUrl": "https://lepointdevente.com:443/tickets/spectacle-improvisation-incubateur4",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2756.png",
+       "imageUrl": "https://tpos.s3.amazonaws.com/events/1NH/25/12/15/001/1nh251215001-1152x648-fr-6924e6db.png",
        "tags": [
         "arts"
        ]
@@ -3166,7 +3166,7 @@
         "danse"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3124.jpg",
+       "imageUrl": "https://casinos.lotoquebec.com/.imaging/mte/casinos-theme/retinaLrg-1920w/website/casinos/montreal/bars-spectacles/cabaret-du-casino/michael-jackson-legacy/image/MJL-2026_Casino_1400x788.jpg",
        "id": 3134
       },
       {
@@ -3183,7 +3183,7 @@
        "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317613554/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2980.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/1/6/2/600_536197218.jpeg",
        "tags": [
         "sport"
        ]
@@ -3263,7 +3263,7 @@
        "sourceUrl": "https://www.zeffy.com/fr-CA/ticketing/party-masque",
        "category": "asso",
        "dance": true,
-       "imageUrl": "img/affiches/2784.jpg",
+       "imageUrl": "https://res.cloudinary.com/hxn9dbuhd/image/upload/c_fill,g_auto,f_jpg,q_auto,w_1200,h_630/v1795827903/organizations/4/8/b/0/48b09e78-5e57-4acd-94cc-31b6dc032ec9/ac5b87ba-3851-4ebd-a884-011bbeb4b6df.png",
        "tags": [
         "danse",
         "musique",
@@ -3326,7 +3326,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3115.jpg",
+       "imageUrl": "https://theatre.uqam.ca/wp-content/uploads/sites/60/banniere-web_2560x974_est_cid_1-scaled.jpg",
        "id": 3135
       },
       {
@@ -3345,7 +3345,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3136.png",
+       "imageUrl": "https://theatre.uqam.ca/wp-content/uploads/sites/60/Creation-sans-titre-1-1.png",
        "id": 3136
       }
      ]
@@ -3431,7 +3431,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3130.jpg",
+       "imageUrl": "https://applications-media.feverup.com/image/upload/f_auto,ar_15:8,c_fill/fever2/plan/photo/5f49ad6a-f53e-11f0-9b49-6a78e3ffe54b.png",
        "id": 3138
       },
       {
@@ -3470,7 +3470,7 @@
        "tags": [
         "social"
        ],
-       "imageUrl": "img/affiches/2922.jpg",
+       "imageUrl": "https://www.etsmtl.ca/uploads/_seoSocialShareImage/OG.jpg",
        "id": 2922
       },
       {
@@ -3487,7 +3487,7 @@
        "sourceUrl": "https://www.meetup.com/cestlavie/events/317483460/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/3053.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/e/5/8/6/600_515758758.jpeg",
        "tags": [
         "social",
         "jeux"
@@ -3527,7 +3527,7 @@
        "sourceUrl": "https://lepointdevente.com/billets/B4Z261218001",
        "category": "groupe",
        "dance": true,
-       "imageUrl": "img/affiches/2786.png",
+       "imageUrl": "https://tpos.s3.amazonaws.com/events/B4Z/26/03/20/002/b4z260320002-1152x648-fr-696fe246.png",
        "tags": [
         "danse",
         "party"
@@ -3551,7 +3551,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3139.jpg",
+       "imageUrl": "https://assets.tohu.ca/production/files/_1200x630_crop_center-center_82_none_ns/TOHU_28022026_-32.jpg?mtime=1794343696",
        "id": 3139
       },
       {
@@ -3568,7 +3568,7 @@
        "sourceUrl": "https://www.meetup.com/montreal-private-board-game-club/events/317622237/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2787.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/8/2/4/5/600_536253349.jpeg",
        "tags": [
         "jeux"
        ]
@@ -3591,7 +3591,7 @@
         "party"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3118.jpg",
+       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/1200x1800.jpg?mtime=1778757202",
        "id": 3140
       },
       {
@@ -3620,7 +3620,7 @@
        "date": "2026-12-18",
        "endTime": "21:00",
        "host": "AGEUR (UQAM)",
-       "imageUrl": "img/affiches/2940.webp",
+       "imageUrl": "https://evelya-lexya-images.s3.amazonaws.com/00579c7f-f5ac-4e95-bf24-1af42996cb27",
        "note": "Souper des fêtes de l'association étudiante en urbanisme de l'UQAM.",
        "price": "27,73 $",
        "sourceUrl": "https://evelya.co/en/universite-du-quebec-a-montreal/ageur/souper-des-fetes-de-l-ageur-6479",
@@ -3660,7 +3660,7 @@
        "date": "2026-12-18",
        "endTime": null,
        "host": "ODÉNUM (UdeM)",
-       "imageUrl": "img/affiches/2941.webp",
+       "imageUrl": "https://evelya-lexya-images.s3.amazonaws.com/56652b3d-2e74-4714-8925-1a63c712a1ad",
        "note": "Soirée jeux de l'Organisation des étudiant.e.s Noir.e.s de l'UdeM, dès 18 h 30.",
        "price": "Gratuit",
        "sourceUrl": "https://evelya.co/en/universite-de-montreal/organisation-des-etudiant-e-s-noir-e-s-de-l-universite-de-montreal/game-night-7759",
@@ -3730,7 +3730,7 @@
        "sourceUrl": "https://moments.community/event/e5ad392d-71eb-4c8b-94f4-29f2fde48b2a",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2789.jpg",
+       "imageUrl": "https://moments.community/og/event/e5ad392d-71eb-4c8b-94f4-29f2fde48b2a",
        "tags": [
         "jeux",
         "social"
@@ -3750,7 +3750,7 @@
        "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317623138/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2981.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
        "tags": [
         "sport"
        ]
@@ -3772,7 +3772,7 @@
         "musique",
         "arts"
        ],
-       "imageUrl": "img/affiches/2920.jpg",
+       "imageUrl": "https://services-medias.uqam.ca/media/uploads/sites/52/2025/12/25193044/Decembre2026_991x630_02-1.jpg",
        "id": 2923
       },
       {
@@ -3808,7 +3808,7 @@
        "sourceUrl": "https://montreal.ca/evenements/le-noel-de-buzz-cuivres-120254",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2790.jpg",
+       "imageUrl": "https://res.cloudinary.com/villemontreal/image/upload/w_1200,h_630,c_fill/f_auto,dpr_auto,q_auto/v1/portail/wejk6khdqtmt9nvdsl5b.png",
        "tags": [
         "musique"
        ]
@@ -3941,7 +3941,7 @@
        "sourceUrl": "https://lepointdevente.com/billets/w1s261218001",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2791.png",
+       "imageUrl": "https://tpos.s3.amazonaws.com/events/W1S/26/12/18/001/w1s261218001-1152x648-fr-6affce7f.png",
        "tags": [
         "arts"
        ]
@@ -3964,7 +3964,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3131.webp",
+       "imageUrl": "https://cms.quartierdesspectacles.com/files/images/vitrine/_1600x1066_crop_center-center_none/922214/61047f56-9d5b-52a5-bb96-b08d32fd8954.webp",
        "id": 3143
       },
       {
@@ -4001,7 +4001,7 @@
        "sourceUrl": "https://lepointdevente.com/billets/spectacle-improvisation-incubateur5",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2756.png",
+       "imageUrl": "https://tpos.s3.amazonaws.com/events/1NH/25/12/15/001/1nh251215001-1152x648-fr-6924e6db.png",
        "tags": [
         "arts"
        ]
@@ -4023,7 +4023,7 @@
         "danse"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3124.jpg",
+       "imageUrl": "https://casinos.lotoquebec.com/.imaging/mte/casinos-theme/retinaLrg-1920w/website/casinos/montreal/bars-spectacles/cabaret-du-casino/michael-jackson-legacy/image/MJL-2026_Casino_1400x788.jpg",
        "id": 3144
       },
       {
@@ -4059,7 +4059,7 @@
        "sourceUrl": "https://uqam-ca.libcal.com/event/4095855",
        "category": "asso",
        "dance": false,
-       "imageUrl": "img/affiches/2793.jpg",
+       "imageUrl": "https://devgj00vx92jb.cloudfront.net/misc/4119/events/7961/2026_12_03_12_52_20.jpg",
        "tags": [
         "musique"
        ]
@@ -4102,7 +4102,7 @@
         "social"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3145.jpg",
+       "imageUrl": "https://qorebeat.com/og/events/864?v=2026-09-03T14%3A44%3A21.497436%2B00%3A00",
        "id": 3145
       },
       {
@@ -4119,7 +4119,7 @@
        "sourceUrl": "https://stayhappening.com/e/latin-groove-end-of-session-montreal-E2IT04XFGW7",
        "category": "groupe",
        "dance": true,
-       "imageUrl": "img/affiches/2794.jpg",
+       "imageUrl": "https://cdn.stayhappening.com/events1/banners/96826e0ad734e18bf70279e5155a8aca442ff4f133dfe2c38d5739f14336d405-rimg-w960-h504-dc080818-gmir?v=1795641112",
        "tags": [
         "danse",
         "party"
@@ -4402,7 +4402,7 @@
        "sourceUrl": "https://www.meetup.com/montreal-soccer-meetup/events/317624882/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2796.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/8/4/0/d/600_537093805.jpeg",
        "tags": [
         "sport"
        ]
@@ -4484,7 +4484,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3115.jpg",
+       "imageUrl": "https://theatre.uqam.ca/wp-content/uploads/sites/60/banniere-web_2560x974_est_cid_1-scaled.jpg",
        "id": 3149
       },
       {
@@ -4591,7 +4591,7 @@
         "sport"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3150.jpg",
+       "imageUrl": "https://www.parcjeandrapeau.com/medias/images/header/patinoire-patin-glace-activite-hiver-montreal-1920x700.jpg",
        "id": 3150
       },
       {
@@ -4671,7 +4671,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3130.jpg",
+       "imageUrl": "https://applications-media.feverup.com/image/upload/f_auto,ar_15:8,c_fill/fever2/plan/photo/5f49ad6a-f53e-11f0-9b49-6a78e3ffe54b.png",
        "id": 3151
       },
       {
@@ -4692,7 +4692,7 @@
         "sport"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3152.jpg",
+       "imageUrl": "https://assets.tohu.ca/production/files/_1200x630_crop_center-center_82_none_ns/TOHU_28022026_-36_2026-11-16-175914_vaxm.jpg?mtime=1794851954",
        "id": 3152
       },
       {
@@ -4748,7 +4748,7 @@
        "sourceUrl": "https://www.meetup.com/volley-urbain/events/317632492/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2799.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/b/5/a/c/600_536806508.jpeg",
        "tags": [
         "sport"
        ]
@@ -4770,7 +4770,7 @@
         "musique"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3153.png",
+       "imageUrl": "https://assets.tohu.ca/production/files/_1200x630_crop_center-center_82_none_ns/TH26-27_1920X1080_OZ.png?mtime=1783779863",
        "id": 3153
       },
       {
@@ -4826,7 +4826,7 @@
        "sourceUrl": "https://www.meetup.com/montreal-5a7-happy-hour-social/events/317633894/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2800.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/d/4/7/a/600_536454394.jpeg",
        "tags": [
         "jeux",
         "social"
@@ -4891,7 +4891,7 @@
         "party"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3154.png",
+       "imageUrl": "https://static.rmnt.cloud/var/site/storage/images/8/7/6/3/723678-7-eng-GB/e11b417e13f2-Site-web-resize-1-.png",
        "id": 3154
       },
       {
@@ -4975,7 +4975,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3155.jpg",
+       "imageUrl": "https://res.cloudinary.com/hxn9dbuhd/image/upload/c_fill,g_auto,f_jpg,q_auto,w_1200,h_630/v1796066217/organizations/7/c/7/3/7c73d33e-3e32-42cc-8183-5a3993db19b4/fe49c778-77a7-45a2-9cd1-51899e944c53.png",
        "id": 3155
       },
       {
@@ -4996,7 +4996,7 @@
         "party"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3118.jpg",
+       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/1200x1800.jpg?mtime=1778757202",
        "id": 3156
       },
       {
@@ -5013,7 +5013,7 @@
        "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/316955489/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2985.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/3/5/5/600_489697717.jpeg",
        "tags": [
         "sport"
        ]
@@ -5077,7 +5077,7 @@
         "bouffe",
         "social"
        ],
-       "imageUrl": "img/affiches/2926.jpg",
+       "imageUrl": "https://res.cloudinary.com/hxn9dbuhd/image/upload/c_fill,g_auto,f_jpg,q_auto,w_1200,h_630/v1795058730/organizations/8/5/8/0/858092ce-a1e3-4c67-ab15-3e0ee074ccd7/5c39f67f-54e4-4eda-9113-30b5ef601557.png",
        "id": 2926
       },
       {
@@ -5094,7 +5094,7 @@
        "sourceUrl": "https://www.zeffy.com/fr-CA/ticketing/lsmf-community-christmas-celebration--2026",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2926.jpg",
+       "imageUrl": "https://res.cloudinary.com/hxn9dbuhd/image/upload/c_fill,g_auto,f_jpg,q_auto,w_1200,h_630/v1795058730/organizations/8/5/8/0/858092ce-a1e3-4c67-ab15-3e0ee074ccd7/5c39f67f-54e4-4eda-9113-30b5ef601557.png",
        "tags": [
         "bouffe",
         "musique",
@@ -5198,7 +5198,7 @@
        "sourceUrl": "https://www.zeffy.com/fr-CA/ticketing/au-coeur-de-lhiver",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2803.jpg",
+       "imageUrl": "https://res.cloudinary.com/hxn9dbuhd/image/upload/c_fill,g_auto,f_jpg,q_auto,w_1200,h_630/v1795566716/organizations/d/e/0/2/de024dce-dc75-4053-aa17-61d54595cd3d/7d75c75f-9243-4cae-a787-caa585c554fc.png",
        "tags": [
         "musique"
        ]
@@ -5220,7 +5220,7 @@
         "musique",
         "arts"
        ],
-       "imageUrl": "img/affiches/2920.jpg",
+       "imageUrl": "https://services-medias.uqam.ca/media/uploads/sites/52/2025/12/25193044/Decembre2026_991x630_02-1.jpg",
        "id": 2927
       },
       {
@@ -5237,7 +5237,7 @@
        "sourceUrl": "https://calendrier.umontreal.ca/activite/latelier-de-gamelan-et-giri-kedaton-en-concert-2",
        "category": "asso",
        "dance": false,
-       "imageUrl": "img/affiches/3035.jpg",
+       "imageUrl": "https://calendrier.umontreal.ca/public/calendrier/images_activites_MUSIQUE/ATELIE_1_01.JPG",
        "tags": [
         "musique"
        ]
@@ -5294,7 +5294,7 @@
        "sourceUrl": "https://www.meetup.com/montreal-indoor-volleyball-meetup-group/events/317436892/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2804.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/8/6/a/3/600_517594467.jpeg",
        "tags": [
         "sport"
        ]
@@ -5396,7 +5396,7 @@
        "sourceUrl": "https://moments.community/event/d5e6db24-80f5-413a-b4f4-89e2469bcff0",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2805.jpg",
+       "imageUrl": "https://moments.community/og/event/d5e6db24-80f5-413a-b4f4-89e2469bcff0",
        "tags": [
         "social"
        ]
@@ -5418,7 +5418,7 @@
         "danse"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3124.jpg",
+       "imageUrl": "https://casinos.lotoquebec.com/.imaging/mte/casinos-theme/retinaLrg-1920w/website/casinos/montreal/bars-spectacles/cabaret-du-casino/michael-jackson-legacy/image/MJL-2026_Casino_1400x788.jpg",
        "id": 3159
       },
       {
@@ -5456,7 +5456,7 @@
         "party"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3160.png",
+       "imageUrl": "https://media.abcdancer.com/events/og/1d0a3010-0414704845.png",
        "id": 3160
       },
       {
@@ -5476,7 +5476,7 @@
         "social"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3161.png",
+       "imageUrl": "https://media.abcdancer.com/events/og/c51d8484-e4fb04fab9.png",
        "id": 3161
       },
       {
@@ -5493,7 +5493,7 @@
        "sourceUrl": "https://allevents.in/montreal/super-sky-live-and-christmas-party/100002004855662255",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/3034.jpg",
+       "imageUrl": "https://cdn-az.allevents.in/events3/banners/a2ddca377cdbb96d6f595ce127284e694b6e948104afce4afbca775d13fe64cb-rimg-w1200-h675-dc080808-gmir.jpg?v=1794895531",
        "tags": [
         "party",
         "musique"
@@ -5557,7 +5557,7 @@
         "danse"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3162.jpg",
+       "imageUrl": "https://res.cloudinary.com/hxn9dbuhd/image/upload/c_fill,g_auto,f_jpg,q_auto,w_1200,h_630/v1794888183/organizations/a/5/7/e/a57e45dc-ec13-4d1d-b9c1-176559a55284/510810b9-aa97-4f81-bb4d-8d3444252b3c.png",
        "id": 3162
       },
       {
@@ -5678,7 +5678,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3115.jpg",
+       "imageUrl": "https://theatre.uqam.ca/wp-content/uploads/sites/60/banniere-web_2560x974_est_cid_1-scaled.jpg",
        "id": 3164
       }
      ]
@@ -5704,7 +5704,7 @@
         "sport"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3165.jpg",
+       "imageUrl": "https://res.cloudinary.com/hxn9dbuhd/image/upload/c_fill,g_auto,f_jpg,q_auto,w_1200,h_630/v1793390863/organizations/3/4/e/e/34eea429-0e82-481d-9b53-7221cbcaccaa/41052da0-0fff-4903-aedf-7abdc181a3ad.png",
        "id": 3165
       },
       {
@@ -5745,7 +5745,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3166.jpg",
+       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/OM_Airsdefetes_2400x1035px.jpg?mtime=1777313023",
        "id": 3166
       },
       {
@@ -5785,7 +5785,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3130.jpg",
+       "imageUrl": "https://applications-media.feverup.com/image/upload/f_auto,ar_15:8,c_fill/fever2/plan/photo/5f49ad6a-f53e-11f0-9b49-6a78e3ffe54b.png",
        "id": 3167
       },
       {
@@ -5806,7 +5806,7 @@
         "sport"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3152.jpg",
+       "imageUrl": "https://assets.tohu.ca/production/files/_1200x630_crop_center-center_82_none_ns/TOHU_28022026_-36_2026-11-16-175914_vaxm.jpg?mtime=1794851954",
        "id": 3168
       },
       {
@@ -5823,7 +5823,7 @@
        "sourceUrl": "https://www.meetup.com/montreal-games-meetup/events/317475112/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2807.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/b/2/a/5/600_517365733.jpeg",
        "tags": [
         "jeux"
        ]
@@ -5846,7 +5846,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3169.jpg",
+       "imageUrl": "https://noeldansleparc.com/wp-content/uploads/2025/12/ambiance-noel3.jpg",
        "id": 3169
       },
       {
@@ -5886,7 +5886,7 @@
         "musique"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3153.png",
+       "imageUrl": "https://assets.tohu.ca/production/files/_1200x630_crop_center-center_82_none_ns/TH26-27_1920X1080_OZ.png?mtime=1783779863",
        "id": 3170
       },
       {
@@ -5924,7 +5924,7 @@
        "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317648644/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2981.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
        "tags": [
         "sport"
        ]
@@ -5966,7 +5966,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3172.jpg",
+       "imageUrl": "https://res.cloudinary.com/villemontreal/image/upload/w_1200,h_630,c_fill/f_auto,dpr_auto,q_auto/v1/portail/ipnbfr0n38kdc5kyt80m.jpg",
        "id": 3172
       },
       {
@@ -5986,7 +5986,7 @@
         "social",
         "jeux"
        ],
-       "imageUrl": "img/affiches/2937.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/a/0/5/0/600_530981040.jpeg",
        "id": 2937
       },
       {
@@ -6003,7 +6003,7 @@
        "sourceUrl": "https://www.meetup.com/meetup-group-qmgxmost/events/317649135/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2808.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/4/e/3/6/600_536900022.jpeg",
        "tags": [
         "social"
        ]
@@ -6025,7 +6025,7 @@
         "social"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3173.png",
+       "imageUrl": "https://media.abcdancer.com/events/og/1eef6a9b-e4f43e36db.png",
        "id": 3173
       },
       {
@@ -6042,7 +6042,7 @@
        "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317650140/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2981.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
        "tags": [
         "sport"
        ]
@@ -6081,7 +6081,7 @@
        "sourceUrl": "https://www.meetup.com/petiterevmtl/events/317698330/",
        "category": "groupe",
        "dance": true,
-       "imageUrl": "img/affiches/2809.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/d/f/1/f/600_537417119.jpeg",
        "tags": [
         "danse",
         "bouffe",
@@ -6102,7 +6102,7 @@
        "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317338615/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2981.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
        "tags": [
         "sport"
        ]
@@ -6121,7 +6121,7 @@
        "sourceUrl": "https://www.zeffy.com/fr-CA/ticketing/un-noel-de-jaydes",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2810.jpg",
+       "imageUrl": "https://res.cloudinary.com/hxn9dbuhd/image/upload/c_fill,g_auto,f_jpg,q_auto,w_1200,h_630/v1794966210/organizations/9/d/2/f/9d2ff876-cab5-44aa-b81b-0fb54087fba2/591cb277-b5fa-4802-bb62-7073cd7ed0e1.png",
        "tags": [
         "musique"
        ]
@@ -6164,7 +6164,7 @@
         "social",
         "etudes"
        ],
-       "imageUrl": "img/affiches/2938.png",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/3/4/7/5/600_480253429.jpeg",
        "id": 2938
       },
       {
@@ -6185,7 +6185,7 @@
         "party"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3118.jpg",
+       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/1200x1800.jpg?mtime=1778757202",
        "id": 3174
       },
       {
@@ -6205,7 +6205,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3175.jpg",
+       "imageUrl": "https://applications-media.feverup.com/image/upload/f_auto,ar_15:8,c_fill/fever2/plan/photo/29d9039a-3f97-11f0-a133-ba224b2289eb.jpg",
        "id": 3175
       },
       {
@@ -6225,7 +6225,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3176.jpg",
+       "imageUrl": "https://res.cloudinary.com/hxn9dbuhd/image/upload/c_fill,g_auto,f_jpg,q_auto,w_1200,h_630/v1795279802/organizations/7/9/9/9/7999a27b-294d-419e-bcef-28f27208662c/368ce836-4ccf-4c0d-9819-18f81313ef71.png",
        "id": 3176
       },
       {
@@ -6242,7 +6242,7 @@
        "sourceUrl": "https://www.meetup.com/authentic-montreal/events/317143319/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/3055.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/b/2/4/7/600_527805639.jpeg",
        "tags": [
         "social",
         "jeux"
@@ -6323,7 +6323,7 @@
         "musique",
         "arts"
        ],
-       "imageUrl": "img/affiches/2920.jpg",
+       "imageUrl": "https://services-medias.uqam.ca/media/uploads/sites/52/2025/12/25193044/Decembre2026_991x630_02-1.jpg",
        "id": 2928
       },
       {
@@ -6363,7 +6363,7 @@
         "plein-air"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3169.jpg",
+       "imageUrl": "https://noeldansleparc.com/wp-content/uploads/2025/12/ambiance-noel3.jpg",
        "id": 3179
       },
       {
@@ -6399,7 +6399,7 @@
        "sourceUrl": "https://calendrier.umontreal.ca/activite/lensemble-doscillateurs-et-la-chorale-de-ludem-en-concert",
        "category": "asso",
        "dance": false,
-       "imageUrl": "img/affiches/2812.jpg",
+       "imageUrl": "https://calendrier.umontreal.ca/public/calendrier/images_activites_MUSIQUE/Oscillateurs_et_Chorale_1000x1000px_saison_2026_2027-6.jpg",
        "tags": [
         "musique"
        ]
@@ -6460,7 +6460,7 @@
         "danse"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3124.jpg",
+       "imageUrl": "https://casinos.lotoquebec.com/.imaging/mte/casinos-theme/retinaLrg-1920w/website/casinos/montreal/bars-spectacles/cabaret-du-casino/michael-jackson-legacy/image/MJL-2026_Casino_1400x788.jpg",
        "id": 3180
       },
       {
@@ -6479,7 +6479,7 @@
         "musique"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3181.jpg",
+       "imageUrl": "https://res.cloudinary.com/hxn9dbuhd/image/upload/c_fill,g_auto,f_jpg,q_auto,w_1200,h_630/v1794620800/organizations/c/0/6/3/c063a29e-faed-453c-9259-2890545d4feb/184c21c9-8b0a-468c-8187-b59ee720f929.png",
        "id": 3181
       },
       {
@@ -6558,7 +6558,7 @@
         "social",
         "plein-air"
        ],
-       "imageUrl": "img/affiches/2813.png",
+       "imageUrl": "https://noelmontreal.ca/grandmarchedenoel/wp-content/uploads/sites/3/2026/11/GMN_homepage.png",
        "id": 2813
       },
       {
@@ -6600,7 +6600,7 @@
         "social",
         "plein-air"
        ],
-       "imageUrl": "img/affiches/2814.png",
+       "imageUrl": "https://noelmontreal.ca/villagedenoel/wp-content/uploads/sites/2/2026/11/VNM_homepage-1024x1024.png",
        "id": 2814
       },
       {
@@ -6619,7 +6619,7 @@
        "tags": [
         "musique"
        ],
-       "imageUrl": "img/affiches/2816.png",
+       "imageUrl": "https://assets.fabriquenotredame.ca/production/Temps-des-fetes/_1200x630_crop_center-center_82_none/Rendez-vous-musicaux-des-fetes.png?mtime=1762965047",
        "id": 2816
       },
       {
@@ -6640,7 +6640,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3182.jpg",
+       "imageUrl": "https://applications-media.feverup.com/image/upload/f_auto,ar_15:8,c_fill/fever2/plan/photo/fd9b5ad6-8495-4ef8-b86c-66b3255c96e0.jpeg",
        "id": 3182
       },
       {
@@ -6698,7 +6698,7 @@
         "musique"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3103.jpg",
+       "imageUrl": "https://d3v2l0729gt15o.cloudfront.net/Classement/_1200x630_crop_center-center_82_none/cmv-facade-entete.jpg?mtime=1737747907",
        "id": 3183
       },
       {
@@ -6718,7 +6718,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3184.jpg",
+       "imageUrl": "https://www.cvm.qc.ca/wp-content/uploads/Faites_gaffe_EVENEMENT-2.jpg",
        "id": 3184
       },
       {
@@ -6759,7 +6759,7 @@
         "plein-air",
         "social"
        ],
-       "imageUrl": "img/affiches/3169.jpg",
+       "imageUrl": "https://noeldansleparc.com/wp-content/uploads/2025/12/ambiance-noel3.jpg",
        "id": 2818
       },
       {
@@ -6776,7 +6776,7 @@
        "sourceUrl": "https://latindancemtl.ca/series/lundi-salsa-loma-2/",
        "category": "groupe",
        "dance": true,
-       "imageUrl": "img/affiches/2944.png",
+       "imageUrl": "https://latindancemtl.ca/wp-content/uploads/2026/12/ldm-filler-lundi-loma.png",
        "tags": [
         "danse",
         "party"
@@ -6796,7 +6796,7 @@
        "sourceUrl": "https://rideauvert.qc.ca/piece/page/3/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2996.png",
+       "imageUrl": "https://rideauvert.qc.ca/app/uploads/2016/03/facebookDisplayLink.png",
        "tags": [
         "arts"
        ]
@@ -6837,7 +6837,7 @@
        "tags": [
         "musique"
        ],
-       "imageUrl": "img/affiches/2820.jpg",
+       "imageUrl": "https://casinos.lotoquebec.com/.imaging/mte/casinos-theme/retinaLrg-1920w/website/casinos/montreal/bars-spectacles/cabaret-du-casino/marc-hervieux-noel-big-band/image/Marc-Hervieux-NBB-2026_Siteweb_1400x788.jpg",
        "id": 2820
       },
       {
@@ -6877,7 +6877,7 @@
         "social"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3185.png",
+       "imageUrl": "https://www.bachataworld.com/events/chaleur-tropicale-monday-latin-social-montreal-2026-12-07/opengraph-image?3e01aa2ab64235be",
        "id": 3185
       },
       {
@@ -6896,7 +6896,7 @@
        "tags": [
         "arts"
        ],
-       "imageUrl": "img/affiches/2822.jpg",
+       "imageUrl": "https://www.cinematheque.qc.ca/workspace/uploads/projections/gandahar_image_06_res-fr-1792500063.jpg",
        "id": 2822
       },
       {
@@ -6937,7 +6937,7 @@
         "social"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3186.png",
+       "imageUrl": "https://media.abcdancer.com/events/og/77a3709a-f897a9a4fa.png",
        "id": 3186
       },
       {
@@ -6957,7 +6957,7 @@
         "danse"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3187.png",
+       "imageUrl": "https://tpos.s3.amazonaws.com/events/T2M/26/12/21/001/partyfinsessionsensas-1152x648-fr-6aedf9b4.png",
        "id": 3187
       }
      ]
@@ -6985,7 +6985,7 @@
         "social",
         "plein-air"
        ],
-       "imageUrl": "img/affiches/2813.png",
+       "imageUrl": "https://noelmontreal.ca/grandmarchedenoel/wp-content/uploads/sites/3/2026/11/GMN_homepage.png",
        "id": 2823
       },
       {
@@ -7027,7 +7027,7 @@
         "social",
         "plein-air"
        ],
-       "imageUrl": "img/affiches/2814.png",
+       "imageUrl": "https://noelmontreal.ca/villagedenoel/wp-content/uploads/sites/2/2026/11/VNM_homepage-1024x1024.png",
        "id": 2824
       },
       {
@@ -7044,7 +7044,7 @@
        "sourceUrl": "https://montreal.ca/evenements?dc_relation.url=/lieux/bibliotheque-benny",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2998.png",
+       "imageUrl": "https://res.cloudinary.com/villemontreal/image/upload/w_1200,h_630,c_fill/f_auto,dpr_auto,q_auto/v1/portail/cbe44hsm29h9rkbfynli.png",
        "tags": [
         "social",
         "etudes"
@@ -7066,7 +7066,7 @@
        "tags": [
         "sport"
        ],
-       "imageUrl": "img/affiches/2826.jpg",
+       "imageUrl": "https://res.cloudinary.com/villemontreal/image/upload/w_1200,h_630,c_fill/f_auto,dpr_auto,q_auto/v1/portail/srls2aelpw7pvn1jzu79.jpg",
        "id": 2826
       },
       {
@@ -7085,7 +7085,7 @@
        "tags": [
         "sport"
        ],
-       "imageUrl": "img/affiches/2758.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/f/4/600_523322548.jpeg",
        "id": 2827
       },
       {
@@ -7125,7 +7125,7 @@
         "musique",
         "social"
        ],
-       "imageUrl": "img/affiches/2829.jpg",
+       "imageUrl": "https://images.ctfassets.net/3yxl57nu0yl4/7jAM4wCt685JA0D1ALrsef/6ce1a679b8ae3870e45059e0cc1303b7/choir_choir_choir_2026.jpg",
        "id": 2829
       },
       {
@@ -7142,7 +7142,7 @@
        "sourceUrl": "https://www.meetup.com/studio42/events/317684452/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/3056.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/b/c/c/8/600_537408328.jpeg",
        "tags": [
         "jeux",
         "social"
@@ -7164,7 +7164,7 @@
        "tags": [
         "musique"
        ],
-       "imageUrl": "img/affiches/2830.jpg",
+       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/NoelCharlieBrown_2400x1035.jpg?mtime=1768790277",
        "id": 2830
       },
       {
@@ -7183,7 +7183,7 @@
        "tags": [
         "social"
        ],
-       "imageUrl": "img/affiches/2832.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/4/6/9/7/600_531738071.jpeg",
        "id": 2832
       },
       {
@@ -7204,7 +7204,7 @@
         "plein-air",
         "social"
        ],
-       "imageUrl": "img/affiches/3169.jpg",
+       "imageUrl": "https://noeldansleparc.com/wp-content/uploads/2025/12/ambiance-noel3.jpg",
        "id": 2828
       },
       {
@@ -7221,7 +7221,7 @@
        "sourceUrl": "https://rideauvert.qc.ca/piece/page/3/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2996.png",
+       "imageUrl": "https://rideauvert.qc.ca/app/uploads/2016/03/facebookDisplayLink.png",
        "tags": [
         "arts"
        ]
@@ -7244,7 +7244,7 @@
         "arts",
         "musique"
        ],
-       "imageUrl": "img/affiches/2835.jpg",
+       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/CN2026_2400x1035.jpg?mtime=1793804313",
        "id": 2835
       },
       {
@@ -7264,7 +7264,7 @@
         "musique",
         "arts"
        ],
-       "imageUrl": "img/affiches/2833.jpg",
+       "imageUrl": "https://devgj00vx92jb.cloudfront.net/misc/4119/events/7961/2026_12_03_12_54_14.jpg",
        "id": 2833
       },
       {
@@ -7284,7 +7284,7 @@
         "arts",
         "musique"
        ],
-       "imageUrl": "img/affiches/2836.jpg",
+       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/Grease_1000x1500.jpg?mtime=1778757306",
        "id": 2836
       },
       {
@@ -7304,7 +7304,7 @@
         "musique",
         "danse"
        ],
-       "imageUrl": "img/affiches/2834.jpg",
+       "imageUrl": "https://casinos.lotoquebec.com/.imaging/mte/casinos-theme/retinaLrg-1920w/website/casinos/montreal/bars-spectacles/cabaret-du-casino/la-bottine-souriante-50e-anniversaire/image/Bottine-souriante-2026_Siteweb_1400x788.jpg",
        "id": 2834
       },
       {
@@ -7364,7 +7364,7 @@
         "social"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3188.jpg",
+       "imageUrl": "https://qorebeat.com/og/events/1764?v=2026-10-23T04%3A00%3A48.418754%2B00%3A00",
        "id": 3188
       },
       {
@@ -7424,7 +7424,7 @@
        "tags": [
         "arts"
        ],
-       "imageUrl": "img/affiches/2840.png",
+       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/PangSunYatSe_2400x1035.png?mtime=1793065399",
        "id": 2840
       },
       {
@@ -7471,7 +7471,7 @@
         "sport"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3150.jpg",
+       "imageUrl": "https://www.parcjeandrapeau.com/medias/images/header/patinoire-patin-glace-activite-hiver-montreal-1920x700.jpg",
        "id": 3189
       },
       {
@@ -7492,7 +7492,7 @@
         "social",
         "plein-air"
        ],
-       "imageUrl": "img/affiches/2813.png",
+       "imageUrl": "https://noelmontreal.ca/grandmarchedenoel/wp-content/uploads/sites/3/2026/11/GMN_homepage.png",
        "id": 2841
       },
       {
@@ -7534,7 +7534,7 @@
         "social",
         "plein-air"
        ],
-       "imageUrl": "img/affiches/2814.png",
+       "imageUrl": "https://noelmontreal.ca/villagedenoel/wp-content/uploads/sites/2/2026/11/VNM_homepage-1024x1024.png",
        "id": 2842
       },
       {
@@ -7553,7 +7553,7 @@
        "tags": [
         "musique"
        ],
-       "imageUrl": "img/affiches/2816.png",
+       "imageUrl": "https://assets.fabriquenotredame.ca/production/Temps-des-fetes/_1200x630_crop_center-center_82_none/Rendez-vous-musicaux-des-fetes.png?mtime=1762965047",
        "id": 2844
       },
       {
@@ -7574,7 +7574,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3154.png",
+       "imageUrl": "https://static.rmnt.cloud/var/site/storage/images/8/7/6/3/723678-7-eng-GB/e11b417e13f2-Site-web-resize-1-.png",
        "id": 3190
       },
       {
@@ -7595,7 +7595,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3182.jpg",
+       "imageUrl": "https://applications-media.feverup.com/image/upload/f_auto,ar_15:8,c_fill/fever2/plan/photo/fd9b5ad6-8495-4ef8-b86c-66b3255c96e0.jpeg",
        "id": 3191
       },
       {
@@ -7614,7 +7614,7 @@
        "tags": [
         "sport"
        ],
-       "imageUrl": "img/affiches/2826.jpg",
+       "imageUrl": "https://res.cloudinary.com/villemontreal/image/upload/w_1200,h_630,c_fill/f_auto,dpr_auto,q_auto/v1/portail/srls2aelpw7pvn1jzu79.jpg",
        "id": 2845
       },
       {
@@ -7693,7 +7693,7 @@
        "tags": [
         "social"
        ],
-       "imageUrl": "img/affiches/2769.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/c/8/6/600_535540070.jpeg",
        "id": 2848
       },
       {
@@ -7714,7 +7714,7 @@
         "plein-air",
         "social"
        ],
-       "imageUrl": "img/affiches/3169.jpg",
+       "imageUrl": "https://noeldansleparc.com/wp-content/uploads/2025/12/ambiance-noel3.jpg",
        "id": 2849
       },
       {
@@ -7731,7 +7731,7 @@
        "sourceUrl": "https://rideauvert.qc.ca/piece/page/3/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2996.png",
+       "imageUrl": "https://rideauvert.qc.ca/app/uploads/2016/03/facebookDisplayLink.png",
        "tags": [
         "arts"
        ]
@@ -7754,7 +7754,7 @@
         "arts",
         "musique"
        ],
-       "imageUrl": "img/affiches/2835.jpg",
+       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/CN2026_2400x1035.jpg?mtime=1793804313",
        "id": 2850
       },
       {
@@ -7794,7 +7794,7 @@
        "tags": [
         "arts"
        ],
-       "imageUrl": "img/affiches/2852.jpg",
+       "imageUrl": "https://www.cinematheque.qc.ca/workspace/uploads/projections/santa-claus-is-a-stinker-fr-1632494377-fr-1636057790.jpg",
        "id": 2852
       },
       {
@@ -7876,7 +7876,7 @@
         "danse"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3194.png",
+       "imageUrl": "https://tpos.s3.amazonaws.com/events/DS6/26/12/23/001/ds6261223001-1152x648-fr-6b0878a5.png",
        "id": 3194
       }
      ]
@@ -7904,7 +7904,7 @@
         "plein-air",
         "social"
        ],
-       "imageUrl": "img/affiches/2853.jpg",
+       "imageUrl": "https://cmsphoto.ww-cdn.com/resizeapi/5d37bbbb300b82228cc781eeddaba31541b4fd31/3200/-1/",
        "id": 2853
       },
       {
@@ -7924,7 +7924,7 @@
         "sport"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3150.jpg",
+       "imageUrl": "https://www.parcjeandrapeau.com/medias/images/header/patinoire-patin-glace-activite-hiver-montreal-1920x700.jpg",
        "id": 3195
       },
       {
@@ -7945,7 +7945,7 @@
         "social",
         "plein-air"
        ],
-       "imageUrl": "img/affiches/2813.png",
+       "imageUrl": "https://noelmontreal.ca/grandmarchedenoel/wp-content/uploads/sites/3/2026/11/GMN_homepage.png",
        "id": 2854
       },
       {
@@ -7987,7 +7987,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3182.jpg",
+       "imageUrl": "https://applications-media.feverup.com/image/upload/f_auto,ar_15:8,c_fill/fever2/plan/photo/fd9b5ad6-8495-4ef8-b86c-66b3255c96e0.jpeg",
        "id": 3196
       },
       {
@@ -8008,7 +8008,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3197.png",
+       "imageUrl": "https://saint-joseph.org/wp-content/uploads/2024/12/Rectangle-1.png",
        "id": 3197
       },
       {
@@ -8028,7 +8028,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3198.jpg",
+       "imageUrl": "https://moments.community/og/event/32db3d3c-a0c8-48eb-951c-565b38fc2270",
        "id": 3198
       },
       {
@@ -8108,7 +8108,7 @@
         "musique",
         "social"
        ],
-       "imageUrl": "img/affiches/2856.jpg",
+       "imageUrl": "https://assets.fabriquenotredame.ca/production/Basilique/Alain-Regimbald-2016/_1200x630_crop_center-center_82_none/700_7799.jpg?mtime=1712933058",
        "id": 2856
       },
       {
@@ -8129,7 +8129,7 @@
         "social"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3199.jpg",
+       "imageUrl": "https://qorebeat.com/og/events/1766?v=2026-12-08T16%3A26%3A43.447975%2B00%3A00",
        "id": 3199
       },
       {
@@ -8212,7 +8212,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3201.jpg",
+       "imageUrl": "https://resizer.otstatic.com/v4/photos/94201074-2?width=640&height=640",
        "id": 3201
       }
      ]
@@ -8239,7 +8239,7 @@
         "sport"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3150.jpg",
+       "imageUrl": "https://www.parcjeandrapeau.com/medias/images/header/patinoire-patin-glace-activite-hiver-montreal-1920x700.jpg",
        "id": 3202
       },
       {
@@ -8260,7 +8260,7 @@
         "social",
         "plein-air"
        ],
-       "imageUrl": "img/affiches/2813.png",
+       "imageUrl": "https://noelmontreal.ca/grandmarchedenoel/wp-content/uploads/sites/3/2026/11/GMN_homepage.png",
        "id": 2858
       },
       {
@@ -8301,7 +8301,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3182.jpg",
+       "imageUrl": "https://applications-media.feverup.com/image/upload/f_auto,ar_15:8,c_fill/fever2/plan/photo/fd9b5ad6-8495-4ef8-b86c-66b3255c96e0.jpeg",
        "id": 3203
       },
       {
@@ -8322,7 +8322,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3197.png",
+       "imageUrl": "https://saint-joseph.org/wp-content/uploads/2024/12/Rectangle-1.png",
        "id": 3204
       },
       {
@@ -8342,7 +8342,7 @@
         "arts",
         "social"
        ],
-       "imageUrl": "img/affiches/2859.jpg",
+       "imageUrl": "https://www.olympiamontreal.com/wp-content/uploads/2026/11/NDA-2426x1365-1.jpg",
        "id": 2859
       },
       {
@@ -8402,7 +8402,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3205.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/c/b/7/d/600_536092093.jpeg",
        "id": 3205
       },
       {
@@ -8504,7 +8504,7 @@
         "social"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3206.png",
+       "imageUrl": "https://www.bachataworld.com/events/la-noche-tipica-bachata-montreal-2026-12-04/opengraph-image?3e01aa2ab64235be",
        "id": 3206
       },
       {
@@ -8544,7 +8544,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3207.jpg",
+       "imageUrl": "https://events.nfb.ca/wp-content/uploads/2026/11/EPK-Header-1440x810-English-No-Credits.jpg",
        "id": 3207
       },
       {
@@ -8564,7 +8564,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3201.jpg",
+       "imageUrl": "https://resizer.otstatic.com/v4/photos/94201074-2?width=640&height=640",
        "id": 3208
       }
      ]
@@ -8591,7 +8591,7 @@
         "danse",
         "arts"
        ],
-       "imageUrl": "img/affiches/2866.jpg",
+       "imageUrl": "https://static.tixr.com/static/images/external/img/fedf3e64-64cd-4eb7-9c34-6f273e7674ef.jpg",
        "id": 2866
       },
       {
@@ -8612,7 +8612,7 @@
         "social",
         "plein-air"
        ],
-       "imageUrl": "img/affiches/2813.png",
+       "imageUrl": "https://noelmontreal.ca/grandmarchedenoel/wp-content/uploads/sites/3/2026/11/GMN_homepage.png",
        "id": 2865
       },
       {
@@ -8633,7 +8633,7 @@
         "plein-air"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3209.jpg",
+       "imageUrl": "https://pacmusee.qc.ca/workspace/uploads/calendrier/2025_fetes_nadm_1920x1080-fr-1794495062.jpg",
        "id": 3209
       },
       {
@@ -8652,7 +8652,7 @@
        "tags": [
         "musique"
        ],
-       "imageUrl": "img/affiches/2867.png",
+       "imageUrl": "https://assets.fabriquenotredame.ca/production/Temps-des-fetes/_1200x630_crop_center-center_82_none/Concert-de-cantiques-tuile.png?mtime=1763144256",
        "id": 2867
       },
       {
@@ -8673,7 +8673,7 @@
         "sport"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3152.jpg",
+       "imageUrl": "https://assets.tohu.ca/production/files/_1200x630_crop_center-center_82_none_ns/TOHU_28022026_-36_2026-11-16-175914_vaxm.jpg?mtime=1794851954",
        "id": 3210
       },
       {
@@ -8714,7 +8714,7 @@
         "arts",
         "musique"
        ],
-       "imageUrl": "img/affiches/2835.jpg",
+       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/CN2026_2400x1035.jpg?mtime=1793804313",
        "id": 2868
       },
       {
@@ -8731,7 +8731,7 @@
        "sourceUrl": "https://www.placedesarts.com/evenement/heredis-spectacle-assassins-creed",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2965.jpg",
+       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/Heredis_2400x1035.jpg?mtime=1792510501",
        "tags": [
         "arts"
        ]
@@ -8753,7 +8753,7 @@
         "musique"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3153.png",
+       "imageUrl": "https://assets.tohu.ca/production/files/_1200x630_crop_center-center_82_none_ns/TH26-27_1920X1080_OZ.png?mtime=1783779863",
        "id": 3211
       },
       {
@@ -8789,7 +8789,7 @@
        "sourceUrl": "https://rideauvert.qc.ca/piece/page/3/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2996.png",
+       "imageUrl": "https://rideauvert.qc.ca/app/uploads/2016/03/facebookDisplayLink.png",
        "tags": [
         "arts"
        ]
@@ -8811,7 +8811,7 @@
         "arts",
         "musique"
        ],
-       "imageUrl": "img/affiches/2836.jpg",
+       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/Grease_1000x1500.jpg?mtime=1778757306",
        "id": 2870
       },
       {
@@ -8830,7 +8830,7 @@
        "tags": [
         "musique"
        ],
-       "imageUrl": "img/affiches/2869.png",
+       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/PARAPAPAM2026-SANS-TEXTE_2400x1035.png?mtime=1792164480",
        "id": 2869
       },
       {
@@ -8849,7 +8849,7 @@
        "tags": [
         "sport"
        ],
-       "imageUrl": "img/affiches/2871.jpg",
+       "imageUrl": "https://res.cloudinary.com/villemontreal/image/upload/w_1200,h_630,c_fill/f_auto,dpr_auto,q_auto/v1/portail/quro9g9tl28no6mvpq3j.jpg",
        "id": 2871
       },
       {
@@ -8869,7 +8869,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3212.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/1/6/b/a/600_523745818.jpeg",
        "id": 3212
       },
       {
@@ -8890,7 +8890,7 @@
         "party"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3118.jpg",
+       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/1200x1800.jpg?mtime=1778757202",
        "id": 3213
       },
       {
@@ -8907,7 +8907,7 @@
        "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317197038/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2985.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/3/5/5/600_489697717.jpeg",
        "tags": [
         "sport"
        ]
@@ -8929,7 +8929,7 @@
         "arts",
         "social"
        ],
-       "imageUrl": "img/affiches/2872.jpg",
+       "imageUrl": "https://www.olympiamontreal.com/wp-content/uploads/2025/07/620-PKO-RB-The-Syrian-Dragon-2426-x-1365.jpg",
        "id": 2872
       },
       {
@@ -8950,7 +8950,7 @@
         "danse",
         "party"
        ],
-       "imageUrl": "img/affiches/2873.jpg",
+       "imageUrl": "https://casinos.lotoquebec.com/.imaging/mte/casinos-theme/retinaLrg-1920w/website/casinos/montreal/bars-spectacles/cabaret-du-casino/avenue-54-disco-show/image/Avenue54-2026_Siteweb_1400x788.jpg",
        "id": 2873
       },
       {
@@ -8971,7 +8971,7 @@
         "arts",
         "musique"
        ],
-       "imageUrl": "img/affiches/2835.jpg",
+       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/CN2026_2400x1035.jpg?mtime=1793804313",
        "id": 2874
       },
       {
@@ -8992,7 +8992,7 @@
         "musique",
         "plein-air"
        ],
-       "imageUrl": "img/affiches/2853.jpg",
+       "imageUrl": "https://cmsphoto.ww-cdn.com/resizeapi/5d37bbbb300b82228cc781eeddaba31541b4fd31/3200/-1/",
        "id": 2875
       },
       {
@@ -9033,7 +9033,7 @@
         "party",
         "musique"
        ],
-       "imageUrl": "img/affiches/2877.png",
+       "imageUrl": "https://static.wixstatic.com/media/c9128a_0ea9b34a3ad44826b9eceba89edbf785~mv2.png/v1/fill/w_2048,h_1152,al_c/c9128a_0ea9b34a3ad44826b9eceba89edbf785~mv2.png",
        "id": 2877
       },
       {
@@ -9054,7 +9054,7 @@
         "danse",
         "musique"
        ],
-       "imageUrl": "img/affiches/2878.png",
+       "imageUrl": "https://clubsoda.ca/assets/img/events/party-du-temps-des-fetes-du-2pierrots-2026/1152X648-SITE-WEB-PARTY-DE-NOEL-1_2PIERROTS.png",
        "id": 2878
       },
       {
@@ -9163,7 +9163,7 @@
        "tags": [
         "sport"
        ],
-       "imageUrl": "img/affiches/2826.jpg",
+       "imageUrl": "https://res.cloudinary.com/villemontreal/image/upload/w_1200,h_630,c_fill/f_auto,dpr_auto,q_auto/v1/portail/srls2aelpw7pvn1jzu79.jpg",
        "id": 2880
       },
       {
@@ -9183,7 +9183,7 @@
         "danse",
         "arts"
        ],
-       "imageUrl": "img/affiches/2866.jpg",
+       "imageUrl": "https://static.tixr.com/static/images/external/img/fedf3e64-64cd-4eb7-9c34-6f273e7674ef.jpg",
        "id": 2882
       },
       {
@@ -9204,7 +9204,7 @@
         "social",
         "plein-air"
        ],
-       "imageUrl": "img/affiches/2813.png",
+       "imageUrl": "https://noelmontreal.ca/grandmarchedenoel/wp-content/uploads/sites/3/2026/11/GMN_homepage.png",
        "id": 2881
       },
       {
@@ -9223,7 +9223,7 @@
        "tags": [
         "arts"
        ],
-       "imageUrl": "img/affiches/2883.jpg",
+       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/LePetitPrince26_2400x1035.jpg?mtime=1788197144",
        "id": 2883
       },
       {
@@ -9243,7 +9243,7 @@
         "danse",
         "social"
        ],
-       "imageUrl": "img/affiches/2884.jpg",
+       "imageUrl": "https://static.wixstatic.com/media/63cf36_54f9d4e6154f490293fb39e35039a1a0~mv2.jpg/v1/fill/w_2048,h_1427,al_c,q_90/63cf36_54f9d4e6154f490293fb39e35039a1a0~mv2.jpg",
        "id": 2884
       },
       {
@@ -9264,7 +9264,7 @@
         "plein-air"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3209.jpg",
+       "imageUrl": "https://pacmusee.qc.ca/workspace/uploads/calendrier/2025_fetes_nadm_1920x1080-fr-1794495062.jpg",
        "id": 3214
       },
       {
@@ -9284,7 +9284,7 @@
         "musique",
         "bouffe"
        ],
-       "imageUrl": "img/affiches/2885.jpg",
+       "imageUrl": "https://static.wixstatic.com/media/c9128a_f1b5956b9fde44568e48124cf86f428b%7Emv2.jpg/v1/fit/w_2500,h_1330,al_c/c9128a_f1b5956b9fde44568e48124cf86f428b%7Emv2.jpg",
        "id": 2885
       },
       {
@@ -9303,7 +9303,7 @@
        "tags": [
         "musique"
        ],
-       "imageUrl": "img/affiches/2867.png",
+       "imageUrl": "https://assets.fabriquenotredame.ca/production/Temps-des-fetes/_1200x630_crop_center-center_82_none/Concert-de-cantiques-tuile.png?mtime=1763144256",
        "id": 2886
       },
       {
@@ -9324,7 +9324,7 @@
         "sport"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3152.jpg",
+       "imageUrl": "https://assets.tohu.ca/production/files/_1200x630_crop_center-center_82_none_ns/TOHU_28022026_-36_2026-11-16-175914_vaxm.jpg?mtime=1794851954",
        "id": 3215
       },
       {
@@ -9364,7 +9364,7 @@
         "arts",
         "musique"
        ],
-       "imageUrl": "img/affiches/2835.jpg",
+       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/CN2026_2400x1035.jpg?mtime=1793804313",
        "id": 2887
       },
       {
@@ -9381,7 +9381,7 @@
        "sourceUrl": "https://www.placedesarts.com/evenement/heredis-spectacle-assassins-creed",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2965.jpg",
+       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/Heredis_2400x1035.jpg?mtime=1792510501",
        "tags": [
         "arts"
        ]
@@ -9403,7 +9403,7 @@
         "musique"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3153.png",
+       "imageUrl": "https://assets.tohu.ca/production/files/_1200x630_crop_center-center_82_none_ns/TH26-27_1920X1080_OZ.png?mtime=1783779863",
        "id": 3216
       },
       {
@@ -9422,7 +9422,7 @@
        "tags": [
         "musique"
        ],
-       "imageUrl": "img/affiches/2869.png",
+       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/PARAPAPAM2026-SANS-TEXTE_2400x1035.png?mtime=1792164480",
        "id": 2888
       },
       {
@@ -9442,7 +9442,7 @@
         "arts",
         "musique"
        ],
-       "imageUrl": "img/affiches/2836.jpg",
+       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/Grease_1000x1500.jpg?mtime=1778757306",
        "id": 2889
       },
       {
@@ -9479,7 +9479,7 @@
        "sourceUrl": "https://rideauvert.qc.ca/piece/page/3/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2996.png",
+       "imageUrl": "https://rideauvert.qc.ca/app/uploads/2016/03/facebookDisplayLink.png",
        "tags": [
         "arts"
        ]
@@ -9501,7 +9501,7 @@
         "social",
         "jeux"
        ],
-       "imageUrl": "img/affiches/2937.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/a/0/5/0/600_530981040.jpeg",
        "id": 2939
       },
       {
@@ -9520,7 +9520,7 @@
        "tags": [
         "social"
        ],
-       "imageUrl": "img/affiches/2808.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/4/e/3/6/600_536900022.jpeg",
        "id": 2891
       },
       {
@@ -9540,7 +9540,7 @@
         "musique",
         "arts"
        ],
-       "imageUrl": "img/affiches/2890.jpg",
+       "imageUrl": "https://cdn.placedesarts.com/event/event-transform/_1200x630_crop_center-center_82_none_ns/nicolas_noel_deuxmondes.jpg?mtime=1783696510",
        "id": 2890
       },
       {
@@ -9557,7 +9557,7 @@
        "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317740731/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2981.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
        "tags": [
         "sport"
        ]
@@ -9596,7 +9596,7 @@
        "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317338616/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2981.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/b/9/600_523718329.jpeg",
        "tags": [
         "sport"
        ]
@@ -9639,7 +9639,7 @@
         "party"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3118.jpg",
+       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/1200x1800.jpg?mtime=1778757202",
        "id": 3217
       },
       {
@@ -9659,7 +9659,7 @@
         "arts",
         "social"
        ],
-       "imageUrl": "img/affiches/2859.jpg",
+       "imageUrl": "https://www.olympiamontreal.com/wp-content/uploads/2026/11/NDA-2426x1365-1.jpg",
        "id": 2892
       },
       {
@@ -9699,7 +9699,7 @@
         "musique",
         "arts"
        ],
-       "imageUrl": "img/affiches/2920.jpg",
+       "imageUrl": "https://services-medias.uqam.ca/media/uploads/sites/52/2025/12/25193044/Decembre2026_991x630_02-1.jpg",
        "id": 2929
       },
       {
@@ -9740,7 +9740,7 @@
         "danse",
         "party"
        ],
-       "imageUrl": "img/affiches/2873.jpg",
+       "imageUrl": "https://casinos.lotoquebec.com/.imaging/mte/casinos-theme/retinaLrg-1920w/website/casinos/montreal/bars-spectacles/cabaret-du-casino/avenue-54-disco-show/image/Avenue54-2026_Siteweb_1400x788.jpg",
        "id": 2895
       },
       {
@@ -9760,7 +9760,7 @@
         "arts",
         "social"
        ],
-       "imageUrl": "img/affiches/2896.gif",
+       "imageUrl": "https://cdn.lepointdevente.com/themes/tpos/ogp-img-fr-5f32b556.gif",
        "id": 2896
       },
       {
@@ -9780,7 +9780,7 @@
         "musique",
         "party"
        ],
-       "imageUrl": "img/affiches/2897.jpg",
+       "imageUrl": "https://s3.amazonaws.com/files.venuepilot.com/attachments/cover_small_be0f08bb33e1ee74696c703badb87f42d6ed918449a54954346ea2a3b148e59b.jpg",
        "id": 2897
       },
       {
@@ -9836,7 +9836,7 @@
        "sourceUrl": "https://www.tixr.com/groups/sat/events/clara-et-casse-noisette-215486",
        "category": "groupe",
        "dance": true,
-       "imageUrl": "img/affiches/2866.jpg",
+       "imageUrl": "https://static.tixr.com/static/images/external/img/fedf3e64-64cd-4eb7-9c34-6f273e7674ef.jpg",
        "tags": [
         "arts",
         "danse",
@@ -9857,7 +9857,7 @@
        "sourceUrl": "https://www.placedesarts.com/en/event/le-petit-prince-antoine-de-saint-exupery",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2883.jpg",
+       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/LePetitPrince26_2400x1035.jpg?mtime=1788197144",
        "tags": [
         "arts"
        ]
@@ -9880,7 +9880,7 @@
         "plein-air"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3209.jpg",
+       "imageUrl": "https://pacmusee.qc.ca/workspace/uploads/calendrier/2025_fetes_nadm_1920x1080-fr-1794495062.jpg",
        "id": 3218
       },
       {
@@ -9897,7 +9897,7 @@
        "sourceUrl": "https://www.placedesarts.com/evenement/casse-noisette-grands-ballets",
        "category": "groupe",
        "dance": true,
-       "imageUrl": "img/affiches/2835.jpg",
+       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/CN2026_2400x1035.jpg?mtime=1793804313",
        "tags": [
         "danse",
         "musique"
@@ -9917,7 +9917,7 @@
        "sourceUrl": "https://pierre-mercure.uqam.ca/evenement/decembre/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2920.jpg",
+       "imageUrl": "https://services-medias.uqam.ca/media/uploads/sites/52/2025/12/25193044/Decembre2026_991x630_02-1.jpg",
        "tags": [
         "musique",
         "arts"
@@ -9937,7 +9937,7 @@
        "sourceUrl": "https://tohu.ca/fr/programmation/le-magicien-doz",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/3153.png",
+       "imageUrl": "https://assets.tohu.ca/production/files/_1200x630_crop_center-center_82_none_ns/TH26-27_1920X1080_OZ.png?mtime=1783779863",
        "tags": [
         "arts",
         "musique"
@@ -9957,7 +9957,7 @@
        "sourceUrl": "https://rideauvert.qc.ca/piece/page/3/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2996.png",
+       "imageUrl": "https://rideauvert.qc.ca/app/uploads/2016/03/facebookDisplayLink.png",
        "tags": [
         "arts"
        ]
@@ -9976,7 +9976,7 @@
        "sourceUrl": "https://www.basiliquenotredame.ca/evenements/concert-de-cantiques",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2867.png",
+       "imageUrl": "https://assets.fabriquenotredame.ca/production/Temps-des-fetes/_1200x630_crop_center-center_82_none/Concert-de-cantiques-tuile.png?mtime=1763144256",
        "tags": [
         "musique"
        ]
@@ -9995,7 +9995,7 @@
        "sourceUrl": "https://noelmontreal.ca/grandmarchedenoel/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2813.png",
+       "imageUrl": "https://noelmontreal.ca/grandmarchedenoel/wp-content/uploads/sites/3/2026/11/GMN_homepage.png",
        "tags": [
         "plein-air",
         "bouffe",
@@ -10016,7 +10016,7 @@
        "sourceUrl": "https://espacestdenis.com/en/events/grease-la-comedie-musicale/",
        "category": "groupe",
        "dance": true,
-       "imageUrl": "img/affiches/2836.jpg",
+       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/Grease_1000x1500.jpg?mtime=1778757306",
        "tags": [
         "arts",
         "musique",
@@ -10037,7 +10037,7 @@
        "sourceUrl": "https://www.placedesarts.com/en/event/nicolas-noel-entre-deux-mondes",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2890.jpg",
+       "imageUrl": "https://cdn.placedesarts.com/event/event-transform/_1200x630_crop_center-center_82_none_ns/nicolas_noel_deuxmondes.jpg?mtime=1783696510",
        "tags": [
         "musique",
         "arts"
@@ -10061,7 +10061,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3182.jpg",
+       "imageUrl": "https://applications-media.feverup.com/image/upload/f_auto,ar_15:8,c_fill/fever2/plan/photo/fd9b5ad6-8495-4ef8-b86c-66b3255c96e0.jpeg",
        "id": 3219
       },
       {
@@ -10078,7 +10078,7 @@
        "sourceUrl": "https://www.olympiamontreal.com/programmation/?tag=Humour",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2859.jpg",
+       "imageUrl": "https://www.olympiamontreal.com/wp-content/uploads/2026/11/NDA-2426x1365-1.jpg",
        "tags": [
         "arts"
        ]
@@ -10117,7 +10117,7 @@
        "sourceUrl": "https://www.meetup.com/petiterevmtl/events/317178645/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/3058.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/1/4/b/9/600_531845305.jpeg",
        "tags": [
         "jeux",
         "social"
@@ -10137,7 +10137,7 @@
        "sourceUrl": "https://latindancemtl.ca/series/lundi-salsa-loma-2/",
        "category": "groupe",
        "dance": true,
-       "imageUrl": "img/affiches/2944.png",
+       "imageUrl": "https://latindancemtl.ca/wp-content/uploads/2026/12/ldm-filler-lundi-loma.png",
        "tags": [
         "danse",
         "party"
@@ -10160,7 +10160,7 @@
         "social"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3185.png",
+       "imageUrl": "https://www.bachataworld.com/events/chaleur-tropicale-monday-latin-social-montreal-2026-12-07/opengraph-image?3e01aa2ab64235be",
        "id": 3220
       },
       {
@@ -10177,7 +10177,7 @@
        "sourceUrl": "https://cabaretliondor.com/evenement/la-revue-humoristique-du-lion-dor/?id=3642",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2948.png",
+       "imageUrl": "https://cabaretliondor.com/ldo-content/uploads/2026/11/POINTDEVENTE_REVUE-300x169.png",
        "tags": [
         "arts"
        ]
@@ -10199,7 +10199,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3221.jpg",
+       "imageUrl": "https://turbohaus.ca/api/media/file/the-backstage-1200x630.jpg",
        "id": 3221
       }
      ]
@@ -10223,7 +10223,7 @@
        "sourceUrl": "https://www.mavieamontreal.ca/actualites/i/98897732/patinoire-esplanade-tranquille-2026-2027-horaires-location",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2853.jpg",
+       "imageUrl": "https://cmsphoto.ww-cdn.com/resizeapi/5d37bbbb300b82228cc781eeddaba31541b4fd31/3200/-1/",
        "tags": [
         "sport",
         "plein-air",
@@ -10248,7 +10248,7 @@
         "plein-air"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3209.jpg",
+       "imageUrl": "https://pacmusee.qc.ca/workspace/uploads/calendrier/2025_fetes_nadm_1920x1080-fr-1794495062.jpg",
        "id": 3222
       },
       {
@@ -10285,7 +10285,7 @@
        "sourceUrl": "https://www.placedesarts.com/evenement/casse-noisette-grands-ballets",
        "category": "groupe",
        "dance": true,
-       "imageUrl": "img/affiches/2835.jpg",
+       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/CN2026_2400x1035.jpg?mtime=1793804313",
        "tags": [
         "danse",
         "arts",
@@ -10306,7 +10306,7 @@
        "sourceUrl": "https://pierre-mercure.uqam.ca/evenement/decembre/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2920.jpg",
+       "imageUrl": "https://services-medias.uqam.ca/media/uploads/sites/52/2025/12/25193044/Decembre2026_991x630_02-1.jpg",
        "tags": [
         "musique",
         "arts"
@@ -10326,7 +10326,7 @@
        "sourceUrl": "https://rideauvert.qc.ca/piece/page/3/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2996.png",
+       "imageUrl": "https://rideauvert.qc.ca/app/uploads/2016/03/facebookDisplayLink.png",
        "tags": [
         "arts"
        ]
@@ -10345,7 +10345,7 @@
        "sourceUrl": "https://www.basiliquenotredame.ca/evenements/concert-de-cantiques",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2867.png",
+       "imageUrl": "https://assets.fabriquenotredame.ca/production/Temps-des-fetes/_1200x630_crop_center-center_82_none/Concert-de-cantiques-tuile.png?mtime=1763144256",
        "tags": [
         "musique"
        ]
@@ -10364,7 +10364,7 @@
        "sourceUrl": "https://noelmontreal.ca/grandmarchedenoel/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2813.png",
+       "imageUrl": "https://noelmontreal.ca/grandmarchedenoel/wp-content/uploads/sites/3/2026/11/GMN_homepage.png",
        "tags": [
         "bouffe",
         "social",
@@ -10385,7 +10385,7 @@
        "sourceUrl": "https://espacestdenis.com/en/events/grease-la-comedie-musicale/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2836.jpg",
+       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/Grease_1000x1500.jpg?mtime=1778757306",
        "tags": [
         "arts",
         "musique"
@@ -10405,7 +10405,7 @@
        "sourceUrl": "https://www.placedesarts.com/evenement/o-christmas-tea-a-british-comedy",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/3011.jpg",
+       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/OhChristmasTea_2400x1035.jpg?mtime=1787610871",
        "tags": [
         "arts"
        ]
@@ -10424,7 +10424,7 @@
        "sourceUrl": "https://montreal.ca/evenements?dc_relation.url=/lieux/bibliotheque-benny",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2998.png",
+       "imageUrl": "https://res.cloudinary.com/villemontreal/image/upload/w_1200,h_630,c_fill/f_auto,dpr_auto,q_auto/v1/portail/cbe44hsm29h9rkbfynli.png",
        "tags": [
         "social",
         "etudes"
@@ -10448,7 +10448,7 @@
         "party"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3118.jpg",
+       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/1200x1800.jpg?mtime=1778757202",
        "id": 3223
       },
       {
@@ -10465,7 +10465,7 @@
        "sourceUrl": "https://www.olympiamontreal.com/programmation/?tag=Humour",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2859.jpg",
+       "imageUrl": "https://www.olympiamontreal.com/wp-content/uploads/2026/11/NDA-2426x1365-1.jpg",
        "tags": [
         "arts",
         "social"
@@ -10485,7 +10485,7 @@
        "sourceUrl": "https://lepointdevente.com/?type=physical&locality=11&radius=0&page=8",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2896.gif",
+       "imageUrl": "https://cdn.lepointdevente.com/themes/tpos/ogp-img-fr-5f32b556.gif",
        "tags": [
         "arts",
         "social"
@@ -10507,7 +10507,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/2832.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/4/6/9/7/600_531738071.jpeg",
        "id": 3224
       },
       {
@@ -10524,7 +10524,7 @@
        "sourceUrl": "https://inforire.com/salle/922368737eca",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/3017.jpg",
+       "imageUrl": "https://zlljurnuzptgewcgxxqb.supabase.co/storage/v1/object/public/venues/6db5d723-60f1-455a-89e6-340a0b2e4182-full.png",
        "tags": [
         "arts",
         "party"
@@ -10544,7 +10544,7 @@
        "sourceUrl": "https://inforire.com/salle/922368737eca",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/3017.jpg",
+       "imageUrl": "https://zlljurnuzptgewcgxxqb.supabase.co/storage/v1/object/public/venues/6db5d723-60f1-455a-89e6-340a0b2e4182-full.png",
        "tags": [
         "arts"
        ]
@@ -10563,7 +10563,7 @@
        "sourceUrl": "https://www.placedesarts.com/evenement/heredis-spectacle-assassins-creed",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2965.jpg",
+       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/Heredis_2400x1035.jpg?mtime=1792510501",
        "tags": [
         "arts"
        ]
@@ -10582,7 +10582,7 @@
        "sourceUrl": "https://espacestdenis.com/en/events/grease-la-comedie-musicale/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2836.jpg",
+       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/Grease_1000x1500.jpg?mtime=1778757306",
        "tags": [
         "arts",
         "musique"
@@ -10622,7 +10622,7 @@
        "sourceUrl": "https://cabaretliondor.com/evenement/la-revue-humoristique-du-lion-dor/?id=3642",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2948.png",
+       "imageUrl": "https://cabaretliondor.com/ldo-content/uploads/2026/11/POINTDEVENTE_REVUE-300x169.png",
        "tags": [
         "arts"
        ]
@@ -10641,7 +10641,7 @@
        "sourceUrl": "https://lepointdevente.com/?type=physical&locality=11&radius=0&page=8",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/2896.gif",
+       "imageUrl": "https://cdn.lepointdevente.com/themes/tpos/ogp-img-fr-5f32b556.gif",
        "tags": [
         "arts",
         "social"
@@ -10661,7 +10661,7 @@
        "sourceUrl": "https://www.meetup.com/swing-dancing-in-montreal/events/315609518/",
        "category": "groupe",
        "dance": true,
-       "imageUrl": "img/affiches/3023.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/c/d/4/600_507183284.jpeg",
        "tags": [
         "danse",
         "social"
@@ -10681,7 +10681,7 @@
        "sourceUrl": "https://www.lavitrine.com/fr/evenement/richardson-zephir-punch-creole/26392/1608630",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/3022.jpg",
+       "imageUrl": "https://lvc-medias.lavitrine.com/b90e8624-2e2f-5b97-93d0-f02cd7c11506.jpg",
        "tags": [
         "arts"
        ]
@@ -10703,7 +10703,7 @@
         "social"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3225.jpg",
+       "imageUrl": "https://qorebeat.com/og/events/1881?v=2026-10-30T04%3A09%3A08.718806%2B00%3A00",
        "id": 3225
       },
       {
@@ -10760,7 +10760,7 @@
        "sourceUrl": "https://www.tixr.com/groups/newcitygas/events/josh-baker-211074",
        "category": "groupe",
        "dance": false,
-       "imageUrl": "img/affiches/3026.jpg",
+       "imageUrl": "https://static.tixr.com/static/images/external/img/7739f11b-0c5b-4f75-acea-fc8d57870fdb.jpg",
        "tags": [
         "musique",
         "party"
@@ -10791,7 +10791,7 @@
         "plein-air"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3209.jpg",
+       "imageUrl": "https://pacmusee.qc.ca/workspace/uploads/calendrier/2025_fetes_nadm_1920x1080-fr-1794495062.jpg",
        "id": 3611
       },
       {
@@ -10812,7 +10812,7 @@
         "musique"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/2835.jpg",
+       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/CN2026_2400x1035.jpg?mtime=1793804313",
        "id": 3612
       },
       {
@@ -10874,7 +10874,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3011.jpg",
+       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/OhChristmasTea_2400x1035.jpg?mtime=1787610871",
        "id": 3615
       },
       {
@@ -10895,7 +10895,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3182.jpg",
+       "imageUrl": "https://applications-media.feverup.com/image/upload/f_auto,ar_15:8,c_fill/fever2/plan/photo/fd9b5ad6-8495-4ef8-b86c-66b3255c96e0.jpeg",
        "id": 3616
       },
       {
@@ -10974,7 +10974,7 @@
        "tags": [
         "sport"
        ],
-       "imageUrl": "img/affiches/3620.jpg",
+       "imageUrl": "https://res.cloudinary.com/villemontreal/image/upload/w_1200,h_630,c_fill/f_auto,dpr_auto,q_auto/v1/portail/m7kfwlc7k5qfctev0e2n.jpg",
        "id": 3620
       },
       {
@@ -11014,7 +11014,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3011.jpg",
+       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/OhChristmasTea_2400x1035.jpg?mtime=1787610871",
        "id": 3622
       },
       {
@@ -11184,7 +11184,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3209.jpg",
+       "imageUrl": "https://pacmusee.qc.ca/workspace/uploads/calendrier/2025_fetes_nadm_1920x1080-fr-1794495062.jpg",
        "id": 3629
       },
       {
@@ -11247,7 +11247,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3182.jpg",
+       "imageUrl": "https://applications-media.feverup.com/image/upload/f_auto,ar_15:8,c_fill/fever2/plan/photo/fd9b5ad6-8495-4ef8-b86c-66b3255c96e0.jpeg",
        "id": 3632
       },
       {
@@ -11287,7 +11287,7 @@
         "party",
         "social"
        ],
-       "imageUrl": "img/affiches/3634.jpg",
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1197374856%252F1078219922943%252F1%252Foriginal.20261105-195523%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3D15de00551c5264b8d3cce8c91aaa7421&w=940&q=75",
        "id": 3634
       },
       {
@@ -11308,7 +11308,7 @@
         "bouffe"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3634.jpg",
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1197374856%252F1078219922943%252F1%252Foriginal.20261105-195523%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3D15de00551c5264b8d3cce8c91aaa7421&w=940&q=75",
        "id": 3635
       },
       {
@@ -11329,7 +11329,7 @@
         "musique"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3636.jpg",
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1198757467%252F282695089860%252F1%252Foriginal.20261126-202309%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3D07679bb367e3cc147a82116abdb7997e&w=940&q=75",
        "id": 3636
       },
       {
@@ -11350,7 +11350,7 @@
         "musique"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3637.jpg",
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1197371049%252F282704608024%252F1%252Foriginal.20261105-191222%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3Db325cafd9ddc16f3e9704014c975648d&w=940&q=75",
        "id": 3637
       },
       {
@@ -11371,7 +11371,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3636.jpg",
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1198757467%252F282695089860%252F1%252Foriginal.20261126-202309%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3D07679bb367e3cc147a82116abdb7997e&w=940&q=75",
        "id": 3638
       },
       {
@@ -11392,7 +11392,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3637.jpg",
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1197371049%252F282704608024%252F1%252Foriginal.20261105-191222%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3Db325cafd9ddc16f3e9704014c975648d&w=940&q=75",
        "id": 3639
       },
       {
@@ -11433,7 +11433,7 @@
         "musique"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3641.jpg",
+       "imageUrl": "https://aliamtl.com/assets/alia-hero-hd-poster.jpg",
        "id": 3641
       },
       {
@@ -11495,7 +11495,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3644.jpg",
+       "imageUrl": "https://www.eventbrite.com/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1198871547%252F3022565414731%252F1%252Foriginal.20261129-195842%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3Dc292a454764f80d6518ce976ec32abe3&w=940&q=75",
        "id": 3644
       },
       {
@@ -11600,7 +11600,7 @@
         "danse"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3648.png",
+       "imageUrl": "https://tpos.s3.amazonaws.com/events/B4Z/27/03/30/001/261231-nouvel-an-cafe-campus-bye2k-nye-party-1152x648-fr-6b0ee649.png",
        "id": 3648
       },
       {
@@ -11642,7 +11642,7 @@
         "danse"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3650.jpg",
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1198349420%252F2715876666781%252F1%252Foriginal.20261119-204128%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3D8c070f330e0bed64edf181234261931e&w=940&q=75",
        "id": 3650
       },
       {
@@ -11663,7 +11663,7 @@
         "danse"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3650.jpg",
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1198349420%252F2715876666781%252F1%252Foriginal.20261119-204128%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3D8c070f330e0bed64edf181234261931e&w=940&q=75",
        "id": 3651
       },
       {
@@ -11684,7 +11684,7 @@
         "party"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3652.png",
+       "imageUrl": "https://tpos.s3.amazonaws.com/events/CLO/26/12/31/001/clo261231001-1152x648-fr-6b1707e5.png",
        "id": 3652
       },
       {
@@ -11705,7 +11705,7 @@
         "party",
         "social"
        ],
-       "imageUrl": "img/affiches/3653.png",
+       "imageUrl": "https://www.qidigo.com/uploads/org/46/medias/87800861-df4c-4f6b-b39f-aec70d63a70f.png",
        "id": 3653
       },
       {
@@ -11810,7 +11810,7 @@
         "danse"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3657.jpg",
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1199012588%252F733265305903%252F1%252Foriginal.20261201-200705%3Fw%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26rect%3D0%252C50%252C1600%252C800%26s%3D7286d33a4b60173ef310f5d4439a035f&w=940&q=75",
        "id": 3657
       },
       {
@@ -11893,7 +11893,7 @@
         "danse"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3660.jpg",
+       "imageUrl": "https://nye.atmosfest.com/assets/img/partage-1200x630.jpg",
        "id": 3660
       },
       {
@@ -11934,7 +11934,7 @@
         "danse"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3661.jpg",
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1199033699%252F355828820331%252F1%252Foriginal.20261202-020256%3Fw%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26rect%3D0%252C0%252C1774%252C887%26s%3D9ffe503617705d4935e59001860400d1&w=940&q=75",
        "id": 3661
       },
       {
@@ -11955,7 +11955,7 @@
         "danse"
        ],
        "dance": true,
-       "imageUrl": "img/affiches/3662.jpg",
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1199259465%252F666381997243%252F1%252Foriginal.20261205-202812%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3D0e74866d5e141fc73705638f471ef43a&w=940&q=75",
        "id": 3662
       },
       {
@@ -11976,7 +11976,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3663.jpg",
+       "imageUrl": "https://casinos.lotoquebec.com/.imaging/mte/casinos-theme/retinaLrg-1920w/website/casinos/montreal/evenements/party-jour-de-l-an/image/JDL_2025-fb-og.jpg",
        "id": 3663
       }
      ]
@@ -12088,7 +12088,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3182.jpg",
+       "imageUrl": "https://applications-media.feverup.com/image/upload/f_auto,ar_15:8,c_fill/fever2/plan/photo/fd9b5ad6-8495-4ef8-b86c-66b3255c96e0.jpeg",
        "id": 3668
       },
       {
@@ -12236,7 +12236,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3209.jpg",
+       "imageUrl": "https://pacmusee.qc.ca/workspace/uploads/calendrier/2025_fetes_nadm_1920x1080-fr-1794495062.jpg",
        "id": 3674
       },
       {
@@ -12277,7 +12277,7 @@
         "musique"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3153.png",
+       "imageUrl": "https://assets.tohu.ca/production/files/_1200x630_crop_center-center_82_none_ns/TH26-27_1920X1080_OZ.png?mtime=1783779863",
        "id": 3675
       },
       {
@@ -12319,7 +12319,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3182.jpg",
+       "imageUrl": "https://applications-media.feverup.com/image/upload/f_auto,ar_15:8,c_fill/fever2/plan/photo/fd9b5ad6-8495-4ef8-b86c-66b3255c96e0.jpeg",
        "id": 3677
       },
       {
@@ -12357,7 +12357,7 @@
        "tags": [
         "sport"
        ],
-       "imageUrl": "img/affiches/3620.jpg",
+       "imageUrl": "https://res.cloudinary.com/villemontreal/image/upload/w_1200,h_630,c_fill/f_auto,dpr_auto,q_auto/v1/portail/m7kfwlc7k5qfctev0e2n.jpg",
        "id": 3678
       },
       {
@@ -12419,7 +12419,7 @@
         "plein-air"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/2853.jpg",
+       "imageUrl": "https://cmsphoto.ww-cdn.com/resizeapi/5d37bbbb300b82228cc781eeddaba31541b4fd31/3200/-1/",
        "id": 3681
       },
       {
@@ -12459,7 +12459,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3682.jpg",
+       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/Robert-en-CharleboisScope-2-2400x1035.jpg?mtime=1778008186",
        "id": 3682
       },
       {
@@ -12591,7 +12591,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3209.jpg",
+       "imageUrl": "https://pacmusee.qc.ca/workspace/uploads/calendrier/2025_fetes_nadm_1920x1080-fr-1794495062.jpg",
        "id": 3688
       },
       {
@@ -12631,7 +12631,7 @@
         "musique"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3153.png",
+       "imageUrl": "https://assets.tohu.ca/production/files/_1200x630_crop_center-center_82_none_ns/TH26-27_1920X1080_OZ.png?mtime=1783779863",
        "id": 3690
       },
       {
@@ -12772,7 +12772,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3182.jpg",
+       "imageUrl": "https://applications-media.feverup.com/image/upload/f_auto,ar_15:8,c_fill/fever2/plan/photo/fd9b5ad6-8495-4ef8-b86c-66b3255c96e0.jpeg",
        "id": 3694
       },
       {
@@ -12892,7 +12892,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3682.jpg",
+       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/Robert-en-CharleboisScope-2-2400x1035.jpg?mtime=1778008186",
        "id": 3698
       }
      ]
@@ -13118,7 +13118,7 @@
         "jeux"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3706.webp",
+       "imageUrl": "https://evelya-lexya-images.s3.amazonaws.com/7d7f9501-d1ec-409e-a2e8-7b8b9a501346",
        "id": 3706
       },
       {
@@ -13138,7 +13138,7 @@
         "etudes"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3707.jpg",
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1171183680%252F2586132702291%252F1%252Foriginal.20251117-210351%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3Daca7a0f564f93499fa11bd422b0147f7&w=940&q=75",
        "id": 3707
       },
       {
@@ -13178,7 +13178,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3709.png",
+       "imageUrl": "https://tpos.s3.amazonaws.com/events/TV4/27/01/05/001/9e17hausmusiquevaughanwilliams-1152x648-fr-6a0e5a10.png",
        "id": 3709
       },
       {
@@ -13218,7 +13218,7 @@
         "sport",
         "social"
        ],
-       "imageUrl": "img/affiches/3711.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/5/6/e/600_520958254.jpeg",
        "id": 3711
       },
       {
@@ -13237,7 +13237,7 @@
        "tags": [
         "social"
        ],
-       "imageUrl": "img/affiches/2832.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/4/6/9/7/600_531738071.jpeg",
        "id": 3712
       },
       {
@@ -13277,7 +13277,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3714.png",
+       "imageUrl": "https://tpos.s3.amazonaws.com/events/7TP/27/01/05/001/7tp270105001-1152x648-fr-6ac57679.png",
        "id": 3714
       },
       {
@@ -13384,7 +13384,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3718.jpg",
+       "imageUrl": "https://vieetudiante.umontreal.ca/images/services-vie-etudiante.jpg",
        "id": 3718
       },
       {
@@ -13503,7 +13503,7 @@
        "tags": [
         "sport"
        ],
-       "imageUrl": "img/affiches/3620.jpg",
+       "imageUrl": "https://res.cloudinary.com/villemontreal/image/upload/w_1200,h_630,c_fill/f_auto,dpr_auto,q_auto/v1/portail/m7kfwlc7k5qfctev0e2n.jpg",
        "id": 3723
       },
       {
@@ -13583,7 +13583,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3726.png",
+       "imageUrl": "https://tpos.s3.amazonaws.com/events/438/27/01/06/001/438270106001-1152x648-en-6b0e37bf.png",
        "id": 3726
       }
      ]
@@ -13652,7 +13652,7 @@
         "etudes"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3729.webp",
+       "imageUrl": "https://evelya-lexya-images.s3.amazonaws.com/67e7143f-82c6-4afd-9d06-46ee4cc9266d",
        "id": 3729
       },
       {
@@ -13673,7 +13673,7 @@
         "plein-air"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/2853.jpg",
+       "imageUrl": "https://cmsphoto.ww-cdn.com/resizeapi/5d37bbbb300b82228cc781eeddaba31541b4fd31/3200/-1/",
        "id": 3730
       },
       {
@@ -13713,7 +13713,7 @@
         "plein-air"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3732.jpg",
+       "imageUrl": "https://assets.tohu.ca/production/files/_1200x630_crop_center-center_82_none_ns/TOHU_28022026_-22-2.jpg?mtime=1794343423",
        "id": 3732
       },
       {
@@ -13812,7 +13812,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3735.png",
+       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/OSMxCirque_2400x1035.png?mtime=1796221718",
        "id": 3735
       },
       {
@@ -13901,7 +13901,7 @@
         "jeux",
         "social"
        ],
-       "imageUrl": "img/affiches/3738.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/8/7/3/b/600_499474619.jpeg",
        "id": 3738
       },
       {
@@ -13922,7 +13922,7 @@
         "plein-air"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3739.jpg",
+       "imageUrl": "https://assets.tohu.ca/production/files/_1200x630_crop_center-center_82_none_ns/TOHU-patinoire-9601-1_2026-11-13-212041_ppdp.jpg?mtime=1794604841",
        "id": 3739
       },
       {
@@ -13962,7 +13962,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3741.jpg",
+       "imageUrl": "https://applications-media.feverup.com/image/upload/f_auto/fever2/filter/photo/5b62d1ec-9bb5-11ef-842e-0e44fd62f27f.jpg",
        "id": 3741
       },
       {
@@ -13981,7 +13981,7 @@
        "tags": [
         "social"
        ],
-       "imageUrl": "img/affiches/3205.jpg",
+       "imageUrl": "https://secure.meetupstatic.com/photos/event/c/b/7/d/600_536092093.jpeg",
        "id": 3742
       },
       {
@@ -14022,7 +14022,7 @@
         "plein-air"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/2853.jpg",
+       "imageUrl": "https://cmsphoto.ww-cdn.com/resizeapi/5d37bbbb300b82228cc781eeddaba31541b4fd31/3200/-1/",
        "id": 3744
       },
       {
@@ -14042,7 +14042,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3745.jpg",
+       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/LOTR_ROTK_2400x1035.jpg?mtime=1766435061",
        "id": 3745
       },
       {
@@ -14100,7 +14100,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3746.jpg",
+       "imageUrl": "https://cdn.placedesarts.com/event/event-transform/_1200x630_crop_center-center_82_none_ns/MehdiBousaidan_le-garcon-et-la-fenetre_PDA_2400x1035_NoTXT.jpg?mtime=1744769058",
        "id": 3746
       },
       {
@@ -14140,7 +14140,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3741.jpg",
+       "imageUrl": "https://applications-media.feverup.com/image/upload/f_auto/fever2/filter/photo/5b62d1ec-9bb5-11ef-842e-0e44fd62f27f.jpg",
        "id": 3748
       },
       {
@@ -14160,7 +14160,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3741.jpg",
+       "imageUrl": "https://applications-media.feverup.com/image/upload/f_auto/fever2/filter/photo/5b62d1ec-9bb5-11ef-842e-0e44fd62f27f.jpg",
        "id": 3749
       },
       {
@@ -14201,7 +14201,7 @@
         "danse",
         "social"
        ],
-       "imageUrl": "img/affiches/3206.png",
+       "imageUrl": "https://www.bachataworld.com/events/la-noche-tipica-bachata-montreal-2026-12-04/opengraph-image?3e01aa2ab64235be",
        "id": 3750
       },
       {
@@ -14466,7 +14466,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3757.jpg",
+       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/2025_Architectures_2400x1035.jpg?mtime=1761061779",
        "id": 3757
       },
       {
@@ -14524,7 +14524,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3759.jpg",
+       "imageUrl": "https://casinos.lotoquebec.com/.imaging/mte/casinos-theme/retinaLrg-1920w/website/casinos/montreal/bars-spectacles/cabaret-du-casino/sam-breton-ga-le-aller/image/Sam-Breton-2026_Casino_1400x788.jpg",
        "id": 3759
       },
       {
@@ -14545,7 +14545,7 @@
         "plein-air"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/2853.jpg",
+       "imageUrl": "https://cmsphoto.ww-cdn.com/resizeapi/5d37bbbb300b82228cc781eeddaba31541b4fd31/3200/-1/",
        "id": 3760
       },
       {
@@ -14585,7 +14585,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3745.jpg",
+       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/LOTR_ROTK_2400x1035.jpg?mtime=1766435061",
        "id": 3762
       },
       {
@@ -14605,7 +14605,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3763.jpg",
+       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/Urbania_2400x1035.jpg?mtime=1788223783",
        "id": 3763
       },
       {
@@ -14683,7 +14683,7 @@
        "tags": [
         "sport"
        ],
-       "imageUrl": "img/affiches/3766.jpg",
+       "imageUrl": "https://res.cloudinary.com/villemontreal/image/upload/w_1200,h_630,c_fill/f_auto,dpr_auto,q_auto/v1/portail/a906ga1fjugqfjpmqzon.jpg",
        "id": 3766
       },
       {
@@ -14724,7 +14724,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3768.jpg",
+       "imageUrl": "https://applications-media.feverup.com/image/upload/f_auto,ar_15:8,c_fill/fever2/plan/photo/bddda248-1a9f-11f0-9a59-a666f29e90ee.jpg",
        "id": 3768
       },
       {
@@ -14833,7 +14833,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3745.jpg",
+       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/LOTR_ROTK_2400x1035.jpg?mtime=1766435061",
        "id": 3772
       },
       {
@@ -14912,7 +14912,7 @@
         "arts"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3757.jpg",
+       "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/2025_Architectures_2400x1035.jpg?mtime=1761061779",
        "id": 3774
       },
       {
@@ -14951,7 +14951,7 @@
        "tags": [
         "sport"
        ],
-       "imageUrl": "img/affiches/3766.jpg",
+       "imageUrl": "https://res.cloudinary.com/villemontreal/image/upload/w_1200,h_630,c_fill/f_auto,dpr_auto,q_auto/v1/portail/a906ga1fjugqfjpmqzon.jpg",
        "id": 3776
       },
       {
@@ -15068,7 +15068,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3777.png",
+       "imageUrl": "https://tpos.s3.amazonaws.com/event-groups/CLO/lim20262027-1152x648-fr-6a8db577.png",
        "id": 3777
       }
      ]
@@ -15107,7 +15107,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/2922.jpg",
+       "imageUrl": "https://www.etsmtl.ca/uploads/_seoSocialShareImage/OG.jpg",
        "id": 3778
       },
       {
@@ -15271,7 +15271,7 @@
         "jeux"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3784.jpg",
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1171183833%252F2586132702291%252F1%252Foriginal.20251117-210524%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3Dd5d859331fd67253b1a3be7a4bb7ceb8&w=940&q=75",
        "id": 3784
       },
       {
@@ -15351,7 +15351,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3787.jpg",
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1197741017%252F2868175296431%252F1%252Foriginal.20261111-033749%3Fw%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26rect%3D0%252C0%252C1880%252C940%26s%3D3cb26278ef6d46499ee77b150efef60b&w=940&q=75",
        "id": 3787
       },
       {
@@ -15391,7 +15391,7 @@
         "social"
        ],
        "dance": false,
-       "imageUrl": "img/affiches/3787.jpg",
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1197741017%252F2868175296431%252F1%252Foriginal.20261111-033749%3Fw%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26rect%3D0%252C0%252C1880%252C940%26s%3D3cb26278ef6d46499ee77b150efef60b&w=940&q=75",
        "id": 3789
       }
      ]
