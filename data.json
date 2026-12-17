@@ -33,10 +33,8 @@
         "social"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": []
+       "imageUrl": "img/insta/3919.jpg",
+       "id": 3919
       },
       {
        "id": 3457,
@@ -75,22 +73,17 @@
         "arts"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "id": 3920
       },
       {
-       "alreadyInCalendar": false,
        "category": "asso",
-       "comments": [],
        "dance": false,
        "date": "2026-12-16",
        "endTime": "17:30",
        "host": "L'ASSOPHIA (UQAM) (@assophia.uqam)",
-       "imageUrl": null,
+       "imageUrl": "img/insta/3921.jpg",
        "note": "Midi études de fin de session des étudiant·e·s en philosophie. Prix à confirmer.",
-       "pickStatus": null,
        "price": null,
        "sourceUrl": "https://www.instagram.com/p/Dg589nlCqTD/",
        "startTime": "13:30",
@@ -100,7 +93,8 @@
        ],
        "timeLabel": "13 h 30 – 17 h 30",
        "title": "Midi études — L'ASSOPHIA (UQAM)",
-       "venue": "Local A-2410, UQAM"
+       "venue": "Local A-2410, UQAM",
+       "id": 3921
       },
       {
        "date": "2026-12-16",
@@ -120,10 +114,8 @@
         "social"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "id": 3922
       },
       {
        "date": "2026-12-16",
@@ -143,10 +135,8 @@
         "social"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": []
+       "imageUrl": "img/insta/3923.jpg",
+       "id": 3923
       },
       {
        "date": "2026-12-16",
@@ -188,16 +178,13 @@
        "id": 2919
       },
       {
-       "alreadyInCalendar": false,
        "category": "asso",
-       "comments": [],
        "dance": false,
        "date": "2026-12-16",
        "endTime": null,
        "host": "Annuel de design, École de design de l'UQAM (@annuel.design)",
-       "imageUrl": null,
+       "imageUrl": "img/insta/3924.jpg",
        "note": "Encan d'œuvres et d'objets au profit de l'Annuel 2027 des finissant·e·s en design. Prix à confirmer.",
-       "pickStatus": null,
        "price": null,
        "sourceUrl": "https://www.instagram.com/p/Dg8PwXXoA-7/",
        "startTime": "17:30",
@@ -207,7 +194,8 @@
        ],
        "timeLabel": "Dès 17 h 30",
        "title": "Encan 2026 — Annuel de design (UQAM)",
-       "venue": "Centre de design, 1440, rue Sanguinet, Montréal"
+       "venue": "Centre de design, 1440, rue Sanguinet, Montréal",
+       "id": 3924
       },
       {
        "id": 3282,
@@ -247,10 +235,8 @@
         "social"
        ],
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": []
+       "imageUrl": "img/insta/3925.jpg",
+       "id": 3925
       },
       {
        "date": "2026-12-16",
@@ -270,10 +256,8 @@
         "party"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "id": 3926
       },
       {
        "id": 3544,
@@ -331,10 +315,8 @@
         "social"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "id": 3927
       },
       {
        "id": 3435,
@@ -395,10 +377,8 @@
         "social"
        ],
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": []
+       "imageUrl": "img/insta/3928.jpg",
+       "id": 3928
       },
       {
        "date": "2026-12-16",
@@ -418,10 +398,8 @@
         "social"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "id": 3929
       },
       {
        "date": "2026-12-16",
@@ -440,10 +418,8 @@
         "social"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "id": 3930
       },
       {
        "date": "2026-12-16",
@@ -482,10 +458,8 @@
         "social"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": []
+       "imageUrl": "img/insta/3931.jpg",
+       "id": 3931
       },
       {
        "date": "2026-12-16",
@@ -504,10 +478,8 @@
         "social"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": []
+       "imageUrl": "img/insta/3932.jpg",
+       "id": 3932
       },
       {
        "id": 3337,
@@ -545,10 +517,8 @@
         "arts"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": []
+       "imageUrl": "img/insta/3933.jpg",
+       "id": 3933
       },
       {
        "date": "2026-12-16",
@@ -607,10 +577,8 @@
         "bouffe"
        ],
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": []
+       "imageUrl": "img/insta/3934.png",
+       "id": 3934
       },
       {
        "date": "2026-12-16",
@@ -630,10 +598,8 @@
         "social"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "id": 3935
       },
       {
        "date": "2026-12-16",
@@ -651,10 +617,8 @@
         "musique"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "id": 3936
       },
       {
        "date": "2026-12-16",
@@ -692,10 +656,8 @@
         "etudes"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": []
+       "imageUrl": "img/insta/3937.jpg",
+       "id": 3937
       },
       {
        "id": 3900,
@@ -711,13 +673,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/incubateurimpro",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3900.png"
       },
       {
        "date": "2026-12-16",
@@ -736,10 +696,8 @@
         "social"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "id": 3938
       },
       {
        "date": "2026-12-16",
@@ -758,10 +716,8 @@
         "jeux"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": []
+       "imageUrl": "img/insta/3939.jpg",
+       "id": 3939
       },
       {
        "id": 2769,
@@ -799,10 +755,8 @@
         "social"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": []
+       "imageUrl": "img/insta/3940.jpg",
+       "id": 3940
       },
       {
        "date": "2026-12-16",
@@ -821,10 +775,8 @@
         "social"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "id": 3941
       },
       {
        "id": 3598,
@@ -847,16 +799,13 @@
        "imageUrl": "img/insta/3598.jpg"
       },
       {
-       "alreadyInCalendar": false,
        "category": "asso",
-       "comments": [],
        "dance": false,
        "date": "2026-12-16",
        "endTime": null,
        "host": "Groupes bibliques universitaires et collégiaux, Poly-UdeM (@gbuc.udem.poly)",
-       "imageUrl": null,
+       "imageUrl": "img/insta/3942.jpg",
        "note": "Soirée de Noël de fin de session du groupe étudiant Poly-UdeM. Prix à confirmer.",
-       "pickStatus": null,
        "price": null,
        "sourceUrl": "https://www.instagram.com/p/Dg5_TG4BOgx/",
        "startTime": "19:00",
@@ -866,7 +815,8 @@
        ],
        "timeLabel": "19 h",
        "title": "Soirée de Noël Poly-UdeM — GBUC",
-       "venue": "Local GBUC, C-4824, chemin de la Côte-des-Neiges, Montréal"
+       "venue": "Local GBUC, C-4824, chemin de la Côte-des-Neiges, Montréal",
+       "id": 3942
       },
       {
        "id": 2963,
@@ -905,10 +855,8 @@
         "etudes"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": []
+       "imageUrl": "img/insta/3943.jpg",
+       "id": 3943
       },
       {
        "date": "2026-12-16",
@@ -927,10 +875,8 @@
         "party"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "id": 3944
       },
       {
        "id": 3835,
@@ -946,13 +892,11 @@
        "sourceUrl": "https://www.eventbrite.com/e/5-a-set-presente-solange-sur-vinyle-seance-decoute-listening-party-tickets-2006627115720",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3835.jpg"
       },
       {
        "id": 2770,
@@ -989,10 +933,8 @@
         "arts"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "id": 3945
       },
       {
        "id": 3503,
@@ -1033,10 +975,8 @@
         "social"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "id": 3946
       },
       {
        "date": "2026-12-16",
@@ -1055,10 +995,8 @@
         "social"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "id": 3947
       },
       {
        "id": 2772,
@@ -1116,10 +1054,8 @@
         "musique"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "id": 3948
       },
       {
        "id": 2773,
@@ -1158,10 +1094,8 @@
         "social"
        ],
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": []
+       "imageUrl": "img/insta/3949.jpg",
+       "id": 3949
       },
       {
        "id": 3545,
@@ -1222,10 +1156,8 @@
         "social"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "id": 3950
       },
       {
        "date": "2026-12-16",
@@ -1244,10 +1176,8 @@
         "party"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": []
+       "imageUrl": "img/insta/3951.jpg",
+       "id": 3951
       },
       {
        "date": "2026-12-16",
@@ -1265,10 +1195,8 @@
         "arts"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": []
+       "imageUrl": "img/insta/3952.png",
+       "id": 3952
       },
       {
        "id": 3387,
@@ -1304,13 +1232,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/61z261216001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3901.png"
       },
       {
        "id": 3547,
@@ -1428,10 +1354,8 @@
         "party"
        ],
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": []
+       "imageUrl": "img/insta/3953.webp",
+       "id": 3953
       },
       {
        "date": "2026-12-16",
@@ -1449,10 +1373,8 @@
         "arts"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": []
+       "imageUrl": "img/insta/3954.png",
+       "id": 3954
       },
       {
        "id": 3546,
@@ -1490,10 +1412,8 @@
         "musique"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "id": 3955
       },
       {
        "id": 3836,
@@ -1509,13 +1429,11 @@
        "sourceUrl": "https://comedynest.com/shows/the-comedy-lab-show-december-16/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3836.jpg"
       },
       {
        "date": "2026-12-16",
@@ -1533,10 +1451,8 @@
         "arts"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": []
+       "imageUrl": "img/insta/3956.jpg",
+       "id": 3956
       },
       {
        "id": 3548,
@@ -1632,10 +1548,8 @@
         "musique"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": []
+       "imageUrl": "img/insta/3957.png",
+       "id": 3957
       },
       {
        "date": "2026-12-16",
@@ -1692,10 +1606,8 @@
         "musique"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": []
+       "imageUrl": "img/insta/3958.png",
+       "id": 3958
       },
       {
        "date": "2026-12-16",
@@ -1713,10 +1625,8 @@
         "arts"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "id": 3959
       },
       {
        "id": 3600,
@@ -1755,10 +1665,8 @@
         "social"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": []
+       "imageUrl": "img/insta/3960.jpg",
+       "id": 3960
       },
       {
        "date": "2026-12-16",
@@ -1777,10 +1685,8 @@
         "party"
        ],
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
        "imageUrl": null,
-       "comments": []
+       "id": 3961
       },
       {
        "date": "2026-12-16",
@@ -1798,10 +1704,8 @@
         "danse"
        ],
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "imageUrl": null,
-       "comments": []
+       "imageUrl": "img/insta/3962.jpg",
+       "id": 3962
       },
       {
        "date": "2026-12-16",
@@ -1859,14 +1763,12 @@
        "sourceUrl": "https://www.eventbrite.ca/e/roots-riddim-wednesdays-cache-mtl-tickets-2006236345917?aff=ebdssbdestsearch",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse",
         "musique",
         "party"
-       ]
+       ],
+       "imageUrl": "img/insta/3837.jpg"
       },
       {
        "date": "2026-12-16",
@@ -1888,16 +1790,13 @@
        "id": 3126
       },
       {
-       "alreadyInCalendar": false,
        "category": "asso",
-       "comments": [],
        "dance": false,
        "date": "2026-12-16",
        "endTime": null,
        "host": "AGEUR, ESG-UQAM (@ageur.esg)",
-       "imageUrl": null,
+       "imageUrl": "img/insta/3963.jpg",
        "note": "Soirée d'études de fin de session (série du 14 au 17 décembre) avec collations et boissons GURU offertes. Heure de début à confirmer.",
-       "pickStatus": null,
        "price": "Gratuit",
        "sourceUrl": "https://www.instagram.com/p/Dg8zunHj5KP/",
        "startTime": null,
@@ -1907,7 +1806,8 @@
        ],
        "timeLabel": "En soirée",
        "title": "Soirées nocturnes d'études — AGEUR (ESG-UQAM)",
-       "venue": "L'Urbano, ESG-UQAM"
+       "venue": "L'Urbano, ESG-UQAM",
+       "id": 3963
       }
      ]
     },
@@ -2108,14 +2008,12 @@
        "sourceUrl": "https://www.instagram.com/p/Dg7mF1mIzT9/",
        "category": "asso",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "bouffe",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3881.jpg"
       },
       {
        "id": 3504,
@@ -2254,13 +2152,11 @@
        "sourceUrl": "https://lepointdevente.com/billets/32o261217001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3884.png"
       },
       {
        "id": 3840,
@@ -2276,13 +2172,11 @@
        "sourceUrl": "https://abcdancer.com/events/event/les-jeudis-el-barrio-5d8bf15e",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3840.png"
       },
       {
        "id": 2779,
@@ -2571,14 +2465,12 @@
        "sourceUrl": "https://espacestdenis.com/en/events/grease-la-comedie-musicale/",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "musique",
         "danse"
-       ]
+       ],
+       "imageUrl": "img/insta/3808.jpg"
       },
       {
        "id": 3392,
@@ -2612,13 +2504,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/y3k261217001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3902.png"
       },
       {
        "id": 3391,
@@ -2908,9 +2798,6 @@
        "sourceUrl": "https://www.festivalnuitsdafrique.com/concerts/tonton-idriss-wassolo-acoustic/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "social"
@@ -2930,13 +2817,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/danyalexandrevertolivequai",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3903.png"
       },
       {
        "id": 3505,
@@ -3198,14 +3083,12 @@
        "sourceUrl": "https://www.instagram.com/p/Dg8iYcVveQI/",
        "category": "asso",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "party",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3882.jpg"
       },
       {
        "id": 3806,
@@ -3221,14 +3104,12 @@
        "sourceUrl": "https://www.instagram.com/p/Dg8qPCdBE-Y/",
        "category": "asso",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "bouffe",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3806.jpg"
       },
       {
        "id": 3508,
@@ -3347,7 +3228,8 @@
         "danse",
         "musique"
        ],
-       "dance": true
+       "dance": true,
+       "imageUrl": "img/insta/3876.png"
       },
       {
        "id": 3886,
@@ -3363,13 +3245,11 @@
        "sourceUrl": "https://lepointdevente.com/billets/32o261218001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3886.png"
       },
       {
        "date": "2026-12-18",
@@ -3406,14 +3286,12 @@
        "sourceUrl": "https://miamtl.com/nouvelle-week-end-ouverture-dj-chano-adrian-de-caso.html",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse",
         "musique",
         "party"
-       ]
+       ],
+       "imageUrl": "img/insta/3891.jpg"
       },
       {
        "id": 2787,
@@ -3529,12 +3407,10 @@
        "sourceUrl": "https://www.instagram.com/p/Dg8Szg8m0Sk/",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse"
-       ]
+       ],
+       "imageUrl": "img/insta/3807.jpg"
       },
       {
        "id": 3459,
@@ -3612,9 +3488,6 @@
        "sourceUrl": "https://casadelpopolo.com/fr",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
        ]
@@ -3843,14 +3716,12 @@
        "sourceUrl": "https://espacestdenis.com/en/events/grease-la-comedie-musicale/",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "musique",
         "danse"
-       ]
+       ],
+       "imageUrl": "img/insta/3809.jpg"
       },
       {
        "id": 2791,
@@ -3885,13 +3756,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/lancementglobalholocust",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "party"
-       ]
+       ],
+       "imageUrl": "img/insta/3904.png"
       },
       {
        "date": "2026-12-18",
@@ -3928,13 +3797,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/cmt261218002",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3905.png"
       },
       {
        "id": 3887,
@@ -3950,13 +3817,11 @@
        "sourceUrl": "https://thepointofsale.com/tickets/livelaughleave",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3887.png"
       },
       {
        "id": 3397,
@@ -3992,9 +3857,6 @@
        "sourceUrl": "https://www.buscatango.com/en/events/2026-12-04-milonga-las-piernas-neo-longa",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse",
         "social"
@@ -4014,13 +3876,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/rtni27-mtl",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "party"
-       ]
+       ],
+       "imageUrl": "img/insta/3906.png"
       },
       {
        "id": 3866,
@@ -4054,9 +3914,6 @@
        "sourceUrl": "https://www.buscatango.com/en/events/2026-11-27-milonga-tango-libre",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse",
         "social"
@@ -4115,14 +3972,12 @@
        "sourceUrl": "https://lepointdevente.com/tickets/hsz261218001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "party",
         "musique",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3907.png"
       },
       {
        "id": 3345,
@@ -4157,13 +4012,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/mns261106001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3908.png"
       },
       {
        "id": 2793,
@@ -4198,14 +4051,12 @@
        "sourceUrl": "https://lepointdevente.com/tickets/bootlegger-soirees-dj",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "party",
         "danse",
         "musique"
-       ]
+       ],
+       "imageUrl": "img/insta/3896.png"
       },
       {
        "id": 3479,
@@ -4282,9 +4133,6 @@
        "sourceUrl": "https://www.buscatango.com/en/canada/quebec/montreal/",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse",
         "social"
@@ -4322,14 +4170,12 @@
        "sourceUrl": "https://lepointdevente.com/tickets/7vd260401001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "party",
         "musique",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3895.png"
       },
       {
        "id": 2795,
@@ -4402,13 +4248,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/45f261130001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "party"
-       ]
+       ],
+       "imageUrl": "img/insta/3909.png"
       },
       {
        "id": 3507,
@@ -4508,14 +4352,12 @@
        "sourceUrl": "https://www.eventbrite.com/e/doomsnight-tickets-2006815767984",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "party",
         "danse",
         "musique"
-       ]
+       ],
+       "imageUrl": "img/insta/3888.jpg"
       },
       {
        "id": 3839,
@@ -4531,14 +4373,12 @@
        "sourceUrl": "https://www.eventbrite.ca/e/en-cachette-2-ans-entre-nous-tickets-2005604944378?aff=ebdssbdestsearch",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse",
         "musique",
         "party"
-       ]
+       ],
+       "imageUrl": "img/insta/3839.jpg"
       },
       {
        "date": "2026-12-18",
@@ -4698,14 +4538,12 @@
        "sourceUrl": "https://www.eventbrite.ca/e/tempo-love-zouk-cabo-kompa-tickets-2005434541699?aff=ebdssbdestsearch",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse",
         "musique",
         "party"
-       ]
+       ],
+       "imageUrl": "img/insta/3838.jpg"
       },
       {
        "id": 3462,
@@ -4741,9 +4579,6 @@
        "sourceUrl": "https://danzina.com/fr/evenements/el-encuentro-vol-1-montreal-2026",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse",
         "social"
@@ -4868,13 +4703,11 @@
        "sourceUrl": "https://www.instagram.com/p/Dg-BZV9uC_C/",
        "category": "asso",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "bouffe",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3883.jpg"
       },
       {
        "id": 3867,
@@ -4894,7 +4727,8 @@
        ],
        "timeLabel": "10 h – 12 h 30",
        "title": "Photowalk Montréal - 19 décembre 2026",
-       "venue": "Départ Place Pasteur (métro Berri-UQAM), arrivée Place des Arts, Montréal"
+       "venue": "Départ Place Pasteur (métro Berri-UQAM), arrivée Place des Arts, Montréal",
+       "imageUrl": "img/insta/3867.jpg"
       },
       {
        "id": 3511,
@@ -4951,13 +4785,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/ev3260919001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "etudes",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3899.png"
       },
       {
        "id": 3509,
@@ -5230,14 +5062,12 @@
        "sourceUrl": "https://espacestdenis.com/en/events/grease-la-comedie-musicale/",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "musique",
         "danse"
-       ]
+       ],
+       "imageUrl": "img/insta/3811.jpg"
       },
       {
        "id": 3824,
@@ -5253,13 +5083,11 @@
        "sourceUrl": "https://www.meetup.com/le-games-club/events/317789114/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "jeux",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3824.jpg"
       },
       {
        "id": 3340,
@@ -5382,7 +5210,8 @@
        ],
        "timeLabel": "18 h – 22 h",
        "title": "Fally Ipupa Listening Party",
-       "venue": "L'Idéal Bar, 161 rue Ontario Est, Montréal"
+       "venue": "L'Idéal Bar, 161 rue Ontario Est, Montréal",
+       "imageUrl": "img/insta/3869.jpg"
       },
       {
        "id": 3825,
@@ -5398,9 +5227,6 @@
        "sourceUrl": "https://www.meetup.com/montreal-neighbourhood-social/events/317804732/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "bouffe",
         "social"
@@ -5462,14 +5288,12 @@
        "sourceUrl": "https://miamtl.com/nouvelle-week-end-ouverture-dj-chano-adrian-de-caso.html",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse",
         "musique",
         "party"
-       ]
+       ],
+       "imageUrl": "img/insta/3892.jpg"
       },
       {
        "date": "2026-12-19",
@@ -5728,13 +5552,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/mazyar-fallahi-montreal-2026",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3910.png"
       },
       {
        "id": 3341,
@@ -5788,14 +5610,12 @@
        "sourceUrl": "https://espacestdenis.com/en/events/grease-la-comedie-musicale/",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "musique",
         "danse"
-       ]
+       ],
+       "imageUrl": "img/insta/3812.jpg"
       },
       {
        "id": 2804,
@@ -5830,13 +5650,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/cmt261219001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3911.png"
       },
       {
        "date": "2026-12-19",
@@ -5893,14 +5711,12 @@
        "sourceUrl": "https://thepointofsale.com/tickets/tsc261219001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "party",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3889.png"
       },
       {
        "id": 3912,
@@ -5916,13 +5732,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/mns261219001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3912.png"
       },
       {
        "date": "2026-12-19",
@@ -5999,13 +5813,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/vrb-anna-bel-trio-charlie-brown-soir-1",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3913.png"
       },
       {
        "date": "2026-12-19",
@@ -6041,9 +5853,6 @@
        "sourceUrl": "https://danzina.com/fr/danse/montreal/agenda",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse",
         "social"
@@ -6081,13 +5890,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/507261219001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "party"
-       ]
+       ],
+       "imageUrl": "img/insta/3914.png"
       },
       {
        "id": 3871,
@@ -6143,14 +5950,12 @@
        "sourceUrl": "https://lepointdevente.com/tickets/bootlegger-soirees-dj",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "party",
         "danse",
         "musique"
-       ]
+       ],
+       "imageUrl": "img/insta/3898.png"
       },
       {
        "id": 3897,
@@ -6166,14 +5971,12 @@
        "sourceUrl": "https://lepointdevente.com/tickets/7vd260401001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "party",
         "musique",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3897.png"
       },
       {
        "id": 3890,
@@ -6189,9 +5992,6 @@
        "sourceUrl": "https://www.festivalnuitsdafrique.com/concerts/quinteto-de-montreal-4/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "social"
@@ -6251,13 +6051,11 @@
        "sourceUrl": "https://danz.ly/event/westie-lab-workshop-weekend-montral-keerigan-rudd-mia-primavera",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3894.jpg"
       },
       {
        "id": 3550,
@@ -6314,14 +6112,12 @@
        "sourceUrl": "https://lepointdevente.com/tickets/bailefunk",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "party",
         "danse",
         "musique"
-       ]
+       ],
+       "imageUrl": "img/insta/3915.png"
       },
       {
        "id": 3916,
@@ -6337,14 +6133,12 @@
        "sourceUrl": "https://lepointdevente.com/tickets/lecypherx-0416-live-virtuosic-freestyle-hip-hop-brutopia",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "party",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3916.png"
       },
       {
        "id": 3917,
@@ -6360,13 +6154,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/nbn2026-kracaa",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "party"
-       ]
+       ],
+       "imageUrl": "img/insta/3917.png"
       },
       {
        "date": "2026-12-19",
@@ -6402,14 +6194,12 @@
        "sourceUrl": "https://lepointdevente.com/tickets/ff1261219001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "party",
         "musique",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3918.png"
       },
       {
        "id": 3350,
@@ -6813,14 +6603,12 @@
        "sourceUrl": "https://espacestdenis.com/en/events/grease-la-comedie-musicale/",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "musique",
         "danse"
-       ]
+       ],
+       "imageUrl": "img/insta/3813.jpg"
       },
       {
        "id": 3481,
@@ -6915,12 +6703,10 @@
        "sourceUrl": "https://www.eventbrite.com/e/concert-de-piano-noel-et-francois-dassise-anne-marie-dubois-pianiste-tickets-2005211161563",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
-       ]
+       ],
+       "imageUrl": "img/insta/3815.jpg"
       },
       {
        "date": "2026-12-20",
@@ -7313,14 +7099,12 @@
        "sourceUrl": "https://espacestdenis.com/en/events/grease-la-comedie-musicale/",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "musique",
         "danse"
-       ]
+       ],
+       "imageUrl": "img/insta/3814.jpg"
       },
       {
        "id": 2812,
@@ -8039,12 +7823,10 @@
        "sourceUrl": "https://www.meetup.com/www-studiosaccento-com/events/cpldcvyjcqbdc/",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse"
-       ]
+       ],
+       "imageUrl": "img/insta/3826.jpg"
       },
       {
        "date": "2026-12-22",
@@ -10318,12 +10100,10 @@
        "sourceUrl": "https://www.meetup.com/badminton-montreal/events/ktkhbvyjcqbkc/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "sport"
-       ]
+       ],
+       "imageUrl": "img/insta/3827.jpg"
       },
       {
        "date": "2026-12-27",
@@ -11445,12 +11225,10 @@
        "sourceUrl": "https://www.meetup.com/www-studiosaccento-com/events/cpldcvyjcqbmc/?eventOrigin=group_events_list",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse"
-       ]
+       ],
+       "imageUrl": "img/insta/3828.jpg"
       },
       {
        "id": 3016,
@@ -13086,13 +12864,11 @@
        "sourceUrl": "https://www.meetup.com/montreal-private-board-game-club/events/317804604/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "jeux",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3829.jpg"
       },
       {
        "date": "2027-01-01",
@@ -13631,12 +13407,10 @@
        "sourceUrl": "https://www.meetup.com/badminton-montreal/events/ktkhbvykccbfb/?eventOrigin=group_events_list",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "sport"
-       ]
+       ],
+       "imageUrl": "img/insta/3830.jpg"
       },
       {
        "date": "2027-01-03",
@@ -15854,12 +15628,10 @@
        "sourceUrl": "https://www.meetup.com/badminton-montreal/events/ktkhbvykccbnb/?eventOrigin=home_page_upcoming_events%24all",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "sport"
-       ]
+       ],
+       "imageUrl": "img/insta/3831.jpg"
       },
       {
        "date": "2027-01-10",
@@ -19058,12 +18830,10 @@
        "sourceUrl": "https://www.meetup.com/badminton-montreal/events/ktkhbvykccbwb/?eventOrigin=group_events_list",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "sport"
-       ]
+       ],
+       "imageUrl": "img/insta/3832.jpg"
       },
       {
        "id": 3553,
@@ -19451,12 +19221,10 @@
        "sourceUrl": "https://www.salonautomontreal.com/fr/informations/faq/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3816.webp"
       },
       {
        "id": 3877,
@@ -19475,7 +19243,8 @@
         "party",
         "social"
        ],
-       "dance": false
+       "dance": false,
+       "imageUrl": "img/insta/3877.webp"
       },
       {
        "id": 3817,
@@ -19491,13 +19260,11 @@
        "sourceUrl": "https://montreal.ca/evenements/les-rendez-vous-dart-therapie-avec-le-cap-lavenir-au-present-122392",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3817.jpg"
       },
       {
        "id": 3818,
@@ -19513,13 +19280,11 @@
        "sourceUrl": "https://www.cirmmt.org/en/events/distinguished-lectures/18-jan-2027-katz",
        "category": "asso",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "etudes",
         "musique"
-       ]
+       ],
+       "imageUrl": "img/insta/3818.jpg"
       },
       {
        "id": 3833,
@@ -19535,12 +19300,10 @@
        "sourceUrl": "https://www.meetup.com/badminton-montreal/events/fsqfbvykccbxb/?eventOrigin=group_past_events",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "sport"
-       ]
+       ],
+       "imageUrl": "img/insta/3833.jpg"
       },
       {
        "id": 3819,
@@ -19556,12 +19319,10 @@
        "sourceUrl": "https://www.semainedelacritique.ca/30/the-art-of-speech",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts"
-       ]
+       ],
+       "imageUrl": "img/insta/3819.jpg"
       },
       {
        "id": 3820,
@@ -19577,9 +19338,6 @@
        "sourceUrl": "https://casadelpopolo.com/fr",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
        ]
@@ -19598,9 +19356,6 @@
        "sourceUrl": "https://www.ticketmaster.com/anna-von-hausswolff-tickets/artist/1711865",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
        ]
@@ -19619,9 +19374,6 @@
        "sourceUrl": "https://theatresaintecatherine.com/événements/photo/2026-12-01/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "social"
@@ -19641,13 +19393,11 @@
        "sourceUrl": "https://www.eventbrite.com/cc/comedie-club-dernest-2570129/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3823.jpg"
       }
      ]
     },
@@ -19672,7 +19422,8 @@
        "tags": [
         "etudes"
        ],
-       "dance": false
+       "dance": false,
+       "imageUrl": "img/insta/3879.png"
       },
       {
        "id": 3878,
@@ -19691,7 +19442,8 @@
         "party",
         "social"
        ],
-       "dance": false
+       "dance": false,
+       "imageUrl": "img/insta/3878.webp"
       },
       {
        "id": 3845,
@@ -19710,7 +19462,8 @@
        ],
        "timeLabel": "17 h – 18 h",
        "title": "Caprice: Salsa Baroque",
-       "venue": "Le 9e, Centre Eaton, 1500 boul. Robert-Bourassa, Montréal"
+       "venue": "Le 9e, Centre Eaton, 1500 boul. Robert-Bourassa, Montréal",
+       "imageUrl": "img/insta/3845.jpg"
       },
       {
        "id": 3846,
@@ -19729,7 +19482,8 @@
        ],
        "timeLabel": "17 h – 19 h",
        "title": "Cocktail de réseautage 2027 de La Gouvernance au Féminin",
-       "venue": "Place Banque Nationale, salon exécutif du 36e étage, 800 rue Saint-Jacques, Montréal"
+       "venue": "Place Banque Nationale, salon exécutif du 36e étage, 800 rue Saint-Jacques, Montréal",
+       "imageUrl": "img/insta/3846.jpg"
       },
       {
        "id": 3847,
@@ -19747,7 +19501,8 @@
        ],
        "timeLabel": "17 h 15 – 18 h 30",
        "title": "Conférence: Info ou désinfo? Mode d'emploi",
-       "venue": "Médialab Maisonneuve, 4120 rue Ontario Est, Montréal"
+       "venue": "Médialab Maisonneuve, 4120 rue Ontario Est, Montréal",
+       "imageUrl": "img/insta/3847.jpg"
       },
       {
        "id": 3849,
@@ -19766,7 +19521,8 @@
        ],
        "timeLabel": "18 h 30 – 20 h",
        "title": "La gestion du stress",
-       "venue": "Bibliothèque L'Octogone, 1080 avenue Dollard, Montréal"
+       "venue": "Bibliothèque L'Octogone, 1080 avenue Dollard, Montréal",
+       "imageUrl": "img/insta/3849.jpg"
       },
       {
        "id": 3848,
@@ -19784,7 +19540,8 @@
        ],
        "timeLabel": "18 h 30 – 19 h 30",
        "title": "Latin Fusion Choreo",
-       "venue": "Studios Accento, 6889 boul. Saint-Laurent, Montréal"
+       "venue": "Studios Accento, 6889 boul. Saint-Laurent, Montréal",
+       "imageUrl": "img/insta/3848.png"
       },
       {
        "id": 3850,
@@ -19803,7 +19560,8 @@
        ],
        "timeLabel": "18 h 30 – 19 h 30",
        "title": "Yoga-danse",
-       "venue": "Parc Raymond-Blain, 1684-1758 rue Panet, Montréal"
+       "venue": "Parc Raymond-Blain, 1684-1758 rue Panet, Montréal",
+       "imageUrl": "img/insta/3850.jpg"
       },
       {
        "id": 3852,
@@ -19821,7 +19579,8 @@
        ],
        "timeLabel": "19 h – 20 h",
        "title": "Cercle de bien-être",
-       "venue": "Bibliothèque Kim-Yaroshevskaya, 260 rue Elgar, Montréal"
+       "venue": "Bibliothèque Kim-Yaroshevskaya, 260 rue Elgar, Montréal",
+       "imageUrl": "img/insta/3852.jpg"
       },
       {
        "id": 3853,
@@ -19839,7 +19598,8 @@
        ],
        "timeLabel": "19 h",
        "title": "Cercle miroir transformation",
-       "venue": "ESPACE GO, 4890 boul. Saint-Laurent, Montréal"
+       "venue": "ESPACE GO, 4890 boul. Saint-Laurent, Montréal",
+       "imageUrl": "img/insta/3853.jpg"
       },
       {
        "id": 3851,
@@ -19876,7 +19636,8 @@
        ],
        "timeLabel": "19 h 15 – 20 h 25",
        "title": "Charles-Antoine Des Granges: spectacle de stand-up d'une heure",
-       "venue": "Le Bordel Comédie Club, 312 rue Ontario Est, Montréal"
+       "venue": "Le Bordel Comédie Club, 312 rue Ontario Est, Montréal",
+       "imageUrl": "img/insta/3854.png"
       },
       {
        "id": 3875,
@@ -19894,7 +19655,8 @@
        "tags": [
         "arts"
        ],
-       "dance": false
+       "dance": false,
+       "imageUrl": "img/insta/3875.png"
       },
       {
        "id": 3855,
@@ -19912,7 +19674,8 @@
        ],
        "timeLabel": "20 h (portes 19 h)",
        "title": "Isabel van Gelder",
-       "venue": "Petit Campus, Montréal (déplacé du Bar le Ritz PDB)"
+       "venue": "Petit Campus, Montréal (déplacé du Bar le Ritz PDB)",
+       "imageUrl": "img/insta/3855.png"
       },
       {
        "id": 3880,
@@ -19930,7 +19693,8 @@
        "tags": [
         "arts"
        ],
-       "dance": false
+       "dance": false,
+       "imageUrl": "img/insta/3880.png"
       },
       {
        "id": 3873,
@@ -19967,7 +19731,8 @@
        ],
        "timeLabel": "20 h – 21 h 30 (portes 19 h 30)",
        "title": "Tuesday Night Stand-Up Comedy Montreal | Comedy on Mackay",
-       "venue": "NsurMackay, 1244 rue Mackay, Montréal"
+       "venue": "NsurMackay, 1244 rue Mackay, Montréal",
+       "imageUrl": "img/insta/3857.jpg"
       },
       {
        "id": 3856,
@@ -19986,7 +19751,8 @@
        ],
        "timeLabel": "20 h – 21 h 30",
        "title": "TUESDAY Pro Comedy Show | The Main Comedy Show",
-       "venue": "Bar Bootlegger, 3481 boul. Saint-Laurent, 2e étage, Montréal"
+       "venue": "Bar Bootlegger, 3481 boul. Saint-Laurent, 2e étage, Montréal",
+       "imageUrl": "img/insta/3856.jpg"
       },
       {
        "id": 3874,
@@ -20023,7 +19789,8 @@
        ],
        "timeLabel": "22 h – 0 h",
        "title": "Late Night at Mackay | Stand-Up Comedy Open Mic",
-       "venue": "NsurMackay, 1244 rue Mackay, Montréal"
+       "venue": "NsurMackay, 1244 rue Mackay, Montréal",
+       "imageUrl": "img/insta/3858.png"
       },
       {
        "id": 3859,
@@ -20041,7 +19808,8 @@
        ],
        "timeLabel": "heure à confirmer",
        "title": "Bashir Lazhar",
-       "venue": "Théâtre du Nouveau Monde, 84 rue Sainte-Catherine Ouest, Montréal"
+       "venue": "Théâtre du Nouveau Monde, 84 rue Sainte-Catherine Ouest, Montréal",
+       "imageUrl": "img/insta/3859.jpg"
       },
       {
        "id": 3860,
@@ -20077,7 +19845,8 @@
        ],
        "timeLabel": "heure à confirmer",
        "title": "Un tramway nommé Désir",
-       "venue": "Théâtre Jean-Duceppe, Place des Arts, 175 rue Sainte-Catherine Ouest, Montréal"
+       "venue": "Théâtre Jean-Duceppe, Place des Arts, 175 rue Sainte-Catherine Ouest, Montréal",
+       "imageUrl": "img/insta/3861.jpg"
       }
      ]
     }

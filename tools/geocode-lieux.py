@@ -5,6 +5,11 @@ Source : Nominatim (OpenStreetMap), 1 requete par seconde comme demande
 par leur politique d'usage. Un lieu non trouve est simplement ignore :
 il reste affiche sans distance.
 
+Plusieurs formulations sont essayees pour chaque lieu (nom + adresse,
+nom seul, adresse seule, sans suffixe). Un resultat n'est garde que si
+son type est un vrai lieu (pas une rue, un quartier ou une ville) et si
+ses mots se retrouvent dans le nom trouve.
+
     python3 tools/geocode-lieux.py
     python3 tools/geocode-lieux.py --max 20
 """
@@ -14,12 +19,41 @@ import pathlib
 import re
 import sys
 import time
+import unicodedata
 import urllib.parse
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 UA = "Eventario/1.0 (https://patricknzudom.github.io/eventario/)"
 VAGUE = re.compile(r"à confirmer|a confirmer|en ligne|online|zoom|internet|\?$", re.I)
+VILLES = {"montreal", "quebec", "canada"}
+MOTS_VIDES = {
+    "rue", "boul", "boulevard", "avenue", "av", "local", "etage", "salle",
+    "montreal", "quebec", "canada", "de", "du", "des", "la", "le", "les",
+    "et", "en", "au", "aux", "sur", "sous", "d", "the", "of",
+}
+DETAILS = re.compile(r"\b(local|bureau|étage|etage|salle|pavillon|porte|case|app)\b", re.I)
+TYPES_FAUX = {
+    "residential", "administrative", "city", "town", "village", "hamlet",
+    "suburb", "neighbourhood", "quarter", "road", "street", "locality",
+    "municipality", "county", "state", "region", "postcode", "path",
+    "footway", "pedestrian", "city_block", "plot", "allotments",
+}
+# Grand Montréal : un resultat hors de cette zone est refuse.
+BBOX = (45.30, -74.10, 45.80, -73.30)
+
+
+def sans_accent(s):
+    s = unicodedata.normalize("NFD", str(s or ""))
+    return "".join(c for c in s if unicodedata.category(c) != "Mn").lower()
+
+
+def mots_cles(s):
+    out = []
+    for m in re.findall(r"[a-z0-9]+", sans_accent(s)):
+        if len(m) >= 3 and m not in MOTS_VIDES and not m.isdigit():
+            out.append(m)
+    return out
 
 
 def lieux_evenements(data):
@@ -38,31 +72,61 @@ def lieux_evenements(data):
 
 
 def requetes(venue):
-    """Requetes essayees dans l'ordre : nom + adresse, nom seul, adresse
-    seule, puis la chaine telle quelle. Nominatim echoue souvent sur
-    « nom, adresse, Montreal » mais trouve « nom, Montreal »."""
+    """Formulations essayees dans l'ordre, avec les mots a retrouver."""
     v = venue.strip()
-    ville = "montréal" in v.lower() or "montreal" in v.lower()
+    morceaux = [m.strip() for m in v.split(",") if m.strip()]
+    sans_ville = [m for m in morceaux if sans_accent(m).strip() not in VILLES]
     out = []
 
-    def ajouter(q):
+    def ajouter(q, mots):
         q = " ".join(q.split()).strip(" ,")
-        if q and q not in out:
-            out.append(q)
+        cle = sans_accent(q)
+        if not q or cle in VILLES or cle in {"montreal quebec canada", "montreal quebec"}:
+            return
+        for deja, _ in out:
+            if sans_accent(deja) == cle:
+                return
+        out.append((q, mots))
 
-    ajouter(v if ville else v + ", Montréal, Québec, Canada")
-    morceaux = [m.strip() for m in v.split(",") if m.strip()]
-    if len(morceaux) >= 2:
+    ville = "montréal" in v.lower() or "montreal" in v.lower()
+    ajouter(v if ville else v + ", Montréal, Québec, Canada", mots_cles(v))
+    if sans_ville and len(sans_ville) != len(morceaux):
+        ajouter(", ".join(sans_ville) + ", Montréal, Québec, Canada", mots_cles(", ".join(sans_ville)))
+    if len(morceaux) >= 2 and not re.match(r"^\d", morceaux[0]):
         nom = morceaux[0]
-        if not re.match(r"^\d", nom):
-            ajouter(nom + ", Montréal, Québec, Canada")
-            ajouter(", ".join(morceaux[1:]) + ("" if ville else ", Montréal, Québec, Canada"))
-    ajouter(v)
+        ajouter(nom + ", Montréal, Québec, Canada", mots_cles(nom))
+        adresse = [m for m in morceaux[1:] if sans_accent(m).strip() not in VILLES]
+        if adresse:
+            ajouter(", ".join(adresse) + ", Montréal, Québec, Canada", mots_cles(", ".join(adresse)))
+    if sans_ville:
+        propre = [m for m in sans_ville if not DETAILS.search(m)]
+        if propre and len(propre) != len(sans_ville):
+            ajouter(", ".join(propre) + ", Montréal, Québec, Canada", mots_cles(", ".join(propre)))
+        ajouter(", ".join(sans_ville), mots_cles(", ".join(sans_ville)))
     return out
 
 
+def resultat_valide(r, mots):
+    typ = str(r.get("type") or "").lower()
+    if typ in TYPES_FAUX:
+        return None
+    disp = sans_accent(r.get("display_name") or "")
+    if not disp:
+        return None
+    if mots and not any(m in disp for m in mots):
+        return None
+    try:
+        lat = round(float(r["lat"]), 6)
+        lon = round(float(r["lon"]), 6)
+    except Exception:
+        return None
+    if not (BBOX[0] <= lat <= BBOX[2] and BBOX[1] <= lon <= BBOX[3]):
+        return None
+    return [lat, lon]
+
+
 def chercher(venue):
-    for requete in requetes(venue):
+    for requete, mots in requetes(venue):
         params = urllib.parse.urlencode({"q": requete, "format": "json", "limit": 1, "countrycodes": "ca"})
         url = "https://nominatim.openstreetmap.org/search?" + params
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
@@ -74,10 +138,9 @@ def chercher(venue):
             continue
         if not liste:
             continue
-        try:
-            return [round(float(liste[0]["lat"]), 6), round(float(liste[0]["lon"]), 6)]
-        except Exception:
-            continue
+        coord = resultat_valide(liste[0], mots)
+        if coord:
+            return coord
     return None
 
 
