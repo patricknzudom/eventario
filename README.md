@@ -48,6 +48,8 @@ Le Récap donne un bouton **S'abonner** : le calendrier ne contient que les év�
 
 Le flux vient du petit service `worker/` (Cloudflare Worker + KV), en ligne sur `eventario-calendrier.eventario-calendrier.workers.dev`. Chaque appareil y reçoit un code privé, créé tout seul et gardé dans son état local. Son lien est `https://…/<code>/calendrier.ics`. L'app envoie chaque confirmation et chaque retrait au service. Safari et l'app de l'écran d'accueil ont des états séparés sur iPhone : chacun a donc son code et son calendrier.
 
+Quand un événement confirmé disparaît de `data.json` (annulé par Muse), l'app le retire du calendrier du service à l'ouverture et affiche un bandeau « 1 événement confirmé a été annulé ». Un événement qui a `statut: annule` est aussi retiré, avec le même bandeau. Un événement confirmé déjà passé sort du calendrier sans message.
+
 Après chaque refresh de `data.json` (Muse), une seule commande fait toute la chaîne :
 
 ```sh
@@ -89,6 +91,8 @@ Picks, suppressions (×), filtres et préférences sont gardés dans le `localSt
 ## Refresh quotidien
 
 Un scan quotidien (commit automatique) régénère `data.json` avec les nouvelles données : mêmes semaines glissantes (lundi → dimanche), mêmes filtres permanents. Le site se met à jour tout seul ; un simple rechargement affiche les données fraîches. Quand un lieu nouveau apparaît, ajouter son entrée dans `lieux.json` (Nominatim, 1 requête par seconde).
+
+Si `data.json` arrive sans passer par `tools/apres-refresh.py`, l'app retire elle-même les champs morts (`comments`, `alreadyInCalendar`, `pickStatus`) et les doublons exacts (même source, date, heure et titre) au chargement.
 
 ## Vérification locale
 

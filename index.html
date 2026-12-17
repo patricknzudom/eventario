@@ -1495,7 +1495,7 @@ function resyncCalendrier(){
 function basculerConfirme(e){
   var k = keyOf(e);
   if(state.confirmes[k]) delete state.confirmes[k];
-  else { state.confirmes[k] = true; state.picks[k] = true; }
+  else { state.confirmes[k] = {date: e.date, titre: e.title, fin: eventEnd(e).getTime()}; state.picks[k] = true; }
   markTouched(k);
   saveState();
   syncCalendrier(estConfirme(e) ? "add" : "remove", e);
@@ -1969,19 +1969,62 @@ function migrerClesEtat(){
   /* L'ancienne clé confirmée sort du calendrier du service. */
   retirer.forEach(function(x){ syncCalendrier("remove", x.e, x.cle); });
 }
+/* Bandeau : un ou plusieurs événements confirmés ont été annulés. */
+function toastConfirmesAnnules(liste){
+  if(!liste || !liste.length) return;
+  var msg = liste.length === 1 ? "1 événement confirmé a été annulé" : liste.length + " événements confirmés ont été annulés";
+  if(liste.length === 1 && liste[0]) msg += " : « " + liste[0] + " »";
+  var ancien = document.getElementById("toast");
+  if(ancien) ancien.remove();
+  var t = el('<div class="toast" id="toast" role="status"><span>' + esc(msg) + "</span></div>");
+  document.body.appendChild(t);
+  setTimeout(function(){ t.remove(); }, 6000);
+}
 /* Un événement annulé quitte les choix et le calendrier. */
 function nettoyerStatuts(){
-  var changed = false;
+  var changed = false, annules = [];
   eachEvent(function(e){
     if(statutEvenement(e) !== "annule") return;
     var k = keyOf(e), lk = legacyKeyOf(e);
+    var etaitConfirme = false;
     [k, lk].forEach(function(kk){
       if(state.picks && state.picks[kk]){ delete state.picks[kk]; changed = true; }
       if(state.wishlist && state.wishlist[kk]){ delete state.wishlist[kk]; changed = true; }
-      if(state.confirmes && state.confirmes[kk]){ delete state.confirmes[kk]; changed = true; syncCalendrier("remove", e, kk); }
+      if(state.confirmes && state.confirmes[kk]){ delete state.confirmes[kk]; changed = true; etaitConfirme = true; syncCalendrier("remove", e, kk); }
     });
+    if(etaitConfirme) annules.push(e.title || "");
   });
   if(changed) saveState();
+  if(annules.length) toastConfirmesAnnules(annules);
+}
+/* Un événement confirmé qui disparaît des données (annulé par Muse) sort
+   du calendrier du service. Un confirmé passé sort sans message. */
+function verifierConfirmesDisparus(t0){
+  if(!state.confirmes) return;
+  var presents = {};
+  eachEvent(function(e){ presents[keyOf(e)] = e; });
+  var changed = false, annules = [];
+  Object.keys(state.confirmes).forEach(function(k){
+    var e = presents[k];
+    if(e){
+      var meta = state.confirmes[k];
+      var fin = eventEnd(e).getTime();
+      if(!meta || typeof meta !== "object" || meta.date !== e.date || meta.titre !== e.title || meta.fin !== fin){
+        state.confirmes[k] = {date: e.date, titre: e.title, fin: fin};
+        changed = true;
+      }
+      return;
+    }
+    var m = state.confirmes[k];
+    delete state.confirmes[k];
+    changed = true;
+    syncCalendrier("remove", null, k);
+    /* Bandeau seulement si l'événement n'était pas encore fini :
+       un confirmé simplement passé sort sans message. */
+    if(m && typeof m === "object" && (m.date > t0 || (m.fin && m.fin > nowToronto().getTime()))) annules.push(m.titre || "");
+  });
+  if(changed) saveState();
+  if(annules.length) toastConfirmesAnnules(annules);
 }
 function isEventSynced(e){
   /* Chaque appareil gère son propre calendrier : on ne tient compte
@@ -5551,6 +5594,34 @@ function jourSuivant(dateStr){
   function pad(n){ return (n < 10 ? "0" : "") + n; }
   return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
 }
+/* Filet de sécurité si data.json arrive sans la chaîne de refresh :
+   retire les champs morts et les doublons exacts, comme
+   tools/apres-refresh.py. */
+var CHAMPS_MORTS_CLIENT = ["comments", "alreadyInCalendar", "pickStatus"];
+function normTitreClient(t){ return String(t || "").trim().toLowerCase().replace(/\s+/g, " "); }
+function cleDoublonClient(e){
+  return String(e.sourceUrl || "") + "|" + String(e.date || "") + "|" + String(e.startTime || "") + "|" + normTitreClient(e.title);
+}
+function nettoyerDonneesClient(){
+  if(!DATA) return;
+  var vus = {};
+  function traiter(liste){
+    var gardes = [];
+    (liste || []).forEach(function(e){
+      if(!e || typeof e !== "object") return;
+      CHAMPS_MORTS_CLIENT.forEach(function(c){ if(c in e) delete e[c]; });
+      var cle = cleDoublonClient(e);
+      if(vus[cle]) return;
+      vus[cle] = true;
+      gardes.push(e);
+    });
+    return gardes;
+  }
+  (DATA.weeks || []).forEach(function(w){
+    (w.days || []).forEach(function(dd){ dd.events = traiter(dd.events); });
+    if(Array.isArray(w.allWeek)) w.allWeek = traiter(w.allWeek);
+  });
+}
 function chargerDonnees(){
   /* Délai maximum de 15 s : sans réponse, message clair et bouton
      Réessayer au lieu de rester sur « Chargement… ». */
@@ -5676,6 +5747,7 @@ function demarrer(){
   .then(function(res){ var d = res[0], lieux = res[1];
     LIEUX = (lieux && typeof lieux === "object") ? lieux : {};
     DATA = d;
+    nettoyerDonneesClient();
     /* Aucune date ni événement passé dans le site : avant tout affichage,
        on retire les semaines terminées, les jours passés et les
        événements déjà finis. */
@@ -5750,6 +5822,7 @@ function demarrer(){
          était écrite puis remplacée par l'ancienne copie, et le message
          « nouveaux événements » revenait à chaque ouverture. */
       migrerClesEtat();
+      verifierConfirmesDisparus(t0);
       pruneExpiredState(t0);
       nettoyerStatuts();
       resyncCalendrier();
