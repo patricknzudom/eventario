@@ -26,6 +26,10 @@ Site statique (GitHub Pages) : les événements étudiants et de groupes à Mont
 
 En-tête : mois/année à gauche, filtres et recherche à droite. Barre du bas : « Aujourd'hui », bascule liste/calendrier et Récap.
 
+## Apparence
+
+Thème éditorial : fond papier, encre, filets fins, titres en serif, heures et libellés en monospace, étiquettes en petites capitales, accent terre cuite. Inspiré de trois designs du dépôt [ui-catalogue](https://github.com/Danil0v3s/ui-catalogue) : « Deimos Designer Archive » (Evil Rabbit), « Friends of the New » (friendsofthenew.com) et « Newspaper Broadside » (shorya). Le CSS du thème est en fin de bloc `<style>` dans `index.html`.
+
 ## Filtres et recherche
 
 - Feuille des filtres : raccourcis (**Gratuit**, **Ce soir**, **Bientôt**, **Ce week-end**, **Mes suivis**…), types, activités, quartier, puis deux sections fixes en bas — **Prix max** et **Près de moi**.
