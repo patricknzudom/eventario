@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T08:23:28-05:00",
+ "generatedAt": "2026-12-17T17:07:42-05:00",
  "weeks": [
   {
    "weekStart": "2026-12-14",
@@ -8,7 +8,7 @@
    "rangeLabel": "Du lundi 14 décembre au dimanche 20 décembre",
    "shortLabel": "14 déc. – 20 déc.",
    "windowStart": "2026-12-14",
-   "lastRefreshAt": "2026-12-17T08:23:28-05:00",
+   "lastRefreshAt": "2026-12-17T17:07:42-05:00",
    "allWeek": [],
    "days": [
     {
@@ -359,6 +359,49 @@
        "imageUrl": "img/insta/3884.png"
       },
       {
+       "id": 3982,
+       "date": "2026-12-17",
+       "title": "Trio Taurey Butler — Le Noël de Charlie Brown (18 h)",
+       "host": "Trio Taurey Butler",
+       "venue": "Salle Bourgie",
+       "startTime": "18:00",
+       "endTime": "",
+       "timeLabel": "18 h",
+       "price": null,
+       "note": "Jazz de Noël : Taurey Butler, Morgan Moore, Wali Muhammad et Dorian Sherwood.",
+       "sourceUrl": "https://poudingchomeur.com/en/event/trio-taurey-butler-2026-le-noel-de-charlie-brown-2026-12-17",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
+      },
+      {
+       "id": 4009,
+       "date": "2026-12-17",
+       "title": "BADMINTON Thursday 6:30 - 8:30 PM JEUDI - ST HENRI",
+       "host": "Badminton Montreal",
+       "venue": "Centre Saint-Henri (Fire Station), 530 Rue Du Couvent, Montréal",
+       "startTime": "18:30",
+       "endTime": "20:30",
+       "timeLabel": "18 h 30 – 20 h 30",
+       "price": "10 $ (location de raquette 2 $)",
+       "note": "Badminton participatif, volants et filets fournis.",
+       "sourceUrl": "https://www.meetup.com/badminton-montreal/events/gvqfbvyjcqbwb/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "sport",
+        "social"
+       ]
+      },
+      {
        "id": 3840,
        "date": "2026-12-17",
        "title": "Les Jeudis El Barrio",
@@ -479,6 +522,28 @@
        "id": 3606
       },
       {
+       "id": 3983,
+       "date": "2026-12-17",
+       "title": "La poésie prend l'hiver — Noël dans le parc",
+       "host": "Noël dans le parc",
+       "venue": "Parc La Fontaine",
+       "startTime": "19:00",
+       "endTime": "",
+       "timeLabel": "19 h",
+       "price": "Gratuit",
+       "note": "Soirée poésie en plein air avec Carole David, Tanya Déry-Obin et invités.",
+       "sourceUrl": "https://noeldansleparc.com/parc-lafontaine/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "arts",
+        "plein-air"
+       ]
+      },
+      {
        "id": 3863,
        "category": "groupe",
        "dance": false,
@@ -495,6 +560,28 @@
        "timeLabel": "19 h – 20 h 30",
        "title": "Marc Hanania | Concert de piano",
        "venue": "Cinquième Salle, Place des Arts, 175 rue Sainte-Catherine Ouest, Montréal"
+      },
+      {
+       "id": 3978,
+       "date": "2026-12-17",
+       "title": "Party de fin de session — ADELFIES",
+       "host": "ADELFIES (McGill) (@adelfies.mcgill)",
+       "venue": "vinvinvin, 1290 rue Beaubien Est",
+       "startTime": "19:00",
+       "endTime": null,
+       "timeLabel": "19 h",
+       "price": "Gratuit",
+       "note": "Une consommation offerte par l'association.",
+       "sourceUrl": "https://www.instagram.com/p/DgxXOLER7uz/",
+       "category": "asso",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "party",
+        "social"
+       ]
       },
       {
        "id": 3062,
@@ -573,6 +660,27 @@
        ],
        "imageUrl": "https://services-medias.uqam.ca/media/uploads/sites/52/2025/12/25193044/Decembre2026_991x630_02-1.jpg",
        "id": 2920
+      },
+      {
+       "id": 3984,
+       "date": "2026-12-17",
+       "title": "HEREDIS, un spectacle Assassin's Creed (19 h 30)",
+       "host": "Les 7 doigts de la main",
+       "venue": "Théâtre Maisonneuve, Place des Arts",
+       "startTime": "19:30",
+       "endTime": "",
+       "timeLabel": "19 h 30",
+       "price": "72,59 $ à 120,58 $",
+       "note": "Cirque et parkour inspirés de l'univers Assassin's Creed, par Les 7 doigts.",
+       "sourceUrl": "https://www.placedesarts.com/programmation",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "date": "2026-12-17",
@@ -690,6 +798,28 @@
         "social"
        ],
        "imageUrl": "img/insta/3902.png"
+      },
+      {
+       "id": 4015,
+       "date": "2026-12-17",
+       "title": "Jeudi Humour à L'abreuvoir - 17 décembre",
+       "host": "L'abreuvoir bar et terrasse",
+       "venue": "L'abreuvoir bar et terrasse",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": null,
+       "note": "",
+       "sourceUrl": "https://lepointdevente.com/tickets/y3k261217001",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "arts",
+        "social"
+       ]
       },
       {
        "id": 3391,
@@ -828,6 +958,27 @@
        ]
       },
       {
+       "id": 3985,
+       "date": "2026-12-17",
+       "title": "Steve Veilleux — Le chemin de cent ans",
+       "host": "La Tribu",
+       "venue": "Le Ministère",
+       "startTime": "20:00",
+       "endTime": "",
+       "timeLabel": "20 h",
+       "price": "40 $",
+       "note": "Spectacle solo de Steve Veilleux, ex-Kaïn, public assis.",
+       "sourceUrl": "https://poudingchomeur.com/evenement/steve-veilleux-2026-12-17",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
+      },
+      {
        "id": 3862,
        "category": "groupe",
        "dance": true,
@@ -947,6 +1098,27 @@
        "id": 3134
       },
       {
+       "id": 3986,
+       "date": "2026-12-17",
+       "title": "Trio Taurey Butler — Le Noël de Charlie Brown (20 h 30)",
+       "host": "Trio Taurey Butler",
+       "venue": "Salle Bourgie",
+       "startTime": "20:30",
+       "endTime": "",
+       "timeLabel": "20 h 30",
+       "price": null,
+       "note": "Deuxième représentation du jazz de Noël du Trio Taurey Butler.",
+       "sourceUrl": "https://poudingchomeur.com/en/event/trio-taurey-butler-2026-le-noel-de-charlie-brown-2026-12-17",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
+      },
+      {
        "id": 3885,
        "date": "2026-12-17",
        "title": "TONTON IDRISS WASSOLO ACOUSTIC",
@@ -963,6 +1135,28 @@
        "tags": [
         "musique",
         "social"
+       ]
+      },
+      {
+       "id": 3987,
+       "date": "2026-12-17",
+       "title": "V I IV — Le Vent II",
+       "host": "V I IV",
+       "venue": "Le Red Room",
+       "startTime": "21:00",
+       "endTime": "",
+       "timeLabel": "21 h",
+       "price": null,
+       "note": "Soirée au Red Room, rue Saint-Denis.",
+       "sourceUrl": "https://poudingchomeur.com/en/event/v-i-iv-le-vent-ii-2026-12-17",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "musique",
+        "party"
        ]
       },
       {
@@ -1234,6 +1428,27 @@
        "id": 3137
       },
       {
+       "id": 4016,
+       "date": "2026-12-18",
+       "title": "Les Joyeuses Commères de Windsor",
+       "host": "École supérieure de théâtre de l'UQAM",
+       "venue": "Studio-d'essai Claude-Gauvreau",
+       "startTime": "14:00",
+       "endTime": null,
+       "timeLabel": "14 h",
+       "price": null,
+       "note": "",
+       "sourceUrl": "https://lepointdevente.com/tickets/esu261218003",
+       "category": "asso",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
+      },
+      {
        "date": "2026-12-18",
        "title": "Le Trio Java chante Noël (chapelle)",
        "host": "Basilique Notre-Dame",
@@ -1355,6 +1570,27 @@
        ]
       },
       {
+       "id": 3988,
+       "date": "2026-12-18",
+       "title": "Barbie — projection",
+       "host": "Cinémathèque québécoise",
+       "venue": "Cinémathèque québécoise",
+       "startTime": "18:00",
+       "endTime": "",
+       "timeLabel": "18 h",
+       "price": null,
+       "note": "Projection du film Barbie à la Cinémathèque québécoise.",
+       "sourceUrl": "https://poudingchomeur.com/en/event/barbie-2026-12-18",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
+      },
+      {
        "id": 3460,
        "date": "2026-12-18",
        "title": "Christmas Market — CSEA Concordia",
@@ -1392,6 +1628,28 @@
        "tags": [
         "danse",
         "party"
+       ]
+      },
+      {
+       "id": 3989,
+       "date": "2026-12-18",
+       "title": "La vie, la mort, le dessert — banquet immersif",
+       "host": "Société des arts technologiques (SAT)",
+       "venue": "Satosphère de la SAT",
+       "startTime": "18:00",
+       "endTime": "21:00",
+       "timeLabel": "18 h – 21 h",
+       "price": "190 $",
+       "note": "Banquet immersif en cinq services sous le dôme, avec performances de l'Opéra de Montréal.",
+       "sourceUrl": "https://sat.qc.ca/fr/evenements/la-vie-la-mort-le-dessert/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "bouffe",
+        "arts"
        ]
       },
       {
@@ -1579,6 +1837,28 @@
        ]
       },
       {
+       "id": 4010,
+       "date": "2026-12-18",
+       "title": "Rock Climbing with James @ Bloc Shop Chabanel",
+       "host": "Montreal Multicultural Events & Friends",
+       "venue": "Bloc Shop Chabanel, Montréal",
+       "startTime": "18:30",
+       "endTime": "21:00",
+       "timeLabel": "18 h 30 – 21 h",
+       "price": null,
+       "note": "Escalade en groupe; détails réservés aux membres Meetup.",
+       "sourceUrl": "https://www.meetup.com/montreal-multicultural-events-friends/events/317826855/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "sport",
+        "social"
+       ]
+      },
+      {
        "id": 3807,
        "date": "2026-12-18",
        "title": "Atelier des fêtes Solo Jazz — Découverte des styles du Solo Jazz",
@@ -1660,6 +1940,28 @@
        ]
       },
       {
+       "id": 3990,
+       "date": "2026-12-18",
+       "title": "Réveillons! — Noël dans le parc",
+       "host": "Noël dans le parc",
+       "venue": "Parc La Fontaine",
+       "startTime": "19:00",
+       "endTime": "",
+       "timeLabel": "19 h",
+       "price": "Gratuit",
+       "note": "Concert extérieur gratuit au parc La Fontaine.",
+       "sourceUrl": "https://noeldansleparc.com/parc-lafontaine/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "musique",
+        "plein-air"
+       ]
+      },
+      {
        "id": 3810,
        "date": "2026-12-18",
        "title": "SPURSs",
@@ -1675,6 +1977,28 @@
        "dance": false,
        "tags": [
         "musique"
+       ]
+      },
+      {
+       "id": 4011,
+       "date": "2026-12-18",
+       "title": "6 COURTS - BADMINTON - Friday 730-930 PM VENDREDI - ECOLE DES METIERS St henri",
+       "host": "Badminton Montreal",
+       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 Rue Saint-Ferdinand, Montréal",
+       "startTime": "19:30",
+       "endTime": "21:30",
+       "timeLabel": "19 h 30 – 21 h 30",
+       "price": "10 $ (location de raquette 2 $)",
+       "note": "Badminton participatif, volants et filets fournis.",
+       "sourceUrl": "https://www.meetup.com/badminton-montreal/events/317623113/?eventOrigin=group_events_list",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "sport",
+        "social"
        ]
       },
       {
@@ -1733,6 +2057,27 @@
        "tags": [
         "party",
         "social"
+       ]
+      },
+      {
+       "id": 3991,
+       "date": "2026-12-18",
+       "title": "HEREDIS, un spectacle Assassin's Creed (19 h 30)",
+       "host": "Les 7 doigts de la main",
+       "venue": "Théâtre Maisonneuve, Place des Arts",
+       "startTime": "19:30",
+       "endTime": "",
+       "timeLabel": "19 h 30",
+       "price": "72,59 $ à 120,58 $",
+       "note": "Cirque et parkour inspirés de l'univers Assassin's Creed, par Les 7 doigts.",
+       "sourceUrl": "https://www.placedesarts.com/programmation",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "arts"
        ]
       },
       {
@@ -1866,6 +2211,49 @@
        "dance": false,
        "tags": [
         "arts"
+       ]
+      },
+      {
+       "id": 3994,
+       "date": "2026-12-18",
+       "title": "Deuces Wild! — duo d'improvisation",
+       "host": "Montreal Improv / Impro Montréal",
+       "venue": "Impro Montréal",
+       "startTime": "20:00",
+       "endTime": "21:00",
+       "timeLabel": "20 h – 21 h",
+       "price": "10 $",
+       "note": "Spectacle d'improvisation en duo, admission générale 10 $.",
+       "sourceUrl": "https://poudingchomeur.com/evenement/deuces-wild-an-improvised-duo-show-2026-12-18",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "arts",
+        "jeux"
+       ]
+      },
+      {
+       "id": 3992,
+       "date": "2026-12-18",
+       "title": "Étienne Coppée — Un petit spectacle de Noël",
+       "host": "Étienne Coppée",
+       "venue": "Le Gesù",
+       "startTime": "20:00",
+       "endTime": "21:30",
+       "timeLabel": "20 h – 21 h 30",
+       "price": "60,80 $",
+       "note": "Classiques de Noël réinventés, musique, poésie et humour.",
+       "sourceUrl": "https://www.quartierdesspectacles.com/en/activities-and-events/etienne-coppee-un-petit-spectacle-de-noel",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "musique"
        ]
       },
       {
@@ -2072,6 +2460,28 @@
        ]
       },
       {
+       "id": 3979,
+       "date": "2026-12-18",
+       "title": "Party de fin de session — Philo McGill, UdeM et UQAM",
+       "host": "McGill Philosophy Students' Association (@mcgill.psa)",
+       "venue": "L'Amère à Boire, 2049 rue Saint-Denis",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": "Gratuit",
+       "note": "Amène un ami. Aucun post propre de l'organisateur trouvé : lien du carrousel Wat2Do McGill.",
+       "sourceUrl": "https://www.instagram.com/p/DhDq2vuofWo/",
+       "category": "asso",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "party",
+        "social"
+       ]
+      },
+      {
        "id": 3906,
        "date": "2026-12-18",
        "title": "Road to Northern Invasion 2027 - Montréal",
@@ -2092,6 +2502,48 @@
        "imageUrl": "img/insta/3906.png"
       },
       {
+       "id": 3995,
+       "date": "2026-12-18",
+       "title": "The Eagles Tribute — Los Desperados",
+       "host": "Los Desperados",
+       "venue": "The Wheel Club",
+       "startTime": "20:00",
+       "endTime": "",
+       "timeLabel": "20 h",
+       "price": "25 $",
+       "note": "Hommage aux Eagles au Wheel Club de NDG.",
+       "sourceUrl": "https://poudingchomeur.com/evenement/the-eagles-tribute-los-desperados-2026-12-18",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
+      },
+      {
+       "id": 3993,
+       "date": "2026-12-18",
+       "title": "The Jukeez + The Lab Ratz + Les Psychotix",
+       "host": "L'Escogriffe",
+       "venue": "L'Escogriffe (L'Esco)",
+       "startTime": "20:00",
+       "endTime": "23:30",
+       "timeLabel": "20 h – 23 h 30",
+       "price": null,
+       "note": "Punk, garage rock et rockabilly à L'Esco.",
+       "sourceUrl": "https://poudingchomeur.com/en/event/the-jukeez-the-lab-ratz-les-psychotix-2026-12-18",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
+      },
+      {
        "id": 3866,
        "category": "groupe",
        "dance": false,
@@ -2108,6 +2560,28 @@
        "timeLabel": "20 h",
        "title": "Yama Laurent | Chrysalide",
        "venue": "Cinquième Salle, Place des Arts, 175 rue Sainte-Catherine Ouest, Montréal"
+      },
+      {
+       "id": 3996,
+       "date": "2026-12-18",
+       "title": "Bon débarras — Noël dans le parc",
+       "host": "Noël dans le parc",
+       "venue": "Parc La Fontaine",
+       "startTime": "20:15",
+       "endTime": "",
+       "timeLabel": "20 h 15",
+       "price": "Gratuit",
+       "note": "Musique trad québécoise en plein air, gratuit.",
+       "sourceUrl": "https://noeldansleparc.com/parc-lafontaine/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "musique",
+        "plein-air"
+       ]
       },
       {
        "id": 3843,
@@ -3001,6 +3475,50 @@
        "imageUrl": "img/insta/3899.png"
       },
       {
+       "id": 4017,
+       "date": "2026-12-19",
+       "title": "Atelier de français : Les bases du français",
+       "host": "Bibliothèque Saul-Bellow, Lachine",
+       "venue": "Bibliothèque Saul-Bellow, Lachine",
+       "startTime": "10:30",
+       "endTime": null,
+       "timeLabel": "10 h 30",
+       "price": null,
+       "note": "",
+       "sourceUrl": "https://lepointdevente.com/tickets/ev3260919001",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "etudes",
+        "social"
+       ]
+      },
+      {
+       "id": 3997,
+       "date": "2026-12-19",
+       "title": "Studio 88 Swing — Noël dans le parc",
+       "host": "Studio 88 Swing",
+       "venue": "Parc La Fontaine",
+       "startTime": "11:00",
+       "endTime": "",
+       "timeLabel": "11 h",
+       "price": "Gratuit",
+       "note": "Danse swing en plein air au parc La Fontaine.",
+       "sourceUrl": "https://noeldansleparc.com/parc-lafontaine/",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "danse",
+        "plein-air"
+       ]
+      },
+      {
        "id": 3509,
        "date": "2026-12-19",
        "title": "Village de Noël de Montréal",
@@ -3039,6 +3557,50 @@
        "comments": [],
        "tags": [
         "sport",
+        "social"
+       ]
+      },
+      {
+       "id": 4018,
+       "date": "2026-12-19",
+       "title": "Crepes & Paint",
+       "host": "Marché Artisans",
+       "venue": "Marché Artisans",
+       "startTime": "12:00",
+       "endTime": null,
+       "timeLabel": "12 h",
+       "price": null,
+       "note": "",
+       "sourceUrl": "https://lepointdevente.com/tickets/fre261219001",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "arts",
+        "bouffe"
+       ]
+      },
+      {
+       "id": 4019,
+       "date": "2026-12-19",
+       "title": "Fabrique café et pinceaux",
+       "host": "Bibliothèque Saul-Bellow, Lachine",
+       "venue": "Bibliothèque Saul-Bellow, Lachine",
+       "startTime": "12:00",
+       "endTime": null,
+       "timeLabel": "12 h",
+       "price": null,
+       "note": "",
+       "sourceUrl": "https://lepointdevente.com/tickets/ev3261219001",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "arts",
         "social"
        ]
       },
@@ -3201,6 +3763,70 @@
        "venue": "Salle Wilfrid-Pelletier, Place des Arts, 175 rue Sainte-Catherine Ouest, Montréal"
       },
       {
+       "id": 4020,
+       "date": "2026-12-19",
+       "title": "Fantaisie de Noël",
+       "host": "Centre des loisirs Saint-Laurent",
+       "venue": "Centre des loisirs Saint-Laurent",
+       "startTime": "14:00",
+       "endTime": null,
+       "timeLabel": "14 h",
+       "price": null,
+       "note": "",
+       "sourceUrl": "https://lepointdevente.com/tickets/jhc260h23001",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "arts",
+        "musique"
+       ]
+      },
+      {
+       "id": 3999,
+       "date": "2026-12-19",
+       "title": "HEREDIS, un spectacle Assassin's Creed (14 h)",
+       "host": "Les 7 doigts de la main",
+       "venue": "Théâtre Maisonneuve, Place des Arts",
+       "startTime": "14:00",
+       "endTime": "",
+       "timeLabel": "14 h",
+       "price": "72,59 $ à 120,58 $",
+       "note": "Cirque et parkour inspirés de l'univers Assassin's Creed, par Les 7 doigts.",
+       "sourceUrl": "https://www.placedesarts.com/programmation",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
+      },
+      {
+       "id": 3998,
+       "date": "2026-12-19",
+       "title": "La joie de Noël 14 h — concert pour toute la famille",
+       "host": "Académie de musique Sam Gagnon",
+       "venue": "8370, boulevard Lacordaire",
+       "startTime": "14:00",
+       "endTime": "15:30",
+       "timeLabel": "14 h – 15 h 30",
+       "price": "41,79 $ à 47,11 $",
+       "note": "Concert de Noël familial : piano, guitare, chant et violon.",
+       "sourceUrl": "https://www.eventbrite.com/e/la-joie-de-noel-14h-un-concert-magique-pour-toute-la-famille-tickets-2004040276414",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
+      },
+      {
        "date": "2026-12-19",
        "title": "Le Magicien d'Oz",
        "host": "Théâtre Advienne que pourra",
@@ -3219,6 +3845,28 @@
        "dance": false,
        "imageUrl": "https://assets.tohu.ca/production/files/_1200x630_crop_center-center_82_none_ns/TH26-27_1920X1080_OZ.png?mtime=1783779863",
        "id": 3153
+      },
+      {
+       "id": 4021,
+       "date": "2026-12-19",
+       "title": "LE SAPIN A DES BOULES - 19 déc. 2026 (14h)",
+       "host": "Club Soda",
+       "venue": "Club Soda",
+       "startTime": "14:00",
+       "endTime": null,
+       "timeLabel": "14 h",
+       "price": null,
+       "note": "",
+       "sourceUrl": "https://lepointdevente.com/tickets/asm261219002",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "musique",
+        "arts"
+       ]
       },
       {
        "id": 3510,
@@ -3406,6 +4054,27 @@
        "imageUrl": "img/insta/3348.jpg"
       },
       {
+       "id": 4022,
+       "date": "2026-12-19",
+       "title": "Noël nouvelet !",
+       "host": "Église St-Mark & St-Peter, Ville Saint-Laurent",
+       "venue": "Église St-Mark & St-Peter, Ville Saint-Laurent",
+       "startTime": "16:00",
+       "endTime": null,
+       "timeLabel": "16 h",
+       "price": null,
+       "note": "",
+       "sourceUrl": "https://lepointdevente.com/tickets/noel-nouvelet",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
+      },
+      {
        "id": 3955,
        "date": "2026-12-19",
        "title": "Soirée de patinage des Fêtes à l'aréna Mont-Royal",
@@ -3493,6 +4162,27 @@
        ]
       },
       {
+       "id": 4023,
+       "date": "2026-12-19",
+       "title": "Erickson Alisme - Zagazow",
+       "host": "Le Terminal Comédie Club",
+       "venue": "Le Terminal Comédie Club",
+       "startTime": "18:00",
+       "endTime": null,
+       "timeLabel": "18 h",
+       "price": null,
+       "note": "",
+       "sourceUrl": "https://lepointdevente.com/tickets/erz261219001",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
+      },
+      {
        "id": 3869,
        "category": "groupe",
        "dance": false,
@@ -3551,6 +4241,28 @@
         "social"
        ],
        "imageUrl": "img/insta/3464.jpg"
+      },
+      {
+       "id": 4000,
+       "date": "2026-12-19",
+       "title": "La vie, la mort, le dessert — banquet immersif",
+       "host": "Société des arts technologiques (SAT)",
+       "venue": "Satosphère de la SAT",
+       "startTime": "18:00",
+       "endTime": "21:00",
+       "timeLabel": "18 h – 21 h",
+       "price": "190 $",
+       "note": "Banquet immersif en cinq services sous le dôme, avec performances de l'Opéra de Montréal.",
+       "sourceUrl": "https://sat.qc.ca/fr/evenements/la-vie-la-mort-le-dessert/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "bouffe",
+        "arts"
+       ]
       },
       {
        "date": "2026-12-19",
@@ -3678,6 +4390,29 @@
        "id": 2926
       },
       {
+       "id": 4012,
+       "date": "2026-12-19",
+       "title": "Contra Dance with ContraMontreal",
+       "host": "ContraMontreal",
+       "venue": "Patro Villeray, salle 1.02, 7355 Avenue Christophe-Colomb, Montréal",
+       "startTime": "18:30",
+       "endTime": "21:30",
+       "timeLabel": "18 h 30 – 21 h 30",
+       "price": "8 $ minimum, 15-20 $ suggéré",
+       "note": "Leçon d'introduction 18 h 30-19 h, danse contra avec musique live (Open Band) 19 h-21 h 30; aucun partenaire ni expérience requis.",
+       "sourceUrl": "https://www.contramontreal.org/",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "danse",
+        "musique",
+        "social"
+       ]
+      },
+      {
        "date": "2026-12-19",
        "title": "Christmas Potluck & Charity Social — Bachata Salsa Montréal",
        "host": "Bachata Salsa Montréal (BSM)",
@@ -3761,6 +4496,27 @@
        ]
       },
       {
+       "id": 4024,
+       "date": "2026-12-19",
+       "title": "Une place libre",
+       "host": "Auditorium du Patro Villeray",
+       "venue": "Auditorium du Patro Villeray",
+       "startTime": "19:00",
+       "endTime": null,
+       "timeLabel": "19 h",
+       "price": null,
+       "note": "",
+       "sourceUrl": "https://lepointdevente.com/tickets/uneplacelibre",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
+      },
+      {
        "id": 2803,
        "date": "2026-12-19",
        "title": "Au cœur de l'hiver",
@@ -3819,6 +4575,27 @@
        "id": 2927
       },
       {
+       "id": 4001,
+       "date": "2026-12-19",
+       "title": "HEREDIS, un spectacle Assassin's Creed (19 h 30)",
+       "host": "Les 7 doigts de la main",
+       "venue": "Théâtre Maisonneuve, Place des Arts",
+       "startTime": "19:30",
+       "endTime": "",
+       "timeLabel": "19 h 30",
+       "price": "72,59 $ à 120,58 $",
+       "note": "Cirque et parkour inspirés de l'univers Assassin's Creed, par Les 7 doigts.",
+       "sourceUrl": "https://www.placedesarts.com/programmation",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
+      },
+      {
        "id": 3035,
        "date": "2026-12-19",
        "title": "L'Atelier de gamelan et Giri Kedaton en concert",
@@ -3856,6 +4633,27 @@
         "social"
        ],
        "imageUrl": "img/insta/3910.png"
+      },
+      {
+       "id": 4025,
+       "date": "2026-12-19",
+       "title": "Talve öö : nuit d'hiver",
+       "host": "Église de Saint-Laurent",
+       "venue": "Église de Saint-Laurent",
+       "startTime": "19:30",
+       "endTime": null,
+       "timeLabel": "19 h 30",
+       "price": null,
+       "note": "",
+       "sourceUrl": "https://lepointdevente.com/tickets/choeurcsl2026",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 3341,
@@ -3896,6 +4694,27 @@
        ]
       },
       {
+       "id": 4002,
+       "date": "2026-12-19",
+       "title": "Étienne Coppée — Un petit spectacle de Noël",
+       "host": "Étienne Coppée",
+       "venue": "Le Gesù",
+       "startTime": "20:00",
+       "endTime": "21:30",
+       "timeLabel": "20 h – 21 h 30",
+       "price": "60,80 $",
+       "note": "Classiques de Noël réinventés, musique, poésie et humour.",
+       "sourceUrl": "https://www.quartierdesspectacles.com/en/activities-and-events/etienne-coppee-un-petit-spectacle-de-noel",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
+      },
+      {
        "id": 3812,
        "date": "2026-12-19",
        "title": "Grease — la comédie musicale (20 h)",
@@ -3917,6 +4736,27 @@
        "imageUrl": "img/insta/3812.jpg"
       },
       {
+       "id": 4026,
+       "date": "2026-12-19",
+       "title": "In Fight We Trust #1",
+       "host": "Centre Pierre-Charbonneau",
+       "venue": "Centre Pierre-Charbonneau",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": null,
+       "note": "",
+       "sourceUrl": "https://lepointdevente.com/tickets/9ub261219001",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "sport"
+       ]
+      },
+      {
        "id": 2804,
        "date": "2026-12-19",
        "title": "Indoor Volleyball — Intermediate Level",
@@ -3933,6 +4773,28 @@
        "imageUrl": "https://secure.meetupstatic.com/photos/event/8/6/a/3/600_517594467.jpeg",
        "tags": [
         "sport"
+       ]
+      },
+      {
+       "id": 4027,
+       "date": "2026-12-19",
+       "title": "IWS - Lutte professionnelle / Pro Wrestling",
+       "host": "Club Unity",
+       "venue": "Club Unity",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": null,
+       "note": "",
+       "sourceUrl": "https://lepointdevente.com/tickets/c7b261219001",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "sport",
+        "party"
        ]
       },
       {
@@ -3997,6 +4859,50 @@
        "imageUrl": "img/insta/3406.jpg"
       },
       {
+       "id": 4028,
+       "date": "2026-12-19",
+       "title": "Subdivision",
+       "host": "La Sala Rossa",
+       "venue": "La Sala Rossa",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": null,
+       "note": "",
+       "sourceUrl": "https://lepointdevente.com/tickets/lan261219001",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "musique",
+        "party"
+       ]
+      },
+      {
+       "id": 4029,
+       "date": "2026-12-19",
+       "title": "The TSC Social Club presents",
+       "host": "Le Ministère",
+       "venue": "Le Ministère",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": null,
+       "note": "",
+       "sourceUrl": "https://lepointdevente.com/tickets/5tz261219001",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "musique",
+        "party"
+       ]
+      },
+      {
        "id": 3889,
        "date": "2026-12-19",
        "title": "TSC Christmas Show et Fête",
@@ -4036,6 +4942,50 @@
         "social"
        ],
        "imageUrl": "img/insta/3912.png"
+      },
+      {
+       "id": 4030,
+       "date": "2026-12-19",
+       "title": "Two Step Fever",
+       "host": "Ausgang Plaza",
+       "venue": "Ausgang Plaza",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": null,
+       "note": "",
+       "sourceUrl": "https://lepointdevente.com/tickets/yza261219001",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "party",
+        "danse",
+        "musique"
+       ]
+      },
+      {
+       "id": 4003,
+       "date": "2026-12-19",
+       "title": "Wonder-Trois-Quatre avec invitée surprise",
+       "host": "Wonder-Trois-Quatre",
+       "venue": "Petit Campus (Café Campus)",
+       "startTime": "20:00",
+       "endTime": "",
+       "timeLabel": "20 h",
+       "price": "28,91 $ à 30 $",
+       "note": "Concert chanson au Petit Campus, 18 ans et plus.",
+       "sourceUrl": "https://poudingchomeur.com/en/event/wonder-trois-quatre-avec-invite-surprise-2026-12-19",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "date": "2026-12-19",
@@ -4078,6 +5028,28 @@
         "musique"
        ],
        "imageUrl": "img/insta/3463.jpg"
+      },
+      {
+       "id": 4005,
+       "date": "2026-12-19",
+       "title": "Francbâtards — Noël dans le parc",
+       "host": "Noël dans le parc",
+       "venue": "Parc La Fontaine",
+       "startTime": "20:30",
+       "endTime": "",
+       "timeLabel": "20 h 30",
+       "price": "Gratuit",
+       "note": "Afrobeat, rap et reggae en plein air, gratuit.",
+       "sourceUrl": "https://noeldansleparc.com/parc-lafontaine/",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "musique",
+        "plein-air"
+       ]
       },
       {
        "id": 2805,
@@ -4179,6 +5151,27 @@
        ]
       },
       {
+       "id": 4004,
+       "date": "2026-12-19",
+       "title": "Paradise + Z-Cocoon + The Naked High",
+       "host": "Starlady Records",
+       "venue": "L'Escogriffe (L'Esco)",
+       "startTime": "20:30",
+       "endTime": "23:30",
+       "timeLabel": "20 h 30 – 23 h 30",
+       "price": "10 $ en ligne, 20 $ à la porte",
+       "note": "Rock volcanique, heavy blues et stoner glam à L'Esco.",
+       "sourceUrl": "https://poudingchomeur.com/en/event/paradise-z-cocoon-naked-high-samedi-le-19-dec-bar-l-esco-2026-12-19",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
+      },
+      {
        "id": 3408,
        "date": "2026-12-19",
        "title": "SEAVER + SHE CAME TO QUIT + MORT D'HOMME",
@@ -4215,6 +5208,27 @@
         "party"
        ],
        "imageUrl": "img/insta/3914.png"
+      },
+      {
+       "id": 4031,
+       "date": "2026-12-19",
+       "title": "Bon Jovi Tribute by Blaze of Glory",
+       "host": "Club Soda",
+       "venue": "Club Soda",
+       "startTime": "21:00",
+       "endTime": null,
+       "timeLabel": "21 h",
+       "price": null,
+       "note": "",
+       "sourceUrl": "https://lepointdevente.com/tickets/pta261219001",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
       },
       {
        "id": 3871,
@@ -4419,6 +5433,28 @@
        "imageUrl": "img/insta/3512.jpg"
       },
       {
+       "id": 4032,
+       "date": "2026-12-19",
+       "title": "Quinteto Negro La Boca",
+       "host": "Club Balattou",
+       "venue": "Club Balattou",
+       "startTime": "21:30",
+       "endTime": null,
+       "timeLabel": "21 h 30",
+       "price": null,
+       "note": "",
+       "sourceUrl": "https://lepointdevente.com/tickets/pna261219001",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "musique",
+        "danse"
+       ]
+      },
+      {
        "id": 3915,
        "date": "2026-12-19",
        "title": "BAILE FUNK",
@@ -4438,6 +5474,51 @@
         "musique"
        ],
        "imageUrl": "img/insta/3915.png"
+      },
+      {
+       "id": 4006,
+       "date": "2026-12-19",
+       "title": "INTO THE GROOVE! avec Geneviève Borne",
+       "host": "Club Electric Avenue",
+       "venue": "Club Electric Avenue",
+       "startTime": "22:00",
+       "endTime": "03:00",
+       "timeLabel": "22 h – 3 h",
+       "price": "à partir de 14,82 $",
+       "note": "Geneviève Borne et DJ Happyman : grooves et classiques des années 80, 90 et 2000.",
+       "sourceUrl": "https://allevents.in/montreal/into-the-groove-avec-geneviève-borne-au-electric-avenue/200031152284601",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "party",
+        "danse",
+        "musique"
+       ]
+      },
+      {
+       "id": 4033,
+       "date": "2026-12-19",
+       "title": "LeCypherX 0416 Live: Virtuosic Freestyle Hip-Hop",
+       "host": "Brutopia",
+       "venue": "Brutopia",
+       "startTime": "22:00",
+       "endTime": null,
+       "timeLabel": "22 h",
+       "price": null,
+       "note": "",
+       "sourceUrl": "https://lepointdevente.com/tickets/lecypherx-0416-live-virtuosic-freestyle-hip-hop-brutopia",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "musique",
+        "party"
+       ]
       },
       {
        "id": 3916,
@@ -4479,6 +5560,28 @@
         "party"
        ],
        "imageUrl": "img/insta/3917.png"
+      },
+      {
+       "id": 4034,
+       "date": "2026-12-19",
+       "title": "Nightmare Before Xmas",
+       "host": "Le Ministère",
+       "venue": "Le Ministère",
+       "startTime": "22:00",
+       "endTime": null,
+       "timeLabel": "22 h",
+       "price": null,
+       "note": "",
+       "sourceUrl": "https://lepointdevente.com/tickets/nbn2026-kracaa",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "party",
+        "musique"
+       ]
       },
       {
        "date": "2026-12-19",
@@ -4558,6 +5661,28 @@
        "sourceUrl": "https://www.evensos.com/event/swag-mode-on",
        "category": "groupe",
        "dance": false,
+       "tags": [
+        "party",
+        "musique"
+       ]
+      },
+      {
+       "id": 4035,
+       "date": "2026-12-19",
+       "title": "The Emo Night Tour",
+       "host": "Bar Le Ritz PDB",
+       "venue": "Bar Le Ritz PDB",
+       "startTime": "22:00",
+       "endTime": null,
+       "timeLabel": "22 h",
+       "price": null,
+       "note": "",
+       "sourceUrl": "https://lepointdevente.com/tickets/ff1261219001",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
        "tags": [
         "party",
         "musique"
@@ -4690,6 +5815,28 @@
        "dance": false,
        "imageUrl": "https://res.cloudinary.com/hxn9dbuhd/image/upload/c_fill,g_auto,f_jpg,q_auto,w_1200,h_630/v1793390863/organizations/3/4/e/e/34eea429-0e82-481d-9b53-7221cbcaccaa/41052da0-0fff-4903-aedf-7abdc181a3ad.png",
        "id": 3165
+      },
+      {
+       "id": 3980,
+       "date": "2026-12-20",
+       "title": "Holiday Touch Rugby — collecte pour la tournée en Irlande",
+       "host": "Concordia Women's Rugby (@concordia_wrug)",
+       "venue": "Concordia Dome",
+       "startTime": "10:00",
+       "endTime": "12:00",
+       "timeLabel": "10 h – 12 h",
+       "price": "10 $ (don, comptant ou carte à la porte)",
+       "note": "Touch rugby participatif, mixte, 8 ans et plus. Vente de pâtisseries sur place.",
+       "sourceUrl": "https://www.instagram.com/p/Dg-myTFv2jR/",
+       "category": "asso",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "sport",
+        "social"
+       ]
       },
       {
        "id": 3514,
@@ -4857,6 +6004,28 @@
        ]
       },
       {
+       "id": 3981,
+       "date": "2026-12-20",
+       "title": "Soupe Joumou Cooking Class — HSAC",
+       "host": "Haitian Students' Association of Concordia (@hsac.concordia)",
+       "venue": "Honey's Kitchen – Loyola Campus",
+       "startTime": "13:00",
+       "endTime": "17:00",
+       "timeLabel": "13 h – 17 h",
+       "price": "5 $",
+       "note": "Cours de cuisine soupe joumou avec Vision Gourmande, 15 places, inscription via le lien en bio.",
+       "sourceUrl": "https://www.instagram.com/p/Dg-dx_AMYeq/",
+       "category": "asso",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "bouffe",
+        "social"
+       ]
+      },
+      {
        "id": 3436,
        "date": "2026-12-20",
        "title": "🏓 PING-PONG - ALL LEVELS",
@@ -4877,6 +6046,28 @@
        "imageUrl": "img/insta/3436.jpg"
       },
       {
+       "id": 4013,
+       "date": "2026-12-20",
+       "title": "Westie Lab — danse sociale West Coast Swing (dimanche)",
+       "host": "Westie Lab / Westie Montréal",
+       "venue": "Communauté Cat's Corner, 1956 Rue Frontenac, Montréal",
+       "startTime": "13:30",
+       "endTime": "18:00",
+       "timeLabel": "13 h 30 – 18 h",
+       "price": "Contribution libre (Pay What You Can)",
+       "note": "Danse sociale de clôture du Westie Lab Workshop Weekend avec Keerigan Rudd & Mia Primavera.",
+       "sourceUrl": "https://danz.ly/event/westie-lab-workshop-weekend-montral-keerigan-rudd-mia-primavera",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "danse",
+        "social"
+       ]
+      },
+      {
        "id": 3872,
        "category": "groupe",
        "dance": true,
@@ -4894,6 +6085,27 @@
        "timeLabel": "14 h",
        "title": "Casse-Noisette",
        "venue": "Salle Wilfrid-Pelletier, Place des Arts, 175 rue Sainte-Catherine Ouest, Montréal"
+      },
+      {
+       "id": 4007,
+       "date": "2026-12-20",
+       "title": "HEREDIS, un spectacle Assassin's Creed (14 h)",
+       "host": "Les 7 doigts de la main",
+       "venue": "Théâtre Maisonneuve, Place des Arts",
+       "startTime": "14:00",
+       "endTime": "",
+       "timeLabel": "14 h",
+       "price": "72,59 $ à 120,58 $",
+       "note": "Cirque et parkour inspirés de l'univers Assassin's Creed, par Les 7 doigts.",
+       "sourceUrl": "https://www.placedesarts.com/programmation",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "arts"
+       ]
       },
       {
        "date": "2026-12-20",
@@ -5056,6 +6268,27 @@
        "imageUrl": "img/insta/3815.jpg"
       },
       {
+       "id": 4036,
+       "date": "2026-12-20",
+       "title": "LA CHICANE - Spectacle acoustique",
+       "host": "Théâtre Desjardins",
+       "venue": "Théâtre Desjardins",
+       "startTime": "16:00",
+       "endTime": null,
+       "timeLabel": "16 h",
+       "price": null,
+       "note": "",
+       "sourceUrl": "https://lepointdevente.com/tickets/cmt261220001",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
+      },
+      {
        "date": "2026-12-20",
        "title": "Sempre Social – Christmas Edition!",
        "host": "Kizomba MTL",
@@ -5074,6 +6307,27 @@
        "dance": true,
        "imageUrl": "https://media.abcdancer.com/events/og/1eef6a9b-e4f43e36db.png",
        "id": 3173
+      },
+      {
+       "id": 4014,
+       "date": "2026-12-20",
+       "title": "Vente de merch Exec - CEGP 2026-27",
+       "host": "Comité étudiant en génie physique (CEGP), Polytechnique Montréal",
+       "venue": "Polytechnique Montréal",
+       "startTime": "16:10",
+       "endTime": null,
+       "timeLabel": "16 h 10",
+       "price": "25,65 $",
+       "note": "",
+       "sourceUrl": "https://evelya.co/en/polytechnique-de-montreal/comite-etudiant-en-genie-physique-cegp/vente-de-merch-exec-cegp-2026-27",
+       "category": "asso",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "social"
+       ]
       },
       {
        "id": 3036,
@@ -5418,6 +6672,49 @@
        ]
       },
       {
+       "id": 4037,
+       "date": "2026-12-20",
+       "title": "Milonga El Beso",
+       "host": "El Beso",
+       "venue": "El Beso",
+       "startTime": "19:15",
+       "endTime": null,
+       "timeLabel": "19 h 15",
+       "price": null,
+       "note": "",
+       "sourceUrl": "https://lepointdevente.com/tickets/80n261220001",
+       "category": "groupe",
+       "dance": true,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "danse",
+        "social"
+       ]
+      },
+      {
+       "id": 4008,
+       "date": "2026-12-20",
+       "title": "Christian Mukuna — concert gospel",
+       "host": "Christian Mukuna",
+       "venue": "L'Olympia",
+       "startTime": "19:30",
+       "endTime": "",
+       "timeLabel": "19 h 30",
+       "price": null,
+       "note": "Concert gospel de Christian Mukuna à L'Olympia (date reportée du 13 juin).",
+       "sourceUrl": "https://woow.city/fr/montreal/p/christian-mukuna-concert-en-direct",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
+      },
+      {
        "id": 3934,
        "date": "2026-12-20",
        "title": "Clayborne, Jetsam, Power Drop",
@@ -5557,6 +6854,27 @@
        "id": 3181
       },
       {
+       "id": 4038,
+       "date": "2026-12-20",
+       "title": "Purple Rain - Hommage à Prince",
+       "host": "Club Soda",
+       "venue": "Club Soda",
+       "startTime": "20:30",
+       "endTime": null,
+       "timeLabel": "20 h 30",
+       "price": null,
+       "note": "",
+       "sourceUrl": "https://lepointdevente.com/tickets/muf261220001",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
+      },
+      {
        "id": 3353,
        "date": "2026-12-20",
        "title": "JAB DJAB",
@@ -5570,6 +6888,49 @@
        "sourceUrl": "https://www.festivalnuitsdafrique.com/concerts/jab-djab-32/",
        "category": "groupe",
        "dance": false,
+       "tags": [
+        "musique",
+        "party"
+       ]
+      },
+      {
+       "id": 4039,
+       "date": "2026-12-20",
+       "title": "Sunday Live Jazz Sessions",
+       "host": "Bootlegger",
+       "venue": "Bootlegger",
+       "startTime": "21:00",
+       "endTime": null,
+       "timeLabel": "21 h",
+       "price": null,
+       "note": "",
+       "sourceUrl": "https://lepointdevente.com/tickets/bootlegger-dimanche-jazz-live",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
+       "tags": [
+        "musique"
+       ]
+      },
+      {
+       "id": 4040,
+       "date": "2026-12-20",
+       "title": "Jab Jab",
+       "host": "Club Balattou",
+       "venue": "Club Balattou",
+       "startTime": "21:30",
+       "endTime": null,
+       "timeLabel": "21 h 30",
+       "price": null,
+       "note": "",
+       "sourceUrl": "https://lepointdevente.com/tickets/pna261220001",
+       "category": "groupe",
+       "dance": false,
+       "alreadyInCalendar": false,
+       "pickStatus": null,
+       "comments": [],
        "tags": [
         "musique",
         "party"
@@ -5606,7 +6967,7 @@
    "rangeLabel": "Du lundi 21 décembre au dimanche 27 décembre",
    "shortLabel": "21 déc. – 27 déc.",
    "windowStart": "2026-12-21",
-   "lastRefreshAt": "2026-12-17T08:23:28-05:00",
+   "lastRefreshAt": "2026-12-17T17:07:42-05:00",
    "allWeek": [],
    "days": [
     {
@@ -9002,7 +10363,7 @@
    "rangeLabel": "Du lundi 28 décembre au dimanche 3 janvier",
    "shortLabel": "28 déc. – 3 janv.",
    "windowStart": "2026-12-28",
-   "lastRefreshAt": "2026-12-17T08:23:28-05:00",
+   "lastRefreshAt": "2026-12-17T17:07:42-05:00",
    "allWeek": [],
    "days": [
     {
@@ -12164,7 +13525,7 @@
    "rangeLabel": "Du lundi 4 janvier au dimanche 10 janvier",
    "shortLabel": "4 janv. – 10 janv.",
    "windowStart": "2027-01-04",
-   "lastRefreshAt": "2026-12-17T08:23:28-05:00",
+   "lastRefreshAt": "2026-12-17T17:07:42-05:00",
    "allWeek": [],
    "days": [
     {
@@ -14511,7 +15872,7 @@
    "rangeLabel": "Du lundi 11 janvier au dimanche 17 janvier",
    "shortLabel": "11 janv. – 17 janv.",
    "windowStart": "2027-01-11",
-   "lastRefreshAt": "2026-12-17T08:23:28-05:00",
+   "lastRefreshAt": "2026-12-17T17:07:42-05:00",
    "allWeek": [],
    "days": [
     {
@@ -17773,7 +19134,7 @@
    "rangeLabel": "Du lundi 18 janvier au dimanche 24 janvier",
    "shortLabel": "18 janv. – 24 janv.",
    "windowStart": "2027-01-18",
-   "lastRefreshAt": "2026-12-17T08:23:28-05:00",
+   "lastRefreshAt": "2026-12-17T17:07:42-05:00",
    "allWeek": [],
    "days": [
     {
@@ -18997,5 +20358,5 @@
    ]
   }
  ],
- "lastRefreshAt": "2026-12-17T08:23:28-05:00"
+ "lastRefreshAt": "2026-12-17T17:07:42-05:00"
 }
