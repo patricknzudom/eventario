@@ -17,7 +17,7 @@ Site statique (GitHub Pages) : les événements étudiants et de groupes à Mont
 
 ## Vues
 
-- **Jour** (liste) : événements du jour, « Tu y vas », plan du jour (horaires, trajets, temps libre, carte indicative, itinéraire complet dans Google Maps), détail au tap sur un arrêt. Un appui long sur une carte la coche ou la décoche sans ouvrir la feuille. Le plan propose « Tout retirer du plan ». Sur l'aperçu du trajet, un lieu sans coordonnées reste affiché à une position approximative (son quartier), avec une pastille en pointillés.
+- **Jour** (liste) : événements du jour, « Tu y vas », plan du jour (horaires, trajets, temps libre, carte indicative, itinéraire complet dans Google Maps), détail au tap sur un arrêt. Un appui long sur une carte la coche ou la décoche sans ouvrir la feuille. Le plan propose « Tout retirer du plan ». Sur l'aperçu du trajet, un lieu sans coordonnées n'est pas placé : jamais de point au hasard. Tous les lieux de `data.json` ont leurs vraies coordonnées dans `lieux.json`.
 - **Calendrier 2 jours** : grille horaire façon Calendrier iOS.
 - **Mois** : taper le mois de l'en-tête ouvre l'année ; taper un mois ouvre sa grille. Seuls les événements cochés y apparaissent (légende affichée).
 - **Année** : 12 mini-mois, aujourd'hui en rouge, point sous les jours qui ont un événement, flèches `‹ année` / `année ›` et balayage horizontal.

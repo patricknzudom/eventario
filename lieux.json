@@ -1,4 +1,8 @@
 {
+ "1 place Ville-Marie, suite 1300, Montréal": [
+  45.501584,
+  -73.568634
+ ],
  "10820 rue Lajeunesse, bureau 202, Montréal": [
   45.555645,
   -73.670721
@@ -90,6 +94,10 @@
  "2855 rue Victor-Doré, Montréal": [
   45.532725,
   -73.69304
+ ],
+ "3 Brasseurs Pointe-Claire, 46-A boul. Brunswick, Pointe-Claire": [
+  45.482338,
+  -73.797024
  ],
  "3000 chemin de la Côte-Sainte-Catherine, Montréal": [
   45.5035523,
@@ -431,6 +439,10 @@
   45.499,
   -73.563
  ],
+ "Atrium Lorne-M.-Trottier, 3e étage, pavillons Lassonde, Polytechnique Montréal": [
+  45.504744,
+  -73.613377
+ ],
  "Au Coin Berbère, 166 rue Prince-Arthur E, Montréal, QC H2X 1B7": [
   45.517741,
   -73.578811
@@ -691,6 +703,10 @@
   45.531928,
   -73.657783
  ],
+ "Blue Room, 3956, boulevard Saint-Laurent, 3e étage, Montréal": [
+  45.516569,
+  -73.579044
+ ],
  "Bootlegger": [
   45.513118,
   -73.570393
@@ -727,6 +743,10 @@
   45.5312065,
   -73.6077434
  ],
+ "Brasserie HELM, 273 av. Bernard Ouest, Montréal": [
+  45.524018,
+  -73.605372
+ ],
  "Brasserie L'Espace Public": [
   45.543,
   -73.554
@@ -742,6 +762,14 @@
  "Brutopia Brew Pub, 1219 rue Crescent, Montréal": [
   45.496681,
   -73.574459
+ ],
+ "Bureaux de Fasken, 800 rue du Square-Victoria, bureau 3500, Montréal": [
+  45.500774,
+  -73.561587
+ ],
+ "Buzz Dining Hall, pavillon SC, campus Loyola, 7141 rue Sherbrooke Ouest, Montréal": [
+  45.45826,
+  -73.639355
  ],
  "Bâtiment 7, 1900 rue Le Ber, Montréal": [
   45.481021,
@@ -943,6 +971,10 @@
   45.472969,
   -73.606284
  ],
+ "Caroline Paré Danse Latine, 7755 boulevard Saint-Laurent, suite 200, Montréal": [
+  45.537598,
+  -73.62633
+ ],
  "Casa Del Popolo, 4873 boul. Saint-Laurent": [
   45.522171,
   -73.590564
@@ -1099,6 +1131,10 @@
   45.430664,
   -73.594213
  ],
+ "Centre d'essai de l'UdeM, pavillon J.-A.-DeSève, 2332 boul. Édouard-Montpetit, 6e étage, Montréal": [
+  45.507194,
+  -73.614163
+ ],
  "Centre d'essai, Pavillon J.-A.-DeSève, 6e étage, UdeM": [
   45.513,
   -73.561
@@ -1134,6 +1170,10 @@
  "Centre des loisirs Saint-Laurent, 1375 rue Grenet, Montréal": [
   45.514734,
   -73.691449
+ ],
+ "Centre du Théâtre d'Aujourd'hui, salle Jean-Claude-Germain, 3900 rue Saint-Denis, Montréal": [
+  45.519796,
+  -73.574178
  ],
  "Centre récréatif Édouard-Rivet, 11111, rue Notre-Dame Est, Montréal-Est": [
   45.628483,
@@ -1347,6 +1387,10 @@
   45.512931,
   -73.571016
  ],
+ "Communauté Cat's Corner (1956 rue Frontenac) / Alliance Studio (2529 rue Ontario E), Montréal": [
+  45.532605,
+  -73.552264
+ ],
  "Communauté Cat's Corner, 1956 Rue Frontenac, Montréal": [
   45.532605,
   -73.552263
@@ -1487,6 +1531,10 @@
   45.512,
   -73.587
  ],
+ "Départ Place Pasteur (métro Berri-UQAM), arrivée Place des Arts, 1430 rue Saint-Denis, Montréal": [
+  45.513627,
+  -73.561512
+ ],
  "Départ devant le local M-1010, pavillons Lassonde, Polytechnique Montréal": [
   45.5048,
   -73.6197
@@ -1510,6 +1558,10 @@
  "Echo House, 1239 rue de Bellechasse, Montréal": [
   45.53772,
   -73.597411
+ ],
+ "El Beso": [
+  45.539934,
+  -73.548843
  ],
  "El Lounge Resto-Bar, 1735 rue Saint-Denis, Montréal": [
   45.515712,
@@ -1703,6 +1755,14 @@
   45.515391,
   -73.562239
  ],
+ "Grey Nuns Annex, 1211-1215 rue Saint-Mathieu, local 2.221, Montréal": [
+  45.494071,
+  -73.577973
+ ],
+ "Guadagni Lounge (CC-408), campus Loyola, Université Concordia, Montréal": [
+  45.45826,
+  -73.639355
+ ],
  "Gymnase JFK, 3030 rue Villeray": [
   45.56018,
   -73.60377
@@ -1715,9 +1775,21 @@
   45.560176,
   -73.603773
  ],
+ "H-1232 (Concordia), puis Brutopia Bar, 1219 Crescent, Montréal": [
+  45.497551,
+  -73.579106
+ ],
+ "HEC Montréal, 3000 chemin de la Côte-Sainte-Catherine (salle Walter Capital), Montréal": [
+  45.503552,
+  -73.621388
+ ],
  "HEC Montréal, édifice Hélène-Desmarais, Centre de conférences Claude-Séguin": [
   45.5027767,
   -73.5645965
+ ],
+ "HEC Montréal, édifice Hélène-Desmarais, Centre de conférences Claude-Séguin, 501 rue de la Gauchetière Ouest, Montréal": [
+  45.502777,
+  -73.564597
  ],
  "HEC Montréal, édifice LGR — Salon des diplômés": [
   45.50355,
@@ -2059,6 +2131,14 @@
   45.540009,
   -73.549078
  ],
+ "Las Piernas, 2019 rue Moreau, local 218, Montréal": [
+  45.539934,
+  -73.548843
+ ],
+ "Las piernas école de tango, 2019 rue Moreau, local 218, Montréal": [
+  45.539934,
+  -73.548843
+ ],
  "Latin Groove Montréal, 372 rue Sainte-Catherine Ouest #520": [
   45.50575,
   -73.56721
@@ -2371,6 +2451,10 @@
   45.486914,
   -73.567027
  ],
+ "Loyola Jesuit Hall and Conference Centre, local RF 110 et RF 120, 7141 rue Sherbrooke Ouest, Montréal": [
+  45.45826,
+  -73.639355
+ ],
  "M Montreal Hostel Bar, 1245 rue Saint-André": [
   45.51603,
   -73.55707
@@ -2631,6 +2715,10 @@
   45.458,
   -73.641
  ],
+ "MonTango, 5588A rue Sherbrooke Ouest, Montréal": [
+  45.471583,
+  -73.613296
+ ],
  "Monkland Sports Centre, 6445 av. Monkland, Montréal": [
   45.46628,
   -73.63317
@@ -2678,6 +2766,10 @@
  "Montréal (lieu exact sur la page, réservé aux membres)": [
   45.50318,
   -73.56981
+ ],
+ "Montréal Bowling, 2313 rue Sainte-Catherine Ouest, 4e étage, Montréal": [
+  45.490135,
+  -73.585438
  ],
  "Montréal CoWork (4388 rue Saint-Denis), Montréal": [
   45.52313,
@@ -2979,6 +3071,10 @@
   45.50287,
   -73.56991
  ],
+ "Place Banque Nationale, salon exécutif du 36e étage, 800 rue Saint-Jacques, Montréal": [
+  45.49922,
+  -73.561645
+ ],
  "Place Bell, 1950 rue Claude-Gagné, Laval": [
   45.555842,
   -73.721663
@@ -3091,6 +3187,10 @@
   45.5333017,
   -73.59616
  ],
+ "QPIRG Concordia, 2100 Guy St, bureau 205, Montréal": [
+  45.495655,
+  -73.579741
+ ],
  "Quai 5160 – Maison de la culture de Verdun, 5160, boulevard LaSalle": [
   45.45352,
   -73.5651
@@ -3115,6 +3215,10 @@
   45.52392,
   -73.58251
  ],
+ "Quartier des spectacles et centre-ville de Montréal": [
+  45.508405,
+  -73.566543
+ ],
  "Radisson Hotel Montreal Airport, 6500 chemin de la Côte-de-Liesse, Montréal": [
   45.48485,
   -73.690519
@@ -3130,6 +3234,10 @@
  "Randolph Pub Ludique Quartier Latin, 2041, rue Saint-Denis, Montréal": [
   45.516372,
   -73.5659764
+ ],
+ "Rendez-vous au Henry F. Hall Building, local 608.02, 1455 boul. de Maisonneuve Ouest, Montréal": [
+  45.497551,
+  -73.579106
  ],
  "Restaurant L'Evidence, 3817 rue Saint-Denis": [
   45.51955,
@@ -3278,6 +3386,10 @@
  "Salle Désilets, Cégep Marie-Victorin, Montréal": [
   45.6178835,
   -73.606023
+ ],
+ "Salle Jean-Claude-Germain, Centre du Théâtre d'Aujourd'hui, 3900 rue Saint-Denis, Montréal": [
+  45.519796,
+  -73.574178
  ],
  "Salle Ludger-Duvernay, Monument-National": [
   45.50912,
@@ -3543,6 +3655,14 @@
   45.541437,
   -73.614536
  ],
+ "Studio Dissonances, 4000 rue Saint-Ambroise, suite 282, Montréal": [
+  45.475145,
+  -73.580405
+ ],
+ "Studio La Lola, 137 rue Saint-Ferdinand, local 227, Montréal": [
+  45.475245,
+  -73.582026
+ ],
  "Studio Notre-Dame, 500 rue Alphonse-D.-Roy, Montréal": [
   45.5363613,
   -73.542345
@@ -3623,6 +3743,10 @@
   45.53314,
   -73.614548
  ],
+ "Studios Accento, 6889 boul. Saint-Laurent, 2e étage, Montréal": [
+  45.53314,
+  -73.614548
+ ],
  "Studios Accento, 6889 boul. Saint-Laurent, Montréal": [
   45.53314,
   -73.614548
@@ -3674,6 +3798,10 @@
  "Tanna Schulich Hall, Elizabeth Wirth Music Building, McGill, 527 rue Sherbrooke Ouest, Montréal": [
   45.506277,
   -73.573065
+ ],
+ "Taverna, 4177 rue Saint-Denis, 2e étage, Montréal": [
+  45.521826,
+  -73.577904
  ],
  "The Bar, 3575 av. du Parc, Montréal": [
   45.5104646,
@@ -3862,6 +3990,10 @@
  "Théâtre St-Denis, 1594 rue Saint-Denis, Montréal": [
   45.51448,
   -73.56282
+ ],
+ "Théâtre Symposia, Centre Mont-Royal, 1000, rue Sherbrooke Ouest, Montréal": [
+  45.502732,
+  -73.575089
  ],
  "Théâtre du Nouveau Monde, 84 rue Sainte-Catherine Ouest": [
   45.508689,

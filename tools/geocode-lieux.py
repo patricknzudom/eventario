@@ -93,6 +93,37 @@ def ville_lieu(venue):
     return None
 
 
+ABREVIATIONS = [
+    (r"\bboul\.(?=\s)", "boulevard"), (r"\bboul\b", "boulevard"),
+    (r"\bav\.(?=\s)", "avenue"), (r"\bav\b", "avenue"),
+    (r"\bch\.(?=\s)", "chemin"), (r"\bch\b", "chemin"),
+    (r"\bpl\.(?=\s)", "place"), (r"\bpl\b", "place"),
+]
+DETAILS_ADRESSE = re.compile(
+    r"\b(\d+e|[0-9]+e)\s+étage|\betage\b|\bsuite\b|\blocal\b|\bbureau\b|\bporte\b|\bcase\b", re.I)
+
+
+def adresse_propre(venue):
+    """Adresse seule, sans etage, local ni bureau, avec les abreviations en clair."""
+    morceaux = [m.strip() for m in venue.split(",") if m.strip()]
+    adr = None
+    for i, m in enumerate(morceaux):
+        if not re.search(r"(rue|boul|boulevard|av\.?|avenue|chemin|place|rang|mont[eé]e|all[eé]e|quai)", sans_accent(m)):
+            continue
+        if re.search(r"\d", m):
+            adr = m
+            break
+        if i > 0 and re.match(r"^\d+[A-Za-z]?(?:-\d+)?$", morceaux[i - 1]):
+            adr = morceaux[i - 1] + " " + m
+            break
+    if not adr:
+        return None
+    adr = DETAILS_ADRESSE.sub("", adr).strip(" ,")
+    for motif, remp in ABREVIATIONS:
+        adr = re.sub(motif, remp, adr, flags=re.I)
+    return " ".join(adr.split()) or None
+
+
 def requetes(venue):
     """Formulations essayees dans l'ordre, avec les mots a retrouver."""
     v = venue.strip()
@@ -133,6 +164,9 @@ def requetes(venue):
         if propre and len(propre) != len(sans_ville):
             ajouter(", ".join(propre) + ", " + suffixe, mots_cles(", ".join(propre)))
         ajouter(", ".join(sans_ville), mots_cles(", ".join(sans_ville)))
+    adr = adresse_propre(v)
+    if adr:
+        ajouter(adr + ", " + suffixe, mots_cles(adr))
     return out
 
 
