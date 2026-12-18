@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T11:08:10-05:00",
+ "generatedAt": "2026-12-18T17:28:16-05:00",
  "weeks": [
   {
    "weekStart": "2026-12-14",
@@ -8,7 +8,7 @@
    "rangeLabel": "Du lundi 14 décembre au dimanche 20 décembre",
    "shortLabel": "14 déc. – 20 déc.",
    "windowStart": "2026-12-14",
-   "lastRefreshAt": "2026-12-18T07:46:05-05:00",
+   "lastRefreshAt": "2026-12-18T17:28:16-05:00",
    "allWeek": [],
    "days": [
     {
@@ -2795,6 +2795,27 @@
        "imageUrl": null
       },
       {
+       "id": "",
+       "date": "2026-12-19",
+       "title": "Marche avant Noël sur le Mt Royal et patin",
+       "host": "Plein Air Montréal - Outdoor Montreal",
+       "venue": "Parc du Mont-Royal, 1110 avenue des Pins Ouest, Montréal",
+       "startTime": "10:00",
+       "endTime": "13:00",
+       "timeLabel": "10 h – 13 h",
+       "price": "Gratuit (location de patins payante)",
+       "note": "Marche sur le mont Royal puis patin au lac aux Castors vers 11 h 15. Point de rencontre aux escaliers Pins et Peel.",
+       "sourceUrl": "https://www.meetup.com/randonneurs-du-mt-royal-mt-royal-walkers-group/events/317665213/",
+       "category": "groupe",
+       "tags": [
+        "plein-air",
+        "sport",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": ""
+      },
+      {
        "id": 3867,
        "category": "groupe",
        "dance": false,
@@ -3284,27 +3305,6 @@
        "id": 3151
       },
       {
-       "id": 4151,
-       "date": "2026-12-19",
-       "title": "Les frères Lemay — Noël dans le parc",
-       "host": "Noël dans le parc",
-       "venue": "Parc La Fontaine, 3819, avenue Calixa-Lavallée, Montréal",
-       "startTime": "13:00",
-       "endTime": "16:45",
-       "timeLabel": "13 h – 16 h 45",
-       "price": "Gratuit",
-       "note": "Néo-trad festif en plein air. Prestations à 13 h, 14 h 30 et 16 h.",
-       "sourceUrl": "https://noeldansleparc.com/event-location/le-parc-la-fontaine/",
-       "category": "groupe",
-       "tags": [
-        "musique",
-        "plein-air",
-        "social"
-       ],
-       "dance": false,
-       "imageUrl": null
-      },
-      {
        "date": "2026-12-19",
        "title": "Les Journées Givrées — Magie de Noël",
        "host": "TOHU",
@@ -3324,6 +3324,27 @@
        "dance": false,
        "imageUrl": "https://assets.tohu.ca/production/files/_1200x630_crop_center-center_82_none_ns/TOHU_28022026_-36_2026-11-16-175914_vaxm.jpg?mtime=1794851954",
        "id": 3152
+      },
+      {
+       "id": 4151,
+       "date": "2026-12-19",
+       "title": "Les frères Lemay — Noël dans le parc",
+       "host": "Noël dans le parc",
+       "venue": "Parc La Fontaine, 3819, avenue Calixa-Lavallée, Montréal",
+       "startTime": "13:00",
+       "endTime": "16:45",
+       "timeLabel": "13 h – 16 h 45",
+       "price": "Gratuit",
+       "note": "Néo-trad festif en plein air. Prestations à 13 h, 14 h 30 et 16 h.",
+       "sourceUrl": "https://noeldansleparc.com/event-location/le-parc-la-fontaine/",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "plein-air",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": null
       },
       {
        "id": 4152,
@@ -3545,6 +3566,26 @@
        "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/24001035-SansTexte-500koMax.jpg?mtime=1778002933"
       },
       {
+       "id": 4021,
+       "date": "2026-12-19",
+       "title": "LE SAPIN A DES BOULES - 19 déc. 2026 (14h)",
+       "host": "Club Soda",
+       "venue": "Club Soda, 1225 boul. Saint-Laurent, Montréal",
+       "startTime": "14:00",
+       "endTime": null,
+       "timeLabel": "14 h",
+       "price": null,
+       "note": "",
+       "sourceUrl": "https://lepointdevente.com/tickets/asm261219002",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "musique",
+        "arts"
+       ],
+       "imageUrl": "img/insta/4021.png"
+      },
+      {
        "id": 3998,
        "date": "2026-12-19",
        "title": "La joie de Noël 14 h — concert pour toute la famille",
@@ -3582,26 +3623,6 @@
        "dance": false,
        "imageUrl": "https://assets.tohu.ca/production/files/_1200x630_crop_center-center_82_none_ns/TH26-27_1920X1080_OZ.png?mtime=1783779863",
        "id": 3153
-      },
-      {
-       "id": 4021,
-       "date": "2026-12-19",
-       "title": "LE SAPIN A DES BOULES - 19 déc. 2026 (14h)",
-       "host": "Club Soda",
-       "venue": "Club Soda, 1225 boul. Saint-Laurent, Montréal",
-       "startTime": "14:00",
-       "endTime": null,
-       "timeLabel": "14 h",
-       "price": null,
-       "note": "",
-       "sourceUrl": "https://lepointdevente.com/tickets/asm261219002",
-       "category": "groupe",
-       "dance": false,
-       "tags": [
-        "musique",
-        "arts"
-       ],
-       "imageUrl": "img/insta/4021.png"
       },
       {
        "id": 4065,
@@ -3683,6 +3704,26 @@
        "imageUrl": "img/insta/3950.jpg"
       },
       {
+       "id": "",
+       "date": "2026-12-19",
+       "title": "🔷 SATURDAY BADMINTON DOUBLE JFK 14.00@16.00",
+       "host": "Montreal Badminton | Sport and Friends MTL",
+       "venue": "John F. Kennedy High School, 3030 rue Villeray, Montréal",
+       "startTime": "14:00",
+       "endTime": "16:00",
+       "timeLabel": "14 h – 16 h",
+       "price": "10 $ (location raquette 2 $)",
+       "note": "Badminton en double, tous niveaux, volants fournis. Près du métro Saint-Michel.",
+       "sourceUrl": "https://www.meetup.com/sports-and-friends-montreal/events/nnmrbvykccbfc/",
+       "category": "groupe",
+       "tags": [
+        "sport",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": ""
+      },
+      {
        "id": 3054,
        "date": "2026-12-19",
        "title": "1$ ou 2$ contribution suggérée/pas de virement! (EN/FR meetup)",
@@ -3739,6 +3780,26 @@
        ],
        "dance": false,
        "imageUrl": "img/insta/4158.jpg"
+      },
+      {
+       "id": "",
+       "date": "2026-12-19",
+       "title": "Amy Winehouse : Back to Black — séance d'écoute",
+       "host": "PHI",
+       "venue": "PHI, 407, rue Saint-Pierre, Montréal",
+       "startTime": "15:00",
+       "endTime": "17:00",
+       "timeLabel": "15 h – 17 h",
+       "price": "20 $ (15 $ membres PHI+)",
+       "note": "Écoute immersive de l'album Back to Black en Dolby Atmos pour ses 20 ans, avec titres inédits et démos. Durée environ 2 h.",
+       "sourceUrl": "https://phi.ca/en/events/amy-winehouse-back-to-black-listening-sessions/",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "arts"
+       ],
+       "dance": false,
+       "imageUrl": ""
       },
       {
        "id": 2800,
@@ -3863,6 +3924,26 @@
        "imageUrl": "img/insta/3340.jpg"
       },
       {
+       "id": 4161,
+       "date": "2026-12-19",
+       "title": "La Onda Social — salsa, bachata et zouk brésilien",
+       "host": "La Onda Social et ZE Montréal",
+       "venue": "Espaces des Arts, 9 rue Sainte-Catherine Est, 2e étage, Montréal",
+       "startTime": "16:00",
+       "endTime": "20:00",
+       "timeLabel": "16 h – 20 h",
+       "price": "10 $ comptant",
+       "note": "Cours au choix de 16 h à 17 h (salsa avec Manii Garcia ou zouk brésilien tous niveaux avec Sébastien et Josiane), puis deux salles : salsa/bachata (DJ G-Star) et zouk brésilien (DJ WAV3 et DJ Visual Heightz). Souliers d'intérieur requis.",
+       "sourceUrl": "https://qorebeat.com/fr/montreal/events/brazilian-zouk-social-ze-montreal-and-la-onda-2238",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "social"
+       ],
+       "dance": true,
+       "imageUrl": "img/insta/4161.jpg"
+      },
+      {
        "id": 3348,
        "date": "2026-12-19",
        "title": "La joie de Noël 16h — concert pour toute la famille",
@@ -3882,26 +3963,6 @@
         "social"
        ],
        "imageUrl": "img/insta/3348.jpg"
-      },
-      {
-       "id": 4161,
-       "date": "2026-12-19",
-       "title": "La Onda Social — salsa, bachata et zouk brésilien",
-       "host": "La Onda Social et ZE Montréal",
-       "venue": "Espaces des Arts, 9 rue Sainte-Catherine Est, 2e étage, Montréal",
-       "startTime": "16:00",
-       "endTime": "20:00",
-       "timeLabel": "16 h – 20 h",
-       "price": "10 $ comptant",
-       "note": "Cours au choix de 16 h à 17 h (salsa avec Manii Garcia ou zouk brésilien tous niveaux avec Sébastien et Josiane), puis deux salles : salsa/bachata (DJ G-Star) et zouk brésilien (DJ WAV3 et DJ Visual Heightz). Souliers d'intérieur requis.",
-       "sourceUrl": "https://qorebeat.com/fr/montreal/events/brazilian-zouk-social-ze-montreal-and-la-onda-2238",
-       "category": "groupe",
-       "tags": [
-        "danse",
-        "social"
-       ],
-       "dance": true,
-       "imageUrl": "img/insta/4161.jpg"
       },
       {
        "id": 4162,
@@ -4105,6 +4166,26 @@
        ],
        "dance": false,
        "imageUrl": "img/insta/4164.jpg"
+      },
+      {
+       "id": "",
+       "date": "2026-12-19",
+       "title": "Amy Winehouse : Back to Black — séance d'écoute",
+       "host": "PHI",
+       "venue": "PHI, 407, rue Saint-Pierre, Montréal",
+       "startTime": "18:00",
+       "endTime": "20:00",
+       "timeLabel": "18 h – 20 h",
+       "price": "20 $ (15 $ membres PHI+)",
+       "note": "Écoute immersive de l'album Back to Black en Dolby Atmos pour ses 20 ans, avec titres inédits et démos. Durée environ 2 h.",
+       "sourceUrl": "https://phi.ca/en/events/amy-winehouse-back-to-black-listening-sessions/",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "arts"
+       ],
+       "dance": false,
+       "imageUrl": ""
       },
       {
        "id": 4064,
@@ -4772,6 +4853,26 @@
        "imageUrl": "img/insta/3812.jpg"
       },
       {
+       "id": 4027,
+       "date": "2026-12-19",
+       "title": "IWS - Lutte professionnelle / Pro Wrestling",
+       "host": "Club Unity",
+       "venue": "Club Unity, 1171 rue Sainte-Catherine Est, Montréal",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": null,
+       "note": "",
+       "sourceUrl": "https://lepointdevente.com/tickets/c7b261219001",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "sport",
+        "party"
+       ],
+       "imageUrl": ""
+      },
+      {
        "id": 4026,
        "date": "2026-12-19",
        "title": "In Fight We Trust #1",
@@ -4808,26 +4909,6 @@
        "tags": [
         "sport"
        ]
-      },
-      {
-       "id": 4027,
-       "date": "2026-12-19",
-       "title": "IWS - Lutte professionnelle / Pro Wrestling",
-       "host": "Club Unity",
-       "venue": "Club Unity, 1171 rue Sainte-Catherine Est, Montréal",
-       "startTime": "20:00",
-       "endTime": null,
-       "timeLabel": "20 h",
-       "price": null,
-       "note": "",
-       "sourceUrl": "https://lepointdevente.com/tickets/c7b261219001",
-       "category": "groupe",
-       "dance": false,
-       "tags": [
-        "sport",
-        "party"
-       ],
-       "imageUrl": ""
       },
       {
        "id": 3911,
@@ -4891,6 +4972,27 @@
        "imageUrl": "img/insta/3406.jpg"
       },
       {
+       "id": "",
+       "date": "2026-12-19",
+       "title": "SAMEDI Studio Décarie Xmas Party — salsa et bachata",
+       "host": "Mika Events",
+       "venue": "Studio Décarie, 7325, boulevard Décarie, Montréal",
+       "startTime": "20:00",
+       "endTime": "",
+       "timeLabel": "20 h",
+       "price": "",
+       "note": "Party de Noël salsa et bachata avec DJ Koko, tirage d'un prix voyage.",
+       "sourceUrl": "https://abcdancer.com/events/event/samedi-studio-decarie-xmas-party-salsa-and-bachata-in-montre-4a1cbf40",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "party",
+        "social"
+       ],
+       "dance": true,
+       "imageUrl": ""
+      },
+      {
        "id": 4028,
        "date": "2026-12-19",
        "title": "Subdivision",
@@ -4902,26 +5004,6 @@
        "price": null,
        "note": "",
        "sourceUrl": "https://lepointdevente.com/tickets/lan261219001",
-       "category": "groupe",
-       "dance": false,
-       "tags": [
-        "musique",
-        "party"
-       ],
-       "imageUrl": ""
-      },
-      {
-       "id": 4029,
-       "date": "2026-12-19",
-       "title": "The TSC Social Club presents",
-       "host": "Le Ministère",
-       "venue": "Le Ministère, 4521, boul. Saint-Laurent, Montréal",
-       "startTime": "20:00",
-       "endTime": null,
-       "timeLabel": "20 h",
-       "price": null,
-       "note": "",
-       "sourceUrl": "https://lepointdevente.com/tickets/5tz261219001",
        "category": "groupe",
        "dance": false,
        "tags": [
@@ -4952,6 +5034,46 @@
        "imageUrl": "img/insta/3889.png"
       },
       {
+       "id": 3912,
+       "date": "2026-12-19",
+       "title": "TWO STEP | DAVE MATTHEWS BAND TRIBUTE",
+       "host": "Le Ministère",
+       "venue": "Le Ministère, 4521, boul. Saint-Laurent, Montréal",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": null,
+       "note": "Hommage à Dave Matthews Band au Ministère (Lepointdevente).",
+       "sourceUrl": "https://lepointdevente.com/tickets/mns261219001",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "musique",
+        "social"
+       ],
+       "imageUrl": "img/insta/3912.png"
+      },
+      {
+       "id": 4029,
+       "date": "2026-12-19",
+       "title": "The TSC Social Club presents",
+       "host": "Le Ministère",
+       "venue": "Le Ministère, 4521, boul. Saint-Laurent, Montréal",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": null,
+       "note": "",
+       "sourceUrl": "https://lepointdevente.com/tickets/5tz261219001",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "musique",
+        "party"
+       ],
+       "imageUrl": ""
+      },
+      {
        "id": 4030,
        "date": "2026-12-19",
        "title": "Two Step Fever",
@@ -4971,26 +5093,6 @@
         "musique"
        ],
        "imageUrl": ""
-      },
-      {
-       "id": 3912,
-       "date": "2026-12-19",
-       "title": "TWO STEP | DAVE MATTHEWS BAND TRIBUTE",
-       "host": "Le Ministère",
-       "venue": "Le Ministère, 4521, boul. Saint-Laurent, Montréal",
-       "startTime": "20:00",
-       "endTime": null,
-       "timeLabel": "20 h",
-       "price": null,
-       "note": "Hommage à Dave Matthews Band au Ministère (Lepointdevente).",
-       "sourceUrl": "https://lepointdevente.com/tickets/mns261219001",
-       "category": "groupe",
-       "dance": false,
-       "tags": [
-        "musique",
-        "social"
-       ],
-       "imageUrl": "img/insta/3912.png"
       },
       {
        "id": 4003,
@@ -5371,26 +5473,6 @@
        "imageUrl": ""
       },
       {
-       "date": "2026-12-19",
-       "title": "Soirée Salsa Cubaine au Studio Vert Prana",
-       "host": "Studio Équilibre",
-       "venue": "Studio Équilibre – Vert Prana, 4365 rue Saint-Denis, Montréal",
-       "startTime": "21:00",
-       "endTime": "23:59",
-       "timeLabel": "21 h – 23 h 59",
-       "price": "8 $",
-       "note": "Salsa cubaine, merengue et bachata ; 8 $ taxes incluses en prévente.",
-       "sourceUrl": "https://abcdancer.com/events/event/soiree-salsa-cubaine-au-studio-vert-prana-salsa-in-montreal-c51d8484",
-       "category": "groupe",
-       "tags": [
-        "danse",
-        "social"
-       ],
-       "dance": true,
-       "imageUrl": "https://media.abcdancer.com/events/og/c51d8484-e4fb04fab9.png",
-       "id": 3161
-      },
-      {
        "id": 3034,
        "date": "2026-12-19",
        "title": "SUPER SKY LIVE AND CHRISTMAS PARTY",
@@ -5409,6 +5491,26 @@
         "party",
         "musique"
        ]
+      },
+      {
+       "date": "2026-12-19",
+       "title": "Soirée Salsa Cubaine au Studio Vert Prana",
+       "host": "Studio Équilibre",
+       "venue": "Studio Équilibre – Vert Prana, 4365 rue Saint-Denis, Montréal",
+       "startTime": "21:00",
+       "endTime": "23:59",
+       "timeLabel": "21 h – 23 h 59",
+       "price": "8 $",
+       "note": "Salsa cubaine, merengue et bachata ; 8 $ taxes incluses en prévente.",
+       "sourceUrl": "https://abcdancer.com/events/event/soiree-salsa-cubaine-au-studio-vert-prana-salsa-in-montreal-c51d8484",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "social"
+       ],
+       "dance": true,
+       "imageUrl": "https://media.abcdancer.com/events/og/c51d8484-e4fb04fab9.png",
+       "id": 3161
       },
       {
        "id": 3894,
@@ -5575,6 +5677,26 @@
        "imageUrl": "img/insta/4033.png"
       },
       {
+       "date": "2026-12-19",
+       "title": "NO FOMO NIGHT — CECSP",
+       "host": "CECSP (cycles supérieurs, Faculté de pharmacie de l'UdeM)",
+       "venue": "La Retenue, 5615A chemin de la Côte-des-Neiges, Montréal",
+       "startTime": "22:00",
+       "endTime": "03:00",
+       "timeLabel": "22 h – 3 h",
+       "price": "15 $ à 20 $",
+       "note": "Party de fin de session des cycles supérieurs en pharmacie.",
+       "sourceUrl": "https://www.zeffy.com/fr-CA/ticketing/no-fomo-night-2",
+       "category": "asso",
+       "tags": [
+        "party",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": "https://res.cloudinary.com/hxn9dbuhd/image/upload/c_fill,g_auto,f_jpg,q_auto,w_1200,h_630/v1794888183/organizations/a/5/7/e/a57e45dc-ec13-4d1d-b9c1-176559a55284/510810b9-aa97-4f81-bb4d-8d3444252b3c.png",
+       "id": 3162
+      },
+      {
        "id": 3917,
        "date": "2026-12-19",
        "title": "Nightmare Before Noël 2026 w/ KRACAA",
@@ -5615,26 +5737,6 @@
        "imageUrl": "img/insta/4034.png"
       },
       {
-       "date": "2026-12-19",
-       "title": "NO FOMO NIGHT — CECSP",
-       "host": "CECSP (cycles supérieurs, Faculté de pharmacie de l'UdeM)",
-       "venue": "La Retenue, 5615A chemin de la Côte-des-Neiges, Montréal",
-       "startTime": "22:00",
-       "endTime": "03:00",
-       "timeLabel": "22 h – 3 h",
-       "price": "15 $ à 20 $",
-       "note": "Party de fin de session des cycles supérieurs en pharmacie.",
-       "sourceUrl": "https://www.zeffy.com/fr-CA/ticketing/no-fomo-night-2",
-       "category": "asso",
-       "tags": [
-        "party",
-        "danse"
-       ],
-       "dance": true,
-       "imageUrl": "https://res.cloudinary.com/hxn9dbuhd/image/upload/c_fill,g_auto,f_jpg,q_auto,w_1200,h_630/v1794888183/organizations/a/5/7/e/a57e45dc-ec13-4d1d-b9c1-176559a55284/510810b9-aa97-4f81-bb4d-8d3444252b3c.png",
-       "id": 3162
-      },
-      {
        "id": 3932,
        "date": "2026-12-19",
        "title": "PERREO PAL PUEBLO",
@@ -5651,6 +5753,26 @@
        "tags": [
         "party",
         "danse",
+        "musique"
+       ],
+       "imageUrl": ""
+      },
+      {
+       "id": 3350,
+       "date": "2026-12-19",
+       "title": "SWAG MODE: ON",
+       "host": "gasipo & yt2mp3",
+       "venue": "Bar le Ritz PDB, 179 rue Jean-Talon Ouest, Montréal",
+       "startTime": "22:00",
+       "endTime": "03:00",
+       "timeLabel": "22 h – 3 h",
+       "price": "Prix à confirmer",
+       "note": "Portes 21 h, spectacle 22 h, 18+.",
+       "sourceUrl": "https://www.evensos.com/event/swag-mode-on",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "party",
         "musique"
        ],
        "imageUrl": ""
@@ -5675,26 +5797,6 @@
         "social"
        ],
        "imageUrl": "img/insta/3918.png"
-      },
-      {
-       "id": 3350,
-       "date": "2026-12-19",
-       "title": "SWAG MODE: ON",
-       "host": "gasipo & yt2mp3",
-       "venue": "Bar le Ritz PDB, 179 rue Jean-Talon Ouest, Montréal",
-       "startTime": "22:00",
-       "endTime": "03:00",
-       "timeLabel": "22 h – 3 h",
-       "price": "Prix à confirmer",
-       "note": "Portes 21 h, spectacle 22 h, 18+.",
-       "sourceUrl": "https://www.evensos.com/event/swag-mode-on",
-       "category": "groupe",
-       "dance": false,
-       "tags": [
-        "party",
-        "musique"
-       ],
-       "imageUrl": ""
       },
       {
        "id": 4035,
@@ -5738,25 +5840,25 @@
        "id": 3163
       },
       {
-       "id": 3351,
+       "id": "",
        "date": "2026-12-19",
-       "title": "Afrodite",
-       "host": "Newspeak",
-       "venue": "Newspeak, 1403 rue Sainte-Élisabeth, Montréal",
-       "startTime": "23:00",
-       "endTime": "05:00",
-       "timeLabel": "23 h – 5 h",
-       "price": "Prix à confirmer",
-       "note": "Nuit électro (house, techno, bass) ; 8 DJ annoncés dont WALLXCE, MLLE CEE, KOPPI et LIA PLUTONIC.",
-       "sourceUrl": "https://spectaculos.ca/spectacle/afrodite-montreal?d=159157",
+       "title": "DURKHEIM À MONTRÉAL",
+       "host": "Royal Family Ent.",
+       "venue": "2953, rue Bélanger, Montréal",
+       "startTime": "22:30",
+       "endTime": "03:00",
+       "timeLabel": "22 h 30 – 3 h",
+       "price": "36,60 $ à 83,45 $",
+       "note": "DURKHEIM en live; DJ RLeen, DJ Fire Jones, DJ Golden, DJ Jefte Mix et DJ GBlast. Billets 40 $ aux points de vente selon la page.",
+       "sourceUrl": "https://durkeimamontreal.eventbrite.ca/",
        "category": "groupe",
-       "dance": true,
        "tags": [
-        "party",
         "musique",
+        "party",
         "danse"
        ],
-       "imageUrl": "img/insta/3351.jpg"
+       "dance": true,
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1196613753%252F823524538573%252F1%252Foriginal.20261026-172411%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.492%26fp-y%3D0.208%26s%3Dedca5db7033dfb860c255a129c307450&w=1880&q=75"
       },
       {
        "id": 2806,
@@ -5799,6 +5901,27 @@
         "musique"
        ],
        "imageUrl": "https://poudingchomeur.com/media/2026/11/7645cc6ab379b5a532f5e203.jpg"
+      },
+      {
+       "id": 3351,
+       "date": "2026-12-19",
+       "title": "Afrodite",
+       "host": "Newspeak",
+       "venue": "Newspeak, 1403 rue Sainte-Élisabeth, Montréal",
+       "startTime": "23:00",
+       "endTime": "05:00",
+       "timeLabel": "23 h – 5 h",
+       "price": "Prix à confirmer",
+       "note": "Nuit électro (house, techno, bass) ; 8 DJ annoncés dont WALLXCE, MLLE CEE, KOPPI et LIA PLUTONIC.",
+       "sourceUrl": "https://spectaculos.ca/spectacle/afrodite-montreal?d=159157",
+       "category": "groupe",
+       "dance": true,
+       "tags": [
+        "party",
+        "musique",
+        "danse"
+       ],
+       "imageUrl": "img/insta/3351.jpg"
       },
       {
        "date": "2026-12-19",
@@ -6211,6 +6334,26 @@
        "imageUrl": "img/insta/3481.jpg"
       },
       {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "Amy Winehouse : Back to Black — séance d'écoute",
+       "host": "PHI",
+       "venue": "PHI, 407, rue Saint-Pierre, Montréal",
+       "startTime": "15:00",
+       "endTime": "17:00",
+       "timeLabel": "15 h – 17 h",
+       "price": "20 $ (15 $ membres PHI+)",
+       "note": "Écoute immersive de l'album Back to Black en Dolby Atmos pour ses 20 ans, avec titres inédits et démos. Durée environ 2 h.",
+       "sourceUrl": "https://phi.ca/en/events/amy-winehouse-back-to-black-listening-sessions/",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "arts"
+       ],
+       "dance": false,
+       "imageUrl": ""
+      },
+      {
        "date": "2026-12-20",
        "title": "Conte d'hiver — BOP",
        "host": "BOP",
@@ -6467,6 +6610,26 @@
        "tags": [
         "musique"
        ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "Amy Winehouse : Back to Black — séance d'écoute",
+       "host": "PHI",
+       "venue": "PHI, 407, rue Saint-Pierre, Montréal",
+       "startTime": "18:00",
+       "endTime": "20:00",
+       "timeLabel": "18 h – 20 h",
+       "price": "20 $ (15 $ membres PHI+)",
+       "note": "Écoute immersive de l'album Back to Black en Dolby Atmos pour ses 20 ans, avec titres inédits et démos. Durée environ 2 h.",
+       "sourceUrl": "https://phi.ca/en/events/amy-winehouse-back-to-black-listening-sessions/",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "arts"
+       ],
+       "dance": false,
+       "imageUrl": ""
       },
       {
        "id": 3551,
@@ -7076,7 +7239,7 @@
    "rangeLabel": "Du lundi 21 décembre au dimanche 27 décembre",
    "shortLabel": "21 déc. – 27 déc.",
    "windowStart": "2026-12-21",
-   "lastRefreshAt": "2026-12-18T07:46:05-05:00",
+   "lastRefreshAt": "2026-12-18T17:28:16-05:00",
    "allWeek": [],
    "days": [
     {
@@ -7165,6 +7328,26 @@
        ],
        "imageUrl": "https://assets.fabriquenotredame.ca/production/Temps-des-fetes/_1200x630_crop_center-center_82_none/Rendez-vous-musicaux-des-fetes.png?mtime=1762965047",
        "id": 2816
+      },
+      {
+       "id": "",
+       "date": "2026-12-21",
+       "title": "Match de hockey - équipement complet",
+       "host": "PolySports (Polytechnique Montréal)",
+       "venue": "CEPSUM, 2100, boulevard Édouard-Montpetit, Montréal",
+       "startTime": "15:00",
+       "endTime": "16:40",
+       "timeLabel": "15 h – 16 h 40",
+       "price": "6,38 $",
+       "note": "Match récréatif 5 contre 5, équipes formées sur place. Équipement complet obligatoire, location possible au CEPSUM (33,90 $). Arriver vers 14 h 30.",
+       "sourceUrl": "https://evelya.co/en/polytechnique-de-montreal/polysports/match-de-hockey-equipement-complet-7298-copy",
+       "category": "asso",
+       "tags": [
+        "sport",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "https://evelya-lexya-images.s3.amazonaws.com/2b790073-f1d5-4217-8776-45147c01d15e"
       },
       {
        "date": "2026-12-21",
@@ -7597,6 +7780,26 @@
        ]
       },
       {
+       "id": "",
+       "date": "2026-12-22",
+       "title": "ArtChoral : MèreNoël",
+       "host": "ArtChoral",
+       "venue": "Le 9e Grande Salle, 1500, boulevard Robert-Bourassa, Montréal",
+       "startTime": "17:00",
+       "endTime": "18:00",
+       "timeLabel": "17 h – 18 h",
+       "price": "Dès 30 $ + frais",
+       "note": "Chants de Noël a cappella par les chanteurs professionnels d'ArtChoral, dans la série 9e Musique@17h. Portes 16 h 30.",
+       "sourceUrl": "https://lepointdevente.com/tickets/9e17artchoralmerenoel",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "arts"
+       ],
+       "dance": false,
+       "imageUrl": ""
+      },
+      {
        "date": "2026-12-22",
        "title": "Sport libre des Fêtes — badminton, basketball, hockey cosom",
        "host": "Ville de Montréal (Le Sud-Ouest)",
@@ -7934,6 +8137,26 @@
        "imageUrl": "https://img.casadelpopolo.com/h86-qbOmmp_SwBgJ-__wFMiAi1cJo9doOezT4iEBUak/el:1/aHR0cHM6Ly90ZXNz/ZWxsYXRpb24uczMu/dXMtd2VzdC0wMDEu/YmFja2JsYXplYjIu/Y29tL2RwcWdvZW54/M25oaGkwMzUxMDA0/bG43N20xNzM"
       },
       {
+       "id": "",
+       "date": "2026-12-22",
+       "title": "End-of-Semester Party — MASSA Concordia",
+       "host": "MASSA Concordia (@massaconcordia)",
+       "venue": "Le Warehouse, 1446, rue Crescent, Montréal",
+       "startTime": "20:00",
+       "endTime": "00:00",
+       "timeLabel": "20 h – 0 h",
+       "price": "20 $",
+       "note": "Party de fin de session au 2e étage; billet incluant accès à l'étage privé, coupon boisson de 10 $, bouchées partagées et match des Canadiens à l'écran. Billets via le Linktree de l'asso, places limitées.",
+       "sourceUrl": "https://www.instagram.com/p/DhBsZpYRuSw/",
+       "category": "asso",
+       "tags": [
+        "party",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": ""
+      },
+      {
        "date": "2026-12-22",
        "title": "Les Mardis 88-Swing chez Ernest",
        "host": "Studio 88 Swing",
@@ -8013,6 +8236,27 @@
         "danse",
         "social"
        ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-22",
+       "title": "Les Mardis Rétro du Café Campus",
+       "host": "Café Campus",
+       "venue": "Café Campus, 57 rue Prince-Arthur Est, Montréal",
+       "startTime": "21:30",
+       "endTime": "",
+       "timeLabel": "21 h 30",
+       "price": "",
+       "note": "Soirée rétro du mardi au Café Campus, en vente sur Lepointdevente.",
+       "sourceUrl": "https://lepointdevente.com/billets/cafecampus",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "party",
+        "musique"
+       ],
+       "dance": true,
+       "imageUrl": "https://tpos.s3.amazonaws.com/events/B4Z/25/09/02/001/cafe-campus-danse-club-discotheque-mardis-retro-2-sept-2025-1152x648-fr-68927275.png"
       },
       {
        "date": "2026-12-22",
@@ -10154,6 +10398,26 @@
        ]
       },
       {
+       "id": "",
+       "date": "2026-12-27",
+       "title": "Amy Winehouse : Back to Black — séance d'écoute",
+       "host": "PHI",
+       "venue": "PHI, 407, rue Saint-Pierre, Montréal",
+       "startTime": "15:00",
+       "endTime": "17:00",
+       "timeLabel": "15 h – 17 h",
+       "price": "20 $ (15 $ membres PHI+)",
+       "note": "Écoute immersive de l'album Back to Black en Dolby Atmos pour ses 20 ans, avec titres inédits et démos. Durée environ 2 h.",
+       "sourceUrl": "https://phi.ca/en/events/amy-winehouse-back-to-black-listening-sessions/",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "arts"
+       ],
+       "dance": false,
+       "imageUrl": ""
+      },
+      {
        "date": "2026-12-27",
        "title": "Introvert-friendly under 35 hangout",
        "host": "Introvert-Friendly Group under 35 Montréal",
@@ -10253,25 +10517,24 @@
        "imageUrl": "img/insta/3520.png"
       },
       {
+       "id": "",
        "date": "2026-12-27",
-       "title": "New Orleans Blues — souper-spectacle",
-       "host": "Espace St-Denis",
-       "venue": "Studio St-Denis, 1594 rue Saint-Denis, Montréal",
+       "title": "Amy Winehouse : Back to Black — séance d'écoute",
+       "host": "PHI",
+       "venue": "PHI, 407, rue Saint-Pierre, Montréal",
        "startTime": "18:00",
-       "endTime": "22:00",
-       "timeLabel": "18 h – 22 h",
-       "price": "108,73 $ – 171,97 $",
-       "note": "Souper-spectacle louisianais dirigé par Normand Brathwaite : portes 18 h, souper 18 h 30, spectacle 20 h 30 (90 min).",
-       "sourceUrl": "https://espacestdenis.com/en/events/new-orleans-blues",
+       "endTime": "20:00",
+       "timeLabel": "18 h – 20 h",
+       "price": "20 $ (15 $ membres PHI+)",
+       "note": "Écoute immersive de l'album Back to Black en Dolby Atmos pour ses 20 ans, avec titres inédits et démos. Durée environ 2 h.",
+       "sourceUrl": "https://phi.ca/en/events/amy-winehouse-back-to-black-listening-sessions/",
        "category": "groupe",
        "tags": [
         "musique",
-        "bouffe",
-        "party"
+        "arts"
        ],
        "dance": false,
-       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/1200x1800.jpg?mtime=1778757202",
-       "id": 3217
+       "imageUrl": ""
       },
       {
        "date": "2026-12-27",
@@ -10292,6 +10555,27 @@
        ],
        "imageUrl": "https://www.olympiamontreal.com/wp-content/uploads/2026/11/NDA-2426x1365-1.jpg",
        "id": 2892
+      },
+      {
+       "date": "2026-12-27",
+       "title": "New Orleans Blues — souper-spectacle",
+       "host": "Espace St-Denis",
+       "venue": "Studio St-Denis, 1594 rue Saint-Denis, Montréal",
+       "startTime": "18:00",
+       "endTime": "22:00",
+       "timeLabel": "18 h – 22 h",
+       "price": "108,73 $ – 171,97 $",
+       "note": "Souper-spectacle louisianais dirigé par Normand Brathwaite : portes 18 h, souper 18 h 30, spectacle 20 h 30 (90 min).",
+       "sourceUrl": "https://espacestdenis.com/en/events/new-orleans-blues",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "bouffe",
+        "party"
+       ],
+       "dance": false,
+       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/1200x1800.jpg?mtime=1778757202",
+       "id": 3217
       },
       {
        "date": "2026-12-27",
@@ -10465,7 +10749,7 @@
    "rangeLabel": "Du lundi 28 décembre au dimanche 3 janvier",
    "shortLabel": "28 déc. – 3 janv.",
    "windowStart": "2026-12-28",
-   "lastRefreshAt": "2026-12-18T07:46:05-05:00",
+   "lastRefreshAt": "2026-12-18T17:28:16-05:00",
    "allWeek": [],
    "days": [
     {
@@ -13622,7 +13906,7 @@
    "rangeLabel": "Du lundi 4 janvier au dimanche 10 janvier",
    "shortLabel": "4 janv. – 10 janv.",
    "windowStart": "2027-01-04",
-   "lastRefreshAt": "2026-12-18T07:46:05-05:00",
+   "lastRefreshAt": "2026-12-18T17:28:16-05:00",
    "allWeek": [],
    "days": [
     {
@@ -15942,7 +16226,7 @@
    "rangeLabel": "Du lundi 11 janvier au dimanche 17 janvier",
    "shortLabel": "11 janv. – 17 janv.",
    "windowStart": "2027-01-11",
-   "lastRefreshAt": "2026-12-18T07:46:05-05:00",
+   "lastRefreshAt": "2026-12-18T17:28:16-05:00",
    "allWeek": [],
    "days": [
     {
@@ -19259,7 +19543,7 @@
    "rangeLabel": "Du lundi 18 janvier au dimanche 24 janvier",
    "shortLabel": "18 janv. – 24 janv.",
    "windowStart": "2027-01-18",
-   "lastRefreshAt": "2026-12-18T07:46:05-05:00",
+   "lastRefreshAt": "2026-12-18T17:28:16-05:00",
    "allWeek": [],
    "days": [
     {
@@ -21338,5 +21622,5 @@
    ]
   }
  ],
- "lastRefreshAt": "2026-12-18T11:08:10-05:00"
+ "lastRefreshAt": "2026-12-18T17:28:16-05:00"
 }
