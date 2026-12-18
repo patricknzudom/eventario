@@ -1546,6 +1546,7 @@ var state = loadState();
 var curDay = 0;      // index du jour choisi dans JOURS (0 = aujourd'hui)
 var vue = "jour";    // "jour" (liste), "calendrier", "recap" ou "mensuel"
 var vueAvantRecap = "jour";
+var defilementAvantRecap = 0; // position dans la journée avant d'ouvrir le récap
 var vueAvantMensuel = "jour"; // vue d'où la mensuelle a été ouverte
 var moisAffiche = null;       // {annee, mois 0-11} en vue mensuelle
 var anneeAffichee = null;     // année (nombre) en vue annuelle
@@ -5741,8 +5742,10 @@ document.getElementById("btnRecap").addEventListener("click", function(){
     vue = vueAvantRecap;
     render();
     if(vue === "calendrier") defilerCalendrier();
+    else if(vue === "jour") window.scrollTo(0, defilementAvantRecap);
     else window.scrollTo(0, 0);
   } else {
+    defilementAvantRecap = VERROU_DEFILEMENT.actif ? VERROU_DEFILEMENT.y : (window.scrollY || 0);
     vueAvantRecap = vue === "mensuel" ? vueRetourMensuel() : vue;
     vue = "recap";
     render();
