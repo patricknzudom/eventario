@@ -362,11 +362,12 @@
    .plan-ordre-btn:disabled{opacity:.3;cursor:default}
    .plan-ordre-btn:active{opacity:.65}
    .plan-deplacement{display:flex;gap:6px;margin:10px 0 4px}
-   .plan-dep-btn{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--separateur);background:var(--carte);color:var(--texte);font-size:14px;font-weight:600;cursor:pointer}
+   .plan-dep-btn{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--separateur);background:var(--carte);color:var(--texte);font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+   .plan-dep-btn svg,.plan-dep-leg svg{display:block}
    .plan-dep-btn.actif{background:var(--bleu);color:#fff;border-color:var(--bleu)}
    .plan-dep-btn:active{opacity:.7}
    .plan-dep-trajet{display:flex;gap:6px;margin-top:8px}
-   .plan-dep-leg{flex:1;min-height:32px;border-radius:8px;border:1px solid var(--separateur);background:var(--carte);color:var(--texte);font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;padding:0 4px}
+   .plan-dep-leg{flex:1;min-height:32px;border-radius:8px;border:1px solid var(--separateur);background:var(--carte);color:var(--texte);font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;padding:0 4px;display:inline-flex;align-items:center;justify-content:center}
    .plan-dep-leg.actif{background:var(--bleu);color:#fff;border-color:var(--bleu)}
    .plan-dep-leg:active{opacity:.7}
    .bilan-jour{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;background:var(--carte);border-radius:14px;padding:12px 14px;margin:0 0 10px;font-size:13.5px;color:var(--gris-texte)}
@@ -883,7 +884,9 @@
 .pj-leg-liens{font-size:12px;line-height:1.5}
 .pj-leg-liens .plan-lien{font-size:12px}
 .pj .plan-dep-trajet{gap:6px;margin-top:0}
-.pj .plan-dep-leg{min-height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--separateur);background:var(--carte);color:var(--gris-texte);font-size:11px;font-weight:700}
+.pj .plan-dep-leg{min-height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--separateur);background:var(--carte);color:var(--gris-texte);font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.pj .plan-dep-leg svg{width:15px;height:15px}
+.pj-vide{list-style:none;text-align:center;color:var(--gris-texte);font-size:13.5px;padding:16px 0}
 .pj .plan-dep-leg.actif{background:var(--bleu);border-color:var(--bleu);color:#fff}
 .pj-actions{display:flex;flex-direction:column;gap:8px;margin-top:18px}
 .pj .pj-primary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;margin:0;padding:0 18px;border:none;border-radius:16px;background:linear-gradient(135deg,#B5381F,#B5381F);color:#fff;font-size:15.5px;font-weight:700;text-decoration:none;box-shadow:0 8px 20px rgba(10,132,255,.28);cursor:pointer;font-family:inherit}
@@ -2862,12 +2865,18 @@ function lienItineraire(a, b){
     ' <a class="plan-lien" href="https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(s) +
     '&destination=' + encodeURIComponent(d) + '&travelmode=' + googleTravelMode(mode) + '" target="_blank" rel="noopener">' + googleModeLabel(mode) + ' ›</a>';
 }
+function iconeDeplacement(mode){
+  /* Symboles des modes de déplacement (pas de mots dans les boutons). */
+  if(mode === "marche") return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="2"/><path d="M12 8l-2 5 3 2v5M12 8l4 2 1 3M10 13l-2 4"/></svg>';
+  if(mode === "auto") return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16v-4l2-5h10l2 5v4"/><path d="M3 16h18v3h-2v-2H5v2H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg>';
+  return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="15" rx="2"/><path d="M5 11h14M8 18v3M16 18v3"/><circle cx="8.5" cy="14.5" r="1"/><circle cx="15.5" cy="14.5" r="1"/></svg>';
+}
 function boutonsModeTrajet(mode, k){
   /* Petit choix du moyen de déplacement, trajet par trajet. */
   function b(v, label){
     return '<button type="button" class="plan-dep-leg' + (mode === v ? " actif" : "") +
-      '" data-dep="' + v + '" data-etape="' + k + '" aria-pressed="' + (mode === v ? "true" : "false") + '">' +
-      label + '</button>';
+      '" data-dep="' + v + '" data-etape="' + k + '" aria-label="' + label + '" title="' + label + '" aria-pressed="' + (mode === v ? "true" : "false") + '">' +
+      iconeDeplacement(v) + '</button>';
   }
   return '<div class="plan-dep-trajet" role="group" aria-label="Moyen de déplacement pour ce trajet">' +
     b("transit", "Transport") + b("marche", "À pied") + b("auto", "Auto") + '</div>';
@@ -2875,13 +2884,17 @@ function boutonsModeTrajet(mode, k){
 function planJourHtml(day, picks){
   /* Plan de la journée : heure de chaque arrêt, trajet entre deux arrêts,
      temps libre, alerte de chevauchement. */
+  var picksPlan = picks; /* tous les arrêts : boutons, ordre et détail */
+  /* Filtre « Confirmés » allumé : la liste sous la carte ne montre que
+     les événements confirmés, comme la carte. */
+  if(PLAN_FILTRE_CONFIRMES) picks = picks.filter(function(e){ return dejaAuCalendrier(e); });
   var etapes = [], legs = [], premier = null, dernier = null;
   var totalTrajet = 0, chevauchements = 0, impossibles = 0;
   for(var i = 0; i < picks.length; i++){
     var e = picks[i], s = parseMin(e.startTime), fin = s === null ? null : estEndMin(e, s);
     if(s !== null && (premier === null || s < premier)) premier = s;
     if(fin !== null && (dernier === null || fin > dernier)) dernier = fin;
-    etapes.push({e: e, s: s, fin: fin});
+    etapes.push({e: e, s: s, fin: fin, idx: picksPlan.indexOf(e)});
   }
   for(var j = 0; j < etapes.length - 1; j++){
     var a = etapes[j], b = etapes[j + 1];
@@ -2957,9 +2970,9 @@ function planJourHtml(day, picks){
     var modeActuel = state.deplacement || "transit";
     html += '<div class="pj-modes"><span class="pj-modes-label">Se déplacer</span>' +
       '<div class="plan-deplacement" role="group" aria-label="Moyen de déplacement">' +
-      '<button type="button" class="plan-dep-btn' + (modeActuel === "transit" ? " actif" : "") + '" data-dep="transit">Transport</button>' +
-      '<button type="button" class="plan-dep-btn' + (modeActuel === "marche" ? " actif" : "") + '" data-dep="marche">À pied</button>' +
-      '<button type="button" class="plan-dep-btn' + (modeActuel === "auto" ? " actif" : "") + '" data-dep="auto">Auto</button>' +
+      '<button type="button" class="plan-dep-btn' + (modeActuel === "transit" ? " actif" : "") + '" data-dep="transit" aria-label="Transport" title="Transport">' + iconeDeplacement("transit") + '</button>' +
+      '<button type="button" class="plan-dep-btn' + (modeActuel === "marche" ? " actif" : "") + '" data-dep="marche" aria-label="À pied" title="À pied">' + iconeDeplacement("marche") + '</button>' +
+      '<button type="button" class="plan-dep-btn' + (modeActuel === "auto" ? " actif" : "") + '" data-dep="auto" aria-label="Auto" title="Auto">' + iconeDeplacement("auto") + '</button>' +
       '</div></div>';
   }
   /* Le départ du trajet : ta position, ou un lieu choisi pour ce jour. */
@@ -2995,6 +3008,7 @@ function planJourHtml(day, picks){
       '</div>';
   }
   html += '<ol class="pj-list">';
+  if(!etapes.length && PLAN_FILTRE_CONFIRMES) html += '<li class="pj-vide">Aucun événement confirmé.</li>';
   for(var k = 0; k < etapes.length; k++){
     var st = etapes[k], ev = st.e;
     html += '<li class="pj-stop">';
@@ -3002,7 +3016,7 @@ function planJourHtml(day, picks){
       (st.s !== null && st.fin !== null && st.fin > st.s ? '<span>' + fmtMin(st.fin) + '</span>' : '') + '</div>';
     html += '<div class="pj-rail"><span class="pj-num' + (k === 0 ? ' premier' : '') + '">' + (k + 1) + '</span>' +
       (k < etapes.length - 1 ? '<span class="pj-line"></span>' : '') + '</div>';
-    html += '<div class="pj-card"><button type="button" class="plan-carte pj-tap" data-etape="' + k + '">' +
+    html += '<div class="pj-card"><button type="button" class="plan-carte pj-tap" data-etape="' + st.idx + '">' +
       '<span class="pj-title">' + esc(ev.title) + '</span>';
     if(ev.venue) html += '<span class="pj-venue"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="2"/></svg><span class="pj-venue-txt">' + esc(ev.venue) + '</span></span>';
     var tags = '';
@@ -3010,8 +3024,8 @@ function planJourHtml(day, picks){
     if(dejaAuCalendrier(ev)) tags += '<span class="tag ajoute">✓ Confirmé</span>';
     if(tags) html += '<span class="plan-tags">' + tags + '</span>';
     html += '</button><div class="pj-order">' +
-      '<button type="button" class="plan-ordre-btn" data-ordre="up" data-etape="' + k + '" aria-label="Monter cet arrêt" ' + ((k === 0 || !peutPermuter(picks, k, -1)) ? 'disabled' : '') + '>↑</button>' +
-      '<button type="button" class="plan-ordre-btn" data-ordre="down" data-etape="' + k + '" aria-label="Descendre cet arrêt" ' + ((k === etapes.length - 1 || !peutPermuter(picks, k, 1)) ? 'disabled' : '') + '>↓</button>' +
+      '<button type="button" class="plan-ordre-btn" data-ordre="up" data-etape="' + st.idx + '" aria-label="Monter cet arrêt" ' + ((st.idx === 0 || !peutPermuter(picksPlan, st.idx, -1)) ? 'disabled' : '') + '>↑</button>' +
+      '<button type="button" class="plan-ordre-btn" data-ordre="down" data-etape="' + st.idx + '" aria-label="Descendre cet arrêt" ' + ((k === etapes.length - 1 || !peutPermuter(picksPlan, st.idx, 1)) ? 'disabled' : '') + '>↓</button>' +
       '</div></div></li>';
     if(k < etapes.length - 1){
       var leg = legs[k];
@@ -3029,7 +3043,7 @@ function planJourHtml(day, picks){
         '</div>';
       var liensLeg = leg ? lienItineraire(etapes[k].e, etapes[k + 1].e) : '';
       if(liensLeg) html += '<div class="pj-leg-liens">' + liensLeg.trim() + '</div>';
-      if(leg) html += boutonsModeTrajet(modeTrajetEntre(etapes[k].e, etapes[k + 1].e), k);
+      if(leg) html += boutonsModeTrajet(modeTrajetEntre(etapes[k].e, etapes[k + 1].e), st.idx);
       html += '</div></li>';
     }
   }
@@ -3207,6 +3221,8 @@ function ouvrirCarteJour(day, picks){
   PLAN_LECTURE_SEULE = false;
   PLAN_DATE = day.date;
   picks = ordrePlanPour(day, picks);
+  PLAN_JOUR_COURANT = day;
+  PLAN_PICKS_COURANT = picks;
   document.getElementById("carteCorps").innerHTML = planJourHtml(day, picks);
   var boutons = document.querySelectorAll("#carteCorps .plan-carte");
   for(var i = 0; i < boutons.length; i++){
@@ -3243,6 +3259,19 @@ function majBoutonsFiltrePlan(){
     b.classList.toggle("actif", PLAN_FILTRE_CONFIRMES);
     b.setAttribute("aria-pressed", PLAN_FILTRE_CONFIRMES ? "true" : "false");
   });
+}
+function majFiltrePlan(picks){
+  /* Filtre « Confirmés » changé : la carte, la liste du plan et le plein écran
+     suivent tous le même état. */
+  majBoutonsFiltrePlan();
+  var corps = document.getElementById("carteCorps");
+  var feuille = document.getElementById("feuilleCarte");
+  var sc = corps ? corps.scrollTop : 0;
+  if(PLAN_JOUR_COURANT && PLAN_PICKS_COURANT && corps && feuille && feuille.classList.contains("ouverte")){
+    ouvrirCarteJour(PLAN_JOUR_COURANT, PLAN_PICKS_COURANT);
+    if(corps) corps.scrollTop = sc;
+  }
+  rafraichirCartePlan(picks || PLAN_PICKS_COURANT || []);
 }
 function rafraichirCartePlan(picks){
   var aff = picksPlanAffiches(picks);
@@ -3295,8 +3324,7 @@ function brancherPlanJour(day, picks){
   var btnFiltrePlan = corps.querySelector("[data-plan-filtre]");
   if(btnFiltrePlan) btnFiltrePlan.addEventListener("click", function(){
     PLAN_FILTRE_CONFIRMES = !PLAN_FILTRE_CONFIRMES;
-    majBoutonsFiltrePlan();
-    rafraichirCartePlan(picks);
+    majFiltrePlan(picks);
   });
   var btnAgrandirPlan = corps.querySelector("[data-plan-agrandir]");
   if(btnAgrandirPlan) btnAgrandirPlan.addEventListener("click", function(){ ouvrirPlanPlein(picks); });
@@ -3323,7 +3351,10 @@ function brancherPlanJour(day, picks){
       /* Mode d'un seul trajet : entre cet arrêt et le suivant. */
       var ordre = ordrePlanPour(day, picks);
       var i = parseInt(this.getAttribute("data-etape"), 10);
-      var a = ordre[i], bb = ordre[i + 1];
+      var a = ordre[i], bb = null;
+      for(var j = i + 1; j < ordre.length; j++){
+        if(!PLAN_FILTRE_CONFIRMES || dejaAuCalendrier(ordre[j])){ bb = ordre[j]; break; }
+      }
       if(!a || !bb) return;
       if(!state.trajets) state.trajets = {};
       state.trajets[cleTrajet(a, bb)] = this.getAttribute("data-dep");
@@ -5236,6 +5267,8 @@ var PLAN_DATE = null; // jour du plan ouvert
 var PLAN_FILTRE_CONFIRMES = false; // carte du plan : seulement les événements confirmés
 var PLAN_PLEIN_OUVERT = false; // carte du plan en plein écran
 var PLAN_PLEIN_PICKS = null; // arrêts de la carte plein écran
+var PLAN_JOUR_COURANT = null; // jour du plan ouvert dans la feuille
+var PLAN_PICKS_COURANT = null; // tous les arrêts du plan ouvert
 var DEPART_ABORT = null; // requête de suggestions en cours
 function dateCourante(){
   return (JOURS[curDay] && JOURS[curDay].date) || todayToronto();
@@ -5811,8 +5844,7 @@ document.getElementById("btnCarteLieuxFermer").addEventListener("click", fermerC
 document.getElementById("btnPlanPleinFermer").addEventListener("click", fermerPlanPlein);
 document.getElementById("btnPlanPleinFiltre").addEventListener("click", function(){
   PLAN_FILTRE_CONFIRMES = !PLAN_FILTRE_CONFIRMES;
-  majBoutonsFiltrePlan();
-  rafraichirCartePlan(PLAN_PLEIN_PICKS || []);
+  majFiltrePlan(PLAN_PLEIN_PICKS || []);
 });
 document.getElementById("btnCarteLieuxFiltres").addEventListener("click", function(ev){
   ev.stopPropagation();
