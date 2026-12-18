@@ -27,6 +27,18 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 UA = "Eventario/1.0 (https://patricknzudom.github.io/eventario/)"
 VAGUE = re.compile(r"à confirmer|a confirmer|en ligne|online|zoom|internet|\?$", re.I)
 VILLES = {"montreal", "quebec", "canada"}
+# Villes du Grand Montréal : la ville du lieu sert de suffixe de recherche.
+VILLES_GM = {
+    "montreal": "Montréal", "montreal-est": "Montréal-Est", "montreal-nord": "Montréal-Nord",
+    "laval": "Laval", "longueuil": "Longueuil", "brossard": "Brossard",
+    "saint-lambert": "Saint-Lambert", "pointe-claire": "Pointe-Claire",
+    "kirkland": "Kirkland", "beaconsfield": "Beaconsfield",
+    "dollard-des-ormeaux": "Dollard-des-Ormeaux", "dorval": "Dorval",
+    "westmount": "Westmount", "mont-royal": "Mont-Royal", "hampstead": "Hampstead",
+    "cote-saint-luc": "Côte-Saint-Luc", "sainte-anne-de-bellevue": "Sainte-Anne-de-Bellevue",
+    "saint-laurent": "Saint-Laurent", "lasalle": "LaSalle", "lachine": "Lachine",
+    "verdun": "Verdun", "outremont": "Outremont",
+}
 MOTS_VIDES = {
     "rue", "boul", "boulevard", "avenue", "av", "local", "etage", "salle",
     "montreal", "quebec", "canada", "de", "du", "des", "la", "le", "les",
@@ -71,11 +83,24 @@ def lieux_evenements(data):
     return out
 
 
+def ville_lieu(venue):
+    """Ville du Grand Montréal ecrite a la fin du lieu, sinon None."""
+    morceaux = [m.strip() for m in venue.split(",") if m.strip()]
+    for m in reversed(morceaux):
+        cle = re.sub(r"[^a-z-]", "", sans_accent(re.sub(r"\(.*?\)", "", m)))
+        if cle in VILLES_GM:
+            return VILLES_GM[cle]
+    return None
+
+
 def requetes(venue):
     """Formulations essayees dans l'ordre, avec les mots a retrouver."""
     v = venue.strip()
     morceaux = [m.strip() for m in v.split(",") if m.strip()]
-    sans_ville = [m for m in morceaux if sans_accent(m).strip() not in VILLES]
+    ville = ville_lieu(v)
+    exclues = VILLES | ({sans_accent(ville)} if ville else set())
+    sans_ville = [m for m in morceaux if sans_accent(m).strip() not in exclues]
+    suffixe = (ville or "Montréal") + ", Québec, Canada"
     out = []
 
     def ajouter(q, mots):
@@ -88,20 +113,25 @@ def requetes(venue):
                 return
         out.append((q, mots))
 
-    ville = "montréal" in v.lower() or "montreal" in v.lower()
-    ajouter(v if ville else v + ", Montréal, Québec, Canada", mots_cles(v))
+    connue = ville is not None or "montreal" in sans_accent(v)
+    if re.search(r"qu[eé]bec|canada", v, re.I):
+        ajouter(v, mots_cles(v))
+    elif connue:
+        ajouter(v + ", Québec, Canada", mots_cles(v))
+    else:
+        ajouter(v + ", " + suffixe, mots_cles(v))
     if sans_ville and len(sans_ville) != len(morceaux):
-        ajouter(", ".join(sans_ville) + ", Montréal, Québec, Canada", mots_cles(", ".join(sans_ville)))
+        ajouter(", ".join(sans_ville) + ", " + suffixe, mots_cles(", ".join(sans_ville)))
     if len(morceaux) >= 2 and not re.match(r"^\d", morceaux[0]):
         nom = morceaux[0]
-        ajouter(nom + ", Montréal, Québec, Canada", mots_cles(nom))
-        adresse = [m for m in morceaux[1:] if sans_accent(m).strip() not in VILLES]
+        ajouter(nom + ", " + suffixe, mots_cles(nom))
+        adresse = [m for m in morceaux[1:] if sans_accent(m).strip() not in exclues]
         if adresse:
-            ajouter(", ".join(adresse) + ", Montréal, Québec, Canada", mots_cles(", ".join(adresse)))
+            ajouter(", ".join(adresse) + ", " + suffixe, mots_cles(", ".join(adresse)))
     if sans_ville:
         propre = [m for m in sans_ville if not DETAILS.search(m)]
         if propre and len(propre) != len(sans_ville):
-            ajouter(", ".join(propre) + ", Montréal, Québec, Canada", mots_cles(", ".join(propre)))
+            ajouter(", ".join(propre) + ", " + suffixe, mots_cles(", ".join(propre)))
         ajouter(", ".join(sans_ville), mots_cles(", ".join(sans_ville)))
     return out
 
