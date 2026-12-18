@@ -828,6 +828,21 @@
 .pj-map{position:relative;border-radius:18px;overflow:hidden;margin:0 0 14px;background:var(--carte);box-shadow:0 1px 3px rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.06)}
 .pj-map .plan-carte-map{height:230px;margin:0;border-radius:0}
 .pj-map-cap{position:absolute;left:10px;bottom:10px;padding:4px 9px;border-radius:999px;background:rgba(28,28,30,.72);color:#fff;font-size:11px;font-weight:600;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pj-map-filtre,.pj-map-agrandir{position:absolute;top:8px;z-index:3;min-height:32px;border:1px solid var(--separateur);border-radius:2px;background:var(--carte);color:var(--texte);font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.pj-map-filtre{left:8px;padding:0 10px}
+.pj-map-filtre.actif{background:var(--texte);color:var(--fond)}
+.pj-map-agrandir{right:8px;width:32px;padding:0;display:flex;align-items:center;justify-content:center}
+.pj-map-vide{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:var(--fond);opacity:.92;color:var(--texte);font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
+.pj-map-vide[hidden]{display:none}
+.plan-plein{position:fixed;inset:0;z-index:85;background:var(--fond);display:none}
+.plan-plein.ouvert{display:block}
+.plan-plein-map{position:absolute;inset:0;width:100%;height:100%}
+.plan-plein-filtre,.plan-plein-fermer{position:absolute;top:calc(12px + env(safe-area-inset-top));z-index:10;min-height:44px;border:1px solid var(--separateur);border-radius:2px;background:var(--carte);color:var(--texte);font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
+.plan-plein-filtre{left:12px;padding:0 16px}
+.plan-plein-filtre.actif{background:var(--texte);color:var(--fond)}
+.plan-plein-fermer{right:12px;width:44px;padding:0;font-size:20px;line-height:1}
+.plan-plein-vide{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:var(--fond);color:var(--texte);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
+.plan-plein-vide[hidden]{display:none}
 .pj-now{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:var(--carte);box-shadow:0 1px 3px rgba(0,0,0,.08);margin:0 0 14px}
 .pj-now-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .pj-now-label{font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--rouge)}
@@ -1416,6 +1431,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,*:
   <div id="carteLieuxMap" class="vcl-map"></div>
 </div>
 
+<div class="plan-plein" id="planPlein" role="dialog" aria-modal="true" aria-label="Carte du plan" hidden>
+  <div id="planPleinMap" class="plan-plein-map"></div>
+  <div class="plan-plein-vide" id="planPleinVide" hidden>Aucun événement confirmé.</div>
+  <button type="button" class="plan-plein-filtre" id="btnPlanPleinFiltre" data-plan-filtre="confirmes" aria-pressed="false">Confirmés</button>
+  <button type="button" class="plan-plein-fermer" id="btnPlanPleinFermer" aria-label="Fermer la carte">✕</button>
+</div>
+
 <script>
 "use strict";
 var LS_KEY = "evenements-site-v1";
@@ -1541,7 +1563,7 @@ function filtresCourants(){
 var DATA = null;
 var METEO = null; // tableau {date, temp, code}
 var METEO_H = null; // tableau {date, heure, temp, code} : météo par heure
-var PLAN_MAP = null, LIEUX_MAP = null, DETAIL_MAP = null;
+var PLAN_MAP = null, PLAN_PLEIN_MAP = null, LIEUX_MAP = null, DETAIL_MAP = null;
 var JOURS = [];      // fourchette de 21 jours à partir d'aujourd'hui (jour présent inclus)
 var state = loadState();
 var curDay = 0;      // index du jour choisi dans JOURS (0 = aujourd'hui)
@@ -2902,7 +2924,11 @@ function planJourHtml(day, picks){
   }
   html += '</header>';
   if(picks.length > 0){
+    var videPlan = picksPlanAffiches(picks).length === 0;
     html += '<div class="pj-map"><div class="plan-carte-map" id="planCarteMap"></div>' +
+      '<div class="pj-map-vide"' + (videPlan ? '' : ' hidden') + '>Aucun événement confirmé.</div>' +
+      '<button type="button" class="pj-map-filtre' + (PLAN_FILTRE_CONFIRMES ? ' actif' : '') + '" data-plan-filtre="confirmes" aria-pressed="' + (PLAN_FILTRE_CONFIRMES ? 'true' : 'false') + '">Confirmés</button>' +
+      '<button type="button" class="pj-map-agrandir" data-plan-agrandir aria-label="Agrandir la carte"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
       '<span class="pj-map-cap">Aperçu du trajet</span></div>';
   }
   /* Sur le jour même : le prochain arrêt et un lien « partir maintenant ».
@@ -3022,7 +3048,9 @@ function initCarteMap(containerId, events, mapVar){
   if(typeof maplibregl === "undefined") return;
   var elc = document.getElementById(containerId);
   if(!elc) return;
+  var estPlan = mapVar === "plan" || mapVar === "plein";
   if(mapVar === "plan" && PLAN_MAP){ try{ PLAN_MAP.remove(); }catch(e){} PLAN_MAP = null; }
+  if(mapVar === "plein" && PLAN_PLEIN_MAP){ try{ PLAN_PLEIN_MAP.remove(); }catch(e){} PLAN_PLEIN_MAP = null; }
   if(mapVar === "lieux" && LIEUX_MAP){ try{ LIEUX_MAP.remove(); }catch(e){} LIEUX_MAP = null; }
   var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
   var styleUrl = dark ? "https://tiles.openfreemap.org/styles/dark" : "https://tiles.openfreemap.org/styles/liberty";
@@ -3031,9 +3059,9 @@ function initCarteMap(containerId, events, mapVar){
     style: styleUrl,
     center: [-73.5673, 45.5017],
     zoom: 12,
-    attributionControl: mapVar === "plan" ? false : {compact: true}
+    attributionControl: estPlan ? false : {compact: true}
   });
-  if(mapVar === "plan") PLAN_MAP = map; else LIEUX_MAP = map;
+  if(mapVar === "plan") PLAN_MAP = map; else if(mapVar === "plein") PLAN_PLEIN_MAP = map; else LIEUX_MAP = map;
   var bounds = null;
   var ptsLngLat = [];
   var vusCoords = {};
@@ -3042,10 +3070,10 @@ function initCarteMap(containerId, events, mapVar){
     var approx = false;
     /* Plan du jour : un lieu sans coordonnées garde sa place sur la carte,
        au quartier approximatif, pour ne pas casser le trajet. */
-    if(!c && mapVar === "plan"){ c = coordApprox(e); approx = true; }
+    if(!c && estPlan){ c = coordApprox(e); approx = true; }
     if(!c) return;
     var marker;
-    if(mapVar === "plan"){
+    if(estPlan){
       /* Deux événements au même endroit : on écarte les pastilles et on
          met un nom au-dessus, l'autre en dessous. */
       var cleCoord = c[1].toFixed(5) + "," + c[0].toFixed(5);
@@ -3099,16 +3127,16 @@ function initCarteMap(containerId, events, mapVar){
     else bounds.extend([c[1], c[0]]);
   });
   /* Sur le plan, le départ peut être un lieu choisi ; ailleurs, ta position. */
-  var pDepart = mapVar === "plan" ? departPlan(PLAN_DATE) : MA_POSITION;
+  var pDepart = estPlan ? departPlan(PLAN_DATE) : MA_POSITION;
   if(pDepart){
     var pEl = document.createElement("div");
     pEl.className = "pos-marker";
-    pEl.setAttribute("title", mapVar === "plan" ? "Départ" : "Ma position");
+    pEl.setAttribute("title", estPlan ? "Départ" : "Ma position");
     new maplibregl.Marker({element: pEl, anchor: "center"}).setLngLat([pDepart.lng, pDepart.lat]).addTo(map);
     if(!bounds) bounds = new maplibregl.LngLatBounds([pDepart.lng, pDepart.lat], [pDepart.lng, pDepart.lat]);
     else bounds.extend([pDepart.lng, pDepart.lat]);
   }
-  if(mapVar === "plan" && pDepart) ptsLngLat.unshift([pDepart.lng, pDepart.lat]);
+  if(estPlan && pDepart) ptsLngLat.unshift([pDepart.lng, pDepart.lat]);
   if(mapVar === "lieux"){
     /* Badge de quête sur la grande carte. */
     var nbLieux = (events || []).filter(function(e){ return coordLieu(e); }).length;
@@ -3144,10 +3172,10 @@ function initCarteMap(containerId, events, mapVar){
   map.on("load", function(){
     if(bounds){
       var n = (events || []).filter(function(e){ return coordLieu(e) || mapVar === "plan"; }).length;
-      if(n > 1 || (mapVar === "plan" ? departPlan(PLAN_DATE) : MA_POSITION)) map.fitBounds(bounds, {padding: mapVar === "plan" ? {top: 52, bottom: 56, left: 40, right: 40} : 40});
+      if(n > 1 || (estPlan ? departPlan(PLAN_DATE) : MA_POSITION)) map.fitBounds(bounds, {padding: estPlan ? {top: 52, bottom: 56, left: 40, right: 40} : 40});
       else map.setCenter(bounds.getCenter());
     }
-    if(mapVar === "plan" && ptsLngLat.length > 1){
+    if(estPlan && ptsLngLat.length > 1){
       try{
         map.addSource("plan-route", {type:"geojson", data:{type:"Feature", properties:{}, geometry:{type:"LineString", coordinates: ptsLngLat}}});
         /* Trajet en pointillés bleus sur un trait clair : effet « piste ». */
@@ -3206,7 +3234,50 @@ function ouvrirCarteJour(day, picks){
   document.getElementById("voileCarte").classList.add("ouvert");
   document.getElementById("feuilleCarte").classList.add("ouverte");
   majDefilementFeuilles();
-  if(document.getElementById("planCarteMap")) setTimeout(function(){ initCarteMap("planCarteMap", picks, "plan"); }, 50);
+  majBoutonsFiltrePlan();
+  if(document.getElementById("planCarteMap")) setTimeout(function(){ initCarteMap("planCarteMap", picksPlanAffiches(picks), "plan"); }, 50);
+}
+function picksPlanAffiches(picks){
+  if(!PLAN_FILTRE_CONFIRMES) return picks || [];
+  return (picks || []).filter(function(e){ return dejaAuCalendrier(e); });
+}
+function majBoutonsFiltrePlan(){
+  document.querySelectorAll("[data-plan-filtre]").forEach(function(b){
+    b.classList.toggle("actif", PLAN_FILTRE_CONFIRMES);
+    b.setAttribute("aria-pressed", PLAN_FILTRE_CONFIRMES ? "true" : "false");
+  });
+}
+function rafraichirCartePlan(picks){
+  var aff = picksPlanAffiches(picks);
+  var vide = aff.length === 0;
+  var v1 = document.querySelector("#carteCorps .pj-map-vide");
+  if(v1) v1.hidden = !vide;
+  var v2 = document.getElementById("planPleinVide");
+  if(v2) v2.hidden = !vide;
+  if(document.getElementById("planCarteMap")) initCarteMap("planCarteMap", aff, "plan");
+  if(PLAN_PLEIN_OUVERT && document.getElementById("planPleinMap")) initCarteMap("planPleinMap", aff, "plein");
+}
+function ouvrirPlanPlein(picks){
+  PLAN_PLEIN_OUVERT = true;
+  PLAN_PLEIN_PICKS = picks;
+  var ov = document.getElementById("planPlein");
+  if(!ov) return;
+  ov.hidden = false;
+  ov.classList.add("ouvert");
+  majBoutonsFiltrePlan();
+  var aff = picksPlanAffiches(picks);
+  var v2 = document.getElementById("planPleinVide");
+  if(v2) v2.hidden = aff.length > 0;
+  setTimeout(function(){ initCarteMap("planPleinMap", aff, "plein"); }, 50);
+}
+function fermerPlanPlein(){
+  if(!PLAN_PLEIN_OUVERT) return;
+  PLAN_PLEIN_OUVERT = false;
+  var ov = document.getElementById("planPlein");
+  if(ov){ ov.classList.remove("ouvert"); ov.hidden = true; }
+  if(PLAN_PLEIN_MAP){ try{ PLAN_PLEIN_MAP.remove(); }catch(e){} PLAN_PLEIN_MAP = null; }
+  var picks = PLAN_PLEIN_PICKS;
+  if(picks && document.getElementById("planCarteMap")) initCarteMap("planCarteMap", picksPlanAffiches(picks), "plan");
 }
 function brancherPlanJour(day, picks){
   /* Boutons ↑ ↓ de l'ordre et sélecteur de déplacement du plan du jour. */
@@ -3224,6 +3295,14 @@ function brancherPlanJour(day, picks){
       ouvrirCarteJour(day, nouveau);
     });
   });
+  var btnFiltrePlan = corps.querySelector("[data-plan-filtre]");
+  if(btnFiltrePlan) btnFiltrePlan.addEventListener("click", function(){
+    PLAN_FILTRE_CONFIRMES = !PLAN_FILTRE_CONFIRMES;
+    majBoutonsFiltrePlan();
+    rafraichirCartePlan(picks);
+  });
+  var btnAgrandirPlan = corps.querySelector("[data-plan-agrandir]");
+  if(btnAgrandirPlan) btnAgrandirPlan.addEventListener("click", function(){ ouvrirPlanPlein(picks); });
   /* Le départ de l'itinéraire complet est la position actuelle. */
   var lienRoute = corps.querySelector(".plan-route[data-route]");
   if(lienRoute) lienRoute.addEventListener("click", function(ev){
@@ -3412,6 +3491,7 @@ function fermerCarteLieux(){
 }
 
 function fermerCarteJour(){
+  fermerPlanPlein();
   DEPART_EDITION = false;
   document.getElementById("voileCarte").classList.remove("ouvert");
   document.getElementById("feuilleCarte").classList.remove("ouverte");
@@ -5193,6 +5273,9 @@ var MA_POSITION = null;
 var DEPART_EDITION = false; // le choix du départ est ouvert dans le plan
 var PLAN_LECTURE_SEULE = false; // plan reçu par lien : rien à changer
 var PLAN_DATE = null; // jour du plan ouvert
+var PLAN_FILTRE_CONFIRMES = false; // carte du plan : seulement les événements confirmés
+var PLAN_PLEIN_OUVERT = false; // carte du plan en plein écran
+var PLAN_PLEIN_PICKS = null; // arrêts de la carte plein écran
 var DEPART_ABORT = null; // requête de suggestions en cours
 function dateCourante(){
   return (JOURS[curDay] && JOURS[curDay].date) || todayToronto();
@@ -5765,6 +5848,12 @@ document.getElementById("btnTypes").addEventListener("click", ouvrirFeuille);
 document.getElementById("btnChercher").addEventListener("click", ouvrirRecherche);
 document.getElementById("btnCarteLieux").addEventListener("click", ouvrirCarteLieux);
 document.getElementById("btnCarteLieuxFermer").addEventListener("click", fermerCarteLieux);
+document.getElementById("btnPlanPleinFermer").addEventListener("click", fermerPlanPlein);
+document.getElementById("btnPlanPleinFiltre").addEventListener("click", function(){
+  PLAN_FILTRE_CONFIRMES = !PLAN_FILTRE_CONFIRMES;
+  majBoutonsFiltrePlan();
+  rafraichirCartePlan(PLAN_PLEIN_PICKS || []);
+});
 document.getElementById("btnCarteLieuxFiltres").addEventListener("click", function(ev){
   ev.stopPropagation();
   var menu = document.getElementById("vclFiltresMenu");
