@@ -89,12 +89,10 @@
        "sourceUrl": "https://lepointdevente.com/tickets/esu261218003",
        "category": "asso",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts"
-       ]
+       ],
+       "imageUrl": "img/insta/4016.png"
       },
       {
        "date": "2026-12-18",
@@ -192,14 +190,12 @@
        "sourceUrl": "https://feverup.com/m/667799",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "plein-air",
         "arts",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4061.jpg"
       },
       {
        "date": "2026-12-18",
@@ -254,9 +250,6 @@
        "sourceUrl": "https://poudingchomeur.com/en/event/barbie-2026-12-18",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts"
        ]
@@ -315,13 +308,11 @@
        "sourceUrl": "https://sat.qc.ca/fr/evenements/la-vie-la-mort-le-dessert/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "bouffe",
         "arts"
-       ]
+       ],
+       "imageUrl": "img/insta/3989.jpg"
       },
       {
        "id": 3886,
@@ -499,13 +490,11 @@
        "sourceUrl": "https://feverup.com/m/708355",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "arts"
-       ]
+       ],
+       "imageUrl": "img/insta/3954.jpg"
       },
       {
        "id": 4010,
@@ -521,9 +510,6 @@
        "sourceUrl": "https://www.meetup.com/montreal-multicultural-events-friends/events/317826855/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "sport",
         "social"
@@ -543,13 +529,11 @@
        "sourceUrl": "https://www.instagram.com/p/Dg5NFkwhyb3/",
        "category": "asso",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "party",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4090.jpg"
       },
       {
        "id": 3807,
@@ -646,9 +630,6 @@
        "sourceUrl": "https://noeldansleparc.com/parc-lafontaine/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "plein-air"
@@ -668,13 +649,11 @@
        "sourceUrl": "https://www.instagram.com/p/DhB42_mh2x4/",
        "category": "asso",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "party",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4091.jpg"
       },
       {
        "id": 4089,
@@ -690,14 +669,12 @@
        "sourceUrl": "https://www.instagram.com/p/Dg0jNUnILSv/",
        "category": "asso",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "bouffe",
         "social",
         "party"
-       ]
+       ],
+       "imageUrl": "img/insta/4089.jpg"
       },
       {
        "id": 3810,
@@ -731,13 +708,11 @@
        "sourceUrl": "https://www.meetup.com/badminton-montreal/events/317623113/?eventOrigin=group_events_list",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "sport",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4011.jpg"
       },
       {
        "id": 3865,
@@ -811,9 +786,6 @@
        "sourceUrl": "https://www.placedesarts.com/programmation",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts"
        ]
@@ -965,9 +937,6 @@
        "sourceUrl": "https://poudingchomeur.com/evenement/deuces-wild-an-improvised-duo-show-2026-12-18",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "jeux"
@@ -1147,9 +1116,6 @@
        "sourceUrl": "https://poudingchomeur.com/en/event/nurosa-3-pure-janaye-floyd-2026-12-18",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
        ]
@@ -1168,13 +1134,11 @@
        "sourceUrl": "https://www.instagram.com/p/Dg589nlCqTD/",
        "category": "asso",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "party",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3920.jpg"
       },
       {
        "id": 3979,
@@ -1190,13 +1154,11 @@
        "sourceUrl": "https://www.instagram.com/p/DhDq2vuofWo/",
        "category": "asso",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "party",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3979.jpg"
       },
       {
        "id": 3906,
@@ -1232,9 +1194,6 @@
        "sourceUrl": "https://poudingchomeur.com/evenement/the-eagles-tribute-los-desperados-2026-12-18",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
        ]
@@ -1253,9 +1212,6 @@
        "sourceUrl": "https://poudingchomeur.com/en/event/the-jukeez-the-lab-ratz-les-psychotix-2026-12-18",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
        ]
@@ -1292,9 +1248,6 @@
        "sourceUrl": "https://www.quartierdesspectacles.com/en/activities-and-events/etienne-coppee-un-petit-spectacle-de-noel",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
        ]
@@ -1313,9 +1266,6 @@
        "sourceUrl": "https://noeldansleparc.com/parc-lafontaine/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "plein-air"
@@ -1414,13 +1364,11 @@
        "sourceUrl": "https://www.instagram.com/p/Dg76cVLM7JG/",
        "category": "asso",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "party",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4088.jpg"
       },
       {
        "id": 3345,
@@ -2228,13 +2176,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/ev3260919001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "etudes",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4017.png"
       },
       {
        "id": 3899,
@@ -2270,9 +2216,6 @@
        "sourceUrl": "https://noeldansleparc.com/parc-lafontaine/",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse",
         "plein-air"
@@ -2312,13 +2255,11 @@
        "sourceUrl": "https://www.instagram.com/p/Dg_fqp2P6-k/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "sport",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3921.jpg"
       },
       {
        "id": 4018,
@@ -2334,13 +2275,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/fre261219001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "bouffe"
-       ]
+       ],
+       "imageUrl": "img/insta/4018.png"
       },
       {
        "id": 4019,
@@ -2356,13 +2295,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/ev3261219001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4019.png"
       },
       {
        "id": 3480,
@@ -2536,13 +2473,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/jhc260h23001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "musique"
-       ]
+       ],
+       "imageUrl": "img/insta/4020.png"
       },
       {
        "id": 3999,
@@ -2558,9 +2493,6 @@
        "sourceUrl": "https://www.placedesarts.com/programmation",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts"
        ]
@@ -2579,12 +2511,10 @@
        "sourceUrl": "https://www.eventbrite.com/e/la-joie-de-noel-14h-un-concert-magique-pour-toute-la-famille-tickets-2004040276414",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
-       ]
+       ],
+       "imageUrl": "img/insta/3998.jpg"
       },
       {
        "date": "2026-12-19",
@@ -2620,13 +2550,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/asm261219002",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "arts"
-       ]
+       ],
+       "imageUrl": "img/insta/4021.png"
       },
       {
        "id": 4065,
@@ -2642,9 +2570,6 @@
        "sourceUrl": "https://pqds-sveltekit.vercel.app/fr/blogue/17-concerts-et-soirees-festives-du-temps-des-fetes-dans-le-quartier-des-spectacles",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
        ]
@@ -2683,9 +2608,6 @@
        "sourceUrl": "https://poudingchomeur.com/en/event/songwriters-in-the-round-mark-desmarais-annie-wilde-steph-friends-franck-chevrier-2026-12-19",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "social"
@@ -2705,13 +2627,11 @@
        "sourceUrl": "https://www.meetup.com/montreal-immigration-support-group/events/317649635/?eventOrigin=group_similar_events",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "jeux",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3950.jpg"
       },
       {
        "id": 3054,
@@ -2848,12 +2768,10 @@
        "sourceUrl": "https://lepointdevente.com/tickets/noel-nouvelet",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
-       ]
+       ],
+       "imageUrl": "img/insta/4022.png"
       },
       {
        "id": 3955,
@@ -2869,14 +2787,12 @@
        "sourceUrl": "https://montreal.ca/evenements/soiree-de-patinage-des-fetes-offerte-gratuitement-larena-mont-royal-122466",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "sport",
         "musique",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3955.jpg"
       },
       {
        "id": 4062,
@@ -2892,14 +2808,12 @@
        "sourceUrl": "https://feverup.com/m/667799",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "plein-air",
         "arts",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4062.jpg"
       },
       {
        "id": 2977,
@@ -2936,13 +2850,11 @@
        "sourceUrl": "https://www.meetup.com/montreal-french-club/events/317780435/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "social",
         "party"
-       ]
+       ],
+       "imageUrl": "img/insta/3951.jpg"
       },
       {
        "id": 2801,
@@ -2979,13 +2891,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/louisjuliendursodecembre2026",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "arts"
-       ]
+       ],
+       "imageUrl": "img/insta/4103.png"
       },
       {
        "id": 4064,
@@ -3001,9 +2911,6 @@
        "sourceUrl": "https://www.zeffy.com/en-CA/ticketing/bowling-event-ece-department-only-2",
        "category": "asso",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "sport",
         "social"
@@ -3023,12 +2930,10 @@
        "sourceUrl": "https://lepointdevente.com/tickets/erz261219001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts"
-       ]
+       ],
+       "imageUrl": "img/insta/4023.png"
       },
       {
        "id": 3869,
@@ -3064,14 +2969,12 @@
        "sourceUrl": "https://www.instagram.com/p/DhE4KFFo73F/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "party",
         "social",
         "arts"
-       ]
+       ],
+       "imageUrl": "img/insta/4093.jpg"
       },
       {
        "id": 3825,
@@ -3127,13 +3030,11 @@
        "sourceUrl": "https://sat.qc.ca/fr/evenements/la-vie-la-mort-le-dessert/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "bouffe",
         "arts"
-       ]
+       ],
+       "imageUrl": "img/insta/4000.jpg"
       },
       {
        "date": "2026-12-19",
@@ -3274,9 +3175,6 @@
        "sourceUrl": "https://www.contramontreal.org/",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse",
         "musique",
@@ -3297,13 +3195,11 @@
        "sourceUrl": "https://woow.city/en/montreal/p/carmen-quebec-operetta-creation-outremont-theatre-19-december-2026",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "arts"
-       ]
+       ],
+       "imageUrl": "img/insta/4042.png"
       },
       {
        "date": "2026-12-19",
@@ -3340,12 +3236,10 @@
        "sourceUrl": "https://woow.city/fr/montreal/p/jason-brokerss-les-grands-garcons",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts"
-       ]
+       ],
+       "imageUrl": "img/insta/4041.png"
       },
       {
        "id": 3349,
@@ -3403,13 +3297,11 @@
        "sourceUrl": "https://www.instagram.com/p/Dg7lIVYPLe6/",
        "category": "asso",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "bouffe",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4092.jpg"
       },
       {
        "id": 3405,
@@ -3445,12 +3337,10 @@
        "sourceUrl": "https://lepointdevente.com/tickets/uneplacelibre",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts"
-       ]
+       ],
+       "imageUrl": "img/insta/4024.png"
       },
       {
        "id": 2803,
@@ -3524,9 +3414,6 @@
        "sourceUrl": "https://www.placedesarts.com/programmation",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts"
        ]
@@ -3564,12 +3451,10 @@
        "sourceUrl": "https://lepointdevente.com/tickets/pop261219001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
-       ]
+       ],
+       "imageUrl": "img/insta/4104.png"
       },
       {
        "id": 3910,
@@ -3605,12 +3490,10 @@
        "sourceUrl": "https://lepointdevente.com/tickets/choeurcsl2026",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
-       ]
+       ],
+       "imageUrl": "img/insta/4025.png"
       },
       {
        "id": 3341,
@@ -3685,12 +3568,10 @@
        "sourceUrl": "https://lepointdevente.com/tickets/9ub261219001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "sport"
-       ]
+       ],
+       "imageUrl": "img/insta/4026.png"
       },
       {
        "id": 2804,
@@ -3725,9 +3606,6 @@
        "sourceUrl": "https://lepointdevente.com/tickets/c7b261219001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "sport",
         "party"
@@ -3808,9 +3686,6 @@
        "sourceUrl": "https://lepointdevente.com/tickets/lan261219001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "party"
@@ -3830,9 +3705,6 @@
        "sourceUrl": "https://lepointdevente.com/tickets/5tz261219001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "party"
@@ -3873,9 +3745,6 @@
        "sourceUrl": "https://lepointdevente.com/tickets/yza261219001",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "party",
         "danse",
@@ -3916,9 +3785,6 @@
        "sourceUrl": "https://poudingchomeur.com/en/event/wonder-trois-quatre-avec-invite-surprise-2026-12-19",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
        ]
@@ -3937,9 +3803,6 @@
        "sourceUrl": "https://www.quartierdesspectacles.com/en/activities-and-events/etienne-coppee-un-petit-spectacle-de-noel",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
        ]
@@ -4000,9 +3863,6 @@
        "sourceUrl": "https://noeldansleparc.com/parc-lafontaine/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "plein-air"
@@ -4041,9 +3901,6 @@
        "sourceUrl": "https://poudingchomeur.com/en/event/hvnah-paprika-2026-12-19",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
        ]
@@ -4121,9 +3978,6 @@
        "sourceUrl": "https://poudingchomeur.com/en/event/paradise-z-cocoon-naked-high-samedi-le-19-dec-bar-l-esco-2026-12-19",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
        ]
@@ -4180,9 +4034,6 @@
        "sourceUrl": "https://lepointdevente.com/tickets/pta261219001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
        ]
@@ -4403,13 +4254,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/pna261219001",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "danse"
-       ]
+       ],
+       "imageUrl": "img/insta/4032.png"
       },
       {
        "id": 3915,
@@ -4446,9 +4295,6 @@
        "sourceUrl": "https://allevents.in/montreal/into-the-groove-avec-geneviève-borne-au-electric-avenue/200031152284601",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "party",
         "danse",
@@ -4490,13 +4336,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/lecypherx-0416-live-virtuosic-freestyle-hip-hop-brutopia",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "party"
-       ]
+       ],
+       "imageUrl": "img/insta/4033.png"
       },
       {
        "id": 3917,
@@ -4532,13 +4376,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/nbn2026-kracaa",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "party",
         "musique"
-       ]
+       ],
+       "imageUrl": "img/insta/4034.png"
       },
       {
        "date": "2026-12-19",
@@ -4574,9 +4416,6 @@
        "sourceUrl": "https://poudingchomeur.com/en/event/perreo-pal-pueblo-2026-12-19",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "party",
         "danse",
@@ -4637,13 +4476,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/ff1261219001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "party",
         "musique"
-       ]
+       ],
+       "imageUrl": "img/insta/4035.png"
       },
       {
        "date": "2026-12-19",
@@ -4787,13 +4624,11 @@
        "sourceUrl": "https://www.instagram.com/p/Dg-myTFv2jR/",
        "category": "asso",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "sport",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3980.jpg"
       },
       {
        "id": 3514,
@@ -4951,14 +4786,12 @@
        "sourceUrl": "https://www.meetup.com/montreal-hash-house-harriers/events/317647742/?eventOrigin=city_outdoor_activities_events",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "sport",
         "plein-air",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3952.jpg"
       },
       {
        "id": 3981,
@@ -4974,13 +4807,11 @@
        "sourceUrl": "https://www.instagram.com/p/Dg-dx_AMYeq/",
        "category": "asso",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "bouffe",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3981.jpg"
       },
       {
        "id": 4013,
@@ -4996,13 +4827,11 @@
        "sourceUrl": "https://danz.ly/event/westie-lab-workshop-weekend-montral-keerigan-rudd-mia-primavera",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4013.jpg"
       },
       {
        "id": 3436,
@@ -5057,9 +4886,6 @@
        "sourceUrl": "https://www.placedesarts.com/programmation",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts"
        ]
@@ -5238,12 +5064,10 @@
        "sourceUrl": "https://lepointdevente.com/tickets/cmt261220001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
-       ]
+       ],
+       "imageUrl": "img/insta/4036.png"
       },
       {
        "date": "2026-12-20",
@@ -5279,9 +5103,6 @@
        "sourceUrl": "https://evelya.co/en/polytechnique-de-montreal/comite-etudiant-en-genie-physique-cegp/vente-de-merch-exec-cegp-2026-27",
        "category": "asso",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "social"
        ]
@@ -5300,14 +5121,12 @@
        "sourceUrl": "https://feverup.com/m/667799",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "plein-air",
         "arts",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4063.jpg"
       },
       {
        "id": 3036,
@@ -5343,9 +5162,6 @@
        "sourceUrl": "https://ra.co/events/2604153",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "danse",
@@ -5387,13 +5203,11 @@
        "sourceUrl": "https://qorebeat.com/en/montreal/events/soiree-bachata-1763",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4078.jpg"
       },
       {
        "id": 2810,
@@ -5648,9 +5462,6 @@
        "sourceUrl": "https://poudingchomeur.com/en/event/la-parisienne-cabaret-2026-12-20",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "musique",
@@ -5710,13 +5521,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/80n261220001",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4037.png"
       },
       {
        "id": 4008,
@@ -5732,12 +5541,10 @@
        "sourceUrl": "https://woow.city/fr/montreal/p/christian-mukuna-concert-en-direct",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
-       ]
+       ],
+       "imageUrl": "img/insta/4008.png"
       },
       {
        "id": 3934,
@@ -5753,9 +5560,6 @@
        "sourceUrl": "https://poudingchomeur.com/en/event/clayborne-jetsam-power-drop-2026-12-20",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
        ]
@@ -5835,13 +5639,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/louis-julien-durso-2026-12-20",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "arts"
-       ]
+       ],
+       "imageUrl": "img/insta/4105.png"
       },
       {
        "id": 3412,
@@ -5914,12 +5716,10 @@
        "sourceUrl": "https://lepointdevente.com/tickets/muf261220001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
-       ]
+       ],
+       "imageUrl": "img/insta/4038.png"
       },
       {
        "id": 3353,
@@ -5954,12 +5754,10 @@
        "sourceUrl": "https://lepointdevente.com/tickets/bootlegger-dimanche-jazz-live",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
-       ]
+       ],
+       "imageUrl": "img/insta/4039.png"
       },
       {
        "id": 4040,
@@ -5975,13 +5773,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/pna261220001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "party"
-       ]
+       ],
+       "imageUrl": "img/insta/4040.png"
       },
       {
        "id": 3552,
@@ -6017,13 +5813,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/80n261220001",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4106.png"
       }
      ]
     }
@@ -6665,13 +6459,11 @@
        "sourceUrl": "https://www.instagram.com/p/Dg8QJmCT38h/",
        "category": "asso",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3922.jpg"
       },
       {
        "id": 3056,
@@ -6866,9 +6658,6 @@
        "sourceUrl": "https://poudingchomeur.com/en/event/the-simpsons-trivia-with-quiz-master-brian-2026-12-22",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "jeux",
         "social"
@@ -7592,13 +7381,11 @@
        "sourceUrl": "https://www.instagram.com/p/DhBRtKQCDJx/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "party",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3923.jpg"
       },
       {
        "date": "2026-12-24",
@@ -8662,13 +8449,11 @@
        "sourceUrl": "https://www.instagram.com/p/DhBkN3fFTox/",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse",
         "party"
-       ]
+       ],
+       "imageUrl": "img/insta/3924.jpg"
       },
       {
        "date": "2026-12-26",
@@ -8726,9 +8511,6 @@
        "sourceUrl": "https://poudingchomeur.com/en/event/play-rnb-certified-lovers-v-i-b-e-2026-12-26",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "party",
         "musique",
@@ -9413,13 +9195,11 @@
        "sourceUrl": "https://www.instagram.com/p/DhBNA0CTJM3/",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3925.jpg"
       }
      ]
     }
@@ -10628,9 +10408,6 @@
        "sourceUrl": "https://poudingchomeur.com/en/event/these-guys-black-moon-the-enemy-is-a-computer-2026-12-30",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
        ]
@@ -11150,9 +10927,6 @@
        "sourceUrl": "https://poudingchomeur.com/en/event/growve-edition-nouvel-an-nye-special-edition-2026-12-31",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "party"
@@ -11528,9 +11302,6 @@
        "sourceUrl": "https://poudingchomeur.com/en/event/nye-27-noche-de-casino-2026-12-31",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "party",
         "musique",
@@ -11675,13 +11446,11 @@
        "sourceUrl": "https://www.instagram.com/p/DhBkN3fFTox/",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse",
         "party"
-       ]
+       ],
+       "imageUrl": "img/insta/3926.jpg"
       },
       {
        "date": "2026-12-31",
@@ -13288,12 +13057,10 @@
        "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/zhlhbvykccbjb/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "sport"
-       ]
+       ],
+       "imageUrl": "img/insta/3974.jpg"
       }
      ]
     },
@@ -13560,9 +13327,6 @@
        "sourceUrl": "https://poudingchomeur.com/en/event/6od3m-joseph-lorange-2027-01-07",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
        ]
@@ -13709,13 +13473,11 @@
        "sourceUrl": "https://wildfoxcountry.com/pages/evenements",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse",
         "party"
-       ]
+       ],
+       "imageUrl": "img/insta/3943.png"
       },
       {
        "date": "2027-01-08",
@@ -13792,12 +13554,10 @@
        "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317811817/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "sport"
-       ]
+       ],
+       "imageUrl": "img/insta/3975.jpg"
       },
       {
        "id": 3493,
@@ -13851,9 +13611,6 @@
        "sourceUrl": "https://poudingchomeur.com/en/event/martlet-jovian-storms-de-mal-en-pire-2027-01-08",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
        ]
@@ -13932,9 +13689,6 @@
        "sourceUrl": "https://poudingchomeur.com/en/event/bass-cathedral-2027-01-08",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "party"
@@ -14518,9 +14272,6 @@
        "sourceUrl": "https://poudingchomeur.com/en/event/bass-cathedral-2027-01-09",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "party"
@@ -14904,9 +14655,6 @@
        "sourceUrl": "https://poudingchomeur.com/en/event/wavelink-2027-01-10",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
        ]
@@ -15293,13 +15041,11 @@
        "sourceUrl": "https://www.instagram.com/p/DhBL0Qchy7X/",
        "category": "asso",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "etudes",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4095.jpg"
       },
       {
        "date": "2027-01-13",
@@ -18420,12 +18166,10 @@
        "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/bhwkbvykccbxb/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "sport"
-       ]
+       ],
+       "imageUrl": "img/insta/3976.jpg"
       }
      ]
     },
@@ -18681,9 +18425,6 @@
        "sourceUrl": "https://osm.ca/fr/concert/metropolis-en-cine-concert/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "arts"
@@ -18900,12 +18641,10 @@
        "sourceUrl": "https://www.salonautomontreal.com/fr/informations/faq/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3949.webp"
       },
       {
        "id": 3927,
@@ -18921,13 +18660,11 @@
        "sourceUrl": "https://www.instagram.com/p/DhBCYCEBnpQ/",
        "category": "asso",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "social",
         "etudes"
-       ]
+       ],
+       "imageUrl": "img/insta/3927.jpg"
       },
       {
        "id": 3956,
@@ -18943,9 +18680,6 @@
        "sourceUrl": "https://montreal.ca/evenements/atelier-de-conversation-en-francais-avec-guy-lapierre-118012",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "social",
         "etudes"
@@ -18965,13 +18699,11 @@
        "sourceUrl": "https://www.affq.org/les-etincelles",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "etudes",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3947.jpg"
       },
       {
        "id": 3957,
@@ -18987,9 +18719,6 @@
        "sourceUrl": "https://www.goethe.de/ins/ca/fr/sta/mon/ver.cfm?event_id=22585629",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "etudes"
@@ -19009,13 +18738,11 @@
        "sourceUrl": "https://montreal.ca/evenements/club-de-lecture-de-pierrefonds-en-anglais-56495",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "social",
         "etudes"
-       ]
+       ],
+       "imageUrl": "img/insta/3958.jpg"
       },
       {
        "id": 3953,
@@ -19031,12 +18758,10 @@
        "sourceUrl": "https://www.meetup.com/mtlownw/events/317427949/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/3953.jpg"
       },
       {
        "id": 3969,
@@ -19052,13 +18777,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/yc7270120001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "party"
-       ]
+       ],
+       "imageUrl": "img/insta/3969.png"
       },
       {
        "id": 3970,
@@ -19074,12 +18797,10 @@
        "sourceUrl": "https://lepointdevente.com/tickets/mercredi-cirqueintime-le-banquet",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts"
-       ]
+       ],
+       "imageUrl": "img/insta/3970.png"
       },
       {
        "id": 3959,
@@ -19095,13 +18816,11 @@
        "sourceUrl": "https://comicsyrup.com/fr/shows/alphe-gagne-montreal-2027-01-20/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "party"
-       ]
+       ],
+       "imageUrl": "img/insta/3959.jpg"
       },
       {
        "id": 3948,
@@ -19117,12 +18836,10 @@
        "sourceUrl": "https://www.tourismelaval.com/en/explore-offer/events/bigflo-oli/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
-       ]
+       ],
+       "imageUrl": "img/insta/3948.png"
       },
       {
        "id": 3963,
@@ -19138,13 +18855,11 @@
        "sourceUrl": "https://sortirauquebec.com/a-ne-pas-manquer/annonces-et-evenements/le-theatre-de-lopsis-presente-quebec-cite-au-theatre-rouge-du-conservatoire-du-12-au-30-janvier-2027/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "musique"
-       ]
+       ],
+       "imageUrl": "img/insta/3963.png"
       },
       {
        "id": 3960,
@@ -19160,13 +18875,11 @@
        "sourceUrl": "https://www.mbam.qc.ca/fr/activites/tormento-seicento-litalie-baroque/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "arts"
-       ]
+       ],
+       "imageUrl": "img/insta/3960.jpg"
       },
       {
        "id": 3961,
@@ -19182,12 +18895,10 @@
        "sourceUrl": "https://montreal.ca/evenements/ultraviolet-damien-robitaille-123040",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
-       ]
+       ],
+       "imageUrl": "img/insta/3961.jpg"
       },
       {
        "id": 3962,
@@ -19203,12 +18914,10 @@
        "sourceUrl": "https://www.placedesarts.com/en/event/un-tramway-nomme-desir",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts"
-       ]
+       ],
+       "imageUrl": "img/insta/3962.jpg"
       },
       {
        "id": 3928,
@@ -19224,13 +18933,11 @@
        "sourceUrl": "https://www.instagram.com/reel/DhBTT42OCI9/",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse",
         "party"
-       ]
+       ],
+       "imageUrl": "img/insta/3928.jpg"
       },
       {
        "id": 3971,
@@ -19246,13 +18953,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/bootlegger-groovy-mercredi-jazz",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "party"
-       ]
+       ],
+       "imageUrl": "img/insta/3971.png"
       },
       {
        "id": 3972,
@@ -19268,13 +18973,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/imposs-2027-01-20",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "musique"
-       ]
+       ],
+       "imageUrl": "img/insta/3972.png"
       },
       {
        "id": 3973,
@@ -19290,12 +18993,10 @@
        "sourceUrl": "https://lepointdevente.com/tickets/61z270120001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts"
-       ]
+       ],
+       "imageUrl": "img/insta/3973.png"
       },
       {
        "id": 3964,
@@ -19311,14 +19012,12 @@
        "sourceUrl": "https://evenko.ca/en/events/salle-wilfrid-pelletier-place-des-arts/yoann-bourgeois-patrick-watson?code=e008698",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "arts",
         "danse"
-       ]
+       ],
+       "imageUrl": "img/insta/3964.jpg"
       },
       {
        "id": 3977,
@@ -19334,12 +19033,10 @@
        "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/zhlhbvykccbbc/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "sport"
-       ]
+       ],
+       "imageUrl": "img/insta/3977.jpg"
       },
       {
        "id": 3965,
@@ -19355,12 +19052,10 @@
        "sourceUrl": "https://www.mtl.org/fr/quoi-faire/festivals-et-evenements/bashir-lazhar-tnm",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts"
-       ]
+       ],
+       "imageUrl": "img/insta/3965.webp"
       },
       {
        "id": 3966,
@@ -19376,9 +19071,6 @@
        "sourceUrl": "https://espacego.com/les-spectacles/2026-2027/cercle-miroir-transformation/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts"
        ]
@@ -19397,9 +19089,6 @@
        "sourceUrl": "https://www.ellequebec.com/style-de-vie/culture/agenda-les-nouveautes-culturelles-a-ne-pas-manquer-cet-hiver-2027",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts"
        ]
@@ -19418,9 +19107,6 @@
        "sourceUrl": "https://theatredaujourdhui.qc.ca/archives/spectacles?lettre=M",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts"
        ]
@@ -19446,12 +19132,10 @@
        "sourceUrl": "https://evelya.co/en/polytechnique-de-montreal/clee-comite-de-liaisons-etudiants-entreprises/journee-carriere-polytechnique-montreal-hiver-2027-18-au-21-janvier-2027-9695",
        "category": "asso",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "etudes"
-       ]
+       ],
+       "imageUrl": "img/insta/4068.png"
       },
       {
        "id": 4066,
@@ -19467,12 +19151,10 @@
        "sourceUrl": "https://www.salonautomontreal.com/fr/informations/faq/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4066.webp"
       },
       {
        "id": 4069,
@@ -19488,12 +19170,10 @@
        "sourceUrl": "https://www.mcgill.ca/painresearch/channels/event/mcgill-pain-day-january-21st-2027-registration-open-375822",
        "category": "asso",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "etudes"
-       ]
+       ],
+       "imageUrl": "img/insta/4069.jpg"
       },
       {
        "id": 4067,
@@ -19509,13 +19189,11 @@
        "sourceUrl": "https://evelya.co/en/universite-du-quebec-a-montreal/aeesg/festhiver-2027-0243",
        "category": "asso",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "party",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4067.webp"
       },
       {
        "id": 4079,
@@ -19531,13 +19209,11 @@
        "sourceUrl": "https://www.meetup.com/languageteatime",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "social",
         "etudes"
-       ]
+       ],
+       "imageUrl": "img/insta/4079.jpg"
       },
       {
        "id": 4070,
@@ -19553,13 +19229,11 @@
        "sourceUrl": "https://esg.uqam.ca/grandes-conferences/",
        "category": "asso",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "etudes",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4070.jpg"
       },
       {
        "id": 4043,
@@ -19575,9 +19249,6 @@
        "sourceUrl": "https://www.quartierdesspectacles.com/fr/industrie/medias/lumino-une-17e-edition-ludique-et-festive",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "plein-air",
@@ -19598,13 +19269,11 @@
        "sourceUrl": "https://www.actualitealimentaire.com/calendrier/evenements/cocktail-de-la-nouvelle-annee-2027",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "bouffe",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4073.jpg"
       },
       {
        "id": 4072,
@@ -19620,13 +19289,11 @@
        "sourceUrl": "https://www.eventbrite.ca/e/gestion-tiseb-celebre-10-ans-du-guide-du-pco-lancement-du-tome-4-tickets-1991335340609?aff=ebdssbdestsearch",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "etudes",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4072.jpg"
       },
       {
        "id": 4071,
@@ -19642,13 +19309,11 @@
        "sourceUrl": "https://www.eventbrite.ca/e/pharmalive-2027-11e-edition-tickets-2005046953412?aff=ebdssbdestsearch",
        "category": "asso",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "etudes",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4071.jpg"
       },
       {
        "id": 4080,
@@ -19664,12 +19329,10 @@
        "sourceUrl": "https://www.meetup.com/downtown-montreal-chat-club/events/316848910/?eventOrigin=city_most_popular_event",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4080.jpg"
       },
       {
        "id": 4081,
@@ -19685,14 +19348,12 @@
        "sourceUrl": "https://www.meetup.com/montreal-game-development-meetup-group/events/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "jeux",
         "social",
         "etudes"
-       ]
+       ],
+       "imageUrl": "img/insta/4081.png"
       },
       {
        "id": 4097,
@@ -19708,13 +19369,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/32o270121001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4097.png"
       },
       {
        "id": 4094,
@@ -19730,13 +19389,11 @@
        "sourceUrl": "https://www.instagram.com/p/DhEa3LBjOPE/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "bouffe",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4094.jpg"
       },
       {
        "id": 4082,
@@ -19752,13 +19409,11 @@
        "sourceUrl": "https://www.meetup.com/badminton-montreal/events/gvqfbvykccbcc/?eventOrigin=group_events_list",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "sport",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4082.jpg"
       },
       {
        "id": 4102,
@@ -19774,13 +19429,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/ev3270121001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "social",
         "etudes"
-       ]
+       ],
+       "imageUrl": "img/insta/4102.png"
       },
       {
        "id": 4046,
@@ -19796,9 +19449,6 @@
        "sourceUrl": "https://www.ticketmaster.ca/montreal-canadiens-tickets/artist/805975?endDate=2027-01-21&startDate=2027-01-21",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "sport"
        ]
@@ -19817,13 +19467,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/gsw270121001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "etudes",
         "arts"
-       ]
+       ],
+       "imageUrl": "img/insta/4101.png"
       },
       {
        "id": 4074,
@@ -19839,13 +19487,11 @@
        "sourceUrl": "https://www.eventbrite.ca/e/montreal-ai-tech-finance-networking-event-tickets-2004654130468?aff=fb-eb-montreal-tech",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "etudes",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4074.jpg"
       },
       {
        "id": 4075,
@@ -19861,12 +19507,10 @@
        "sourceUrl": "https://www.eventbrite.ca/e/speed-datingages-35-45-tickets-2005148953497",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4075.jpg"
       },
       {
        "id": 4044,
@@ -19882,13 +19526,11 @@
        "sourceUrl": "https://montreal.ca/evenements/veronna-paillettes-et-disco-124040",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "party"
-       ]
+       ],
+       "imageUrl": "img/insta/4044.jpg"
       },
       {
        "id": 4045,
@@ -19904,13 +19546,11 @@
        "sourceUrl": "https://iicmontreal.esteri.it/fr/gli_eventi/calendario/americas-roberto-turrin-piano/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "arts"
-       ]
+       ],
+       "imageUrl": "img/insta/4045.jpg"
       },
       {
        "id": 4051,
@@ -19926,12 +19566,10 @@
        "sourceUrl": "https://montreal.ca/evenements/au-travers-de-la-route-vincent-vallieres-118818",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
-       ]
+       ],
+       "imageUrl": "img/insta/4051.jpg"
       },
       {
        "id": 4048,
@@ -19947,13 +19585,11 @@
        "sourceUrl": "https://casinos.lotoquebec.com/fr/montreal/bars-spectacles/cabaret-du-casino/glam-rock-show",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "party"
-       ]
+       ],
+       "imageUrl": "img/insta/4048.jpg"
       },
       {
        "id": 4047,
@@ -19969,9 +19605,6 @@
        "sourceUrl": "https://mailchi.mp/infamouspr/igloofest-montreal-announces-kaytranada-deadmau5-fatboy-slim-ninajirachi-fcukers-frost-children-mgna-crrrta-more-for-2027-edition-15816516",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "party",
@@ -19992,13 +19625,11 @@
        "sourceUrl": "https://www.placedesarts.com/en/event/ma-premiere-place-des-arts-finale",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "arts"
-       ]
+       ],
+       "imageUrl": "img/insta/4052.jpg"
       },
       {
        "id": 4098,
@@ -20014,13 +19645,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/xc1270121001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4098.png"
       },
       {
        "id": 4049,
@@ -20036,13 +19665,11 @@
        "sourceUrl": "https://montreal.ca/evenements/se-fondre-corpuscule-danse-123333",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse",
         "arts"
-       ]
+       ],
+       "imageUrl": "img/insta/4049.jpg"
       },
       {
        "id": 4050,
@@ -20058,12 +19685,10 @@
        "sourceUrl": "https://montreal.ca/evenements/ultraviolet-damien-robitaille-122199",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
-       ]
+       ],
+       "imageUrl": "img/insta/4050.jpg"
       },
       {
        "id": 4053,
@@ -20079,9 +19704,6 @@
        "sourceUrl": "https://osm.ca/fr/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "arts"
@@ -20101,13 +19723,11 @@
        "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/bvchbvykccbcc/?eventOrigin=city_sports_and_fitness_events",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "sport",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4083.jpg"
       },
       {
        "id": 4058,
@@ -20123,9 +19743,6 @@
        "sourceUrl": "https://poudingchomeur.com/en/venue/turbo-haus",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "party"
@@ -20145,9 +19762,6 @@
        "sourceUrl": "https://stayhappening.com/e/jamhouse-records-•-cozy-concert•-série-mensuelle-avec-emma-anders-andamp-thomas-carbou-17-dÉcembre-2-E2ISYWDC2B2",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "social"
@@ -20167,12 +19781,10 @@
        "sourceUrl": "https://lepointdevente.com/tickets/cmt261205001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts"
-       ]
+       ],
+       "imageUrl": "img/insta/4099.png"
       },
       {
        "id": 4096,
@@ -20188,13 +19800,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/imposs-2027-01-21",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique",
         "arts"
-       ]
+       ],
+       "imageUrl": "img/insta/4096.png"
       },
       {
        "id": 4100,
@@ -20210,13 +19820,11 @@
        "sourceUrl": "https://lepointdevente.com/tickets/y3k270121001",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "party"
-       ]
+       ],
+       "imageUrl": "img/insta/4100.png"
       },
       {
        "id": 4054,
@@ -20232,9 +19840,6 @@
        "sourceUrl": "https://clubsoda.ca/laurence-st-martin",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "musique"
        ]
@@ -20253,13 +19858,11 @@
        "sourceUrl": "https://sat.qc.ca/en/events/trees-communicate-with-each-other-at-220-hertz-2027/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "arts",
         "musique"
-       ]
+       ],
+       "imageUrl": "img/insta/4057.jpg"
       },
       {
        "id": 4056,
@@ -20275,14 +19878,12 @@
        "sourceUrl": "https://www.lebalcon.ca/passion-flamenca",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse",
         "musique",
         "arts"
-       ]
+       ],
+       "imageUrl": "img/insta/4056.png"
       },
       {
        "id": 4085,
@@ -20298,9 +19899,6 @@
        "sourceUrl": "https://www.buscatango.com/en/canada/quebec/practice/",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse",
         "social"
@@ -20320,13 +19918,11 @@
        "sourceUrl": "https://www.montango.ca/milongas-pr%C3%A1cticas",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4084.jpg"
       },
       {
        "id": 4086,
@@ -20342,13 +19938,11 @@
        "sourceUrl": "https://www.mtltangoplatform.com/article.php?id=1",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4086.jpg"
       },
       {
        "id": 4055,
@@ -20364,14 +19958,12 @@
        "sourceUrl": "https://evenko.ca/en/events/salle-wilfrid-pelletier-place-des-arts/yoann-bourgeois-patrick-watson?code=e008698",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse",
         "musique",
         "arts"
-       ]
+       ],
+       "imageUrl": "img/insta/4055.jpg"
       },
       {
        "id": 4060,
@@ -20387,14 +19979,12 @@
        "sourceUrl": "https://mambo.dance/montreal/",
        "category": "groupe",
        "dance": true,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "danse",
         "party",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4060.png"
       },
       {
        "id": 4087,
@@ -20410,13 +20000,11 @@
        "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/kjlhbvykccbcc/",
        "category": "groupe",
        "dance": false,
-       "alreadyInCalendar": false,
-       "pickStatus": null,
-       "comments": [],
        "tags": [
         "sport",
         "social"
-       ]
+       ],
+       "imageUrl": "img/insta/4087.jpg"
       }
      ]
     }
