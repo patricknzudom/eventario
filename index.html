@@ -489,10 +489,10 @@
   .cal-heures{position:relative}
   .cal-heure{
     position:absolute;right:7px;transform:translateY(-50%);
-    font-size:13px;color:var(--texte-doux);line-height:1;white-space:nowrap;text-align:right;
+    font-size:11px;color:var(--gris-texte);opacity:.7;line-height:1;white-space:nowrap;text-align:right;
   }
   .cal-heure .suffixe{font-size:10px;color:var(--gris-texte);margin-left:2px}
-  .cal-heure.midi{font-size:11px;color:var(--gris)}
+  .cal-heure.midi{font-size:10px;color:var(--gris-texte)}
   .cal-heure:first-child{transform:none;top:3px}
   .cal-jours{position:relative;display:grid}
   .cal-col{
@@ -505,12 +505,14 @@
   }
   .cal-bloc .cal-titre{
     display:block;font-size:13px;font-weight:700;line-height:1.2;
-    overflow:hidden;overflow-wrap:anywhere;
+    overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
   }
   .cal-bloc .cal-lieu{
     display:block;font-size:11.5px;line-height:1.25;opacity:.9;margin-top:1px;
-    overflow:hidden;overflow-wrap:anywhere;
+    overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
   }
+  /* Événement choisi : bloc rempli de sa couleur, comme Apple. */
+  .cal-bloc.choisi,.cal-chip.choisi{color:#fff !important}
   .cal-bloc .cal-lieu svg{vertical-align:-1px;margin-right:2px}
   .cal-maintenant{
     position:absolute;left:0;right:0;height:0;border-top:2px solid var(--rouge);z-index:5;pointer-events:none;
@@ -858,7 +860,7 @@
 .pj-list{list-style:none;margin:0;padding:0}
 .pj-stop,.pj-leg{display:grid;grid-template-columns:66px 30px minmax(0,1fr)}
 .pj-time{padding:16px 8px 0 0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.pj-time b{display:block;font-size:14px;font-weight:700;letter-spacing:-.2px}
+  .pj-time b{display:block;font-size:12.5px;font-weight:500;letter-spacing:0;color:var(--gris-texte)}
 .pj-time span{display:block;font-size:11px;color:var(--gris)}
 .pj-rail{display:flex;flex-direction:column;align-items:center}
 .pj-num{flex:0 0 auto;width:26px;height:26px;margin-top:14px;border-radius:50%;background:linear-gradient(160deg,#B5381F,#B5381F);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;box-shadow:0 2px 6px rgba(10,132,255,.35)}
@@ -954,7 +956,7 @@ button, a { min-height: 44px; }
 .pj-start-txt{display:flex;flex-direction:column;min-width:0;flex:1}
 .pj-start-label{font-size:13px;font-weight:700}
 .pj-start-meta{font-size:12px;opacity:.75}
-.pj-start-heure{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+  .pj-start-heure{font-size:13px;font-weight:500;color:var(--gris-texte);font-variant-numeric:tabular-nums}
 .pour-toi{margin:0 0 18px}
 .pour-toi-row{display:flex;flex-direction:column;align-items:flex-start;width:100%;gap:2px;text-align:left;padding:11px 13px;margin-bottom:8px;border:none;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08);font:inherit;color:inherit;cursor:pointer}
 .pt-quand{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#898174}
@@ -1209,7 +1211,7 @@ header{background:var(--fond);-webkit-backdrop-filter:none;backdrop-filter:none}
   border-radius:3px;background:var(--texte);color:var(--fond);
   font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:0 14px;
 }
-.pj-time b{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:0;text-transform:uppercase}
+.pj-time b{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:0;text-transform:uppercase;color:var(--gris-texte)}
 .pj-time span{font-family:var(--mono);font-size:10px}
 .pj-num{
   background:var(--texte);color:var(--fond);border-radius:2px;width:24px;height:24px;
@@ -1237,7 +1239,7 @@ header{background:var(--fond);-webkit-backdrop-filter:none;backdrop-filter:none}
 .pj-start{background:transparent;border:1px solid var(--separateur);border-radius:4px}
 .pj-start-point{background:var(--rouge);box-shadow:none;border-radius:2px}
 .pj-start-label{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
-.pj-start-heure{font-family:var(--mono);font-size:13px}
+.pj-start-heure{font-family:var(--mono);font-size:13px;color:var(--gris-texte)}
 .pj-start-meta{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em}
 .pj-start-edit{
   background:transparent;border:1px solid var(--separateur);border-radius:2px;color:var(--texte);
@@ -1652,6 +1654,8 @@ function normalize(s){
     codeCalendrier: (typeof s.codeCalendrier === "string" && /^[a-z0-9]{12,64}$/.test(s.codeCalendrier)) ? s.codeCalendrier : "",
     /* Vrai quand on a déjà appuyé sur « S'abonner » sur cet appareil. */
     abonnement: !!s.abonnement,
+    /* Filtre « Confirmés » du plan du jour : gardé sur l'appareil. */
+    planFiltreConfirmes: !!s.planFiltreConfirmes,
     picks: s.picks || {},
     /* Événements confirmés : eux seuls entrent dans le calendrier. */
     confirmes: (s.confirmes && typeof s.confirmes === "object") ? s.confirmes : (s.exported || {}),
@@ -2757,9 +2761,18 @@ function estEndMin(e, sMin){
   return sMin + (eventFlexProfile(e) === "flexible" ? 180 : 120);
 }
 function trajetMinutes(a, b){
-  var va = (a && a.venue ? String(a.venue) : "").toLowerCase().trim();
-  var vb = (b && b.venue ? String(b.venue) : "").toLowerCase().trim();
+  /* Même lieu écrit de deux façons (« 4664 rue… » / « 4664, rue… ») :
+     0 minute de trajet. */
+  function normLieu(v){
+    var s = sansAccents(String(v || "")).toLowerCase();
+    return s.replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+  }
+  var va = normLieu(a && a.venue ? a.venue : "");
+  var vb = normLieu(b && b.venue ? b.venue : "");
   if(va && vb && va === vb) return 0;
+  var vaBrut = (a && a.venue ? String(a.venue) : "").toLowerCase().trim();
+  var vbBrut = (b && b.venue ? String(b.venue) : "").toLowerCase().trim();
+  if(vaBrut && vbBrut && vaBrut === vbBrut) return 0;
   var sa = ((a && a.venue ? a.venue : "") + " " + (a && a.host ? a.host : "")).toLowerCase();
   var sb = ((b && b.venue ? b.venue : "") + " " + (b && b.host ? b.host : "")).toLowerCase();
   var groups = [
@@ -2888,6 +2901,7 @@ function planJourHtml(day, picks){
   /* Filtre « Confirmés » allumé : la liste sous la carte ne montre que
      les événements confirmés, comme la carte. */
   if(PLAN_FILTRE_CONFIRMES) picks = picks.filter(function(e){ return dejaAuCalendrier(e); });
+  var picksAffichesPourLien = picks; /* filtrés : le lien partagé suit le filtre */
   var etapes = [], legs = [], premier = null, dernier = null;
   var totalTrajet = 0, chevauchements = 0, impossibles = 0;
   for(var i = 0; i < picks.length; i++){
@@ -3023,10 +3037,10 @@ function planJourHtml(day, picks){
     if(ev.price) tags += '<span class="tag prix">' + esc(ev.price) + '</span>';
     if(dejaAuCalendrier(ev)) tags += '<span class="tag ajoute">✓ Confirmé</span>';
     if(tags) html += '<span class="plan-tags">' + tags + '</span>';
-    html += '</button><div class="pj-order">' +
+    html += '</button>' + (PLAN_LECTURE_SEULE ? '' : '<div class="pj-order">' +
       '<button type="button" class="plan-ordre-btn" data-ordre="up" data-etape="' + st.idx + '" aria-label="Monter cet arrêt" ' + ((st.idx === 0 || !peutPermuter(picksPlan, st.idx, -1)) ? 'disabled' : '') + '>↑</button>' +
       '<button type="button" class="plan-ordre-btn" data-ordre="down" data-etape="' + st.idx + '" aria-label="Descendre cet arrêt" ' + ((k === etapes.length - 1 || !peutPermuter(picksPlan, st.idx, 1)) ? 'disabled' : '') + '>↓</button>' +
-      '</div></div></li>';
+      '</div>') + '</div></li>';
     if(k < etapes.length - 1){
       var leg = legs[k];
       var alerte = '';
@@ -3052,7 +3066,7 @@ function planJourHtml(day, picks){
   var route = lienItineraireComplet(picks, departPlan(day.date));
   if(route) html += '<a class="plan-route pj-primary" data-route="1" href="' + route + '" target="_blank" rel="noopener">' +
     '<span>Itinéraire complet</span><span aria-hidden="true">›</span></a>';
-  if(navigator.share || (navigator.clipboard && navigator.clipboard.writeText)){
+  if(!PLAN_LECTURE_SEULE && (navigator.share || (navigator.clipboard && navigator.clipboard.writeText))){
     html += '<button class="plan-partager pj-secondary" type="button">Partager le plan</button>';
   }
   html += '</div></div>';
@@ -3236,7 +3250,10 @@ function ouvrirCarteJour(day, picks){
   var btnPartagerPlan = document.querySelector("#carteCorps .plan-partager");
   if(btnPartagerPlan){
     btnPartagerPlan.addEventListener("click", function(){
-      partager(textePartagePlan(day, picks), "Plan du jour");
+      /* Le lien suit le filtre « Confirmés » quand il est allumé. */
+      var aPartager = picksPlanAffiches(picks);
+      if(!aPartager.length){ toastSimple("Aucun événement confirmé"); return; }
+      partager(textePartagePlan(day, aPartager), "Plan du jour");
     });
   }
   brancherPlanJour(day, picks);
@@ -3260,6 +3277,13 @@ function majBoutonsFiltrePlan(){
     b.setAttribute("aria-pressed", PLAN_FILTRE_CONFIRMES ? "true" : "false");
   });
 }
+function basculerFiltreConfirmes(picks){
+  /* Bascule le filtre et le garde sur l'appareil. */
+  PLAN_FILTRE_CONFIRMES = !PLAN_FILTRE_CONFIRMES;
+  state.planFiltreConfirmes = PLAN_FILTRE_CONFIRMES;
+  saveState();
+  majFiltrePlan(picks);
+}
 function majFiltrePlan(picks){
   /* Filtre « Confirmés » changé : la carte, la liste du plan et le plein écran
      suivent tous le même état. */
@@ -3268,7 +3292,8 @@ function majFiltrePlan(picks){
   var feuille = document.getElementById("feuilleCarte");
   var sc = corps ? corps.scrollTop : 0;
   if(PLAN_JOUR_COURANT && PLAN_PICKS_COURANT && corps && feuille && feuille.classList.contains("ouverte")){
-    ouvrirCarteJour(PLAN_JOUR_COURANT, PLAN_PICKS_COURANT);
+    if(PLAN_LECTURE_SEULE) ouvrirPlanPartage(PLAN_PICKS_COURANT);
+    else ouvrirCarteJour(PLAN_JOUR_COURANT, PLAN_PICKS_COURANT);
     if(corps) corps.scrollTop = sc;
   }
   rafraichirCartePlan(picks || PLAN_PICKS_COURANT || []);
@@ -3323,8 +3348,7 @@ function brancherPlanJour(day, picks){
   });
   var btnFiltrePlan = corps.querySelector("[data-plan-filtre]");
   if(btnFiltrePlan) btnFiltrePlan.addEventListener("click", function(){
-    PLAN_FILTRE_CONFIRMES = !PLAN_FILTRE_CONFIRMES;
-    majFiltrePlan(picks);
+    basculerFiltreConfirmes(picks);
   });
   var btnAgrandirPlan = corps.querySelector("[data-plan-agrandir]");
   if(btnAgrandirPlan) btnAgrandirPlan.addEventListener("click", function(){ ouvrirPlanPlein(picks); });
@@ -3932,6 +3956,20 @@ function layoutJour(items){
     i = j + 1;
   }
 }
+function choisirBlocCal(b, e){
+  /* Mettre l'événement choisi en bloc plein, comme Apple. */
+  var avant = document.querySelectorAll(".cal-bloc.choisi, .cal-chip.choisi");
+  for(var i = 0; i < avant.length; i++){
+    var o = avant[i];
+    o.classList.remove("choisi");
+    if(o.dataset.fond){ o.style.background = o.dataset.fond; o.style.color = o.dataset.couleur; }
+  }
+  b.dataset.fond = b.style.background;
+  b.dataset.couleur = b.style.color;
+  b.classList.add("choisi");
+  b.style.background = catColor(e);
+  b.style.color = "#fff";
+}
 function calendrierView(){
   var jours = calJours();
   var t = todayToronto();
@@ -4028,7 +4066,7 @@ function calendrierView(){
       chip.style.background = fondType(ch.e);
       chip.style.color = catColor(ch.e);
       chip.style.borderLeftColor = catColor(ch.e);
-      chip.addEventListener("click", function(){ ouvrirDetail(ch.e, ch.contexte); });
+      chip.addEventListener("click", function(){ choisirBlocCal(chip, ch.e); ouvrirDetail(ch.e, ch.contexte); });
       tj.appendChild(chip);
     });
     wrap.appendChild(tj);
@@ -4087,7 +4125,7 @@ function calendrierView(){
       bloc.style.background = fondType(it.e);
       bloc.style.color = catColor(it.e);
       bloc.style.borderLeftColor = catColor(it.e);
-      bloc.addEventListener("click", function(){ ouvrirDetail(it.e, {jour: d}); });
+      bloc.addEventListener("click", function(){ choisirBlocCal(bloc, it.e); ouvrirDetail(it.e, {jour: d}); });
       col.appendChild(bloc);
     });
     /* Ligne « maintenant » : seulement sur la colonne d'aujourd'hui. */
@@ -5112,6 +5150,8 @@ function ouvrirPlanPartage(list){
       return String(a.startTime || "99").localeCompare(String(b.startTime || "99"));
     });
     corps.innerHTML = planJourHtml(jour, picks);
+    PLAN_JOUR_COURANT = jour;
+    PLAN_PICKS_COURANT = picks;
     var btnAjouter = document.createElement("button");
     btnAjouter.type = "button";
     btnAjouter.className = "plan-ajouter";
@@ -5144,7 +5184,12 @@ function ouvrirPlanPartage(list){
         ouvrirDetail(e, {jour: jour});
       });
     }
-    if(document.getElementById("planCarteMap")) setTimeout(function(){ initCarteMap("planCarteMap", picks, "plan"); }, 420);
+    /* Filtre et plein écran marchent aussi dans un plan reçu par lien. */
+    var btnFiltrePartage = corps.querySelector("[data-plan-filtre]");
+    if(btnFiltrePartage) btnFiltrePartage.addEventListener("click", function(){ basculerFiltreConfirmes(picks); });
+    var btnAgrandirPartage = corps.querySelector("[data-plan-agrandir]");
+    if(btnAgrandirPartage) btnAgrandirPartage.addEventListener("click", function(){ ouvrirPlanPlein(picks); });
+    if(document.getElementById("planCarteMap")) setTimeout(function(){ initCarteMap("planCarteMap", picksPlanAffiches(picks), "plan"); }, 420);
   } else {
     corps.appendChild(el('<p class="plan-note" style="text-align:left;margin:0 0 12px">' +
       list.length + " événements partagés</p>"));
@@ -5264,7 +5309,7 @@ var MA_POSITION = null;
 var DEPART_EDITION = false; // le choix du départ est ouvert dans le plan
 var PLAN_LECTURE_SEULE = false; // plan reçu par lien : rien à changer
 var PLAN_DATE = null; // jour du plan ouvert
-var PLAN_FILTRE_CONFIRMES = false; // carte du plan : seulement les événements confirmés
+var PLAN_FILTRE_CONFIRMES = !!(state && state.planFiltreConfirmes); // carte du plan : seulement les événements confirmés
 var PLAN_PLEIN_OUVERT = false; // carte du plan en plein écran
 var PLAN_PLEIN_PICKS = null; // arrêts de la carte plein écran
 var PLAN_JOUR_COURANT = null; // jour du plan ouvert dans la feuille
@@ -5843,8 +5888,7 @@ document.getElementById("btnCarteLieux").addEventListener("click", ouvrirCarteLi
 document.getElementById("btnCarteLieuxFermer").addEventListener("click", fermerCarteLieux);
 document.getElementById("btnPlanPleinFermer").addEventListener("click", fermerPlanPlein);
 document.getElementById("btnPlanPleinFiltre").addEventListener("click", function(){
-  PLAN_FILTRE_CONFIRMES = !PLAN_FILTRE_CONFIRMES;
-  majFiltrePlan(PLAN_PLEIN_PICKS || []);
+  basculerFiltreConfirmes(PLAN_PLEIN_PICKS || []);
 });
 document.getElementById("btnCarteLieuxFiltres").addEventListener("click", function(ev){
   ev.stopPropagation();

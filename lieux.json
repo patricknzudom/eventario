@@ -95,6 +95,10 @@
   45.532725,
   -73.69304
  ],
+ "2953, rue Bélanger, Montréal": [
+  45.554989,
+  -73.59619
+ ],
  "3 Brasseurs Pointe-Claire, 46-A boul. Brunswick, Pointe-Claire": [
   45.482338,
   -73.797024
@@ -778,6 +782,10 @@
  "Bâtiment 7, 1900, rue Le Ber": [
   45.481021,
   -73.552323
+ ],
+ "CEPSUM, 2100, boulevard Édouard-Montpetit, Montréal": [
+  45.508279,
+  -73.612786
  ],
  "CHI, 3977 boul. Saint-Laurent, Montréal": [
   45.498533,
@@ -2167,6 +2175,10 @@
   45.516232,
   -73.565719
  ],
+ "Le 9e Grande Salle, 1500, boulevard Robert-Bourassa, Montréal": [
+  45.503296,
+  -73.571001
+ ],
  "Le 9e, Centre Eaton, 1500 boul. Robert-Bourassa, Montréal": [
   45.549995,
   -73.574355
@@ -2410,6 +2422,10 @@
  "Le Verre Bouteille, Montréal": [
   45.535395,
   -73.572049
+ ],
+ "Le Warehouse, 1446, rue Crescent, Montréal": [
+  45.497549,
+  -73.576893
  ],
  "Leonardo da Vinci Centre, 8370 Bd Lacordaire, Saint-Léonard": [
   45.58545,
@@ -2867,6 +2883,10 @@
   45.522644,
   -73.602695
  ],
+ "PHI, 407, rue Saint-Pierre, Montréal": [
+  45.501347,
+  -73.556315
+ ],
  "Palais des congrès de Montréal": [
   45.505125,
   -73.560705
@@ -2938,6 +2958,10 @@
  "Parc des Compagnons-de-Saint-Laurent, Montréal": [
   45.53343,
   -73.572419
+ ],
+ "Parc du Mont-Royal, 1110 avenue des Pins Ouest, Montréal": [
+  45.511345,
+  -73.578538
  ],
  "Parc urbain ROYALMOUNT, 5050, chemin de la Côte-de-Liesse": [
   45.5001955,
@@ -3658,6 +3682,10 @@
  "Studio Dissonances, 4000 rue Saint-Ambroise, suite 282, Montréal": [
   45.475145,
   -73.580405
+ ],
+ "Studio Décarie, 7325, boulevard Décarie, Montréal": [
+  45.484785,
+  -73.630872
  ],
  "Studio La Lola, 137 rue Saint-Ferdinand, local 227, Montréal": [
   45.475245,
