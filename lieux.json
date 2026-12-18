@@ -355,6 +355,10 @@
   45.497532,
   -73.623013
  ],
+ "Bacaro Pizzeria - Plateau Mont-Royal, 1302 Mont-Royal Ave E, Montréal": [
+  45.53022,
+  -73.5773
+ ],
  "Bacaro Pizzeria - Plateau Mont-Royal, 1302 avenue Mont-Royal Est, Montréal": [
   45.53022,
   -73.5773
@@ -580,6 +584,10 @@
   -73.55955
  ],
  "Cabaret de Curiosités, 4264 rue Sainte-Catherine Est": [
+  45.55021,
+  -73.53416
+ ],
+ "Cabaret de curiosités": [
   45.55021,
   -73.53416
  ],
@@ -887,6 +895,10 @@
   45.49646,
   -73.574582
  ],
+ "Chez Bozo, Montréal": [
+  45.49646,
+  -73.574582
+ ],
  "Chez Ernest - Comptoir de curiosités, 6596 rue Saint-Hubert, Montréal": [
   45.536873,
   -73.605001
@@ -951,6 +963,10 @@
   45.524471,
   -73.583703
  ],
+ "Club Balattou": [
+  45.51913,
+  -73.58458
+ ],
  "Club Balattou, 4372 boul. Saint-Laurent": [
   45.51913,
   -73.58458
@@ -958,6 +974,10 @@
  "Club Changó, 410, rue Rachel Est, Montréal": [
   45.521934,
   -73.577816
+ ],
+ "Club Electric Avenue": [
+  45.4985,
+  -73.572
  ],
  "Club Electric Avenue, 1476, rue Crescent, Montréal": [
   45.4985,
@@ -1147,6 +1167,10 @@
   45.525825,
   -73.610704
  ],
+ "Espace des Arts, 9 rue Sainte-Catherine Est, Montréal": [
+  45.5202567,
+  -73.5545203
+ ],
  "Espace des Arts, 9, rue Sainte-Catherine Est, Montréal": [
   45.5202567,
   -73.5545203
@@ -1224,6 +1248,10 @@
   -73.656
  ],
  "Galerie de l'UQAM": [
+  45.514,
+  -73.562
+ ],
+ "Galerie de l'UQAM, 1400, rue Berri, local J-R120, Montréal": [
   45.514,
   -73.562
  ],
@@ -1571,6 +1599,10 @@
   45.51492,
   -73.56532
  ],
+ "Le Bordel Comédie Club, Montréal": [
+  45.51492,
+  -73.56532
+ ],
  "Le Boudoir Café-Bar, 850 Mont-Royal Ave E": [
   45.526194,
   -73.580728
@@ -1591,7 +1623,15 @@
   45.524471,
   -73.583703
  ],
+ "Le Gesù": [
+  45.505637,
+  -73.565985
+ ],
  "Le Gesù, 1200 rue de Bleury": [
+  45.505637,
+  -73.565985
+ ],
+ "Le Gesù, 1200 rue de Bleury (Amphithéâtre)": [
   45.505637,
   -73.565985
  ],
@@ -1771,6 +1811,10 @@
   45.509315,
   -73.5668172
  ],
+ "Maison culturelle et communautaire de Montréal-Nord": [
+  45.616254,
+  -73.621344
+ ],
  "Maison culturelle et communautaire de Montréal-Nord, 12004 boul. Rolland, Montréal": [
   45.616254,
   -73.621344
@@ -1802,6 +1846,10 @@
  "Maison de la culture Notre-Dame-de-Grâce – Botrel, 3755 rue Botrel": [
   45.475503,
   -73.614399
+ ],
+ "Maison de la culture de Côte-des-Neiges": [
+  45.4959162,
+  -73.6222867
  ],
  "Maison de la culture de Côte-des-Neiges, 5290, chemin de la Côte-des-Neiges": [
   45.4959162,
@@ -2030,6 +2078,10 @@
  "Parc urbain ROYALMOUNT, 5050, chemin de la Côte-de-Liesse": [
   45.5001955,
   -73.6656338
+ ],
+ "Patinoire de l'esplanade Tranquille": [
+  45.50971,
+  -73.565339
  ],
  "Patinoire de l'esplanade Tranquille, 1442 rue Clark": [
   45.50971,
@@ -2439,6 +2491,10 @@
   45.50966,
   -73.56258
  ],
+ "Satosphère de la SAT": [
+  45.509656,
+  -73.562583
+ ],
  "Satosphère de la SAT, 1201 boulevard Saint-Laurent, Montréal": [
   45.509656,
   -73.562583
@@ -2555,9 +2611,17 @@
   45.5232092,
   -73.5807583
  ],
+ "Studio-d'essai Claude-Gauvreau": [
+  45.514,
+  -73.562
+ ],
  "Studio-d'essai Claude-Gauvreau, UQAM, Montréal": [
   45.514,
   -73.562
+ ],
+ "Studios Accento, 6889 St. Laurent, 2e étage, Montréal": [
+  45.53314,
+  -73.614548
  ],
  "Studios Accento, 6889 boul. Saint-Laurent, Montréal": [
   45.53314,

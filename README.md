@@ -6,7 +6,7 @@ Site statique (GitHub Pages) : les événements étudiants et de groupes à Mont
 
 - `index.html` — l'app monopage (HTML/CSS/JS vanilla, aucun asset externe). Elle charge `data.json` en relatif.
 - `data.json` — les données : semaines, événements par jour, picks initiaux. **Ne pas éditer à la main** ; il est régénéré par le refresh (commit).
-- `lieux.json` — coordonnées des lieux (`"nom du lieu": [latitude, longitude]`), pour « Près de moi ». Un lieu absent de ce fichier n'a pas de distance : il reste affiché, à la fin du tri. Il est rempli à partir des lieux de `data.json` (Nominatim / OpenStreetMap) quand de nouveaux lieux apparaissent.
+- `lieux.json` — coordonnées des lieux (`"nom du lieu": [latitude, longitude]`), pour « Près de moi ». Un lieu absent de ce fichier n'a pas de distance : il reste affiché, à la fin du tri. Il est rempli à partir des lieux de `data.json` (Nominatim / OpenStreetMap) quand de nouveaux lieux apparaissent. Un lieu dont le nom ressemble à un lieu déjà connu réutilise ses coordonnées.
 - `dismissed.json` — réservé au pipeline de refresh (suppressions côté serveur) ; l'app n'en dépend pas.
 - `sync-state.json` — ancien état de synchronisation calendrier. L'app ne s'en sert plus.
 - `worker/` — petit service (Cloudflare Worker + KV) qui rend le flux `.ics` des événements confirmés, un flux par code d'appareil.
@@ -17,7 +17,7 @@ Site statique (GitHub Pages) : les événements étudiants et de groupes à Mont
 
 ## Vues
 
-- **Jour** (liste) : événements du jour, « Tu y vas », plan du jour (horaires, trajets, temps libre, carte indicative, itinéraire complet dans Google Maps), détail au tap sur un arrêt. Un appui long sur une carte la coche ou la décoche sans ouvrir la feuille. Le plan propose « Tout retirer du plan ».
+- **Jour** (liste) : événements du jour, « Tu y vas », plan du jour (horaires, trajets, temps libre, carte indicative, itinéraire complet dans Google Maps), détail au tap sur un arrêt. Un appui long sur une carte la coche ou la décoche sans ouvrir la feuille. Le plan propose « Tout retirer du plan ». Sur l'aperçu du trajet, un lieu sans coordonnées reste affiché à une position approximative (son quartier), avec une pastille en pointillés.
 - **Calendrier 2 jours** : grille horaire façon Calendrier iOS.
 - **Mois** : taper le mois de l'en-tête ouvre l'année ; taper un mois ouvre sa grille. Seuls les événements cochés y apparaissent (légende affichée).
 - **Année** : 12 mini-mois, aujourd'hui en rouge, point sous les jours qui ont un événement, flèches `‹ année` / `année ›` et balayage horizontal.

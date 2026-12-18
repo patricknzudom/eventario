@@ -125,6 +125,44 @@ def resultat_valide(r, mots):
     return [lat, lon]
 
 
+def norm_lieu(s):
+    """Nom comparable : sans accents, ponctuation ni ville à la fin."""
+    s = re.sub(r"[^a-z0-9]+", " ", sans_accent(s))
+    mots = s.split()
+    while mots and mots[-1] in ("montreal", "quebec", "canada", "qc"):
+        mots.pop()
+    return " ".join(mots)
+
+
+def nom_court(s):
+    return norm_lieu(str(s).split(",")[0])
+
+
+def index_lieux(lieux):
+    complet, court = {}, {}
+    for k, v in lieux.items():
+        if not (isinstance(v, list) and len(v) == 2):
+            continue
+        nk = norm_lieu(k)
+        if nk:
+            complet.setdefault(nk, []).append(v)
+        nc = nom_court(k)
+        if len(nc) >= 4:
+            court.setdefault(nc, []).append(v)
+    return complet, court
+
+
+def coord_proche(venue, complet, court):
+    """Réutilise les coordonnées d'un lieu déjà connu au nom très proche."""
+    nv = norm_lieu(venue)
+    if nv in complet and len(complet[nv]) == 1:
+        return complet[nv][0]
+    nc = nom_court(venue)
+    if len(nc) >= 4 and nc in court and len(court[nc]) == 1:
+        return court[nc][0]
+    return None
+
+
 def chercher(venue):
     for requete, mots in requetes(venue):
         params = urllib.parse.urlencode({"q": requete, "format": "json", "limit": 1, "countrycodes": "ca"})
@@ -155,16 +193,27 @@ def main():
     manquants = sorted(v for v in lieux_evenements(data) if v not in lieux and not VAGUE.search(v))
     manquants = manquants[: args.max]
     print("%d lieux sans coordonnees" % len(manquants))
+    complet, court = index_lieux(lieux)
     ajoutes = 0
     for venue in manquants:
-        try:
-            coord = chercher(venue)
-        except Exception as err:
-            print("  ! %s : %s" % (venue[:50], err), flush=True)
-            coord = None
+        coord = coord_proche(venue, complet, court)
+        if coord:
+            print("  = %s -> %s (lieu proche)" % (venue[:60], coord), flush=True)
+        else:
+            try:
+                coord = chercher(venue)
+            except Exception as err:
+                print("  ! %s : %s" % (venue[:50], err), flush=True)
+                coord = None
         if coord:
             lieux[venue] = coord
             ajoutes += 1
+            nv = norm_lieu(venue)
+            if nv:
+                complet.setdefault(nv, []).append(coord)
+            nc = nom_court(venue)
+            if len(nc) >= 4:
+                court.setdefault(nc, []).append(coord)
             chemin_lieux.write_text(json.dumps(lieux, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
             print("  + %s -> %s" % (venue[:60], coord), flush=True)
     print("%d lieux ajoutes (total %d)" % (ajoutes, len(lieux)))

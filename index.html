@@ -1253,6 +1253,7 @@ header{background:var(--fond);-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 .plan-marker.premier .plan-marker-num{background:var(--rouge);color:#FCFAF5}
 .plan-marker.premier .plan-marker-num::after{display:none}
+.plan-marker.approx .plan-marker-num{border-style:dashed;opacity:.8}
 .plan-marker-nom{
   background:var(--fond);color:var(--texte);border:1px solid var(--separateur);border-radius:2px;
   box-shadow:none;font-size:10px;font-weight:600;padding:2px 5px;animation:none;
@@ -3038,6 +3039,10 @@ function initCarteMap(containerId, events, mapVar){
   var vusCoords = {};
   (events || []).forEach(function(e, idx){
     var c = coordLieu(e);
+    var approx = false;
+    /* Plan du jour : un lieu sans coordonnées garde sa place sur la carte,
+       au quartier approximatif, pour ne pas casser le trajet. */
+    if(!c && mapVar === "plan"){ c = coordApprox(e); approx = true; }
     if(!c) return;
     var marker;
     if(mapVar === "plan"){
@@ -3049,7 +3054,7 @@ function initCarteMap(containerId, events, mapVar){
       var dx = nCoord > 1 ? (nCoord % 2 === 0 ? 1 : -1) * Math.ceil((nCoord - 1) / 2) * 34 : 0;
       /* Pastille numérotée avec le nom de l'événement juste en dessous. */
       var mEl = document.createElement("div");
-      mEl.className = "plan-marker" + (idx === 0 ? " premier" : "") + (nCoord > 1 && nCoord % 2 === 0 ? " haut" : "");
+      mEl.className = "plan-marker" + (idx === 0 ? " premier" : "") + (nCoord > 1 && nCoord % 2 === 0 ? " haut" : "") + (approx ? " approx" : "");
       mEl.style.setProperty("--i", String(idx));
       var mNum = document.createElement("span");
       mNum.className = "plan-marker-num";
@@ -3079,7 +3084,7 @@ function initCarteMap(containerId, events, mapVar){
       marker = new maplibregl.Marker({element: lEl, anchor: "top", offset: [0, -9]}).setLngLat([c[1], c[0]]).addTo(map);
     }
     ptsLngLat.push([c[1], c[0]]);
-    try{ marker.getElement().setAttribute("title", e.title); }catch(err){}
+    try{ marker.getElement().setAttribute("title", approx ? e.title + " (position approximative)" : e.title); }catch(err){}
     var popup = new maplibregl.Popup({offset: 25, maxWidth: "280px"}).setHTML(cartePopupHtml(e, mapVar));
     marker.setPopup(popup);
     if(mapVar === "lieux"){
@@ -3138,7 +3143,7 @@ function initCarteMap(containerId, events, mapVar){
   }
   map.on("load", function(){
     if(bounds){
-      var n = (events || []).filter(function(e){ return coordLieu(e); }).length;
+      var n = (events || []).filter(function(e){ return coordLieu(e) || mapVar === "plan"; }).length;
       if(n > 1 || (mapVar === "plan" ? departPlan(PLAN_DATE) : MA_POSITION)) map.fitBounds(bounds, {padding: mapVar === "plan" ? {top: 52, bottom: 56, left: 40, right: 40} : 40});
       else map.setCenter(bounds.getCenter());
     }
@@ -5090,6 +5095,45 @@ function ouvrirPlanPartageSiHash(){
 
 
 /* ---------- Carte indicative du plan (sans réseau) ---------- */
+function coordApprox(e){
+  /* Coordonnées approximatives d'un lieu non géocodé : quartier connu,
+     sinon centre-ville avec un petit décalage stable. */
+  var s = String((e.venue || "") + " " + (e.host || "") + " " + (e.title || "")).toLowerCase();
+  var zones = [
+    [["loyola"], 45.458, -73.64],
+    [["concordia", "hall building", "jmsb", "john molson", "grey nuns", "h-", "mb-", "ev-", "lb-"], 45.497, -73.579],
+    [["mcgill", "leacock", "bronfman", "redpath", "ssmu", "shattner"], 45.5048, -73.5772],
+    [["uqam", "berri", "quartier latin", "sanguinet"], 45.515, -73.56],
+    [["udem", "université de montréal", "polytechnique", "hec", "côte-des-neiges", "cote-des-neiges"], 45.503, -73.617],
+    [["ets", "école de technologie"], 45.494, -73.562],
+    [["vieux-montréal", "vieux-montreal", "vieux-port", "vieux port", "place d'armes"], 45.505, -73.555],
+    [["quartier des spectacles", "place des arts", "sainte-catherine"], 45.508, -73.568],
+    [["griffintown"], 45.49, -73.56],
+    [["plateau", "mont-royal", "mont royal"], 45.523, -73.583],
+    [["mile end", "mile-end"], 45.526, -73.595],
+    [["rosemont", "beaubien", "jean-talon", "petite-patrie"], 45.55, -73.59],
+    [["villeray", "jarry"], 45.54, -73.61],
+    [["hochelaga", "olympique", "pie-ix", "maisonneuve"], 45.55, -73.55],
+    [["verdun", "saint-henri", "sud-ouest"], 45.47, -73.58],
+    [["outremont"], 45.52, -73.61],
+    [["ndg", "westmount", "snowdon"], 45.47, -73.63],
+    [["montréal-nord", "montreal-nord"], 45.60, -73.63],
+    [["lachine"], 45.43, -73.68],
+    [["lasalle"], 45.44, -73.66],
+    [["anjou"], 45.61, -73.55],
+    [["ahuntsic"], 45.55, -73.65],
+    [["laval"], 45.57, -73.72],
+    [["longueuil"], 45.53, -73.52]
+  ];
+  for(var i = 0; i < zones.length; i++){
+    for(var j = 0; j < zones[i][0].length; j++){
+      if(s.indexOf(zones[i][0][j]) !== -1) return [zones[i][1], zones[i][2]];
+    }
+  }
+  var cle = String(e.venue || e.title || "mtl"), h = 0;
+  for(var k = 0; k < cle.length; k++){ h = (h * 31 + cle.charCodeAt(k)) % 997; }
+  return [45.5017 + ((h % 21) - 10) * 0.002, -73.5673 + (((h >> 4) % 21) - 10) * 0.002];
+}
 function planCoord(e){
   /* Position réelle si le lieu est géocodé, sinon quartier approximatif. */
   var c = coordLieu(e);
