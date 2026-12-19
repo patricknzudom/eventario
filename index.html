@@ -5946,12 +5946,23 @@ document.addEventListener("keydown", function(ev){
       else return;
     } else if(vue === "jour"){
       if(t.closest && t.closest("#bandeau")) zone = "page";
-      else if(t.closest && t.closest("button, a, input, textarea, select")) return;
+      else if(t.closest && t.closest("button, input, textarea, select")) return;
       else zone = "contenu";
     } else return;
     x0 = ev.changedTouches[0].clientX;
     y0 = ev.changedTouches[0].clientY;
   }, {passive:true});
+  /* Pendant le geste, si le mouvement est plutôt horizontal, on empêche
+     le défilement vertical de la page : le balayage reste fluide et le
+     navigateur ne vole pas le geste. */
+  document.addEventListener("touchmove", function(ev){
+    if(x0 === null || ev.touches.length !== 1) return;
+    var dx = ev.touches[0].clientX - x0;
+    var dy = ev.touches[0].clientY - y0;
+    if(Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 8){
+      ev.preventDefault();
+    }
+  }, {passive:false});
   document.addEventListener("touchend", function(ev){
     if(x0 === null) return;
     var dx = ev.changedTouches[0].clientX - x0;
@@ -5971,6 +5982,7 @@ document.addEventListener("keydown", function(ev){
       goMois(dx < 0 ? 1 : -1);
     } else {
       if(Math.abs(dx) < 55) return;
+      swipePageAt = Date.now();
       goDay(curDay + (dx < 0 ? 1 : -1));
     }
   }, {passive:true});
@@ -5978,7 +5990,7 @@ document.addEventListener("keydown", function(ev){
      le jour sous le doigt (bandeau) ni ouvrir un bloc (grille). */
   document.addEventListener("click", function(ev){
     if(Date.now() - swipePageAt < 150 &&
-       ev.target.closest && ev.target.closest("#bandeau, .cal-wrap, .mois-grille")){
+       ev.target.closest && ev.target.closest("#bandeau, .cal-wrap, .mois-grille, #main")){
       ev.preventDefault();
       ev.stopPropagation();
     }
