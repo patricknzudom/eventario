@@ -4017,6 +4017,27 @@
        "imageUrl": ""
       },
       {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "Konpa Bells — Gospel Konpa Christmas Party",
+       "host": "Église Le Refuge",
+       "venue": "Église Le Refuge, 9215 boulevard Langelier, Montréal",
+       "startTime": "15:00",
+       "endTime": "20:00",
+       "timeLabel": "15 h – 20 h",
+       "price": "Gratuit (billet Eventbrite)",
+       "note": "Party konpa gospel de Noël, tous âges, portes 14 h 30; commence avant 16 h mais se poursuit jusqu'à 20 h.",
+       "sourceUrl": "https://www.eventbrite.ca/e/konpa-bells-tickets-2005594903345?aff=ebdssbthingstodo",
+       "category": "groupe",
+       "dance": true,
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1199799445%252F197445066913%252F1%252Foriginal.20261215-003227%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3D3b47965d38819aed92bb957765697ff0&w=1880&q=75",
+       "tags": [
+        "danse",
+        "musique",
+        "social"
+       ]
+      },
+      {
        "id": 3815,
        "date": "2026-12-20",
        "title": "Concert de piano : Noël et François d'Assise — Anne-Marie Dubois",
@@ -4073,6 +4094,46 @@
        "dance": true,
        "imageUrl": "https://media.abcdancer.com/events/og/1eef6a9b-e4f43e36db.png",
        "id": 3173
+      },
+      {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "Konpa Day Social — atelier et social",
+       "host": "Metropolitain Events (@metropolitain.events)",
+       "venue": "6140 boulevard Métropolitain Est, Montréal",
+       "startTime": "16:00",
+       "endTime": "20:00",
+       "timeLabel": "16 h – 20 h",
+       "price": "10 $",
+       "note": "Cours gratuit de konpa 16 h–17 h (Salim & Gaëlle selon l'affiche), social 17 h–20 h avec DJ Cash et DJ Bash; réservation par virement Interac selon la publication, grand stationnement à l'arrière.",
+       "sourceUrl": "https://www.instagram.com/p/DhEjiymRoHl/",
+       "category": "groupe",
+       "dance": true,
+       "imageUrl": null,
+       "tags": [
+        "danse",
+        "social"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "Chicane de famille, la mère",
+       "host": "Théâtre La Comédie de Montréal",
+       "venue": "Théâtre La Comédie de Montréal, 1113 boul. De Maisonneuve Est, Montréal",
+       "startTime": "16:00",
+       "endTime": "17:45",
+       "timeLabel": "16 h – 17 h 45",
+       "price": "16 $ à 34 $ (forfait famille 70 $ pour 4)",
+       "note": "Comédie de boulevard familiale de Jamin Chtouki, avec Valérie Gagné, Carole B. Thomas et Jamin Chtouki. Portes 15 h 15, durée annoncée 1 h 20.",
+       "sourceUrl": "https://www.thepos.co/tickets/cmt261220001",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": "https://tpos.s3.amazonaws.com/event-groups/CMT/chicanedefamillelamere-1152x648-fr-68fa9df6.png",
+       "tags": [
+        "arts",
+        "social"
+       ]
       },
       {
        "id": 4014,
@@ -4237,6 +4298,47 @@
        "imageUrl": "img/insta/4078.jpg"
       },
       {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "Gala de fin d'année — ISF ÉTS",
+       "host": "Ingénieurs sans frontières ÉTS",
+       "venue": "Salon des diplômés, ÉTS Pavillon E (local E-2033), 1220 rue Notre-Dame Ouest, Montréal",
+       "startTime": "17:00",
+       "endTime": "22:00",
+       "timeLabel": "17 h – 22 h",
+       "price": "14 $",
+       "note": "Gala de fin d'année de l'association étudiante, repas et boisson non alcoolisée inclus.",
+       "sourceUrl": "https://www.zeffy.com/fr-CA/ticketing/gala-de-fin-dannee-isf-ets",
+       "category": "asso",
+       "dance": false,
+       "imageUrl": null,
+       "tags": [
+        "social",
+        "bouffe",
+        "party"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "Mood Jazz Trio en 5 à 7",
+       "host": "les sans-taverne",
+       "venue": "les sans-taverne (Bâtiment 7), 1900 rue Le Ber, Montréal",
+       "startTime": "17:00",
+       "endTime": "19:00",
+       "timeLabel": "17 h – 19 h",
+       "price": "",
+       "note": "5 à 7 jazz dans la microbrasserie coopérative de Pointe-Saint-Charles.",
+       "sourceUrl": "https://sans-taverne.coop/event/mood-jazz-trio-en-5-a-7/",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": null,
+       "tags": [
+        "musique",
+        "social"
+       ]
+      },
+      {
        "id": 2810,
        "date": "2026-12-20",
        "title": "A JAYDES CHRISTMAS",
@@ -4338,6 +4440,107 @@
        "id": 3174
       },
       {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "Proxima, célébration de Noël",
+       "host": "La Chapelle",
+       "venue": "4545 rue de Salaberry, Montréal",
+       "startTime": "18:00",
+       "endTime": "19:30",
+       "timeLabel": "18 h – 19 h 30",
+       "price": "7 $",
+       "note": "Célébration de Noël Proxima, séance du dimanche soir.",
+       "sourceUrl": "https://www.zeffy.com/fr-CA/ticketing/proxima-celebration-de-noel-20-dec-18h",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": null,
+       "tags": [
+        "social",
+        "musique"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "Les Soirées Système — Gi Gi et Tess Roby",
+       "host": "Système",
+       "venue": "Système, 7119 rue Saint-Hubert, Montréal",
+       "startTime": "18:00",
+       "endTime": "01:00",
+       "timeLabel": "18 h – 1 h",
+       "price": "8 $",
+       "note": "Session dominicale du Système, heures hâtives : sélections exploratoires de Tess Roby et grooves de la productrice Gi Gi (Los Angeles).",
+       "sourceUrl": "https://ra.co/events/2593300",
+       "category": "groupe",
+       "dance": true,
+       "imageUrl": null,
+       "tags": [
+        "musique",
+        "party",
+        "danse"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "Montréal Klezmer Jam",
+       "host": "KlezKanada",
+       "venue": "Le Dépanneur Café, 206 rue Bernard Ouest, Montréal",
+       "startTime": "18:00",
+       "endTime": "21:00",
+       "timeLabel": "18 h – 21 h",
+       "price": "",
+       "note": "Dernier jam klezmer de 2026, animé par Josh Dolgin et Gabriel Paquin-Buki : mini-concert à 18 h, puis jam ouvert aux musiciens.",
+       "sourceUrl": "https://mailchi.mp/klezkanada/pete-sokolow-zl-10155753",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": null,
+       "tags": [
+        "musique",
+        "social"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "Stories — Christmas edition, Maria Dudnik",
+       "host": "Maria Dudnik / Apason Entertainment",
+       "venue": "CHI Restaurant Bar, 3977 boul. Saint-Laurent, Montréal",
+       "startTime": "18:00",
+       "endTime": "",
+       "timeLabel": "18 h",
+       "price": "20 $ en prévente, 25 $ à la porte",
+       "note": "Concert de Noël en ukrainien, anglais et français, avec Peters Saliba, Rafi Hawi et Nabil Abou Assi. Réservation par téléphone.",
+       "sourceUrl": "https://www.facebook.com/groups/ukrainiansmontreal/permalink/1681151316719375/",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": null,
+       "tags": [
+        "musique",
+        "social"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "Hommage à la chanson, spécial Noël — Sélim Bichara",
+       "host": "Sélim Bichara",
+       "venue": "Le Rendez-Vous du Thé, 1348 rue Fleury Est, Montréal",
+       "startTime": "18:00",
+       "endTime": "",
+       "timeLabel": "18 h",
+       "price": "",
+       "note": "Souper-spectacle : souper dès 18 h, spectacle vers 20 h, grandes chansons québécoises. Sur réservation.",
+       "sourceUrl": "https://atuvu.ca/billets/concert-de-musique/hommage-a-la-chanson-special-noel-le-rendez-vous-du-the-20-decembre-2026-gratuit",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": null,
+       "tags": [
+        "musique",
+        "bouffe"
+       ]
+      },
+      {
        "date": "2026-12-20",
        "title": "Candlelight : Chants de Noël par un ensemble à cordes",
        "host": "Candlelight (Fever)",
@@ -4396,6 +4599,47 @@
        ],
        "dance": false,
        "imageUrl": "https://theatresaintecatherine.com/wp-content/uploads/2026/07/tsc231015002-1152x648-en-65157dec.png"
+      },
+      {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "MAMAN! J'ai raté l'impro!",
+       "host": "Impro Impro",
+       "venue": "Impro Montréal, 3716 rue Notre-Dame Ouest, Montréal",
+       "startTime": "18:30",
+       "endTime": "19:30",
+       "timeLabel": "18 h 30 – 19 h 30",
+       "price": "10 $ + frais (étudiants 5 $ + frais)",
+       "note": "Improvisation festive en français, format inspiré des films de Noël.",
+       "sourceUrl": "https://www.eventbrite.ca/e/maman-jai-rate-limpro-tickets-2006628421626",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": null,
+       "tags": [
+        "arts",
+        "social"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "Scène ouverte — Café des Habitudes",
+       "host": "Café des Habitudes",
+       "venue": "Café des Habitudes, 1104 rue Saint-Zotique Est, Montréal",
+       "startTime": "18:30",
+       "endTime": "21:00",
+       "timeLabel": "18 h 30 – 21 h",
+       "price": "",
+       "note": "Dernier open-mic de l'année au café, arrivée dès 18 h pour s'inscrire.",
+       "sourceUrl": "https://www.instagram.com/reel/DhEhK2fhoZV/",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": null,
+       "tags": [
+        "musique",
+        "arts",
+        "social"
+       ]
       },
       {
        "id": 3055,
@@ -4538,6 +4782,144 @@
        "id": 3179
       },
       {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "Les Dimanches Open-Mic — Le Terminal Comédie Club",
+       "host": "Le Terminal Comédie Club",
+       "venue": "Le Terminal Comédie Club, 1875 avenue du Mont-Royal Est, Montréal",
+       "startTime": "19:00",
+       "endTime": "20:15",
+       "timeLabel": "19 h – 20 h 15",
+       "price": "6 $",
+       "note": "Open-mic d'humour du dimanche, maintenu pendant la programmation des Fêtes du Terminal.",
+       "sourceUrl": "https://poudingchomeur.com/en/event/les-dimanches-open-mic-2026-12-20",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": null,
+       "tags": [
+        "arts",
+        "social"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "Quiz de revue de l'année 2026 — Chez Ernest",
+       "host": "Marie Bernier",
+       "venue": "Chez Ernest – Comptoir de curiosités, 6596 rue Saint-Hubert, Montréal",
+       "startTime": "19:00",
+       "endTime": "",
+       "timeLabel": "19 h",
+       "price": "Contribution volontaire suggérée de 10 $",
+       "note": "Quiz d'actualité de l'année au profit de Moisson Montréal, équipes de 6 maximum, réservation par courriel auprès de Chez Ernest.",
+       "sourceUrl": "http://fspd.uqam.ca/a-la-une/quiz-de-revue-de-lannee-2026/",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": null,
+       "tags": [
+        "jeux",
+        "social"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "The Maia Prasad Quartet: Rejoice! A Christmas Celebration",
+       "host": "Upstairs Jazz Bar & Grill",
+       "venue": "Upstairs Jazz Bar & Grill, 1254 rue Mackay, Montréal",
+       "startTime": "19:00",
+       "endTime": "23:00",
+       "timeLabel": "19 h – 23 h",
+       "price": "15 $ + taxes (19 h), 10 $ + taxes (20 h 15), gratuit (21 h 30)",
+       "note": "Jazz vocal de Noël en trois sets, avec Yannick Anctil, João Menegale Barbi et Alex Johnson.",
+       "sourceUrl": "https://www.upstairsjazz.com/fr/events/maia-prasad-quartet-2/",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": null,
+       "tags": [
+        "musique"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "Daniel Thouin présente Le Noël de Charlie Brown",
+       "host": "Dièse Onze",
+       "venue": "Dièse Onze, 4115 rue Saint-Denis, Montréal",
+       "startTime": "19:00",
+       "endTime": "",
+       "timeLabel": "19 h",
+       "price": "25 $ (salle avant et bar), 15 $ (salle arrière)",
+       "note": "Trio jazz autour de l'album A Charlie Brown Christmas de Vince Guaraldi. Portes 18 h, réservations par téléphone; deuxième spectacle à 21 h 30.",
+       "sourceUrl": "https://poudingchomeur.com/en/series/daniel-thouin-presente-le-noel-de-charlie-brown",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": null,
+       "tags": [
+        "musique"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "L'expérience AURA à la basilique Notre-Dame",
+       "host": "Basilique Notre-Dame de Montréal / Moment Factory",
+       "venue": "Basilique Notre-Dame de Montréal, 110 rue Notre-Dame Ouest, Montréal",
+       "startTime": "19:00",
+       "endTime": "",
+       "timeLabel": "19 h",
+       "price": "",
+       "note": "Spectacle immersif de sons et lumières, durée totale environ 40 à 45 minutes. Billets à heure fixe sur Fever; autre séance à 21 h.",
+       "sourceUrl": "https://feverup.com/m/134291?date=null&session_id=null&place_id=null",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": null,
+       "tags": [
+        "arts",
+        "musique"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "Soirée de Gala Chrétienne 2026",
+       "host": "Melissa Saint-Louis",
+       "venue": "Complexe La Providence, 6566 rue Jarry Est, Montréal",
+       "startTime": "19:00",
+       "endTime": "23:30",
+       "timeLabel": "19 h – 23 h 30",
+       "price": "150 $ adulte, 100 $ enfant (4 à 10 ans)",
+       "note": "Gala Foi & Impact : accueil dès 18 h, cérémonie, repas et soirée dansante.",
+       "sourceUrl": "https://www.eventbrite.ca/e/soiree-de-gala-chretienne-2026-une-nuit-de-foi-delegance-et-despoir-tickets-1997903930438",
+       "category": "groupe",
+       "dance": true,
+       "imageUrl": null,
+       "tags": [
+        "social",
+        "bouffe",
+        "party"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "The Gift of Song: A Christmas with David Pomeranz",
+       "host": "Rekado Event Production",
+       "venue": "Rekado, 985 rue Notre-Dame, Montréal",
+       "startTime": "19:00",
+       "endTime": "",
+       "timeLabel": "19 h",
+       "price": "125 $",
+       "note": "Concert de Noël à Lachine, portes 18 h, billets par téléphone.",
+       "sourceUrl": "https://www.facebook.com/officialdavidpomeranz/posts/pfbid0SDzfKCLNHqgUttUcTSz9kzbJwsgSmLMjAUr5MdXFuYaZpRNmNHqFMcNLETgpSR7rl",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": null,
+       "tags": [
+        "musique"
+       ]
+      },
+      {
        "id": 3411,
        "date": "2026-12-20",
        "title": "McGill Med's Got Talent",
@@ -4558,16 +4940,16 @@
        "imageUrl": "https://img.casadelpopolo.com/LUYRUxW-9HXTUxhLwHoUu2yaats7n6u83AD9xePVJn8/el:1/aHR0cHM6Ly90ZXNz/ZWxsYXRpb24uczMu/dXMtd2VzdC0wMDEu/YmFja2JsYXplYjIu/Y29tL2llbHgxdjE2/NDF3YXE2bnl1ODNq/OTA3cXpocWU"
       },
       {
-       "id": 4037,
+       "id": 4106,
        "date": "2026-12-20",
-       "title": "Milonga El Beso",
-       "host": "El Beso",
-       "venue": "El Beso",
+       "title": "Milonga du dimanche — Las Piernas",
+       "host": "Las piernas école de tango",
+       "venue": "Las piernas école de tango, 2019 rue Moreau, local 218, Montréal",
        "startTime": "19:15",
-       "endTime": null,
-       "timeLabel": "19 h 15",
+       "endTime": "23:00",
+       "timeLabel": "19 h 15 – 23 h",
        "price": null,
-       "note": "",
+       "note": "Milonga du dimanche avec DJ El irlandès.",
        "sourceUrl": "https://lepointdevente.com/tickets/80n261220001",
        "category": "groupe",
        "dance": true,
@@ -4575,7 +4957,7 @@
         "danse",
         "social"
        ],
-       "imageUrl": "img/insta/4037.png"
+       "imageUrl": "img/insta/4106.png"
       },
       {
        "id": 4008,
@@ -4677,6 +5059,67 @@
        "imageUrl": "img/insta/3352.jpg"
       },
       {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "Les Dimanches du conte — Duo découverte Catherine Planet et Sarah Paquin",
+       "host": "Les Dimanches du conte",
+       "venue": "Bar Le Jockey, 1309 rue Saint-Zotique Est, Montréal",
+       "startTime": "19:30",
+       "endTime": "21:30",
+       "timeLabel": "19 h 30 – 21 h 30",
+       "price": "À partir de 7,50 $",
+       "note": "Soirée de conte de la relève, places assises non garanties, premier arrivé premier assis.",
+       "sourceUrl": "https://www.lavitrine.com/fr/evenement/duo-decouverte-catherine-planet-et-sarah-paquin/48414/1739545",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": null,
+       "tags": [
+        "arts",
+        "social"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "Jam Session à 2 Balles",
+       "host": "MC Risorius",
+       "venue": "Café La Ligne Verte, 2531 rue Ontario Est, Montréal",
+       "startTime": "19:30",
+       "endTime": "",
+       "timeLabel": "19 h 30",
+       "price": "Contribution volontaire, minimum 2 $",
+       "note": "Scène ouverte et jam libre, tous styles, musiciens bienvenus.",
+       "sourceUrl": "https://www.facebook.com/Mc.Risorius/posts/pfbid02ZhfG11Fdz2r9aC2UZpHoDxUHeg5qi6deJmSTFnajzwKqavxCU3ZVEpFV8jcRQDQYl",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": null,
+       "tags": [
+        "musique",
+        "social"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "Soirée Quiz spéciale Temps des Fêtes — Lobeva",
+       "host": "Lobeva Microbrasserie",
+       "venue": "Lobeva Microbrasserie, 12020 rue Notre-Dame Est, Montréal",
+       "startTime": "19:30",
+       "endTime": "",
+       "timeLabel": "19 h 30",
+       "price": "",
+       "note": "Dernière soirée quiz de 2026 à Pointe-aux-Trembles, prix à gagner, réservation recommandée.",
+       "sourceUrl": "https://www.instagram.com/p/DhDcdGPFUZ9/",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": null,
+       "tags": [
+        "jeux",
+        "social",
+        "bouffe"
+       ]
+      },
+      {
        "id": 4105,
        "date": "2026-12-20",
        "title": "Louis-Julien Durso — Un soir divin Chez Bozo (supplémentaire)",
@@ -4695,6 +5138,105 @@
         "arts"
        ],
        "imageUrl": "img/insta/4105.png"
+      },
+      {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "Habibi Speed Dating",
+       "host": "Habibi Social Club (Meetup)",
+       "venue": "Kawalees Café, 5175A avenue du Parc, Montréal",
+       "startTime": "20:00",
+       "endTime": "22:00",
+       "timeLabel": "20 h – 22 h",
+       "price": "25 $",
+       "note": "Première édition, communauté arabe et maghrébine, 25–35 ans visés; rencontres de 5 minutes, arrivée 19 h 45. Billet Luma requis, le RSVP Meetup ne réserve pas.",
+       "sourceUrl": "https://luma.com/ht0ko51b?locale=fr",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": null,
+       "tags": [
+        "social"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "Bits to Blockbusters: A Stand-Up and Improv Comedy Show",
+       "host": "Grant Brooks",
+       "venue": "Impro Montréal, 3716 rue Notre-Dame Ouest, Montréal",
+       "startTime": "20:00",
+       "endTime": "21:30",
+       "timeLabel": "20 h – 21 h 30",
+       "price": "10 $ à l'avance, 15 $ à la porte",
+       "note": "Stand-up et impro narrative en anglais.",
+       "sourceUrl": "https://www.eventbrite.ca/e/bits-to-blockbusters-a-stand-up-and-improv-comedy-show-tickets-2006630415590",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": null,
+       "tags": [
+        "arts",
+        "social"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "BATTLEWAR: O Holy Night",
+       "host": "BATTLEWAR",
+       "venue": "Les Foufounes Électriques, 87 rue Sainte-Catherine Est, Montréal",
+       "startTime": "20:00",
+       "endTime": "",
+       "timeLabel": "20 h",
+       "price": "20 $",
+       "note": "Lutte professionnelle indépendante, édition des Fêtes. Portes 19 h, 18 ans et plus.",
+       "sourceUrl": "https://poudingchomeur.com/en/event/battlewar-o-holy-night-2026-12-20",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": null,
+       "tags": [
+        "sport",
+        "party"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "English Stand Up Comedy Show — Montreal Comedy Club",
+       "host": "Montreal Comedy Club",
+       "venue": "Brass Door Pub, 2171 rue Crescent, Montréal",
+       "startTime": "20:00",
+       "endTime": "",
+       "timeLabel": "20 h",
+       "price": "10 $ en ligne, 15 $ à la porte (+ taxes)",
+       "note": "Stand-up en anglais, portes 19 h, menu bar et cuisine sur place, 18 ans et plus.",
+       "sourceUrl": "https://www.jumpcomedy.com/e/sunday-night-stand-up-english-comedy-in-montreal-java-corona",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": null,
+       "tags": [
+        "arts",
+        "social"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "The Best Damn Trivia in Montreal — Grumpy's",
+       "host": "Michael Brodie",
+       "venue": "Grumpy's Bar, 1242 rue Bishop, Montréal",
+       "startTime": "20:00",
+       "endTime": "22:00",
+       "timeLabel": "20 h – 22 h",
+       "price": "Gratuit",
+       "note": "Trivia en anglais, quatre rondes et prix à chaque ronde, seul ou en équipe.",
+       "sourceUrl": "https://eventbrite.ca/e/the-best-damn-trivia-in-montreal-at-grumpys-tickets-1984174468247",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": null,
+       "tags": [
+        "jeux",
+        "social"
+       ]
       },
       {
        "id": "",
@@ -4812,6 +5354,25 @@
        "imageUrl": "img/insta/4038.png"
       },
       {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "Le Anna Bel trio : Le Noël de Charlie Brown",
+       "host": "Le Anna Bel trio",
+       "venue": "Le Verre Bouteille, 2112 avenue du Mont-Royal Est, Montréal",
+       "startTime": "20:30",
+       "endTime": "",
+       "timeLabel": "20 h 30",
+       "price": "25,85 $",
+       "note": "Jazz de Noël autour de Vince Guaraldi, billets en ligne via Lepointdevente.",
+       "sourceUrl": "https://www.instagram.com/p/DhGDmi9xVHV/",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": null,
+       "tags": [
+        "musique"
+       ]
+      },
+      {
        "id": 3353,
        "date": "2026-12-20",
        "title": "JAB DJAB",
@@ -4851,6 +5412,66 @@
        "imageUrl": "img/insta/4039.png"
       },
       {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "L'expérience AURA à la basilique Notre-Dame",
+       "host": "Basilique Notre-Dame de Montréal / Moment Factory",
+       "venue": "Basilique Notre-Dame de Montréal, 110 rue Notre-Dame Ouest, Montréal",
+       "startTime": "21:00",
+       "endTime": "",
+       "timeLabel": "21 h",
+       "price": "",
+       "note": "Deuxième séance du dimanche : spectacle immersif de sons et lumières, environ 40 à 45 minutes, billets à heure fixe sur Fever.",
+       "sourceUrl": "https://feverup.com/m/134291?date=null&session_id=null&place_id=null",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": null,
+       "tags": [
+        "arts",
+        "musique"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "Open Mic — 3rd Floor Comedy Club",
+       "host": "3rd Floor Comedy Club",
+       "venue": "3rd Floor Comedy Club, 2015 rue Crescent, Montréal",
+       "startTime": "21:00",
+       "endTime": "22:30",
+       "timeLabel": "21 h – 22 h 30",
+       "price": "8,88 $",
+       "note": "Open-mic d'humour, inscriptions dès 20 h 30, minimum une consommation.",
+       "sourceUrl": "https://www.eventbrite.ca/e/open-mic-december-20-tickets-2004275109807?aff=ebdsoporgprofile",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": null,
+       "tags": [
+        "arts",
+        "social"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "Bluegrass Jam — Barfly",
+       "host": "Barfly",
+       "venue": "Barfly, 4062A boul. Saint-Laurent, Montréal",
+       "startTime": "21:00",
+       "endTime": "",
+       "timeLabel": "21 h",
+       "price": "",
+       "note": "Jam bluegrass du dimanche soir, confirmé dans l'horaire hebdomadaire du Barfly.",
+       "sourceUrl": "https://www.instagram.com/p/DhDijSwhUnU/",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": null,
+       "tags": [
+        "musique",
+        "social"
+       ]
+      },
+      {
        "id": 4040,
        "date": "2026-12-20",
        "title": "Jab Jab",
@@ -4869,6 +5490,46 @@
         "party"
        ],
        "imageUrl": "img/insta/4040.png"
+      },
+      {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "Daniel Thouin présente Le Noël de Charlie Brown",
+       "host": "Dièse Onze",
+       "venue": "Dièse Onze, 4115 rue Saint-Denis, Montréal",
+       "startTime": "21:30",
+       "endTime": "",
+       "timeLabel": "21 h 30",
+       "price": "25 $ (salle avant et bar), 15 $ (salle arrière)",
+       "note": "Deuxième spectacle de la soirée : trio jazz autour de l'album A Charlie Brown Christmas de Vince Guaraldi, réservations par téléphone.",
+       "sourceUrl": "https://poudingchomeur.com/en/series/daniel-thouin-presente-le-noel-de-charlie-brown",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": null,
+       "tags": [
+        "musique"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "Electro Oasis [Holiday Edition]",
+       "host": "LaNorth / Le Red Room",
+       "venue": "Le Red Room, 2037 rue Saint-Denis, Montréal",
+       "startTime": "22:00",
+       "endTime": "03:00",
+       "timeLabel": "22 h – 3 h",
+       "price": "Gratuit (RSVP limité)",
+       "note": "Soirée techno, édition des Fêtes de la série hebdomadaire Electro Oasis ; happy hour avant 23 h. Repérée via l'agrégateur Instagram @medheal22 (raves du week-end 17–20 déc.), détails confirmés sur la page de l'événement.",
+       "sourceUrl": "http://partybody.com/event/electro-oasis-holiday-edition/",
+       "category": "groupe",
+       "dance": true,
+       "imageUrl": "https://spcdn.shortpixel.ai/spio/ret_img+q_cdnize+to_webp+s_webp/partybody.com/wp-content/uploads/2026/12/electro-oasis-holiday-edition-fa14365eb0.png",
+       "tags": [
+        "party",
+        "musique",
+        "danse"
+       ]
       },
       {
        "id": "",
@@ -4912,24 +5573,25 @@
        "imageUrl": "img/insta/3552.jpg"
       },
       {
-       "id": 4106,
+       "id": "",
        "date": "2026-12-20",
-       "title": "Milonga du dimanche — Las Piernas",
-       "host": "Las piernas école de tango",
-       "venue": "Las piernas école de tango, 2019 rue Moreau, local 218, Montréal",
-       "startTime": null,
-       "endTime": null,
-       "timeLabel": "Dimanche (heure sur le lien)",
-       "price": null,
-       "note": "Milonga du dimanche avec DJ El irlandès.",
-       "sourceUrl": "https://lepointdevente.com/tickets/80n261220001",
+       "title": "Armenian Christmas Party — Marco Mr. Tam Tam",
+       "host": "Project A Events (@project.a.events)",
+       "venue": "Club Entourage, 1441 rue Crescent, Montréal",
+       "startTime": "23:00",
+       "endTime": "",
+       "timeLabel": "23 h",
+       "price": "",
+       "note": "Party de Noël arménienne en club ; portes 22 h 30, Marco Mr. Tam Tam en live avec DJ Emosh, DJ Ren et DJ Ajem. Billets via le lien en bio de l'organisateur, prix non affiché dans les posts.",
+       "sourceUrl": "https://www.instagram.com/p/DggdIgqxCSF/",
        "category": "groupe",
        "dance": true,
+       "imageUrl": null,
        "tags": [
-        "danse",
-        "social"
-       ],
-       "imageUrl": "img/insta/4106.png"
+        "party",
+        "musique",
+        "danse"
+       ]
       }
      ]
     }
