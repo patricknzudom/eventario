@@ -4458,26 +4458,6 @@
       },
       {
        "date": "2026-12-20",
-       "title": "Danse Blues à la Brasserie Beaubien",
-       "host": "Montreal Swing Dance",
-       "venue": "Brasserie Beaubien, 73 rue Beaubien Est, Montréal",
-       "startTime": "19:00",
-       "endTime": null,
-       "timeLabel": "19 h",
-       "price": null,
-       "note": "Cours de base gratuit à 19 h puis danse blues ; prix et heure de fin à confirmer.",
-       "sourceUrl": "https://www.montrealswingdance.com/events/1ecc226a-18ec-4da8-983f-540a105e20d6&2026-12-20",
-       "category": "groupe",
-       "tags": [
-        "danse",
-        "social"
-       ],
-       "dance": true,
-       "imageUrl": "https://www.montrealswingdance.com/_next/static/media/splotch.dabc8b0e.svg",
-       "id": 3178
-      },
-      {
-       "date": "2026-12-20",
        "title": "Décembre — Québec Issime",
        "host": "Québec Issime",
        "venue": "Salle Pierre-Mercure, Centre Pierre-Péladeau, 300 boul. de Maisonneuve Est, Montréal",
@@ -12685,26 +12665,6 @@
        "dance": false,
        "imageUrl": "https://theatresaintecatherine.com/wp-content/uploads/2026/07/tsc231015002-1152x648-en-65157dec.png",
        "id": 3696
-      },
-      {
-       "date": "2027-01-03",
-       "title": "Danse Blues à la Brasserie Beaubien",
-       "host": "Montreal Swing Dance",
-       "venue": "Brasserie Beaubien, 73 rue Beaubien Est, Montréal",
-       "startTime": "19:00",
-       "endTime": null,
-       "timeLabel": "19 h – tard",
-       "price": null,
-       "note": "Cours de base gratuit à 19 h, puis danse sociale blues.",
-       "sourceUrl": "https://www.montrealswingdance.com/events/1ecc226a-18ec-4da8-983f-540a105e20d6&2027-01-03",
-       "category": "groupe",
-       "dance": true,
-       "tags": [
-        "danse",
-        "social"
-       ],
-       "imageUrl": null,
-       "id": 3697
       },
       {
        "date": "2027-01-03",
