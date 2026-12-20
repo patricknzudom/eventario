@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T07:40:18-05:00",
+ "generatedAt": "2026-12-20T11:45:19-05:00",
  "weeks": [
   {
    "weekStart": "2026-12-14",
@@ -8,7 +8,7 @@
    "rangeLabel": "Du lundi 14 décembre au dimanche 20 décembre",
    "shortLabel": "14 déc. – 20 déc.",
    "windowStart": "2026-12-14",
-   "lastRefreshAt": "2026-12-20T07:40:18-05:00",
+   "lastRefreshAt": "2026-12-20T11:45:19-05:00",
    "allWeek": [],
    "days": [
     {
@@ -301,26 +301,6 @@
        "imageUrl": ""
       },
       {
-       "id": 3436,
-       "date": "2026-12-20",
-       "title": "🏓 PING-PONG - ALL LEVELS",
-       "host": "Volley Urbain",
-       "venue": "Frontenac Ping Pong, 2376 rue d'Iberville, Montréal",
-       "startTime": "13:30",
-       "endTime": "16:30",
-       "timeLabel": "13 h 30 – 16 h 30",
-       "price": "10 $ comptant",
-       "note": "Ping-pong ouvert à tous les niveaux; raquette et balle fournies, souliers d'intérieur sans semelles noires.",
-       "sourceUrl": "https://www.meetup.com/volley-urbain/events/prgtbvyjcqbbc/",
-       "category": "groupe",
-       "dance": false,
-       "tags": [
-        "sport",
-        "social"
-       ],
-       "imageUrl": "img/insta/3436.jpg"
-      },
-      {
        "id": 4013,
        "date": "2026-12-20",
        "title": "Westie Lab — danse sociale West Coast Swing (dimanche)",
@@ -339,6 +319,26 @@
         "social"
        ],
        "imageUrl": "img/insta/4013.jpg"
+      },
+      {
+       "id": 3436,
+       "date": "2026-12-20",
+       "title": "🏓 PING-PONG - ALL LEVELS",
+       "host": "Volley Urbain",
+       "venue": "Frontenac Ping Pong, 2376 rue d'Iberville, Montréal",
+       "startTime": "13:30",
+       "endTime": "16:30",
+       "timeLabel": "13 h 30 – 16 h 30",
+       "price": "10 $ comptant",
+       "note": "Ping-pong ouvert à tous les niveaux; raquette et balle fournies, souliers d'intérieur sans semelles noires.",
+       "sourceUrl": "https://www.meetup.com/volley-urbain/events/prgtbvyjcqbbc/",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "sport",
+        "social"
+       ],
+       "imageUrl": "img/insta/3436.jpg"
       },
       {
        "id": 3872,
@@ -398,6 +398,27 @@
        "dance": false,
        "imageUrl": "https://assets.tohu.ca/production/files/_1200x630_crop_center-center_82_none_ns/TH26-27_1920X1080_OZ.png?mtime=1783779863",
        "id": 3170
+      },
+      {
+       "date": "2026-12-20",
+       "title": "Mondes créoles : À la découverte du Maloya",
+       "host": "Bibliothèque Mordecai-Richler",
+       "venue": "Bibliothèque Mordecai-Richler, 5434 avenue du Parc, Montréal",
+       "startTime": "14:00",
+       "endTime": "15:00",
+       "timeLabel": "14 h – 15 h",
+       "price": "Gratuit",
+       "note": "Atelier interactif de chants, danses et rythmes maloya guidé par Jérôme Cadet, avec instruments traditionnels réunionnais.",
+       "sourceUrl": "https://montreal.ca/evenements/mondes-creoles-la-decouverte-du-maloya-114090?utm_source=sarafan-afisha&utm_medium=listing&utm_campaign=partner",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "musique",
+        "arts"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "id": "",
@@ -1284,6 +1305,26 @@
        ]
       },
       {
+       "id": "",
+       "date": "2026-12-20",
+       "title": "L'expérience AURA à la basilique Notre-Dame",
+       "host": "Basilique Notre-Dame de Montréal / Moment Factory",
+       "venue": "Basilique Notre-Dame de Montréal, 110 rue Notre-Dame Ouest, Montréal",
+       "startTime": "19:00",
+       "endTime": "",
+       "timeLabel": "19 h",
+       "price": "",
+       "note": "Spectacle immersif de sons et lumières, durée totale environ 40 à 45 minutes. Billets à heure fixe sur Fever; autre séance à 21 h.",
+       "sourceUrl": "https://feverup.com/m/134291?date=null&session_id=null&place_id=null",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": null,
+       "tags": [
+        "arts",
+        "musique"
+       ]
+      },
+      {
        "id": 3933,
        "date": "2026-12-20",
        "title": "La parisienne — cabaret",
@@ -1322,26 +1363,6 @@
        "tags": [
         "arts",
         "social"
-       ]
-      },
-      {
-       "id": "",
-       "date": "2026-12-20",
-       "title": "L'expérience AURA à la basilique Notre-Dame",
-       "host": "Basilique Notre-Dame de Montréal / Moment Factory",
-       "venue": "Basilique Notre-Dame de Montréal, 110 rue Notre-Dame Ouest, Montréal",
-       "startTime": "19:00",
-       "endTime": "",
-       "timeLabel": "19 h",
-       "price": "",
-       "note": "Spectacle immersif de sons et lumières, durée totale environ 40 à 45 minutes. Billets à heure fixe sur Fever; autre séance à 21 h.",
-       "sourceUrl": "https://feverup.com/m/134291?date=null&session_id=null&place_id=null",
-       "category": "groupe",
-       "dance": false,
-       "imageUrl": null,
-       "tags": [
-        "arts",
-        "musique"
        ]
       },
       {
@@ -1462,26 +1483,6 @@
         "social"
        ],
        "imageUrl": "https://img.casadelpopolo.com/LUYRUxW-9HXTUxhLwHoUu2yaats7n6u83AD9xePVJn8/el:1/aHR0cHM6Ly90ZXNz/ZWxsYXRpb24uczMu/dXMtd2VzdC0wMDEu/YmFja2JsYXplYjIu/Y29tL2llbHgxdjE2/NDF3YXE2bnl1ODNq/OTA3cXpocWU"
-      },
-      {
-       "id": 4106,
-       "date": "2026-12-20",
-       "title": "Milonga du dimanche — Las Piernas",
-       "host": "Las piernas école de tango",
-       "venue": "Las piernas école de tango, 2019 rue Moreau, local 218, Montréal",
-       "startTime": "19:15",
-       "endTime": "23:00",
-       "timeLabel": "19 h 15 – 23 h",
-       "price": null,
-       "note": "Milonga du dimanche avec DJ El irlandès.",
-       "sourceUrl": "https://lepointdevente.com/tickets/80n261220001",
-       "category": "groupe",
-       "dance": true,
-       "tags": [
-        "danse",
-        "social"
-       ],
-       "imageUrl": "img/insta/4106.png"
       },
       {
        "id": "",
@@ -2147,7 +2148,7 @@
    "rangeLabel": "Du lundi 21 décembre au dimanche 27 décembre",
    "shortLabel": "21 déc. – 27 déc.",
    "windowStart": "2026-12-21",
-   "lastRefreshAt": "2026-12-20T07:40:18-05:00",
+   "lastRefreshAt": "2026-12-20T11:45:19-05:00",
    "allWeek": [],
    "days": [
     {
@@ -3060,6 +3061,27 @@
        "id": 2818
       },
       {
+       "id": 4197,
+       "date": "2026-12-21",
+       "title": "SOLSTICE & RÉGÉNÉRATION",
+       "host": "L'Auberge / Pascale Ruas",
+       "venue": "L'Auberge, 4365, rue Saint-Denis, Montréal",
+       "startTime": "19:00",
+       "endTime": "22:00",
+       "timeLabel": "19 h – 22 h",
+       "price": "",
+       "note": "Cacao, bain sonore, écriture consciente et musique live pour le solstice d'hiver.",
+       "sourceUrl": "https://allevents.in/montreal/solstice-and-rÉgÉnÉration-un-voyage-présenté-par-lauberge/200031239049501",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": null,
+       "tags": [
+        "social",
+        "musique",
+        "arts"
+       ]
+      },
+      {
        "id": 4198,
        "date": "2026-12-21",
        "title": "Solstice d'hiver avec Liddy Flewelling",
@@ -3099,27 +3121,6 @@
        ],
        "dance": false,
        "imageUrl": ""
-      },
-      {
-       "id": 4197,
-       "date": "2026-12-21",
-       "title": "SOLSTICE & RÉGÉNÉRATION",
-       "host": "L'Auberge / Pascale Ruas",
-       "venue": "L'Auberge, 4365, rue Saint-Denis, Montréal",
-       "startTime": "19:00",
-       "endTime": "22:00",
-       "timeLabel": "19 h – 22 h",
-       "price": "",
-       "note": "Cacao, bain sonore, écriture consciente et musique live pour le solstice d'hiver.",
-       "sourceUrl": "https://allevents.in/montreal/solstice-and-rÉgÉnÉration-un-voyage-présenté-par-lauberge/200031239049501",
-       "category": "groupe",
-       "dance": false,
-       "imageUrl": null,
-       "tags": [
-        "social",
-        "musique",
-        "arts"
-       ]
       },
       {
        "id": 4199,
@@ -5213,6 +5214,26 @@
      "events": [
       {
        "date": "2026-12-25",
+       "title": "La Grande Roue de Montréal",
+       "host": "La Grande Roue de Montréal",
+       "venue": "La Grande Roue de Montréal, 362 rue de la Commune Est, Montréal",
+       "startTime": "10:00",
+       "endTime": "",
+       "timeLabel": "dès 10 h",
+       "price": "29,50 $ adulte, 24 $ étudiant (plus taxes)",
+       "note": "Grande roue de 60 m ouverte 365 jours par année, cabines fermées et climatisées, tour d'environ 18 minutes. Horaire des Fêtes à confirmer sur place.",
+       "sourceUrl": "https://montrealinsider.com/attractions/old-port",
+       "category": "groupe",
+       "tags": [
+        "plein-air",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2026-12-25",
        "title": "Sentier des patineurs — parc Jean-Drapeau",
        "host": "Parc Jean-Drapeau",
        "venue": "Parc Jean-Drapeau, 1, circuit Gilles-Villeneuve, Montréal",
@@ -5251,6 +5272,26 @@
        ],
        "imageUrl": "https://noelmontreal.ca/grandmarchedenoel/wp-content/uploads/sites/3/2026/11/GMN_homepage.png",
        "id": 2858
+      },
+      {
+       "date": "2026-12-25",
+       "title": "Midilonga de Noël — Las Piernas",
+       "host": "Las Piernas école de tango",
+       "venue": "Las Piernas école de tango, 2019 rue Moreau, local 218, Montréal",
+       "startTime": "12:00",
+       "endTime": "16:00",
+       "timeLabel": "12 h – 16 h",
+       "price": "15 $",
+       "note": "Milonga de jour de Noël, cortinas de Noël chantées avec piano. Billetterie Lepointdevente.",
+       "sourceUrl": "https://www.thepos.co/tickets/80n261225001",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "social"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "id": 3466,
@@ -5357,26 +5398,6 @@
       },
       {
        "date": "2026-12-25",
-       "title": "Downtown Stomp — swing du vendredi",
-       "host": "Communauté Cat's Corner",
-       "venue": "Communauté Cat's Corner, 1956 rue Frontenac, Montréal",
-       "startTime": "18:15",
-       "endTime": null,
-       "timeLabel": "dès 18 h 15",
-       "price": "15 $ sans les cours / 20 $ avec cours",
-       "note": "Intro tap/line dance 18 h 15, intro swing 19 h 30, danse sociale 20 h 30; instance du jour de Noël à reconfirmer avant de se déplacer.",
-       "sourceUrl": "https://www.montrealswingdance.com/events/1ecc226a-18ec-4da8-983f-540a105e20d8&2026-12-25",
-       "category": "groupe",
-       "dance": true,
-       "tags": [
-        "danse",
-        "social"
-       ],
-       "imageUrl": "https://www.montrealswingdance.com/_next/static/media/splotch.dabc8b0e.svg",
-       "id": 2861
-      },
-      {
-       "date": "2026-12-25",
        "title": "Pin N Go - Vendredi Multisocial - Gratuit",
        "host": "Pin N Go – Conversation & Social Meetup – Montreal",
        "venue": "Pub Gaijin, 808 boul. Rosemont, Montréal",
@@ -5435,47 +5456,6 @@
        ],
        "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1198210115%252F253755580473%252F1%252Foriginal.20261118-012602%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3D768ffd3bb0421348ad513e52d1b890df&amp;w=940&amp;q=75",
        "id": 2863
-      },
-      {
-       "id": 3482,
-       "date": "2026-12-25",
-       "title": "La Gozadera Night",
-       "host": "Montreal Palladium Lounge",
-       "venue": "372 rue Sainte-Catherine Ouest #516, Montréal",
-       "startTime": "21:00",
-       "endTime": "01:00",
-       "timeLabel": "21 h – 1 h",
-       "price": "12 $",
-       "note": "Soirée salsa/bachata avec atelier + social (page danzina de l'édition). Jour de Noël : vérifier le maintien avant de se déplacer.",
-       "sourceUrl": "https://danzina.com/fr/evenements/la-gozadera-night-montreal-2026-17",
-       "category": "groupe",
-       "dance": true,
-       "tags": [
-        "danse",
-        "party",
-        "social"
-       ],
-       "imageUrl": "img/insta/3482.png"
-      },
-      {
-       "date": "2026-12-25",
-       "title": "La Noche TIPICA Bachata",
-       "host": "TIPICA Bachata",
-       "venue": "Espace 215, 215 rue Jean-Talon Ouest, 3e étage, Montréal",
-       "startTime": "21:00",
-       "endTime": "00:00",
-       "timeLabel": "21 h – 0 h",
-       "price": "12 $",
-       "note": "Bachata traditionnelle du vendredi soir ; date du 25 à revérifier avant de se déplacer.",
-       "sourceUrl": "https://www.bachataworld.com/events/la-noche-tipica-bachata-montreal-2026-12-04",
-       "category": "groupe",
-       "tags": [
-        "danse",
-        "social"
-       ],
-       "dance": true,
-       "imageUrl": "https://www.bachataworld.com/events/la-noche-tipica-bachata-montreal-2026-12-04/opengraph-image?3e01aa2ab64235be",
-       "id": 3206
       },
       {
        "date": "2026-12-25",
@@ -5944,23 +5924,23 @@
        "id": 3213
       },
       {
-       "id": 2991,
        "date": "2026-12-26",
-       "title": "🏐 SEMI COMPETITIVE VOLLEYBALL - Saturday 6-8 PM - St Henri FIRE STATION",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "Centre Saint-Henri, 530 rue du Couvent, Montréal",
-       "startTime": "18:00",
-       "endTime": "20:00",
-       "timeLabel": "18 h – 20 h",
-       "price": "10 $",
-       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317197038/",
+       "title": "Canadiens de Montréal c. Toronto Maple Leafs",
+       "host": "Canadiens de Montréal",
+       "venue": "Centre Bell, 1909, av. des Canadiens-de-Montréal, Montréal",
+       "startTime": "19:00",
+       "endTime": "",
+       "timeLabel": "19 h",
+       "price": "",
+       "note": "Match de saison régulière de la LNH au Centre Bell.",
+       "sourceUrl": "https://centrebell.ca/fr/evenements?vue=grille",
        "category": "groupe",
-       "dance": false,
-       "imageUrl": "https://secure.meetupstatic.com/photos/event/9/3/5/5/600_489697717.jpeg",
        "tags": [
         "sport"
-       ]
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "date": "2026-12-26",
@@ -6859,6 +6839,25 @@
       },
       {
        "date": "2026-12-27",
+       "title": "Canadiens de Montréal c. Dallas Stars",
+       "host": "Canadiens de Montréal",
+       "venue": "Centre Bell, 1909, av. des Canadiens-de-Montréal, Montréal",
+       "startTime": "19:00",
+       "endTime": "",
+       "timeLabel": "19 h",
+       "price": "",
+       "note": "Match de saison régulière de la LNH au Centre Bell.",
+       "sourceUrl": "https://centrebell.ca/fr/evenements?vue=grille",
+       "category": "groupe",
+       "tags": [
+        "sport"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2026-12-27",
        "title": "Danse Blues à la Brasserie Beaubien",
        "host": "Montreal Swing Dance",
        "venue": "Brasserie Beaubien, 73 rue Beaubien Est, Montréal",
@@ -6916,6 +6915,26 @@
        ],
        "imageUrl": "img/insta/2893.jpg",
        "id": 2893
+      },
+      {
+       "date": "2026-12-27",
+       "title": "Milonga du dimanche — Las Piernas",
+       "host": "Las Piernas école de tango",
+       "venue": "Las Piernas école de tango, 2019 rue Moreau, local 218, Montréal",
+       "startTime": "19:15",
+       "endTime": "23:00",
+       "timeLabel": "19 h 15 – 23 h",
+       "price": "15 $",
+       "note": "Milonga du dimanche avec DJ John.",
+       "sourceUrl": "https://lepointdevente.com/billets/80n261227001",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "social"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "date": "2026-12-27",
@@ -7050,7 +7069,7 @@
    "rangeLabel": "Du lundi 28 décembre au dimanche 3 janvier",
    "shortLabel": "28 déc. – 3 janv.",
    "windowStart": "2026-12-28",
-   "lastRefreshAt": "2026-12-20T07:40:18-05:00",
+   "lastRefreshAt": "2026-12-20T11:45:19-05:00",
    "allWeek": [],
    "days": [
     {
@@ -7420,6 +7439,27 @@
       },
       {
        "date": "2026-12-28",
+       "title": "Pré-Party du Nouvel An TIPICA",
+       "host": "TIPICA",
+       "venue": "Riverside St-Henri, 5020 rue Saint-Ambroise, Montréal",
+       "startTime": "20:00",
+       "endTime": "01:00",
+       "timeLabel": "20 h – 1 h",
+       "price": "",
+       "note": "Soirée bachata/salsa spéciale des fêtes, horaire exceptionnel.",
+       "sourceUrl": "https://sabaki.dance/event/0e928753-8374-4557-9214-33875dc03fec",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "party",
+        "social"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2026-12-28",
        "title": "THE BACKSTAGE",
        "host": "Turbo Haüs",
        "venue": "Turbo Haüs, 2040 rue Saint-Denis, Montréal",
@@ -7745,6 +7785,25 @@
         "arts",
         "social"
        ]
+      },
+      {
+       "date": "2026-12-29",
+       "title": "Canadiens de Montréal c. Columbus Blue Jackets",
+       "host": "Canadiens de Montréal",
+       "venue": "Centre Bell, 1909, av. des Canadiens-de-Montréal, Montréal",
+       "startTime": "19:00",
+       "endTime": "",
+       "timeLabel": "19 h",
+       "price": "",
+       "note": "Match de saison régulière de la LNH au Centre Bell.",
+       "sourceUrl": "https://centrebell.ca/fr/evenements?vue=grille",
+       "category": "groupe",
+       "tags": [
+        "sport"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "date": "2026-12-29",
@@ -8196,6 +8255,26 @@
       },
       {
        "date": "2026-12-30",
+       "title": "Mercredis joueurs — Tiers-Lieu Montréal",
+       "host": "Multi-activités au Tiers-Lieu Montréal",
+       "venue": "Tiers Lieu Montréal, 5031 rue Saint-Denis, Montréal",
+       "startTime": "18:30",
+       "endTime": "21:30",
+       "timeLabel": "18 h 30 – 21 h 30",
+       "price": "5 $",
+       "note": "Jeux de société, sans réservation, accueil des nouveaux joueurs 19 h – 20 h.",
+       "sourceUrl": "https://www.meetup.com/multiactivites-au-tiers-lieu-montreal/events/317782365/",
+       "category": "groupe",
+       "tags": [
+        "jeux",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2026-12-30",
        "title": "Multi Lingo Montreal @ Le Clébard",
        "host": "Multi Lingo Montreal",
        "venue": "Le Clébard, 4557 rue Saint-Denis, Montréal",
@@ -8392,27 +8471,6 @@
        ],
        "imageUrl": "img/insta/3626.png",
        "id": 3626
-      },
-      {
-       "date": "2026-12-30",
-       "title": "LaFête 2027 — milonga du mercredi soir",
-       "host": "Projet Tango / Studio Tango Montréal",
-       "venue": "Studio Tango Montréal, 7755 boul. Saint-Laurent, #200, Montréal",
-       "startTime": "20:15",
-       "endTime": "01:00",
-       "timeLabel": "20 h 15 – 1 h",
-       "price": "21 $",
-       "note": "Ouverture de LaFête 2027, DJ Gabriel Gaumond; rabais de 1 $ comptant ou Interac.",
-       "sourceUrl": "https://studiotango.ca/la-fete-fr",
-       "category": "groupe",
-       "tags": [
-        "danse",
-        "musique",
-        "party"
-       ],
-       "dance": true,
-       "imageUrl": "img/insta/3627.png",
-       "id": 3627
       },
       {
        "id": "",
@@ -8693,6 +8751,27 @@
       },
       {
        "date": "2026-12-31",
+       "title": "2027 NYE Grand Bal / Le Grand Bal du Nouvel An 2027",
+       "host": "Hôtel William Gray",
+       "venue": "Hôtel William Gray, 421 rue Saint-Vincent, Montréal",
+       "startTime": "19:00",
+       "endTime": "02:00",
+       "timeLabel": "19 h – 2 h",
+       "price": "420 $",
+       "note": "Réveillon tout inclus 18 ans et plus : repas 4 services, bar ouvert, DJ et piste de danse, salle Foyer Edward.",
+       "sourceUrl": "https://www.eventbrite.ca/e/2027-nye-grand-bal-le-grand-bal-du-nouvel-an-2027-tickets-2004233117206",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "danse",
+        "bouffe"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2026-12-31",
        "title": "Free Blitz Tourney",
        "host": "Blitz Bishops",
        "venue": "Blitz Bishops Café, 1525 rue Sherbrooke Ouest, Montréal",
@@ -8837,27 +8916,6 @@
       },
       {
        "date": "2026-12-31",
-       "title": "LaFête 2027 — réveillon du Nouvel An",
-       "host": "Projet Tango / Studio Tango Montréal",
-       "venue": "Studio Tango Montréal, 7755 boul. Saint-Laurent, #200, Montréal",
-       "startTime": "20:15",
-       "endTime": "03:00",
-       "timeLabel": "20 h 15 – 3 h",
-       "price": "42 $ à 52 $ selon la date d'achat",
-       "note": "Milonga du réveillon, DJ Milton, mousseux à minuit et léger buffet.",
-       "sourceUrl": "https://studiotango.ca/la-fete-fr",
-       "category": "groupe",
-       "tags": [
-        "danse",
-        "musique",
-        "party"
-       ],
-       "dance": true,
-       "imageUrl": "img/insta/3646.png",
-       "id": 3646
-      },
-      {
-       "date": "2026-12-31",
        "title": "Baila con Gusto — Le Grand Réveillon",
        "host": "Baila con Gusto",
        "venue": "Espaces des Arts, 9 rue Sainte-Catherine Est, 2e étage, Montréal",
@@ -8897,6 +8955,27 @@
         "musique"
        ],
        "imageUrl": "img/insta/3524.jpg"
+      },
+      {
+       "date": "2026-12-31",
+       "title": "Frost & Fire : New Year's Eve Countdown",
+       "host": "Collectif MTL",
+       "venue": "Collectif MTL, Salle Carnegie, 397A rue Sainte-Catherine Ouest, suite 202, Montréal",
+       "startTime": "20:30",
+       "endTime": "02:30",
+       "timeLabel": "20 h 30 – 2 h 30",
+       "price": "15 $ (lève-tôt)",
+       "note": "DJ, décompte de minuit, confettis et toast du Nouvel An. Horaire de l'en-tête billetterie ; le texte de la page indique des portes jusqu'à 4 h.",
+       "sourceUrl": "https://www.tickettailor.com/events/firefrost/2512477",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "date": "2026-12-31",
@@ -8942,6 +9021,27 @@
       },
       {
        "date": "2026-12-31",
+       "title": "Bal de réveillon à la Tropicale",
+       "host": "Club Balattou / Festival International Nuits d'Afrique",
+       "venue": "Club Balattou, 4372 boul. Saint-Laurent, Montréal",
+       "startTime": "21:00",
+       "endTime": "",
+       "timeLabel": "21 h",
+       "price": "35 $",
+       "note": "Réveillon 18 ans et plus : rythmes griots de Lasso, repas ouest-africain, puis soirée dansante tropicale.",
+       "sourceUrl": "https://www.festivalnuitsdafrique.com/concerts/bal-de-reveillon-a-la-tropicale-4/",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "danse",
+        "musique"
+       ],
+       "dance": true,
+       "imageUrl": "https://www.festivalnuitsdafrique.com/wp-content/uploads/2026/12/NA_a-la-UNE_1500-x-465-px_Bal-de-reveillon-a-la-tropicale.jpg",
+       "id": ""
+      },
+      {
+       "date": "2026-12-31",
        "title": "CÉLÉBRATION 2027 NYE",
        "host": "Club Electric Avenue",
        "venue": "Club Electric av., 1476 rue Crescent, Montréal",
@@ -8984,6 +9084,48 @@
       },
       {
        "date": "2026-12-31",
+       "title": "DJ Nights at Bootlegger — édition Nouvel An",
+       "host": "Bar Bootlegger",
+       "venue": "Bar Bootlegger, 3481 boulevard Saint-Laurent, 2e étage, Montréal",
+       "startTime": "21:00",
+       "endTime": "03:00",
+       "timeLabel": "21 h – 3 h",
+       "price": "Gratuit",
+       "note": "Soirée DJ du Nouvel An, funk, soul, hip-hop et house ; réservation recommandée.",
+       "sourceUrl": "https://mtltimes.ca/event/dj-nights-at-bootlegger-free-entry-fridays-saturdays-new-years-eve/",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": "https://mtltimes.ca/wp-content/uploads/2026/12/bootlegger-dj-1024x512.jpg",
+       "id": ""
+      },
+      {
+       "date": "2026-12-31",
+       "title": "Happy New Year 2027 at Kawalees",
+       "host": "Kawalees",
+       "venue": "Kawalees, 5175A av. du Parc, Montréal",
+       "startTime": "21:00",
+       "endTime": "02:30",
+       "timeLabel": "21 h – 2 h 30",
+       "price": "79,68 $",
+       "note": "Réveillon : Estroubia, Hayssam Attieh, Tala Zaino et DJ Mina; portes 20 h, nourriture et boissons à la carte non incluses.",
+       "sourceUrl": "https://www.eventbrite.ca/e/happy-new-year-2027-at-kawalees-tickets-2007023984766",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2026-12-31",
        "title": "Nouvel An avec Les Royal Pickles",
        "host": "Cabaret Lion d'Or",
        "venue": "Cabaret Lion d'Or, 1676 rue Ontario Est, Montréal",
@@ -9023,6 +9165,27 @@
        ],
        "imageUrl": "https://www.qidigo.com/uploads/org/46/medias/87800861-df4c-4f6b-b39f-aec70d63a70f.png",
        "id": 3653
+      },
+      {
+       "date": "2026-12-31",
+       "title": "Party du nouvel an 2027 — Bar le Jockey",
+       "host": "Bar le Jockey",
+       "venue": "Bar le Jockey, 1309 rue Saint-Zotique Est, Montréal",
+       "startTime": "21:00",
+       "endTime": "03:00",
+       "timeLabel": "21 h – 3 h",
+       "price": "Entrée gratuite sans billet (sans open bar) ; open bar 35 $ à 45 $ selon la date d'achat",
+       "note": "Soirée du Nouvel An avec le duo Danny Dépanneur ; entrée gratuite sans open bar, billets open bar en option.",
+       "sourceUrl": "https://www.canadaeventspot.com/events/montreal/party-du-nouvel-an-2027-dec-31-2026",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": "https://canadaeventspot.com/storage/events/41897/hero.webp",
+       "id": ""
       },
       {
        "date": "2026-12-31",
@@ -9151,6 +9314,27 @@
        "id": 3658
       },
       {
+       "date": "2026-12-31",
+       "title": "Nouvel An BSX — Bassix NYE 2027",
+       "host": "Bassix Sound System",
+       "venue": "Bâtiment 7 - Espace Tapage, 1900 rue Le Ber, Montréal",
+       "startTime": "22:00",
+       "endTime": "06:00",
+       "timeLabel": "22 h – 6 h",
+       "price": "",
+       "note": "Soirée bass music du Nouvel An avec Dinzy, Dark Room Collective et les résidents Bassix ; capacité limitée, bar sur place.",
+       "sourceUrl": "https://www.canadaeventspot.com/events/montreal/nouvel-an-bsx-nye-2027-dec-31-2026",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": "https://canadaeventspot.com/storage/events/41900/hero.webp",
+       "id": ""
+      },
+      {
        "id": 3939,
        "date": "2026-12-31",
        "title": "NYE 27 NOCHE DE CASINO",
@@ -9170,27 +9354,6 @@
         "danse"
        ],
        "imageUrl": ""
-      },
-      {
-       "date": "2026-12-31",
-       "title": "SAT NYE 2026 (ALL NIGHT)",
-       "host": "Société des arts technologiques",
-       "venue": "SAT, 1201 boul. Saint-Laurent, Montréal",
-       "startTime": "22:00",
-       "endTime": "06:00",
-       "timeLabel": "22 h – 6 h",
-       "price": "dès 28,71 $",
-       "note": "House, techno et bass sur deux étages jusqu'à 6 h : Ben UFO, Objekt, Jump Source, Frankie Teardrop, Odile Myrtil, Djeity, Laurence Matte et Lia Plutonic; projections 360° sous le dôme.",
-       "sourceUrl": "https://www.quartierdesspectacles.com/fr/activites-et-evenements/sat-nye-2026-all-night",
-       "category": "groupe",
-       "tags": [
-        "party",
-        "musique",
-        "danse"
-       ],
-       "dance": true,
-       "imageUrl": "https://cms.quartierdesspectacles.com/files/images/vitrine/_2000x1333_crop_center-center_none/917650/1cf6dc0c-a0bb-59e9-9bcd-f98759b908c4.webp",
-       "id": 3659
       },
       {
        "id": 3525,
@@ -9345,6 +9508,66 @@
      "dayName": "Vendredi",
      "isWeekend": false,
      "events": [
+      {
+       "date": "2027-01-01",
+       "title": "La Grande Roue de Montréal",
+       "host": "La Grande Roue de Montréal",
+       "venue": "La Grande Roue de Montréal, 362 rue de la Commune Est, Montréal",
+       "startTime": "10:00",
+       "endTime": "",
+       "timeLabel": "dès 10 h",
+       "price": "29,50 $ adulte, 24 $ étudiant (plus taxes)",
+       "note": "Grande roue de 60 m ouverte 365 jours par année, cabines fermées et climatisées, tour d'environ 18 minutes. Horaire des Fêtes à confirmer sur place.",
+       "sourceUrl": "https://montrealinsider.com/attractions/old-port",
+       "category": "groupe",
+       "tags": [
+        "plein-air",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2027-01-01",
+       "title": "Sentier des patineurs — parc Jean-Drapeau",
+       "host": "Société du parc Jean-Drapeau",
+       "venue": "Parc Jean-Drapeau, 1, circuit Gilles-Villeneuve, Montréal",
+       "startTime": "10:00",
+       "endTime": "23:00",
+       "timeLabel": "10 h – 23 h",
+       "price": "",
+       "note": "Sentier de patinage réfrigéré et patinoire naturelle, ouverts jusqu'au 7 mars 2027. Location d'équipement sur place.",
+       "sourceUrl": "https://www.parcjeandrapeau.com/en/skaters-trail-skating-rink-ice-skate-activity-winter-montreal/",
+       "category": "groupe",
+       "tags": [
+        "plein-air",
+        "sport"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2027-01-01",
+       "title": "Midilonga du jour de l'An — Las Piernas",
+       "host": "Las Piernas école de tango",
+       "venue": "Las Piernas école de tango, 2019 rue Moreau, local 218, Montréal",
+       "startTime": "12:00",
+       "endTime": "16:00",
+       "timeLabel": "12 h – 16 h",
+       "price": "15 $",
+       "note": "Milonga de jour du Nouvel An avec DJ Jean-Guy. Lieu indiqué à confirmer sur la billetterie.",
+       "sourceUrl": "https://www.thepos.co/tickets/80n270101001",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "social"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
+      },
       {
        "date": "2027-01-01",
        "title": "Patinoire de l'esplanade Tranquille — jour de l'An",
@@ -9510,6 +9733,27 @@
        "id": 3670
       },
       {
+       "date": "2027-01-01",
+       "title": "Frost & Fire : New Year's Day Recovery Party",
+       "host": "Collectif MTL",
+       "venue": "Collectif MTL, Salle Carnegie, 397A rue Sainte-Catherine Ouest, suite 202, Montréal",
+       "startTime": "20:00",
+       "endTime": "01:00",
+       "timeLabel": "20 h – 1 h",
+       "price": "15 $ (lève-tôt)",
+       "note": "Lounge d'hiver du jour de l'An, musique relax et deux bars. Horaire de l'en-tête billetterie ; le texte de la page indique 21 h à 4 h.",
+       "sourceUrl": "https://www.tickettailor.com/events/firefrost/2512485",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
        "id": "",
        "date": "2027-01-01",
        "title": "KOMPA MEET CARIBBEAN — RNB Meets the Caribbean",
@@ -9613,6 +9857,27 @@
        ],
        "dance": true,
        "imageUrl": "https://cdn-az.allevents.in/events10/banners/e20c80e0-f931-11f1-9647-0fa87a1e5484-rimg-w592-h740-dc080808-gmir.jpg"
+      },
+      {
+       "date": "2027-01-01",
+       "title": "FIRST CLASS — Toast to the New Year 2027",
+       "host": "Dte. (Down to Earth) / PlayBlack",
+       "venue": "Muzique, 3781 boul. Saint-Laurent, Montréal",
+       "startTime": "22:00",
+       "endTime": "03:00",
+       "timeLabel": "22 h – 3 h",
+       "price": "0 $ à 23 $",
+       "note": "Party du jour de l'An avec DJ Waklexx et invités; guestlist gratuite avant 23 h, early bird 12 $, admission générale 23 $.",
+       "sourceUrl": "https://allevents.in/montr%C3%A9al/first-class/100002006913404016",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "danse",
+        "musique"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
       }
      ]
     },
@@ -9767,23 +10032,25 @@
        "id": 3677
       },
       {
-       "id": 3437,
        "date": "2027-01-02",
-       "title": "🏐 SEMI COMPETITIVE VOLLEYBALL - Saturday 6-8 PM - St Henri FIRE STATION",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "Centre Saint-Henri, 530 rue du Couvent, Montréal",
+       "title": "The Rhythm of Cabaret",
+       "host": "Cabaret Lion d'Or",
+       "venue": "Cabaret Lion d'Or, 1676 rue Ontario Est, Montréal",
        "startTime": "18:00",
-       "endTime": "20:00",
-       "timeLabel": "18 h – 20 h",
-       "price": "Prix à confirmer sur Meetup",
-       "note": "Volleyball semi-compétitif, niveau intermédiaire; expérience requise.",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317197039/",
+       "endTime": "19:15",
+       "timeLabel": "18 h – 19 h 15",
+       "price": "30 $ à 180 $",
+       "note": "Spectacle de danse jazz et cabaret inspiré de Bob Fosse, Chicago, Moulin Rouge et Burlesque. Première représentation.",
+       "sourceUrl": "https://www.canadaeventspot.com/events/montreal/the-rhythm-of-cabaret-jan-2-2027",
        "category": "groupe",
-       "dance": false,
        "tags": [
-        "sport"
+        "danse",
+        "musique",
+        "arts"
        ],
-       "imageUrl": "img/insta/3437.jpg"
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "date": "2027-01-02",
@@ -9929,27 +10196,6 @@
       },
       {
        "date": "2027-01-02",
-       "title": "LaFête 2027 — Milonga hybride (Quinteto Nuevo)",
-       "host": "Projet Tango / Studio Tango Montréal",
-       "venue": "Studio Tango Montréal, 7755 boul. Saint-Laurent, #200, Montréal",
-       "startTime": "20:30",
-       "endTime": "02:00",
-       "timeLabel": "20 h 30 – 2 h",
-       "price": "42–52 $ selon la date d'achat",
-       "note": "Ensemble Quinteto Nuevo (répertoire Piazzolla) + DJ Bruno Afonso; rabais 2 $ comptant/Interac/débit.",
-       "sourceUrl": "https://studiotango.ca/la-fete-fr",
-       "category": "groupe",
-       "dance": true,
-       "tags": [
-        "danse",
-        "musique",
-        "social"
-       ],
-       "imageUrl": "img/insta/3684.png",
-       "id": 3684
-      },
-      {
-       "date": "2027-01-02",
        "title": "KIZ ME Montréal",
        "host": "Latin Groove",
        "venue": "Latin Groove, 372 rue Sainte-Catherine Ouest, #520, Montréal",
@@ -9968,6 +10214,27 @@
        ],
        "imageUrl": "img/insta/3685.webp",
        "id": 3685
+      },
+      {
+       "date": "2027-01-02",
+       "title": "The Rhythm of Cabaret",
+       "host": "Cabaret Lion d'Or",
+       "venue": "Le Lionceau, 1690 rue Ontario Est, Montréal",
+       "startTime": "21:00",
+       "endTime": "",
+       "timeLabel": "21 h",
+       "price": "30 $",
+       "note": "Spectacle de danse jazz et cabaret inspiré de Bob Fosse, Chicago, Moulin Rouge et Burlesque. Deuxième représentation, au Lionceau.",
+       "sourceUrl": "https://poudingchomeur.com/en/event/the-rhythm-of-cabaret-2027-01-02",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "musique",
+        "arts"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "id": "",
@@ -10060,26 +10327,6 @@
        "id": 3688
       },
       {
-       "date": "2027-01-03",
-       "title": "Westie Café — West Coast Swing",
-       "host": "Westie Montréal",
-       "venue": "Studio Sonya Danse, 3429 rue Notre-Dame Ouest, Montréal",
-       "startTime": "13:00",
-       "endTime": "16:00",
-       "timeLabel": "13 h – 16 h",
-       "price": "Intro gratuite",
-       "note": "Cours d'introduction gratuit 13 h – 14 h, danse sociale 14 h – 16 h, café et petit-déjeuner, enfants bienvenus.",
-       "sourceUrl": "https://en.westiemontreal.com/event-details/cours-gratuit-de-west-coast-swing-au-westie-cafe-2027-01-03-13-00",
-       "category": "groupe",
-       "dance": true,
-       "tags": [
-        "danse",
-        "social"
-       ],
-       "imageUrl": "img/insta/3689.jpg",
-       "id": 3689
-      },
-      {
        "id": 3830,
        "date": "2027-01-03",
        "title": "6 COURTS - BADMINTON - Sunday 2-4 PM DIMANCHE - ECOLE DES METIERS St henri",
@@ -10117,6 +10364,27 @@
        "dance": false,
        "imageUrl": "https://assets.tohu.ca/production/files/_1200x630_crop_center-center_82_none_ns/TH26-27_1920X1080_OZ.png?mtime=1783779863",
        "id": 3690
+      },
+      {
+       "date": "2027-01-03",
+       "title": "Contra Dance — ContraMontreal",
+       "host": "ContraMontreal",
+       "venue": "Patro Villeray, 7355 avenue Christophe-Colomb, Montréal",
+       "startTime": "14:30",
+       "endTime": "17:30",
+       "timeLabel": "14 h 30 – 17 h 30",
+       "price": "8 $ minimum, 15 $ à 20 $ suggéré",
+       "note": "Cours d'introduction 14 h 30 – 15 h, danse contra avec musique live, salle 1.02.",
+       "sourceUrl": "https://www.contramontreal.org/",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "social",
+        "musique"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "date": "2027-01-03",
@@ -10284,6 +10552,26 @@
       },
       {
        "date": "2027-01-03",
+       "title": "Milonga du dimanche — Las Piernas",
+       "host": "Las Piernas école de tango",
+       "venue": "Las Piernas école de tango, 2019 rue Moreau, local 218, Montréal",
+       "startTime": "19:15",
+       "endTime": "23:00",
+       "timeLabel": "19 h 15 – 23 h",
+       "price": "15 $",
+       "note": "Milonga du dimanche avec DJ John.",
+       "sourceUrl": "https://lepointdevente.com/billets/80n270103001",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "social"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2027-01-03",
        "title": "Robert en CharleboisScope 2",
        "host": "La Tribu",
        "venue": "Salle Wilfrid-Pelletier, Place des Arts, 175 rue Sainte-Catherine Ouest, Montréal",
@@ -10313,7 +10601,7 @@
    "rangeLabel": "Du lundi 4 janvier au dimanche 10 janvier",
    "shortLabel": "4 janv. – 10 janv.",
    "windowStart": "2027-01-04",
-   "lastRefreshAt": "2026-12-20T07:40:18-05:00",
+   "lastRefreshAt": "2026-12-20T11:45:19-05:00",
    "allWeek": [],
    "days": [
     {
@@ -10321,6 +10609,26 @@
      "dayName": "Lundi",
      "isWeekend": false,
      "events": [
+      {
+       "date": "2027-01-04",
+       "title": "MASSA Winter 2027 Mock Interviews — simulations d'entrevue",
+       "host": "MASSA Concordia (@massaconcordia)",
+       "venue": "",
+       "startTime": "09:00",
+       "endTime": "17:00",
+       "timeLabel": "9 h – 17 h",
+       "price": "",
+       "note": "Simulations d'entrevue avec de vrais recruteurs, du 4 au 8 janvier, 9 h à 17 h. Candidature avant le 21 décembre via le Linktree de MASSA. Lieu non précisé dans la publication.",
+       "sourceUrl": "https://www.instagram.com/p/Dgpu6EOxnEy/",
+       "category": "asso",
+       "tags": [
+        "etudes",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
       {
        "date": "2027-01-04",
        "title": "Séance d'orientation internationale — baccalauréat, année préparatoire et échanges (en français)",
@@ -10423,6 +10731,25 @@
       },
       {
        "date": "2027-01-04",
+       "title": "Canadiens de Montréal c. Chicago Blackhawks",
+       "host": "Canadiens de Montréal",
+       "venue": "Centre Bell, 1909, av. des Canadiens-de-Montréal, Montréal",
+       "startTime": "19:30",
+       "endTime": "",
+       "timeLabel": "19 h 30",
+       "price": "",
+       "note": "Match de saison régulière de la LNH au Centre Bell.",
+       "sourceUrl": "https://centrebell.ca/fr/evenements?vue=grille",
+       "category": "groupe",
+       "tags": [
+        "sport"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2027-01-04",
        "title": "LES LUNDIS — Théâtre Sainte-Catherine",
        "host": "Théâtre Sainte-Catherine",
        "venue": "Théâtre Sainte-Catherine, 264 rue Sainte-Catherine Est, Montréal",
@@ -10489,7 +10816,7 @@
        "endTime": null,
        "timeLabel": "Horaire à venir",
        "price": null,
-       "note": "Carnaval étudiant de la Faculté de droit, du 4 au 8 janvier ; programmation détaillée à venir.",
+       "note": "Carnaval étudiant de la Faculté de droit, du 4 au 8 janvier, thématique Jet Set Airlines. Billets en vente dès le 21 décembre.",
        "sourceUrl": "https://www.instagram.com/reel/DfckxSXPpIs/",
        "category": "asso",
        "tags": [
@@ -10858,6 +11185,27 @@
       },
       {
        "date": "2027-01-06",
+       "title": "Émile Beshwaty — freestyle sur glace",
+       "host": "Partenariat du Quartier des spectacles",
+       "venue": "Esplanade Tranquille, 1442 rue Clark, Montréal",
+       "startTime": "17:30",
+       "endTime": "",
+       "timeLabel": "17 h 30 et 19 h 30",
+       "price": "Gratuit",
+       "note": "Courts numéros de patinage freestyle les mercredis, entre sport, danse et expression artistique, sur la patinoire de l'esplanade Tranquille.",
+       "sourceUrl": "https://www.westmountmag.ca/esplanade-tranquille-skating-ring-lumino/",
+       "category": "groupe",
+       "tags": [
+        "sport",
+        "danse",
+        "plein-air"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2027-01-06",
        "title": "Wednesday Mafia | Social Deduction Game Night",
        "host": "Montreal Social Deduction Game Nights | Classic Mafia",
        "venue": "Union Française, 429 av. Viger Est, Montréal",
@@ -10875,6 +11223,26 @@
        "dance": false,
        "imageUrl": "img/insta/3721.jpg",
        "id": 3721
+      },
+      {
+       "date": "2027-01-06",
+       "title": "Mercredis joueurs — Tiers-Lieu Montréal",
+       "host": "Multi-activités au Tiers-Lieu Montréal",
+       "venue": "Tiers Lieu Montréal, 5031 rue Saint-Denis, Montréal",
+       "startTime": "18:30",
+       "endTime": "21:30",
+       "timeLabel": "18 h 30 – 21 h 30",
+       "price": "5 $",
+       "note": "Jeux de société, sans réservation, accueil des nouveaux joueurs 19 h – 20 h.",
+       "sourceUrl": "https://www.meetup.com/multiactivites-au-tiers-lieu-montreal/events/317866979/",
+       "category": "groupe",
+       "tags": [
+        "jeux",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "date": "2027-01-06",
@@ -10913,6 +11281,25 @@
        ],
        "imageUrl": "https://res.cloudinary.com/villemontreal/image/upload/w_1200,h_630,c_fill/f_auto,dpr_auto,q_auto/v1/portail/m7kfwlc7k5qfctev0e2n.jpg",
        "id": 3723
+      },
+      {
+       "date": "2027-01-06",
+       "title": "Canadiens de Montréal c. Boston Bruins",
+       "host": "Canadiens de Montréal",
+       "venue": "Centre Bell, 1909, av. des Canadiens-de-Montréal, Montréal",
+       "startTime": "19:30",
+       "endTime": "",
+       "timeLabel": "19 h 30",
+       "price": "",
+       "note": "Match de saison régulière de la LNH au Centre Bell.",
+       "sourceUrl": "https://centrebell.ca/fr/evenements?vue=grille",
+       "category": "groupe",
+       "tags": [
+        "sport"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "date": "2027-01-06",
@@ -11085,6 +11472,26 @@
       },
       {
        "date": "2027-01-07",
+       "title": "Soirée réseautage pour la communauté étudiante internationale",
+       "host": "Services à la vie étudiante de l'UdeM",
+       "venue": "Pavillon Jean-Coutu, Agora Morris-et-Rosalind-Goodman, 2940 chemin de Polytechnique, Montréal",
+       "startTime": "17:00",
+       "endTime": "19:00",
+       "timeLabel": "17 h – 19 h",
+       "price": "",
+       "note": "Rentrée UdeM : rencontre des personnes étudiantes internationales, quiz interactif et prix de présence; inscription en cours.",
+       "sourceUrl": "https://vieetudiante.umontreal.ca/activites/soiree-reseautage-pour-la-communaute-etudiante-internationale/16675",
+       "category": "asso",
+       "tags": [
+        "social",
+        "etudes"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2027-01-07",
        "title": "Jeudis country — patinoire de l'esplanade Tranquille",
        "host": "Quartier des spectacles",
        "venue": "Esplanade Tranquille, 1442 rue Clark, Montréal",
@@ -11246,6 +11653,26 @@
        "id": 3736
       },
       {
+       "date": "2027-01-07",
+       "title": "Blues Social — Cat's Corner",
+       "host": "Communauté Cat's Corner",
+       "venue": "Communauté Cat's Corner, 1956 rue Frontenac, Montréal",
+       "startTime": "20:30",
+       "endTime": "",
+       "timeLabel": "dès 20 h 30",
+       "price": "",
+       "note": "Soirée de danse sociale blues, un jeudi sur deux en 2027. Gratuite avec le cours de blues juste avant.",
+       "sourceUrl": "https://quartiercultureldesfaubourgs.ca/evenements/portes-ouvertes-cats-corner/",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "social"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
        "id": 3439,
        "date": "2027-01-07",
        "title": "⚽️ SOCCER FUTSAL - JFK St Michel JEUDI 8:30 - 10:30 PM - THURSDAY 5 VS 5 $13",
@@ -11311,6 +11738,46 @@
        "dance": false,
        "imageUrl": "img/insta/3737.jpg",
        "id": 3737
+      },
+      {
+       "date": "2027-01-08",
+       "title": "Ski Trip 2027 — MDSA",
+       "host": "MDSA (McGill)",
+       "venue": "Mont-Tremblant, Mont-Tremblant",
+       "startTime": "10:30",
+       "endTime": "",
+       "timeLabel": "10 h 30",
+       "price": "à partir de 218,81 $",
+       "note": "Voyage de ski du 8 au 10 janvier à Mont-Tremblant.",
+       "sourceUrl": "https://evelya.co/en/mc-gill-university/mdsa/ski-trip-2027-7062",
+       "category": "asso",
+       "tags": [
+        "plein-air",
+        "sport"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2027-01-08",
+       "title": "Midi-Milonga — Las Piernas",
+       "host": "Las Piernas école de tango",
+       "venue": "Las Piernas école de tango, 2019 rue Moreau, local 218, Montréal",
+       "startTime": "12:00",
+       "endTime": "16:00",
+       "timeLabel": "12 h – 16 h",
+       "price": "15 $",
+       "note": "Milonga de jour du vendredi.",
+       "sourceUrl": "https://laspiernastango.ca/accueil/",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "social"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "date": "2027-01-08",
@@ -11413,25 +11880,6 @@
        "id": 3742
       },
       {
-       "id": 3975,
-       "date": "2027-01-08",
-       "title": "🏐2 COURTS VOLLEYBALL - Friday 730 - 930 PM VENDREDI - ECOLE DES METIERS $13",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "École des Métiers du Sud-Ouest-de-Montréal, 717 rue Saint-Ferdinand, Montréal",
-       "startTime": "19:30",
-       "endTime": "21:30",
-       "timeLabel": "19 h 30 – 21 h 30",
-       "price": "13 $",
-       "note": "Volleyball intérieur ouvert du vendredi, inscription sur la page Meetup de l'instance.",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317811817/",
-       "category": "groupe",
-       "dance": false,
-       "tags": [
-        "sport"
-       ],
-       "imageUrl": "img/insta/3975.jpg"
-      },
-      {
        "id": 3943,
        "date": "2027-01-08",
        "title": "Débarque de ton divan, le plancher t'attend! — soirée danse en ligne Wild Fox Country",
@@ -11511,6 +11959,25 @@
        "dance": false,
        "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/LOTR_ROTK_2400x1035.jpg?mtime=1766435061",
        "id": 3745
+      },
+      {
+       "id": 3975,
+       "date": "2027-01-08",
+       "title": "🏐2 COURTS VOLLEYBALL - Friday 730 - 930 PM VENDREDI - ECOLE DES METIERS $13",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École des Métiers du Sud-Ouest-de-Montréal, 717 rue Saint-Ferdinand, Montréal",
+       "startTime": "19:30",
+       "endTime": "21:30",
+       "timeLabel": "19 h 30 – 21 h 30",
+       "price": "13 $",
+       "note": "Volleyball intérieur ouvert du vendredi, inscription sur la page Meetup de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317811817/",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "sport"
+       ],
+       "imageUrl": "img/insta/3975.jpg"
       },
       {
        "id": 3493,
@@ -11693,26 +12160,6 @@
       },
       {
        "date": "2027-01-08",
-       "title": "La Noche TIPICA Bachata",
-       "host": "TIPICA",
-       "venue": "Espace 215, 215 rue Jean-Talon Ouest, 3e étage, Montréal",
-       "startTime": "21:00",
-       "endTime": "00:00",
-       "timeLabel": "21 h – 0 h",
-       "price": "12 $",
-       "note": "Soirée bachata traditionnelle du vendredi.",
-       "sourceUrl": "https://www.bachataworld.com/events/la-noche-tipica-bachata-montreal-2026-12-04",
-       "category": "groupe",
-       "dance": true,
-       "tags": [
-        "danse",
-        "social"
-       ],
-       "imageUrl": "https://www.bachataworld.com/events/la-noche-tipica-bachata-montreal-2026-12-04/opengraph-image?3e01aa2ab64235be",
-       "id": 3750
-      },
-      {
-       "date": "2027-01-08",
        "title": "Soirée La Gozadera",
        "host": "Latin Groove",
        "venue": "Montreal Palladium, 372 rue Sainte-Catherine Ouest, #516, Montréal",
@@ -11750,6 +12197,26 @@
         "musique"
        ],
        "imageUrl": ""
+      },
+      {
+       "date": "2027-01-08",
+       "title": "La Noche TIPICA Bachata",
+       "host": "TIPICA",
+       "venue": "Espace 215, 215 rue Jean-Talon Ouest, 3e étage, Montréal",
+       "startTime": "21:10",
+       "endTime": "00:00",
+       "timeLabel": "21 h 10 – 0 h",
+       "price": "12 $",
+       "note": "Soirée bachata traditionnelle du vendredi, session d’hiver 2027.",
+       "sourceUrl": "https://happeningnext.com/event/nouvelle-session-tipica-bachata-2027-eid3a0edcotpb",
+       "category": "groupe",
+       "dance": true,
+       "tags": [
+        "danse",
+        "social"
+       ],
+       "imageUrl": "https://www.bachataworld.com/events/la-noche-tipica-bachata-montreal-2026-12-04/opengraph-image?3e01aa2ab64235be",
+       "id": 3750
       },
       {
        "id": "",
@@ -11882,26 +12349,6 @@
        "id": 3754
       },
       {
-       "id": 3440,
-       "date": "2027-01-09",
-       "title": "🏐 INDOOR VOLLEYBALL - SAMEDI 4-6 PM SATURDAY St-Henri FIRE STATION",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "Centre Saint-Henri, 530 rue du Couvent, Montréal",
-       "startTime": "16:00",
-       "endTime": "18:00",
-       "timeLabel": "16 h – 18 h",
-       "price": "10 $",
-       "note": "Volleyball intérieur du samedi après-midi, partie amicale ouverte à tous.",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/gbmqxtykccbmb/",
-       "category": "groupe",
-       "dance": false,
-       "tags": [
-        "sport",
-        "social"
-       ],
-       "imageUrl": "img/insta/3440.jpg"
-      },
-      {
        "date": "2027-01-09",
        "title": "Japanese Tea Time / 日本語ティータイム",
        "host": "Language Tea Time",
@@ -11939,6 +12386,26 @@
         "social"
        ],
        "imageUrl": "img/insta/3496.jpg"
+      },
+      {
+       "id": 3440,
+       "date": "2027-01-09",
+       "title": "🏐 INDOOR VOLLEYBALL - SAMEDI 4-6 PM SATURDAY St-Henri FIRE STATION",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "Centre Saint-Henri, 530 rue du Couvent, Montréal",
+       "startTime": "16:00",
+       "endTime": "18:00",
+       "timeLabel": "16 h – 18 h",
+       "price": "10 $",
+       "note": "Volleyball intérieur du samedi après-midi, partie amicale ouverte à tous.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/gbmqxtykccbmb/",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "sport",
+        "social"
+       ],
+       "imageUrl": "img/insta/3440.jpg"
       },
       {
        "id": 3441,
@@ -11998,6 +12465,46 @@
        "dance": false,
        "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/2025_Architectures_2400x1035.jpg?mtime=1761061779",
        "id": 3757
+      },
+      {
+       "date": "2027-01-09",
+       "title": "Canadiens de Montréal c. Pittsburgh Penguins",
+       "host": "Canadiens de Montréal",
+       "venue": "Centre Bell, 1909, av. des Canadiens-de-Montréal, Montréal",
+       "startTime": "19:00",
+       "endTime": "",
+       "timeLabel": "19 h",
+       "price": "",
+       "note": "Match de saison régulière de la LNH au Centre Bell.",
+       "sourceUrl": "https://centrebell.ca/fr/evenements?vue=grille",
+       "category": "groupe",
+       "tags": [
+        "sport"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2027-01-09",
+       "title": "Gala de la Fête du Printemps",
+       "host": "Alliance des Associations Chinoises du Québec",
+       "venue": "Théâtre Maisonneuve, Place des Arts, 175 rue Sainte-Catherine Ouest, Montréal",
+       "startTime": "19:00",
+       "endTime": "22:00",
+       "timeLabel": "19 h – 22 h",
+       "price": "55 $ à 80 $ taxes et frais inclus",
+       "note": "Gala du Nouvel An chinois : danse classique et folklorique chinoise, chant et musique instrumentale, en français et en mandarin.",
+       "sourceUrl": "https://www.placedesarts.com/evenement/gala-de-la-fete-du-printemps",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "musique",
+        "arts"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "date": "2027-01-09",
@@ -12586,6 +13093,26 @@
        "id": 3540
       },
       {
+       "date": "2027-01-10",
+       "title": "Milonga du dimanche — Las Piernas",
+       "host": "Las Piernas école de tango",
+       "venue": "Las Piernas école de tango, 2019 rue Moreau, local 218, Montréal",
+       "startTime": "19:15",
+       "endTime": "23:00",
+       "timeLabel": "19 h 15 – 23 h",
+       "price": "15 $",
+       "note": "Milonga hebdomadaire du dimanche soir.",
+       "sourceUrl": "https://laspiernastango.ca/accueil/",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "social"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
        "id": 3533,
        "date": "2027-01-10",
        "title": "Keenan Trevon: Flowers After Dark Tour",
@@ -12654,7 +13181,7 @@
    "rangeLabel": "Du lundi 11 janvier au dimanche 17 janvier",
    "shortLabel": "11 janv. – 17 janv.",
    "windowStart": "2027-01-11",
-   "lastRefreshAt": "2026-12-20T07:40:18-05:00",
+   "lastRefreshAt": "2026-12-20T11:45:19-05:00",
    "allWeek": [],
    "days": [
     {
@@ -12864,6 +13391,46 @@
        "dance": false,
        "imageUrl": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/932340509_18661728313006943_2439280045092002211_n.jpg?stp=c510.0.1530.1530a_dst-jpg_e35_s640x640_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=n_rsuGW19XYQ7kNvwFIHhJm&_nc_oc=Ado_Tqr3EKMtjcCXif4kA_muRQXv5yrGi0aLoZ_X8-3m9-AYxlQfIgKk5LrYl9v5I0c&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_gid=js9EdFuDyRcexmFX6Kbo8w&_nc_ss=7b70f&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWmHLHW-C3PBn-qugZl-eNQEXqm1ZcGvo8c-lj-_mNevg&oe=6B1FEEBC",
        "id": 3783
+      },
+      {
+       "date": "2027-01-12",
+       "title": "Classe d'essai — Jeu théâtral",
+       "host": "Services à la vie étudiante de l'UdeM",
+       "venue": "Pavillon J.-A.-DeSève, local A-6300, 2332 boul. Édouard-Montpetit, Montréal",
+       "startTime": "17:30",
+       "endTime": "18:30",
+       "timeLabel": "17 h 30 – 18 h 30",
+       "price": "",
+       "note": "Classe d'essai de l'atelier Jeu théâtral des ateliers culturels de l'UdeM, avec Marie-Maude Fleury Labelle.",
+       "sourceUrl": "https://vieetudiante.umontreal.ca/activites/classe-dessai-jeu-theatral/16656",
+       "category": "asso",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2027-01-12",
+       "title": "Classe d'essai — Photographie en studio",
+       "host": "Services à la vie étudiante de l'UdeM",
+       "venue": "Pavillon J.-A.-DeSève, local C-6520, 2332 boul. Édouard-Montpetit, Montréal",
+       "startTime": "17:30",
+       "endTime": "19:00",
+       "timeLabel": "17 h 30 – 19 h",
+       "price": "",
+       "note": "Classe d'essai de l'atelier Photographie en studio des ateliers culturels de l'UdeM, avec Gaétan Villandré.",
+       "sourceUrl": "https://vieetudiante.umontreal.ca/activites/classe-dessai-photographie-en-studio/16683",
+       "category": "asso",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "date": "2027-01-12",
@@ -13129,6 +13696,27 @@
        "venue": "Stewart Athletic Complex, campus Macdonald de McGill, 21111 chemin Lakeshore, Sainte-Anne-de-Bellevue",
        "imageUrl": "img/insta/3793.jpg",
        "id": 3793
+      },
+      {
+       "date": "2027-01-13",
+       "title": "Émile Beshwaty — freestyle sur glace",
+       "host": "Partenariat du Quartier des spectacles",
+       "venue": "Esplanade Tranquille, 1442 rue Clark, Montréal",
+       "startTime": "17:30",
+       "endTime": "",
+       "timeLabel": "17 h 30 et 19 h 30",
+       "price": "Gratuit",
+       "note": "Courts numéros de patinage freestyle les mercredis, entre sport, danse et expression artistique, sur la patinoire de l'esplanade Tranquille.",
+       "sourceUrl": "https://www.westmountmag.ca/esplanade-tranquille-skating-ring-lumino/",
+       "category": "groupe",
+       "tags": [
+        "sport",
+        "danse",
+        "plein-air"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "date": "2027-01-13",
@@ -13588,6 +14176,25 @@
        "imageUrl": "img/insta/3258.jpg"
       },
       {
+       "id": 3269,
+       "date": "2027-01-14",
+       "title": "L'expérience AURA — basilique Notre-Dame",
+       "host": "Basilique Notre-Dame de Montréal",
+       "venue": "Basilique Notre-Dame de Montréal, 110 rue Notre-Dame Ouest, Montréal",
+       "startTime": "18:00",
+       "endTime": null,
+       "timeLabel": "18 h",
+       "price": "Dès 36 $",
+       "note": "Expérience immersive de sons et lumières signée Moment Factory au cœur de la basilique.",
+       "sourceUrl": "https://feverup.com/m/134291?thm=156",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "arts"
+       ],
+       "imageUrl": "img/insta/3269.jpg"
+      },
+      {
        "id": 3535,
        "date": "2027-01-14",
        "title": "Les Jeudis P(l)atine — patinoire de la TOHU",
@@ -13607,25 +14214,6 @@
         "sport"
        ],
        "imageUrl": "img/insta/3535.jpg"
-      },
-      {
-       "id": 3269,
-       "date": "2027-01-14",
-       "title": "L'expérience AURA — basilique Notre-Dame",
-       "host": "Basilique Notre-Dame de Montréal",
-       "venue": "Basilique Notre-Dame de Montréal, 110 rue Notre-Dame Ouest, Montréal",
-       "startTime": "18:00",
-       "endTime": null,
-       "timeLabel": "18 h",
-       "price": "Dès 36 $",
-       "note": "Expérience immersive de sons et lumières signée Moment Factory au cœur de la basilique.",
-       "sourceUrl": "https://feverup.com/m/134291?thm=156",
-       "category": "groupe",
-       "dance": false,
-       "tags": [
-        "arts"
-       ],
-       "imageUrl": "img/insta/3269.jpg"
       },
       {
        "id": 3475,
@@ -13666,6 +14254,26 @@
         "bouffe"
        ],
        "imageUrl": ""
+      },
+      {
+       "date": "2027-01-14",
+       "title": "Soirée réseautage CLÉE — Hiver",
+       "host": "CLÉE (Polytechnique Montréal)",
+       "venue": "Polytechnique Montréal, 2500 chemin de Polytechnique, Montréal",
+       "startTime": "18:30",
+       "endTime": "",
+       "timeLabel": "18 h 30",
+       "price": "Gratuit",
+       "note": "Soirée de réseautage d’hiver du CLÉE.",
+       "sourceUrl": "https://evelya.co/polytechnique-de-montreal/clee/soiree-reseautage-clee-hiver-8997",
+       "category": "asso",
+       "tags": [
+        "social",
+        "etudes"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "id": 3272,
@@ -13745,6 +14353,47 @@
         "social"
        ],
        "imageUrl": "img/insta/3273.jpg"
+      },
+      {
+       "date": "2027-01-14",
+       "title": "Montreal International Laureate Film Festival (MILF Fest)",
+       "host": "Montreal International Laureate Film Festival",
+       "venue": "Cabaret Lion d'Or, 1676 rue Ontario Est, Montréal",
+       "startTime": "19:00",
+       "endTime": "",
+       "timeLabel": "19 h",
+       "price": "13,81 $",
+       "note": "Festival international de courts métrages de jeunes cinéastes ; portes à 18 h, places non assignées, 15 ans et plus.",
+       "sourceUrl": "https://poudingchomeur.com/en/event/montreal-international-laureate-film-festival-milf-fest-2027-01-14",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "https://poudingchomeur.com/media/2026/12/70fa61b0322fef2016298ab7.jpg",
+       "id": ""
+      },
+      {
+       "date": "2027-01-14",
+       "title": "Trace ton chemin - Organisme C.A.U.S.E.",
+       "host": "Organisme C.A.U.S.E.",
+       "venue": "Maison culturelle et communautaire de Montréal-Nord, 12004 boulevard Rolland, Montréal",
+       "startTime": "19:00",
+       "endTime": "21:00",
+       "timeLabel": "19 h – 21 h",
+       "price": "Gratuit",
+       "note": "Vitrine de jeunes talents de la relève : compositions originales, rap et chant.",
+       "sourceUrl": "https://montreal.ca/evenements/trace-ton-chemin-organisme-cause-120981",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "id": 3274,
@@ -13993,6 +14642,27 @@
      "isWeekend": false,
      "events": [
       {
+       "date": "2027-01-15",
+       "title": "8REWSKI — CASA JMSB",
+       "host": "CASA JMSB (Concordia)",
+       "venue": "Montréal",
+       "startTime": "08:00",
+       "endTime": "",
+       "timeLabel": "8 h",
+       "price": "à partir de 1 $",
+       "note": "Événement ski de la CASA JMSB, du 15 au 17 janvier.",
+       "sourceUrl": "https://evelya.co/john-molson-school-of-business/casajmsb/8rewski-6228",
+       "category": "asso",
+       "tags": [
+        "plein-air",
+        "sport",
+        "party"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
        "id": "",
        "date": "2027-01-15",
        "title": "Ateliers de simulation d'une entrevue (course aux stages)",
@@ -14069,6 +14739,46 @@
        "imageUrl": "img/insta/3330.jpg"
       },
       {
+       "date": "2027-01-15",
+       "title": "Midi-Milonga — Las Piernas",
+       "host": "Las Piernas école de tango",
+       "venue": "Las Piernas école de tango, 2019 rue Moreau, local 218, Montréal",
+       "startTime": "12:00",
+       "endTime": "16:00",
+       "timeLabel": "12 h – 16 h",
+       "price": "15 $",
+       "note": "Milonga de jour du vendredi.",
+       "sourceUrl": "https://laspiernastango.ca/accueil/",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "social"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2027-01-15",
+       "title": "SOUPER TOURNANT DE L’AEQDUM — Édition 2027",
+       "host": "Association des étudiants en qualification en droit de l’UdeM (AEQDUM)",
+       "venue": "Le Diplomate, avenue de la Côte-des-Neiges, Montréal",
+       "startTime": "16:05",
+       "endTime": "17:05",
+       "timeLabel": "16 h 05 – 17 h 05",
+       "price": "20 $ à 36 $",
+       "note": "Souper tournant des étudiants en qualification en droit.",
+       "sourceUrl": "https://evelya.co/en/universite-de-montreal/association-des-etudiants-en-qualification-en-droit-de-l-udem/souper-tournant-de-l-aeqdum-edition-2027-2290",
+       "category": "asso",
+       "tags": [
+        "bouffe",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
        "id": 3331,
        "date": "2027-01-15",
        "title": "Sacred Site Visit: Mile End Chavurah",
@@ -14126,6 +14836,46 @@
         "party"
        ],
        "imageUrl": ""
+      },
+      {
+       "date": "2027-01-15",
+       "title": "Jeux de la Physique 2027",
+       "host": "Jeux de la Physique (Polytechnique Montréal)",
+       "venue": "Polytechnique Montréal, 2500 chemin de Polytechnique, Montréal",
+       "startTime": "18:00",
+       "endTime": "",
+       "timeLabel": "18 h",
+       "price": "à partir de 107,13 $",
+       "note": "Compétition interuniversitaire de physique, du 15 au 17 janvier.",
+       "sourceUrl": "https://evelya.co/polytechnique-de-montreal/jeux-de-la-physique/jeux-de-la-physique-2027-polytechnique-montreal-6924",
+       "category": "asso",
+       "tags": [
+        "etudes",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2027-01-15",
+       "title": "La BOOM du Café Campus",
+       "host": "Café Campus",
+       "venue": "Café Campus, 57 rue Prince-Arthur Est, Montréal",
+       "startTime": "18:00",
+       "endTime": "22:00",
+       "timeLabel": "18 h – 22 h",
+       "price": "8 $",
+       "note": "Soirée dansante 18 ans et plus, reprise de la série hebdomadaire.",
+       "sourceUrl": "https://lepointdevente.com/tickets/boomcafecampus",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "id": 3536,
@@ -14426,6 +15176,27 @@
        "imageUrl": "https://theatresaintecatherine.com/wp-content/uploads/2026/12/https3A2F2Fcdn.webp"
       },
       {
+       "date": "2027-01-15",
+       "title": "Patins Platines — patinoire de l'esplanade Tranquille",
+       "host": "Partenariat du Quartier des spectacles",
+       "venue": "Esplanade Tranquille, 1442 rue Clark, Montréal",
+       "startTime": "19:30",
+       "endTime": "23:00",
+       "timeLabel": "19 h 30 – 23 h",
+       "price": "Gratuit",
+       "note": "Soirée DJ du vendredi sur la patinoire réfrigérée de l'esplanade Tranquille. Location de patins sur place.",
+       "sourceUrl": "https://www.westmountmag.ca/esplanade-tranquille-skating-ring-lumino/",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "danse",
+        "plein-air"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
        "id": 3316,
        "date": "2027-01-15",
        "title": "Candlelight : hommage à Queen",
@@ -14463,6 +15234,26 @@
         "arts"
        ],
        "imageUrl": "img/insta/3321.jpg"
+      },
+      {
+       "date": "2027-01-15",
+       "title": "La néo_Longa — Las Piernas",
+       "host": "Las Piernas école de tango",
+       "venue": "Las Piernas école de tango, 2019 rue Moreau, local 218, Montréal",
+       "startTime": "20:00",
+       "endTime": "23:00",
+       "timeLabel": "20 h – 23 h",
+       "price": "15 $",
+       "note": "Milonga néo, 1er et 3e vendredis du mois.",
+       "sourceUrl": "https://www.buscatango.com/en/events/2026-12-04-milonga-las-piernas-neo-longa",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "social"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "id": 3319,
@@ -14619,6 +15410,26 @@
        "imageUrl": "img/insta/3322.jpg"
       },
       {
+       "date": "2027-01-15",
+       "title": "Chibane — Cabaret acoustique Nuits d'Afrique",
+       "host": "Festival International Nuits d'Afrique / Club Balattou",
+       "venue": "Club Balattou, 4372 boul. Saint-Laurent, Montréal",
+       "startTime": "21:00",
+       "endTime": "",
+       "timeLabel": "21 h",
+       "price": "15 $",
+       "note": "Auteur-compositeur-interprète algérien, fusion world music; Lepointdevente affiche 21 h 30, le festival 21 h.",
+       "sourceUrl": "https://www.festivalnuitsdafrique.com/concerts/chibane-8/",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "arts"
+       ],
+       "dance": false,
+       "imageUrl": "https://www.festivalnuitsdafrique.com/wp-content/uploads/2025/05/site-NA_a-la-UNE_1500-x-465-px__chibane.jpg",
+       "id": ""
+      },
+      {
        "id": 3500,
        "date": "2027-01-15",
        "title": "La Milonga Connexion Tango — MonTango",
@@ -14661,6 +15472,26 @@
        "imageUrl": "img/insta/3323.jpg"
       },
       {
+       "date": "2027-01-15",
+       "title": "Soirée TIPICA BYOB — bachata",
+       "host": "TIPICA",
+       "venue": "Espace 215, 215 rue Jean-Talon Ouest, 3e étage, Montréal",
+       "startTime": "21:10",
+       "endTime": "00:00",
+       "timeLabel": "21 h 10 – 0 h",
+       "price": "",
+       "note": "Soirée bachata du vendredi de la session d'hiver, après les cours.",
+       "sourceUrl": "https://happeningnext.com/event/nouvelle-session-tipica-bachata-2027-eid3a0edcotpb",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "social"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
        "id": 3324,
        "date": "2027-01-15",
        "title": "Les Vendredis X-Larges du Café Campus",
@@ -14681,6 +15512,27 @@
        "imageUrl": "img/insta/3324.jpg"
       },
       {
+       "date": "2027-01-15",
+       "title": "Montreal Salsa Fridays — classe et soirée salsa",
+       "host": "Montreal Salsa Fridays",
+       "venue": "5320 chemin de la Côte-des-Neiges, Montréal",
+       "startTime": "21:45",
+       "endTime": "01:00",
+       "timeLabel": "21 h 45 – 1 h",
+       "price": "",
+       "note": "Salsa et bachata, entrée par la porte de gauche de l'église.",
+       "sourceUrl": "https://danz.ly/event/soire-salsa-bachata-merengue-et-bal-de-montral-dj-vendredi-945-pm-2026-03-27",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "party",
+        "social"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
        "id": 3325,
        "date": "2027-01-15",
        "title": "GorillaT",
@@ -14699,6 +15551,27 @@
         "party"
        ],
        "imageUrl": "https://s1.ticketm.net/dam/a/595/9ededca6-2796-4642-80ef-2a79bf89d595_RETINA_PORTRAIT_3_2.jpg"
+      },
+      {
+       "date": "2027-01-15",
+       "title": "REWIND 80’s New Wave Dance Party",
+       "host": "Cabaret Berlin",
+       "venue": "Cabaret Berlin, 1982 rue Sainte-Catherine Est, Montréal",
+       "startTime": "22:00",
+       "endTime": "03:00",
+       "timeLabel": "22 h – 3 h",
+       "price": "16,70 $",
+       "note": "Soirée dansante new wave des années 80.",
+       "sourceUrl": "https://lepointdevente.com/tickets/q0n270115001",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "danse",
+        "musique"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "id": 3326,
@@ -14782,6 +15655,25 @@
         "etudes"
        ],
        "imageUrl": ""
+      },
+      {
+       "date": "2027-01-16",
+       "title": "Dans l'absolu - là - Francesca Alepin Kneider (premier jour d'exposition)",
+       "host": "Quai 5160 – Maison de la culture de Verdun",
+       "venue": "Quai 5160 – Maison de la culture de Verdun, 5160 boulevard LaSalle, Montréal",
+       "startTime": "10:00",
+       "endTime": "",
+       "timeLabel": "10 h",
+       "price": "Gratuit",
+       "note": "Premier jour de l'exposition rétrospective de Francesca Alepin Kneider, jusqu'au 7 mars 2027.",
+       "sourceUrl": "https://montreal.ca/evenements/dans-labsolu-la-exposition-retrospectice-de-1990-aujourdhui-francesca-alepin-kneider-124169",
+       "category": "groupe",
+       "tags": [
+        "arts"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "id": 3374,
@@ -14944,24 +15836,25 @@
        "imageUrl": ""
       },
       {
-       "id": 3449,
        "date": "2027-01-16",
-       "title": "🏐 INDOOR VOLLEYBALL - SAMEDI 4-6 PM SATURDAY St-Henri FIRE STATION",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "Centre Saint-Henri, 530 rue du Couvent, Montréal",
-       "startTime": "16:00",
-       "endTime": "18:00",
-       "timeLabel": "16 h – 18 h",
-       "price": "10 $",
-       "note": "Volleyball intérieur du samedi après-midi, partie amicale ouverte à tous.",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/gbmqxtykccbvb/",
+       "title": "Glisse et groove — Tupi Collective",
+       "host": "Société du parc Jean-Drapeau",
+       "venue": "Parc Jean-Drapeau, 1, circuit Gilles-Villeneuve, Montréal",
+       "startTime": "15:00",
+       "endTime": "17:00",
+       "timeLabel": "15 h – 17 h",
+       "price": "Gratuit",
+       "note": "DJ Tupi Collective sur le Sentier des patineurs du parc Jean-Drapeau, jeux de lumière dès le coucher du soleil.",
+       "sourceUrl": "https://www.parcjeandrapeau.com/fr/glisse-et-groove-samedis-musique-dj-danse-patin-activite-hiver-montreal/",
        "category": "groupe",
-       "dance": false,
        "tags": [
-        "sport",
-        "social"
+        "musique",
+        "danse",
+        "plein-air"
        ],
-       "imageUrl": "img/insta/3449.jpg"
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "id": 3450,
@@ -14982,6 +15875,47 @@
         "social"
        ],
        "imageUrl": "img/insta/3450.jpg"
+      },
+      {
+       "id": 3449,
+       "date": "2027-01-16",
+       "title": "🏐 INDOOR VOLLEYBALL - SAMEDI 4-6 PM SATURDAY St-Henri FIRE STATION",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "Centre Saint-Henri, 530 rue du Couvent, Montréal",
+       "startTime": "16:00",
+       "endTime": "18:00",
+       "timeLabel": "16 h – 18 h",
+       "price": "10 $",
+       "note": "Volleyball intérieur du samedi après-midi, partie amicale ouverte à tous.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/gbmqxtykccbvb/",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "sport",
+        "social"
+       ],
+       "imageUrl": "img/insta/3449.jpg"
+      },
+      {
+       "date": "2027-01-16",
+       "title": "Montée aux lanternes — parc Jean-Drapeau",
+       "host": "Société du parc Jean-Drapeau",
+       "venue": "Parc Jean-Drapeau, 1, circuit Gilles-Villeneuve, Montréal",
+       "startTime": "17:00",
+       "endTime": "20:00",
+       "timeLabel": "17 h – 20 h",
+       "price": "10 $ (15 ans et plus), 5 $ (14 ans et moins), taxes en sus",
+       "note": "Atelier de fabrication de lanterne au chalet de la plaine des Jeux, puis montée du mont Boullé jusqu'à la tour de Lévis. Réservations annoncées comme à venir.",
+       "sourceUrl": "https://www.parcjeandrapeau.com/en/montee-lanternes-activity-workshop-crafting-decorating-sentiers-mont-boulle-activity-winter-montreal/",
+       "category": "groupe",
+       "tags": [
+        "plein-air",
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "id": 3589,
@@ -15415,26 +16349,6 @@
        "imageUrl": "img/insta/3381.jpg"
       },
       {
-       "id": 3538,
-       "date": "2027-01-16",
-       "title": "Championnat Punch Club — 164e édition",
-       "host": "Club Soda",
-       "venue": "Club Soda, 1225 boul. Saint-Laurent, Montréal",
-       "startTime": "21:00",
-       "endTime": null,
-       "timeLabel": "21 h",
-       "price": "30,93 $",
-       "note": "Championnat d'improvisation Punch Club. Fin à confirmer.",
-       "sourceUrl": "https://clubsoda.ca/fr/evenements/championnat-punch-club-164e-edition",
-       "category": "groupe",
-       "dance": false,
-       "tags": [
-        "arts",
-        "social"
-       ],
-       "imageUrl": "https://clubsoda.ca/assets/img/events/championnat-punch-club-164e-edition/_eventMedium/CHAMPIONNAT-PUNCH-CLUB.jpg"
-      },
-      {
        "id": 3433,
        "date": "2027-01-16",
        "title": "DUB PERMANENCE — 4e anniversaire",
@@ -15759,6 +16673,26 @@
        "imageUrl": "img/insta/3590.jpg"
       },
       {
+       "date": "2027-01-17",
+       "title": "La Milonga Café Domingo — MonTango",
+       "host": "MonTango",
+       "venue": "MonTango, 5588A rue Sherbrooke Ouest, Montréal",
+       "startTime": "14:30",
+       "endTime": "18:00",
+       "timeLabel": "14 h 30 – 18 h",
+       "price": "15 $",
+       "note": "Milonga tango hebdomadaire du dimanche après-midi.",
+       "sourceUrl": "https://www.montango.ca/home",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "social"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
        "id": 3572,
        "date": "2027-01-17",
        "title": "Concert du Nouvel An du Fujian au Québec",
@@ -15837,6 +16771,26 @@
        "imageUrl": "img/insta/3591.jpg"
       },
       {
+       "date": "2027-01-17",
+       "title": "Une nouvelle année, un nouveau moi",
+       "host": "Maison de la culture Ahuntsic",
+       "venue": "Maison de la culture Ahuntsic, 10300 rue Lajeunesse, Montréal",
+       "startTime": "15:00",
+       "endTime": "17:00",
+       "timeLabel": "15 h – 17 h",
+       "price": "Gratuit",
+       "note": "Troc de vêtements gratuit : apporter des vêtements et accessoires en bon état à échanger, participation possible sans apport.",
+       "sourceUrl": "https://montreal.ca/evenements/une-nouvelle-annee-un-nouveau-moi-126039",
+       "category": "groupe",
+       "tags": [
+        "social",
+        "arts"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
        "id": 3573,
        "date": "2027-01-17",
        "title": "Montreal | Straight Speed Dating | Ages 37-47 | Jan 17",
@@ -15877,25 +16831,6 @@
        "imageUrl": "img/insta/3592.jpg"
       },
       {
-       "id": 3593,
-       "date": "2027-01-17",
-       "title": "🏐2 COURTS VOLLEYBALL - Sunday 6-8 PM DIMANCHE - ECOLE DES METIERS $13",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 rue Saint-Ferdinand, Montréal",
-       "startTime": "18:00",
-       "endTime": "20:00",
-       "timeLabel": "18 h – 20 h",
-       "price": "13 $",
-       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317338619/",
-       "category": "groupe",
-       "dance": false,
-       "tags": [
-        "sport"
-       ],
-       "imageUrl": "img/insta/3593.jpg"
-      },
-      {
        "id": 3555,
        "date": "2027-01-17",
        "title": "Dimanche social salsa/bachata — Espace Yambae chez Changó",
@@ -15917,6 +16852,25 @@
        "imageUrl": "img/insta/3555.jpg"
       },
       {
+       "id": 3593,
+       "date": "2027-01-17",
+       "title": "🏐2 COURTS VOLLEYBALL - Sunday 6-8 PM DIMANCHE - ECOLE DES METIERS $13",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 rue Saint-Ferdinand, Montréal",
+       "startTime": "18:00",
+       "endTime": "20:00",
+       "timeLabel": "18 h – 20 h",
+       "price": "13 $",
+       "note": "Partie ouverte du groupe Meetup ; inscription sur la page de l'instance.",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/317338619/",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "sport"
+       ],
+       "imageUrl": "img/insta/3593.jpg"
+      },
+      {
        "id": 3574,
        "date": "2027-01-17",
        "title": "Sunday Night Improv",
@@ -15935,6 +16889,26 @@
         "social"
        ],
        "imageUrl": "https://theatresaintecatherine.com/wp-content/uploads/2026/07/tsc231015002-1152x648-en-65157dec.png"
+      },
+      {
+       "date": "2027-01-17",
+       "title": "Milonga du dimanche — Las Piernas",
+       "host": "Las Piernas école de tango",
+       "venue": "Las Piernas école de tango, 2019 rue Moreau, local 218, Montréal",
+       "startTime": "19:15",
+       "endTime": "23:00",
+       "timeLabel": "19 h 15 – 23 h",
+       "price": "15 $",
+       "note": "Milonga hebdomadaire du dimanche soir.",
+       "sourceUrl": "https://laspiernastango.ca/accueil/",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "social"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "id": 3575,
@@ -16049,7 +17023,7 @@
    "rangeLabel": "Du lundi 18 janvier au dimanche 24 janvier",
    "shortLabel": "18 janv. – 24 janv.",
    "windowStart": "2027-01-18",
-   "lastRefreshAt": "2026-12-20T07:40:18-05:00",
+   "lastRefreshAt": "2026-12-20T11:45:19-05:00",
    "allWeek": [],
    "days": [
     {
@@ -17164,6 +18138,27 @@
        "imageUrl": "img/insta/3965.webp"
       },
       {
+       "date": "2027-01-20",
+       "title": "Carnaval de la FAÉCUM — soirée d'ouverture et défi karaoké",
+       "host": "FAÉCUM (@faecum)",
+       "venue": "Restaurant Le Cauris, 950 avenue Beaumont, Montréal",
+       "startTime": "",
+       "endTime": "",
+       "timeLabel": "Horaire à confirmer",
+       "price": "",
+       "note": "Ouverture du Carnaval de la FAÉCUM, thématique Olympiques, tournoi entre associations étudiantes. Soirée d'ouverture et défi karaoké le 20 janvier au restaurant Le Cauris. Heure et prix non précisés dans la publication ; participation via son association étudiante.",
+       "sourceUrl": "https://www.instagram.com/reel/DhEKhghBPt-/",
+       "category": "asso",
+       "tags": [
+        "party",
+        "musique",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
        "id": 3966,
        "date": "2027-01-20",
        "title": "Cercle miroir transformation",
@@ -17385,6 +18380,26 @@
        "imageUrl": "img/insta/4072.jpg"
       },
       {
+       "date": "2027-01-21",
+       "title": "Jeudis country — patinoire de l'esplanade Tranquille",
+       "host": "Partenariat du Quartier des spectacles",
+       "venue": "Esplanade Tranquille, 1442 rue Clark, Montréal",
+       "startTime": "17:30",
+       "endTime": "20:00",
+       "timeLabel": "17 h 30 – 20 h",
+       "price": "Gratuit",
+       "note": "Ambiance country du jeudi sur la patinoire de l'esplanade Tranquille. Location de patins sur place.",
+       "sourceUrl": "https://www.westmountmag.ca/esplanade-tranquille-skating-ring-lumino/",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "plein-air"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
        "id": 4071,
        "date": "2027-01-21",
        "title": "PharmaLive 2027 — 11e édition",
@@ -17445,6 +18460,26 @@
        "imageUrl": "img/insta/4081.png"
       },
       {
+       "date": "2027-01-21",
+       "title": "Soirée réseautage Génie physique (étudiant·e·s)",
+       "host": "CEGP Physique (Polytechnique Montréal)",
+       "venue": "Polytechnique Montréal, 2500 chemin de Polytechnique, Montréal",
+       "startTime": "18:00",
+       "endTime": "",
+       "timeLabel": "18 h",
+       "price": "à partir de 16,75 $",
+       "note": "Soirée de réseautage des étudiants en génie physique.",
+       "sourceUrl": "https://evelya.co/polytechnique-de-montreal/cegp-physique/soiree-reseautage-genie-physique-etudiant-e-s-8290",
+       "category": "asso",
+       "tags": [
+        "social",
+        "etudes"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
        "id": 4097,
        "date": "2027-01-21",
        "title": "TRAJET - BARBUSCI/ROUSSEAU",
@@ -17503,26 +18538,6 @@
         "social"
        ],
        "imageUrl": "img/insta/4082.jpg"
-      },
-      {
-       "id": 4045,
-       "date": "2027-01-21",
-       "title": "« AMERICAS » — Roberto Turrin, piano",
-       "host": "Institut culturel italien de Montréal / Studio Dissonances",
-       "venue": "Studio Dissonances, 4000 rue Saint-Ambroise, suite 282, Montréal",
-       "startTime": "19:00",
-       "endTime": null,
-       "timeLabel": "19 h",
-       "price": "30 $ (étudiants 10 $)",
-       "note": "Concert du pianiste italien Roberto Turrin; billets en vente sur place.",
-       "sourceUrl": "https://iicmontreal.esteri.it/fr/gli_eventi/calendario/americas-roberto-turrin-piano/",
-       "category": "groupe",
-       "dance": false,
-       "tags": [
-        "musique",
-        "arts"
-       ],
-       "imageUrl": "img/insta/4045.jpg"
       },
       {
        "id": 4102,
@@ -17643,24 +18658,24 @@
        "imageUrl": "img/insta/4044.jpg"
       },
       {
-       "id": 4083,
+       "id": 4045,
        "date": "2027-01-21",
-       "title": "🏐2 COURTS VOLLEYBALL - Thursday 730 - 930 PM Jeudi - ECOLE DES METIERS $13",
-       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
-       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 rue Saint-Ferdinand, Montréal",
-       "startTime": "19:30",
-       "endTime": "21:30",
-       "timeLabel": "19 h 30 – 21 h 30",
-       "price": "13 $",
-       "note": "Volleyball intérieur ouvert à tous, 2 terrains; inscription sur Meetup (ouvre le 14 janv.).",
-       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/bvchbvykccbcc/?eventOrigin=city_sports_and_fitness_events",
+       "title": "« AMERICAS » — Roberto Turrin, piano",
+       "host": "Institut culturel italien de Montréal / Studio Dissonances",
+       "venue": "Studio Dissonances, 4000 rue Saint-Ambroise, suite 282, Montréal",
+       "startTime": "19:00",
+       "endTime": null,
+       "timeLabel": "19 h",
+       "price": "30 $ (étudiants 10 $)",
+       "note": "Concert du pianiste italien Roberto Turrin; billets en vente sur place.",
+       "sourceUrl": "https://iicmontreal.esteri.it/fr/gli_eventi/calendario/americas-roberto-turrin-piano/",
        "category": "groupe",
        "dance": false,
        "tags": [
-        "sport",
-        "social"
+        "musique",
+        "arts"
        ],
-       "imageUrl": "img/insta/4083.jpg"
+       "imageUrl": "img/insta/4045.jpg"
       },
       {
        "id": 4051,
@@ -17820,6 +18835,26 @@
         "arts"
        ],
        "imageUrl": ""
+      },
+      {
+       "id": 4083,
+       "date": "2027-01-21",
+       "title": "🏐2 COURTS VOLLEYBALL - Thursday 730 - 930 PM Jeudi - ECOLE DES METIERS $13",
+       "host": "Volleyball, Soccer, Basketball, and Sports Montreal",
+       "venue": "École Des Métiers Du Sud-Ouest-De-Montréal, 717 rue Saint-Ferdinand, Montréal",
+       "startTime": "19:30",
+       "endTime": "21:30",
+       "timeLabel": "19 h 30 – 21 h 30",
+       "price": "13 $",
+       "note": "Volleyball intérieur ouvert à tous, 2 terrains; inscription sur Meetup (ouvre le 14 janv.).",
+       "sourceUrl": "https://www.meetup.com/volleyball-montreal/events/bvchbvykccbcc/?eventOrigin=city_sports_and_fitness_events",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "sport",
+        "social"
+       ],
+       "imageUrl": "img/insta/4083.jpg"
       },
       {
        "id": 4058,
@@ -18081,6 +19116,26 @@
         "social"
        ],
        "imageUrl": "img/insta/4060.png"
+      },
+      {
+       "date": "2027-01-21",
+       "title": "Blues Social — Cat's Corner",
+       "host": "Communauté Cat's Corner",
+       "venue": "Communauté Cat's Corner, 1956 rue Frontenac, Montréal",
+       "startTime": "20:30",
+       "endTime": "",
+       "timeLabel": "dès 20 h 30",
+       "price": "",
+       "note": "Soirée de danse sociale blues, un jeudi sur deux en 2027. Gratuite avec le cours de blues juste avant.",
+       "sourceUrl": "https://quartiercultureldesfaubourgs.ca/evenements/portes-ouvertes-cats-corner/",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "social"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "id": 4087,
@@ -18486,6 +19541,27 @@
        ],
        "dance": false,
        "imageUrl": "https://s1.ticketm.net/dam/a/a29/63e89adb-4303-45a1-a64f-1d3b15c07a29_EVENT_DETAIL_PAGE_16_9.jpg"
+      },
+      {
+       "date": "2027-01-22",
+       "title": "Patins Platines — patinoire de l'esplanade Tranquille",
+       "host": "Partenariat du Quartier des spectacles",
+       "venue": "Esplanade Tranquille, 1442 rue Clark, Montréal",
+       "startTime": "19:30",
+       "endTime": "23:00",
+       "timeLabel": "19 h 30 – 23 h",
+       "price": "Gratuit",
+       "note": "Soirée DJ du vendredi sur la patinoire réfrigérée de l'esplanade Tranquille. Location de patins sur place.",
+       "sourceUrl": "https://www.westmountmag.ca/esplanade-tranquille-skating-ring-lumino/",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "danse",
+        "plein-air"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "id": "",
@@ -18987,6 +20063,47 @@
        ],
        "dance": false,
        "imageUrl": ""
+      },
+      {
+       "date": "2027-01-22",
+       "title": "Ice Castles — ouverture du château de glace",
+       "host": "Ice Castles",
+       "venue": "Espace 67, 67 chemin Macdonald, Montréal",
+       "startTime": "",
+       "endTime": "",
+       "timeLabel": "",
+       "price": "29 $ à 38 $ (12 ans et plus)",
+       "note": "Premier château de glace Ice Castles au Québec, au parc Jean-Drapeau. Ouverture prévue le 22 janvier, selon la météo. Billets à heure fixe en ligne.",
+       "sourceUrl": "https://secretnyc.co/fr/chateaux-de-glace-montreal-new-hampshire-new-york-train-2027/",
+       "category": "groupe",
+       "tags": [
+        "plein-air",
+        "arts"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2027-01-22",
+       "title": "LUMINO — parcours lumineux (17e édition)",
+       "host": "Partenariat du Quartier des spectacles",
+       "venue": "Place des Festivals, 1499 rue Jeanne-Mance, Montréal",
+       "startTime": "",
+       "endTime": "23:00",
+       "timeLabel": "du coucher du soleil à 23 h",
+       "price": "Gratuit",
+       "note": "Parcours d'environ 30 œuvres lumineuses participatives au Quartier des spectacles et au centre-ville, du 21 janvier au 7 mars 2027.",
+       "sourceUrl": "https://www.montreal-underground.com/tourism/lumino-montreal-2027/",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "plein-air",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
       }
      ]
     },
@@ -19034,6 +20151,45 @@
        ],
        "dance": true,
        "imageUrl": ""
+      },
+      {
+       "date": "2027-01-23",
+       "title": "Atelier Carnet 04 - Carnets en liberté : Spontanéité et couleurs avec Lucie Bélanger",
+       "host": "Maison de la culture Marie-Uguay",
+       "venue": "Maison de la culture Marie-Uguay, 6052 boulevard Monk, Montréal",
+       "startTime": "12:30",
+       "endTime": "14:00",
+       "timeLabel": "12 h 30 – 14 h",
+       "price": "Gratuit sur inscription",
+       "note": "Atelier carnet créatif : aquarelle, pastels et crayon de couleur. Inscription à partir du 8 janvier à 13 h.",
+       "sourceUrl": "https://montreal.ca/evenements/atelier-carnet-04-carnets-en-liberte-spontaneite-et-couleurs-avec-lucie-belanger-122481",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "etudes"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2027-01-23",
+       "title": "De formes et d'ondes, un espace imprimé - L'Atelier Circulaire (premier jour d'exposition)",
+       "host": "Maison de la culture de Côte-des-Neiges",
+       "venue": "Maison de la culture de Côte-des-Neiges, 5290 chemin de la Côte-des-Neiges, Montréal",
+       "startTime": "13:00",
+       "endTime": "",
+       "timeLabel": "13 h",
+       "price": "Gratuit",
+       "note": "Premier jour de l'exposition d'arts imprimés de l'Atelier Circulaire, jusqu'au 11 avril 2027.",
+       "sourceUrl": "https://montreal.ca/evenements/de-formes-et-dondes-un-espace-imprime-latelier-circulaire-108767",
+       "category": "groupe",
+       "tags": [
+        "arts"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "id": "",
@@ -19098,6 +20254,67 @@
        "imageUrl": ""
       },
       {
+       "date": "2027-01-23",
+       "title": "Rencontre avec l'artiste - Métamorphose - Aralia Maxwell",
+       "host": "Maison de la culture de Rosemont–La Petite-Patrie",
+       "venue": "Maison de la culture de Rosemont–La Petite-Patrie, 6707 avenue De Lorimier, Montréal",
+       "startTime": "14:00",
+       "endTime": "16:00",
+       "timeLabel": "14 h – 16 h",
+       "price": "Gratuit",
+       "note": "Rencontre avec Aralia Maxwell autour de sa démarche de peinture acrylique en couches, à la frontière de la sculpture.",
+       "sourceUrl": "https://montreal.ca/evenements/rencontre-avec-lartiste-metamorphose-aralia-maxwell-121160",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2027-01-23",
+       "title": "Vernissage de l'exposition Le pouls du monde - Oli Sorenson",
+       "host": "Maison de la culture Maisonneuve",
+       "venue": "Maison de la culture Maisonneuve, 4200 rue Ontario Est, Montréal",
+       "startTime": "14:00",
+       "endTime": "16:00",
+       "timeLabel": "14 h – 16 h",
+       "price": "Gratuit",
+       "note": "Vernissage en présence de l'artiste, art remix et culture numérique. Horaire structuré de la page ; le texte indique 13 h à 17 h.",
+       "sourceUrl": "https://montreal.ca/evenements/vernissage-de-lexposition-le-pouls-du-monde-oli-sorenson-123203",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2027-01-23",
+       "title": "Glisse et groove — Tupi Collective",
+       "host": "Société du parc Jean-Drapeau",
+       "venue": "Parc Jean-Drapeau, 1, circuit Gilles-Villeneuve, Montréal",
+       "startTime": "15:00",
+       "endTime": "17:00",
+       "timeLabel": "15 h – 17 h",
+       "price": "Gratuit",
+       "note": "DJ Tupi Collective sur le Sentier des patineurs du parc Jean-Drapeau, jeux de lumière dès le coucher du soleil.",
+       "sourceUrl": "https://www.parcjeandrapeau.com/fr/glisse-et-groove-samedis-musique-dj-danse-patin-activite-hiver-montreal/",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "danse",
+        "plein-air"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
        "id": "",
        "date": "2027-01-23",
        "title": "Yoann Bourgeois et Patrick Watson",
@@ -19157,6 +20374,27 @@
        ],
        "dance": false,
        "imageUrl": ""
+      },
+      {
+       "date": "2027-01-23",
+       "title": "Montée aux lanternes — parc Jean-Drapeau",
+       "host": "Société du parc Jean-Drapeau",
+       "venue": "Parc Jean-Drapeau, 1, circuit Gilles-Villeneuve, Montréal",
+       "startTime": "17:00",
+       "endTime": "20:00",
+       "timeLabel": "17 h – 20 h",
+       "price": "10 $ (15 ans et plus), 5 $ (14 ans et moins), taxes en sus",
+       "note": "Atelier de fabrication de lanterne au chalet de la plaine des Jeux, puis montée du mont Boullé jusqu'à la tour de Lévis. Réservations annoncées comme à venir.",
+       "sourceUrl": "https://www.parcjeandrapeau.com/en/montee-lanternes-activity-workshop-crafting-decorating-sentiers-mont-boulle-activity-winter-montreal/",
+       "category": "groupe",
+       "tags": [
+        "plein-air",
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "id": "",
@@ -19277,6 +20515,27 @@
        ],
        "dance": false,
        "imageUrl": ""
+      },
+      {
+       "date": "2027-01-23",
+       "title": "Samedis nostalgie — patinoire de l'esplanade Tranquille",
+       "host": "Partenariat du Quartier des spectacles",
+       "venue": "Esplanade Tranquille, 1442 rue Clark, Montréal",
+       "startTime": "19:30",
+       "endTime": "23:00",
+       "timeLabel": "19 h 30 – 23 h",
+       "price": "Gratuit",
+       "note": "Ambiance nostalgie du samedi soir sur la patinoire de l'esplanade Tranquille. Location de patins sur place.",
+       "sourceUrl": "https://www.westmountmag.ca/esplanade-tranquille-skating-ring-lumino/",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "danse",
+        "plein-air"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "id": "",
@@ -19687,5 +20946,5 @@
    ]
   }
  ],
- "lastRefreshAt": "2026-12-20T07:40:18-05:00"
+ "lastRefreshAt": "2026-12-20T11:45:19-05:00"
 }
