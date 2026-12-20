@@ -3084,7 +3084,7 @@ function planJourHtml(day, picks){
   }
   html += '</ol>';
   html += '<div class="pj-actions">';
-  var route = lienItineraireComplet(picks, departPlan(day.date));
+  var route = lienItineraireComplet(picksPlanAffiches(picks), departPlan(day.date));
   if(route) html += '<a class="plan-route pj-primary" data-route="1" href="' + route + '" target="_blank" rel="noopener">' +
     '<span>Itinéraire complet</span><span aria-hidden="true">›</span></a>';
   if(!PLAN_LECTURE_SEULE && (navigator.share || (navigator.clipboard && navigator.clipboard.writeText))){
@@ -3377,7 +3377,7 @@ function brancherPlanJour(day, picks){
   var lienRoute = corps.querySelector(".plan-route[data-route]");
   if(lienRoute) lienRoute.addEventListener("click", function(ev){
     ev.preventDefault();
-    ouvrirItineraireComplet(picks);
+    ouvrirItineraireComplet(picksPlanAffiches(picks));
   });
   corps.querySelectorAll(".plan-dep-btn").forEach(function(b){
     b.addEventListener("click", function(){
