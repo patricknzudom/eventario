@@ -2974,7 +2974,7 @@ function planJourHtml(day, picks){
     }
   }
   var arrGeocodes = picks.filter(function(e){ return coordLieu(e); }).length;
-  if(picks.length > 1 && arrGeocodes > 1){
+  if(arrGeocodes > 0){
     var modeActuel = state.deplacement || "transit";
     html += '<div class="pj-modes"><span class="pj-modes-label">Se déplacer</span>' +
       '<div class="plan-deplacement" role="group" aria-label="Moyen de déplacement">' +
@@ -3603,7 +3603,7 @@ function tuYVas(day){
   picks = ordrePlanPour(day, picks);
   if(!picks.length) return document.createDocumentFragment();
   var peutPartager = !!(navigator.share || (navigator.clipboard && navigator.clipboard.writeText));
-  var box = el('<section class="tuyvas"><div class="tuyvas-entete"><h2 class="section-titre">Tu y vas</h2><div class="tyv-actions">' + (picks.length >= 2 ? '<button type="button" class="btn-carte-jour" aria-label="Ouvrir le plan du jour"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="18" r="2.6" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.6" stroke="currentColor" stroke-width="2"/><path d="M18 8.6c0 5.2-12 2.6-12 7.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Plan du jour</button>' : '') + (peutPartager ? '<button type="button" class="btn-carte-jour btn-partage-jour" aria-label="Partager le plan">Partager</button>' : '') + '</div></div></section>');
+  var box = el('<section class="tuyvas"><div class="tuyvas-entete"><h2 class="section-titre">Tu y vas</h2><div class="tyv-actions">' + (picks.length >= 1 ? '<button type="button" class="btn-carte-jour" aria-label="Ouvrir le plan du jour"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="18" r="2.6" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.6" stroke="currentColor" stroke-width="2"/><path d="M18 8.6c0 5.2-12 2.6-12 7.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Plan du jour</button>' : '') + (peutPartager ? '<button type="button" class="btn-carte-jour btn-partage-jour" aria-label="Partager le plan">Partager</button>' : '') + '</div></div></section>');
   var btnCarte = box.querySelector(".btn-carte-jour:not(.btn-partage-jour)");
   if(btnCarte){ btnCarte.addEventListener("click", function(){ ouvrirCarteJour(day, picks); }); }
   var btnPartageJour = box.querySelector(".btn-partage-jour");
