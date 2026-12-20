@@ -2726,6 +2726,12 @@ function appleMapsUrl(e){var q=appleMapsQuery(e);return q?"https://maps.apple.co
   if(s.indexOf("AM") !== -1 && h === 12) h = 0;
   return h * 60 + m;
 }
+function minToHeureInput(m){
+  if(m === null || m === undefined || isNaN(m)) return "";
+  var t = ((m % 1440) + 1440) % 1440;
+  var h = Math.floor(t / 60), min = t % 60;
+  return (h < 10 ? "0" + h : h) + ":" + (min < 10 ? "0" + min : min);
+}
 function fmtMin(m){
   var t = ((m % 1440) + 1440) % 1440;
   var h24 = Math.floor(t / 60);
@@ -2992,6 +2998,8 @@ function planJourHtml(day, picks){
       '<input class="depart-champ" id="departChamp" type="text" autocomplete="off" spellcheck="false"' +
       ' placeholder="Adresse ou lieu à Montréal" value="' + esc(depActuel) + '"' +
       ' role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="departListe">' +
+      '<label class="pj-dep-label" for="departHeure">Heure de départ (optionnel)</label>' +
+      '<input class="depart-champ" id="departHeure" type="time" value="' + minToHeureInput((state.heuresDepart && state.heuresDepart[day.date]) || null) + '">' +
       '<ul class="depart-liste" id="departListe" role="listbox" aria-label="Suggestions de départ" hidden></ul>' +
       '<button type="button" class="pj-dep-choix ok" data-dep-action="ok">Utiliser cette adresse</button>' +
       '<div class="pj-dep-btns">' +
@@ -3005,7 +3013,9 @@ function planJourHtml(day, picks){
     var kmTxt = versPremier ? (versPremier.km < 1
       ? Math.max(10, Math.round(versPremier.km * 1000 / 10) * 10) + " m"
       : (versPremier.km < 10 ? versPremier.km.toFixed(1).replace(".", ",") : String(Math.round(versPremier.km))) + " km") : "";
-    var heureDepart = (versPremier && etapes[0].s !== null) ? etapes[0].s - versPremier.minutes : null;
+    var heureDepartAuto = (versPremier && etapes[0].s !== null) ? etapes[0].s - versPremier.minutes : null;
+    var heureDepartManuelle = (state.heuresDepart && typeof state.heuresDepart[day.date] === "number") ? state.heuresDepart[day.date] : null;
+    var heureDepart = (heureDepartManuelle !== null) ? heureDepartManuelle : heureDepartAuto;
     html += '<div class="pj-start"><span class="pj-start-point" aria-hidden="true"></span>' +
       '<div class="pj-start-txt"><span class="pj-start-label">Départ · ' + esc(nomDepart(day.date)) + '</span>' +
       '<span class="pj-start-meta">' + esc(versPremier
@@ -3389,7 +3399,16 @@ function brancherPlanJour(day, picks){
   }
   function appliquerDepart(d){
     if(!state.departs) state.departs = {};
-    state.departs[day.date] = d;
+    var dep = {lat: d.lat, lng: d.lng, nom: d.nom};
+    var hi = corps.querySelector("#departHeure");
+    var mins = hi ? parseMin(hi.value) : null;
+    if(mins === null){
+      if(state.heuresDepart) delete state.heuresDepart[day.date];
+    } else {
+      if(!state.heuresDepart) state.heuresDepart = {};
+      state.heuresDepart[day.date] = mins;
+    }
+    state.departs[day.date] = dep;
     saveState();
     DEPART_EDITION = false;
     cacherSuggestions();
@@ -3538,6 +3557,10 @@ function brancherPlanJour(day, picks){
       if(act === "annuler"){ DEPART_EDITION = false; ouvrirCarteJour(day, picks); return; }
       if(act === "pos"){
         if(state.departs) delete state.departs[day.date];
+        var hiPos = corps.querySelector("#departHeure");
+        var minsPos = hiPos ? parseMin(hiPos.value) : null;
+        if(minsPos === null){ if(state.heuresDepart) delete state.heuresDepart[day.date]; }
+        else { if(!state.heuresDepart) state.heuresDepart = {}; state.heuresDepart[day.date] = minsPos; }
         MA_POSITION = null;
         saveState();
         DEPART_EDITION = false;
@@ -3547,7 +3570,27 @@ function brancherPlanJour(day, picks){
       if(act === "ok"){
         var txt = champDep ? champDep.value : "";
         var err = corps.querySelector("#departErreur");
-        if(String(txt).trim().length < 2){
+        var t = String(txt).trim();
+        /* Si le nom n'a pas changé, on garde le lieu actuel et on
+           enregistre seulement l'heure de départ. */
+        if(t === nomDepart(day.date) || t === "ta position" || t === "Ma position"){
+          var depActuel = departPlan(day.date);
+          if(!depActuel){
+            if(err){ err.textContent = "Choisis d'abord un lieu de départ."; err.hidden = false; }
+            return;
+          }
+          var hi = corps.querySelector("#departHeure");
+          var mins = hi ? parseMin(hi.value) : null;
+          if(mins === null){ if(state.heuresDepart) delete state.heuresDepart[day.date]; }
+          else { if(!state.heuresDepart) state.heuresDepart = {}; state.heuresDepart[day.date] = mins; }
+          saveState();
+          DEPART_EDITION = false;
+          cacherSuggestions();
+          ouvrirCarteJour(day, ordrePlanPour(day, picks));
+          toastSimple("Heure de départ mise à jour.");
+          return;
+        }
+        if(t.length < 2){
           if(err){ err.textContent = "Écris une adresse ou un lieu."; err.hidden = false; }
           return;
         }
