@@ -957,6 +957,7 @@ button, a { min-height: 44px; }
 .pj-start-label{font-size:13px;font-weight:700}
 .pj-start-meta{font-size:12px;opacity:.75}
   .pj-start-heure{font-size:13px;font-weight:500;color:var(--gris-texte);font-variant-numeric:tabular-nums}
+   .pj-start-retard{font-size:12px;font-weight:600;color:#c0392b;margin-left:6px}
 .pour-toi{margin:0 0 18px}
 .pour-toi-row{display:flex;flex-direction:column;align-items:flex-start;width:100%;gap:2px;text-align:left;padding:11px 13px;margin-bottom:8px;border:none;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08);font:inherit;color:inherit;cursor:pointer}
 .pt-quand{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#898174}
@@ -1240,6 +1241,7 @@ header{background:var(--fond);-webkit-backdrop-filter:none;backdrop-filter:none}
 .pj-start-point{background:var(--rouge);box-shadow:none;border-radius:2px}
 .pj-start-label{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
 .pj-start-heure{font-family:var(--mono);font-size:13px;color:var(--gris-texte)}
+.pj-start-retard{font-family:var(--mono);font-size:12px;color:#c0392b;margin-left:6px}
 .pj-start-meta{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em}
 .pj-start-edit{
   background:transparent;border:1px solid var(--separateur);border-radius:2px;color:var(--texte);
@@ -3016,12 +3018,18 @@ function planJourHtml(day, picks){
     var heureDepartAuto = (versPremier && etapes[0].s !== null) ? etapes[0].s - versPremier.minutes : null;
     var heureDepartManuelle = (state.heuresDepart && typeof state.heuresDepart[day.date] === "number") ? state.heuresDepart[day.date] : null;
     var heureDepart = (heureDepartManuelle !== null) ? heureDepartManuelle : heureDepartAuto;
+    var retardDepart = null;
+    if(heureDepartManuelle !== null && versPremier && etapes.length && etapes[0].s !== null){
+      var arriveePrevue = heureDepartManuelle + versPremier.minutes;
+      if(arriveePrevue > etapes[0].s) retardDepart = arriveePrevue - etapes[0].s;
+    }
     html += '<div class="pj-start"><span class="pj-start-point" aria-hidden="true"></span>' +
       '<div class="pj-start-txt"><span class="pj-start-label">Départ · ' + esc(nomDepart(day.date)) + '</span>' +
       '<span class="pj-start-meta">' + esc(versPremier
         ? (kmTxt + " · " + dureeTexte(versPremier.minutes) + " " + modeTrajetLabel(versPremier.mode))
         : (depDuJour ? "Lieu choisi pour ce jour" : "Position inconnue")) + '</span></div>' +
       (heureDepart !== null ? '<span class="pj-start-heure">' + fmtMin(heureDepart) + '</span>' : '') +
+      (retardDepart !== null ? '<span class="pj-start-retard">Retard ' + dureeTexte(retardDepart) + '</span>' : '') +
       (PLAN_LECTURE_SEULE ? '' : '<button type="button" class="pj-start-edit" data-dep-action="edit">Changer</button>') +
       '</div>';
   }
