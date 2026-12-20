@@ -3037,7 +3037,7 @@ function planJourHtml(day, picks){
         ? (kmTxt + " · " + dureeTexte(versPremier.minutes) + " " + modeTrajetLabel(versPremier.mode))
         : (depDuJour ? "Lieu choisi pour ce jour" : "Position inconnue")) + '</span></div>' +
       (heureDepart !== null ? '<span class="pj-start-heure">' + fmtMin(heureDepart) + '</span>' : '') +
-      (retardDepart !== null ? '<span class="pj-start-retard">Retard ' + dureeTexte(retardDepart) + '</span>' : '') +
+
       (PLAN_LECTURE_SEULE ? '' : '<button type="button" class="pj-start-edit" data-dep-action="edit">Changer</button>') +
       '</div>';
   }
@@ -3057,6 +3057,7 @@ function planJourHtml(day, picks){
     if(ev.price) tags += '<span class="tag prix">' + esc(ev.price) + '</span>';
     if(dejaAuCalendrier(ev)) tags += '<span class="tag ajoute">✓ Confirmé</span>';
     if(tags) html += '<span class="plan-tags">' + tags + '</span>';
+    if(k === 0 && retardDepart !== null) html += '<span class="pj-leg-alerte">' + esc("Tu arrives " + dureeTexte(retardDepart) + " après le début") + '</span>';
     html += '</button>' + (PLAN_LECTURE_SEULE ? '' : '<div class="pj-order">' +
       '<button type="button" class="plan-ordre-btn" data-ordre="up" data-etape="' + st.idx + '" aria-label="Monter cet arrêt" ' + ((st.idx === 0 || !peutPermuter(picksPlan, st.idx, -1)) ? 'disabled' : '') + '>↑</button>' +
       '<button type="button" class="plan-ordre-btn" data-ordre="down" data-etape="' + st.idx + '" aria-label="Descendre cet arrêt" ' + ((k === etapes.length - 1 || !peutPermuter(picksPlan, st.idx, 1)) ? 'disabled' : '') + '>↓</button>' +
