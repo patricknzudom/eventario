@@ -1728,7 +1728,15 @@ function normalize(s){
        mais repartent sans message. */
     seenCles: Array.isArray(s.seenCles) ? s.seenCles : [],
     versionData: typeof s.versionData === "string" ? s.versionData : "",
-    exported: s.exported || {}
+    exported: s.exported || {},
+    /* Heure de départ personnalisée, jour par jour (minutes depuis minuit). */
+    heuresDepart: (function(v){
+      var out = {};
+      if(v && typeof v === "object" && !Array.isArray(v)) Object.keys(v).forEach(function(date){
+        if(typeof v[date] === "number") out[date] = v[date];
+      });
+      return out;
+    })(s.heuresDepart)
   };
 }
 function markTouched(k){
