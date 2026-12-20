@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T11:45:19-05:00",
+ "generatedAt": "2026-12-20T17:15:00-05:00",
  "weeks": [
   {
    "weekStart": "2026-12-14",
@@ -8,7 +8,7 @@
    "rangeLabel": "Du lundi 14 décembre au dimanche 20 décembre",
    "shortLabel": "14 déc. – 20 déc.",
    "windowStart": "2026-12-14",
-   "lastRefreshAt": "2026-12-20T11:45:19-05:00",
+   "lastRefreshAt": "2026-12-20T17:15:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -739,6 +739,26 @@
         "social"
        ],
        "imageUrl": "img/insta/4063.jpg"
+      },
+      {
+       "date": "2026-12-20",
+       "title": "Board Games Night (Downtown) / Soirée de jeux de société (centre-ville)",
+       "host": "Social Games",
+       "venue": "Café Dépôt, 150 rue Sainte-Catherine Ouest, local 7, Montréal",
+       "startTime": "17:00",
+       "endTime": "20:00",
+       "timeLabel": "17 h – 20 h",
+       "price": "9,02 $",
+       "note": "Soirée jeux de société au centre-ville : Avalon, Loup-Garou pour une nuit, Codenames, Scout; règles expliquées, débutants bienvenus.",
+       "sourceUrl": "https://www.eventbrite.ca/e/board-games-night-downtown-soiree-de-jeux-de-societe-centre-ville-tickets-2006901312851?aff=ebdssbcategorybrowse",
+       "category": "groupe",
+       "tags": [
+        "jeux",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1199878678%252F1580918300593%252F1%252Foriginal.20261216-022848%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3D49f5eaffa928bd6f81ff463e08f877aa&w=1880&q=75",
+       "id": ""
       },
       {
        "id": "",
@@ -2148,7 +2168,7 @@
    "rangeLabel": "Du lundi 21 décembre au dimanche 27 décembre",
    "shortLabel": "21 déc. – 27 déc.",
    "windowStart": "2026-12-21",
-   "lastRefreshAt": "2026-12-20T11:45:19-05:00",
+   "lastRefreshAt": "2026-12-20T17:15:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -3547,26 +3567,6 @@
        "id": 3186
       },
       {
-       "date": "2026-12-21",
-       "title": "Party fin de session — Option SENS",
-       "host": "Option SENS",
-       "venue": "Le Belmont, 4483 boul. Saint-Laurent, Montréal",
-       "startTime": "20:00",
-       "endTime": "03:00",
-       "timeLabel": "20 h – 3 h",
-       "price": null,
-       "note": "Party pour financer un stage en Bolivie. Prix à confirmer sur la billetterie.",
-       "sourceUrl": "https://lepointdevente.com/billets/partyfinsessionsensas",
-       "category": "asso",
-       "tags": [
-        "party",
-        "danse"
-       ],
-       "dance": true,
-       "imageUrl": "https://tpos.s3.amazonaws.com/events/T2M/26/12/21/001/partyfinsessionsensas-1152x648-fr-6aedf9b4.png",
-       "id": 3187
-      },
-      {
        "id": 4209,
        "date": "2026-12-21",
        "title": "You Can See Everything",
@@ -3604,6 +3604,26 @@
         "musique",
         "arts"
        ]
+      },
+      {
+       "date": "2026-12-21",
+       "title": "Holiday Jam! with the Low Key Trio",
+       "host": "Cabaret Jazz L'Entracte",
+       "venue": "Cabaret Jazz L'Entracte, 1112 rue Sainte-Catherine Ouest, Montréal",
+       "startTime": "20:30",
+       "endTime": "23:55",
+       "timeLabel": "20 h 30 – 23 h 55",
+       "price": "5 $ (gratuit pour les musiciens)",
+       "note": "Jam des Fêtes du Low Key Trio : portes 20 h, premier set 20 h 30, jam ouvert à tous dès 21 h 30; dernière date 2026 de L'Entracte.",
+       "sourceUrl": "https://www.zeffy.com/en-CA/ticketing/jam-des-fetes-avec-le-low-key-trio",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "id": 4211,
@@ -3644,6 +3664,26 @@
         "arts",
         "social"
        ]
+      },
+      {
+       "date": "2026-12-21",
+       "title": "Party fin de session — Option SENS",
+       "host": "Option SENS",
+       "venue": "Le Belmont, 4483 boul. Saint-Laurent, Montréal",
+       "startTime": "22:00",
+       "endTime": "03:00",
+       "timeLabel": "22 h – 3 h",
+       "price": "11,95 $ (vague 1)",
+       "note": "Party pour financer un stage en Bolivie. Billetterie : 22 h – 3 h; l'affiche indique 20 h, à confirmer.",
+       "sourceUrl": "https://lepointdevente.com/billets/partyfinsessionsensas",
+       "category": "asso",
+       "tags": [
+        "party",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": "https://tpos.s3.amazonaws.com/events/T2M/26/12/21/001/partyfinsessionsensas-1152x648-fr-6aedf9b4.png",
+       "id": 3187
       }
      ]
     },
@@ -3992,6 +4032,26 @@
        "id": 2828
       },
       {
+       "date": "2026-12-22",
+       "title": "Spectacle du programme de danse du Cégep de Saint-Laurent",
+       "host": "Programme de danse du Cégep de Saint-Laurent",
+       "venue": "Salle Émile-Legault, 613 avenue Sainte-Croix, Montréal",
+       "startTime": "19:00",
+       "endTime": "20:30",
+       "timeLabel": "19 h – 20 h 30",
+       "price": "22,69 $ (gratuit pour les moins de 12 ans)",
+       "note": "Spectacle du programme de danse du Cégep de Saint-Laurent à la Salle Émile-Legault.",
+       "sourceUrl": "https://lepointdevente.com/tickets/spectaclededanseaut-26",
+       "category": "asso",
+       "tags": [
+        "danse",
+        "arts"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
        "id": 2997,
        "date": "2026-12-22",
        "title": "2026 revue et corrigée",
@@ -4214,6 +4274,46 @@
        "id": 2837
       },
       {
+       "date": "2026-12-22",
+       "title": "Les Mardis Voulévou Comédie — Café Gitana",
+       "host": "Les soirées Voulévou Comédie",
+       "venue": "Café Gitana, 2080 rue Saint-Denis, Montréal",
+       "startTime": "20:00",
+       "endTime": "",
+       "timeLabel": "20 h",
+       "price": "",
+       "note": "Soirée humour du mardi au Café Gitana : open mic stand-up et impro.",
+       "sourceUrl": "https://lepointdevente.com/tickets/2y9261222001",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2026-12-22",
+       "title": "Newbie Tuesday — The Comedy Nest",
+       "host": "The Comedy Nest",
+       "venue": "The Comedy Nest, 2313 rue Sainte-Catherine Ouest, 3e étage (Forum de Montréal), Montréal",
+       "startTime": "20:00",
+       "endTime": "21:30",
+       "timeLabel": "20 h – 21 h 30",
+       "price": "6 $",
+       "note": "Stand-up en anglais animé par Andrew Khoury : débutants et pros qui testent de nouvelles blagues, portes 19 h 15, 18 ans et plus; billet inclut un laissez-passer pour un spectacle du jeudi ou vendredi.",
+       "sourceUrl": "https://comedynest.com/shows/newbie-tuesday-dec-22-2/",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "https://comedynest.com/wp-content/uploads/2017/04/Comedy_Nest_Interior_20161.jpg",
+       "id": ""
+      },
+      {
        "id": "",
        "date": "2026-12-22",
        "title": "Shake It Off : Standup Comedy and Dancing at Savoir Faire",
@@ -4314,6 +4414,26 @@
         "danse",
         "social"
        ]
+      },
+      {
+       "date": "2026-12-22",
+       "title": "Tuesday Good Night Comedy Show",
+       "host": "The Good Night Comedy Boys (Amer Rez)",
+       "venue": "M Montréal, 1245 rue Saint-André, Montréal",
+       "startTime": "20:30",
+       "endTime": "22:00",
+       "timeLabel": "20 h 30 – 22 h",
+       "price": "10 $",
+       "note": "Stand-up hebdomadaire du mardi au bar-spectacle du M Montréal, portes 19 h 30, happy hour 20 h-21 h.",
+       "sourceUrl": "https://www.canadaeventspot.com/events/montreal/tuesday-good-night-comedy-show-dec-22-2026",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "id": "",
@@ -4626,6 +4746,26 @@
       },
       {
        "date": "2026-12-23",
+       "title": "Soirée d'humour gratuite à Rosemont (Bar La Petite Boîte)",
+       "host": "Tristan Dugan",
+       "venue": "Bar Karaoke La Petite Boîte, 2001 boulevard Rosemont, Montréal",
+       "startTime": "19:00",
+       "endTime": "20:30",
+       "timeLabel": "19 h – 20 h 30",
+       "price": "Gratuit",
+       "note": "Soirée d'humour gratuite du mercredi avec 8 humoristes invités de tous niveaux, 18 ans et plus.",
+       "sourceUrl": "https://www.eventbrite.com/e/soiree-dhumour-gratuite-a-rosemont-bar-la-petite-boite-tickets-2004596144029",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2026-12-23",
        "title": "Noël dans le parc — Mary Zôl, Maryse Letarte, Mélisande",
        "host": "Noël dans le parc",
        "venue": "Parc La Fontaine, 3819 av. Calixa-Lavallée, Montréal",
@@ -4766,6 +4906,66 @@
        ],
        "dance": true,
        "imageUrl": ""
+      },
+      {
+       "date": "2026-12-23",
+       "title": "Soirée d'humour MERCREDHILARANT au Petit 26",
+       "host": "Amine Sahed",
+       "venue": "Bar Le petit 26, 694 rue Jarry Est, Montréal",
+       "startTime": "20:00",
+       "endTime": "22:00",
+       "timeLabel": "20 h – 22 h",
+       "price": "6,87 $",
+       "note": "Open mic d'humour du mercredi : 10 humoristes, 5 minutes chacun, animé par Amine Sahed; portes 19 h 30, 18 ans et plus.",
+       "sourceUrl": "https://www.eventbrite.com/e/soiree-dhumour-mercredhilarant-au-petit-26-tickets-1985730259661",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "https://www.eventbrite.com/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1180964106%252F2160748366883%252F1%252Foriginal.20260330-024416%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3D543259673a92c28a04bcdddd617d1dcf&w=1880&q=75",
+       "id": ""
+      },
+      {
+       "date": "2026-12-23",
+       "title": "WEDNESDAY Night Comedy Show in Montreal | Open Mic Comedy in English",
+       "host": "Laugh it Off MTL",
+       "venue": "Lord William Pub, 265 rue des Seigneurs, Montréal",
+       "startTime": "20:00",
+       "endTime": "21:30",
+       "timeLabel": "20 h – 21 h 30",
+       "price": "7,66 $ à 13,77 $",
+       "note": "Open mic de stand-up en anglais à Griffintown avec des humoristes de la scène montréalaise, places limitées premier arrivé premier servi.",
+       "sourceUrl": "https://allevents.in/montr%C3%A9al/wednesday-comedy-show-in-montreal-open-mic-in-griffintown-december-23/100002005213634961",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2026-12-23",
+       "title": "Milonga du mercredi — Studio Tango Montréal",
+       "host": "Studio Tango Montréal",
+       "venue": "Studio Tango Montréal, 7755 boul. Saint-Laurent, #200, Montréal",
+       "startTime": "20:20",
+       "endTime": "00:15",
+       "timeLabel": "20 h 20 – 0 h 15",
+       "price": "",
+       "note": "Milonga tango hebdomadaire du mercredi soir, instance du 23 décembre listée au calendrier tango de Montréal.",
+       "sourceUrl": "https://www.buscatango.com/ca/canada/quebec/montreal/",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "social"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "date": "2026-12-23",
@@ -7069,7 +7269,7 @@
    "rangeLabel": "Du lundi 28 décembre au dimanche 3 janvier",
    "shortLabel": "28 déc. – 3 janv.",
    "windowStart": "2026-12-28",
-   "lastRefreshAt": "2026-12-20T11:45:19-05:00",
+   "lastRefreshAt": "2026-12-20T17:15:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -10601,7 +10801,7 @@
    "rangeLabel": "Du lundi 4 janvier au dimanche 10 janvier",
    "shortLabel": "4 janv. – 10 janv.",
    "windowStart": "2027-01-04",
-   "lastRefreshAt": "2026-12-20T11:45:19-05:00",
+   "lastRefreshAt": "2026-12-20T17:15:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -13181,7 +13381,7 @@
    "rangeLabel": "Du lundi 11 janvier au dimanche 17 janvier",
    "shortLabel": "11 janv. – 17 janv.",
    "windowStart": "2027-01-11",
-   "lastRefreshAt": "2026-12-20T11:45:19-05:00",
+   "lastRefreshAt": "2026-12-20T17:15:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -17023,7 +17223,7 @@
    "rangeLabel": "Du lundi 18 janvier au dimanche 24 janvier",
    "shortLabel": "18 janv. – 24 janv.",
    "windowStart": "2027-01-18",
-   "lastRefreshAt": "2026-12-20T11:45:19-05:00",
+   "lastRefreshAt": "2026-12-20T17:15:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -20946,5 +21146,5 @@
    ]
   }
  ],
- "lastRefreshAt": "2026-12-20T11:45:19-05:00"
+ "lastRefreshAt": "2026-12-20T17:15:00-05:00"
 }
