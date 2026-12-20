@@ -3435,27 +3435,77 @@ function brancherPlanJour(day, picks){
     afficherSuggestions(locaux);
     if(DEPART_ABORT) try{ DEPART_ABORT.abort(); }catch(err){}
     DEPART_ABORT = ("AbortController" in window) ? new AbortController() : null;
-    var url = "https://nominatim.openstreetmap.org/search?format=json&limit=5&addressdetails=1&countrycodes=ca&q=" +
-      encodeURIComponent(q + ", Montréal, Québec");
+    var url = "https://photon.komoot.io/api/?q=" + encodeURIComponent(q) +
+      "&limit=6&lang=fr&lat=45.5017&lon=-73.5673";
     fetch(url, DEPART_ABORT ? {signal: DEPART_ABORT.signal} : undefined)
       .then(function(r){ return r.json(); })
-      .then(function(list){
+      .then(function(data){
         if(!champDep || champDep.value.trim() !== q) return;
         var out = locaux.slice();
-        (list || []).forEach(function(r){
-          var morceaux = String(r.display_name || "").split(",");
-          var nom = (morceaux[0] || "").trim();
-          var detail = morceaux.slice(1, 3).join(",").trim();
-          var lat = parseFloat(r.lat), lng = parseFloat(r.lon);
-          if(!nom || isNaN(lat) || isNaN(lng)) return;
+        var features = (data && data.features) || [];
+        features.forEach(function(f){
+          if(!f || !f.geometry || !f.geometry.coordinates) return;
+          var coords = f.geometry.coordinates;
+          var lng = parseFloat(coords[0]), lat = parseFloat(coords[1]);
+          if(isNaN(lat) || isNaN(lng)) return;
+          /* On garde les résultats dans la région de Montréal. */
+          if(distanceKm(lat, lng, 45.5017, -73.5673) > 60) return;
+          var p = f.properties || {};
+          var nom = p.name || "";
+          if(p.housenumber && p.street) nom = p.housenumber + " " + p.street;
+          else if(!nom && p.street) nom = p.street;
+          if(!nom) return;
+          var detail = [p.city || p.district, p.state].filter(Boolean).join(", ");
           for(var i = 0; i < out.length; i++){
             if(Math.abs(out[i].lat - lat) < 1e-5 && Math.abs(out[i].lng - lng) < 1e-5) return;
           }
           out.push({nom: nom, detail: detail, lat: lat, lng: lng});
         });
-        afficherSuggestions(out.slice(0, 6));
+        /* Complément Nominatim si Photon n'a rien trouvé. */
+        if(out.length <= locaux.length){
+          var url2 = "https://nominatim.openstreetmap.org/search?format=json&limit=5&addressdetails=1&countrycodes=ca&viewbox=-74.0,45.2,-73.2,45.8&bounded=1&q=" +
+            encodeURIComponent(q);
+          fetch(url2).then(function(r){ return r.json(); }).then(function(list){
+            if(!champDep || champDep.value.trim() !== q) return;
+            var out2 = out.slice();
+            (list || []).forEach(function(r){
+              var morceaux = String(r.display_name || "").split(",");
+              var nom2 = (morceaux[0] || "").trim();
+              var detail2 = morceaux.slice(1, 3).join(",").trim();
+              var lat2 = parseFloat(r.lat), lng2 = parseFloat(r.lon);
+              if(!nom2 || isNaN(lat2) || isNaN(lng2)) return;
+              for(var j = 0; j < out2.length; j++){
+                if(Math.abs(out2[j].lat - lat2) < 1e-5 && Math.abs(out2[j].lng - lng2) < 1e-5) return;
+              }
+              out2.push({nom: nom2, detail: detail2, lat: lat2, lng: lng2});
+            });
+            afficherSuggestions(out2.slice(0, 6));
+          }).catch(function(){});
+        } else {
+          afficherSuggestions(out.slice(0, 6));
+        }
       })
-      .catch(function(){});
+      .catch(function(){
+        /* Repli sur Nominatim en cas d'échec Photon. */
+        var url3 = "https://nominatim.openstreetmap.org/search?format=json&limit=5&addressdetails=1&countrycodes=ca&q=" +
+          encodeURIComponent(q);
+        fetch(url3).then(function(r){ return r.json(); }).then(function(list){
+          if(!champDep || champDep.value.trim() !== q) return;
+          var out3 = locaux.slice();
+          (list || []).forEach(function(r){
+            var morceaux = String(r.display_name || "").split(",");
+            var nom3 = (morceaux[0] || "").trim();
+            var detail3 = morceaux.slice(1, 3).join(",").trim();
+            var lat3 = parseFloat(r.lat), lng3 = parseFloat(r.lon);
+            if(!nom3 || isNaN(lat3) || isNaN(lng3)) return;
+            for(var k = 0; k < out3.length; k++){
+              if(Math.abs(out3[k].lat - lat3) < 1e-5 && Math.abs(out3[k].lng - lng3) < 1e-5) return;
+            }
+            out3.push({nom: nom3, detail: detail3, lat: lat3, lng: lng3});
+          });
+          afficherSuggestions(out3.slice(0, 6));
+        }).catch(function(){});
+      });
   }
   if(champDep){
     var minuteurDep = null;
@@ -5256,13 +5306,35 @@ function geocoderDepart(texte, cb){
     }
   });
   if(trouve){ cb(trouve); return; }
-  var url = "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" +
-    encodeURIComponent(q + ", Montréal, Québec");
-  fetch(url).then(function(r){ return r.json(); }).then(function(list){
-    if(list && list.length && list[0].lat && list[0].lon){
-      cb({lat: parseFloat(list[0].lat), lng: parseFloat(list[0].lon), nom: q});
-    } else cb(null);
-  }).catch(function(){ cb(null); });
+  /* Photon d'abord (plus précis pour la saisie), puis Nominatim. */
+  var urlP = "https://photon.komoot.io/api/?q=" + encodeURIComponent(q) +
+    "&limit=1&lang=fr&lat=45.5017&lon=-73.5673";
+  fetch(urlP).then(function(r){ return r.json(); }).then(function(data){
+    var f = (data && data.features && data.features[0]) || null;
+    if(f && f.geometry && f.geometry.coordinates){
+      var coords = f.geometry.coordinates;
+      var lat = parseFloat(coords[1]), lng = parseFloat(coords[0]);
+      if(!isNaN(lat) && !isNaN(lng) && distanceKm(lat, lng, 45.5017, -73.5673) <= 60){
+        cb({lat: lat, lng: lng, nom: q});
+        return;
+      }
+    }
+    var url = "https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ca&viewbox=-74.0,45.2,-73.2,45.8&bounded=1&q=" +
+      encodeURIComponent(q);
+    fetch(url).then(function(r){ return r.json(); }).then(function(list){
+      if(list && list.length && list[0].lat && list[0].lon){
+        cb({lat: parseFloat(list[0].lat), lng: parseFloat(list[0].lon), nom: q});
+      } else cb(null);
+    }).catch(function(){ cb(null); });
+  }).catch(function(){
+    var url2 = "https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ca&q=" +
+      encodeURIComponent(q + ", Montréal, Québec");
+    fetch(url2).then(function(r){ return r.json(); }).then(function(list){
+      if(list && list.length && list[0].lat && list[0].lon){
+        cb({lat: parseFloat(list[0].lat), lng: parseFloat(list[0].lon), nom: q});
+      } else cb(null);
+    }).catch(function(){ cb(null); });
+  });
 }
 function distanceKm(lat1, lon1, lat2, lon2){
   var r = 6371;
