@@ -1655,7 +1655,7 @@ function normalize(s){
     /* Vrai quand on a déjà appuyé sur « S'abonner » sur cet appareil. */
     abonnement: !!s.abonnement,
     /* Filtre « Confirmés » du plan du jour : gardé sur l'appareil. */
-    planFiltreConfirmes: !!s.planFiltreConfirmes,
+    planFiltreConfirmes: (s.planFiltreConfirmes === undefined) ? true : !!s.planFiltreConfirmes,
     picks: s.picks || {},
     /* Événements confirmés : eux seuls entrent dans le calendrier. */
     confirmes: (s.confirmes && typeof s.confirmes === "object") ? s.confirmes : (s.exported || {}),
@@ -2101,15 +2101,16 @@ function creneauEvenement(e){
   return {debut: s, fin: f};
 }
 function chevauchementAvec(e, day){
-  /* Renvoie un autre événement coché du même jour qui occupe la même
+  /* Renvoie un autre événement confirmé du même jour qui occupe la même
      plage horaire, ou null. */
+  if(!dejaAuCalendrier(e)) return null;
   if(!day || !day.events) return null;
   var a = creneauEvenement(e);
   if(!a) return null;
   for(var i = 0; i < day.events.length; i++){
     var x = day.events[i];
     if(x === e || keyOf(x) === keyOf(e)) continue;
-    if(!isPicked(x) || isDismissed(x)) continue;
+    if(!dejaAuCalendrier(x) || isDismissed(x)) continue;
     var b = creneauEvenement(x);
     if(b && a.debut < b.fin && b.debut < a.fin) return x;
   }
@@ -3584,13 +3585,17 @@ function tuYVas(day){
   });
   var conflits = [];
   for(var ci = 0; ci < picks.length; ci++){
-    var autre = chevauchementAvec(picks[ci], day);
-    if(autre) conflits.push([picks[ci], autre]);
+    if(!dejaAuCalendrier(picks[ci])) continue;
+    for(var cj = ci + 1; cj < picks.length; cj++){
+      if(!dejaAuCalendrier(picks[cj])) continue;
+      var a = creneauEvenement(picks[ci]), b = creneauEvenement(picks[cj]);
+      if(a && b && a.debut < b.fin && b.debut < a.fin) conflits.push([picks[ci], picks[cj]]);
+    }
   }
-  if(conflits.length){
-    box.appendChild(el('<p class="alerte-jour">⚠︎ « ' + esc(conflits[0][0].title) + ' » et « ' +
-      esc(conflits[0][1].title) + ' » en même temps</p>'));
-  }
+  conflits.forEach(function(pair){
+    box.appendChild(el('<p class="alerte-jour">⚠︎ « ' + esc(pair[0].title) + ' » et « ' +
+      esc(pair[1].title) + ' » en même temps</p>'));
+  });
   return box;
 }
 var appuiLongAt = 0;
@@ -3688,7 +3693,7 @@ function card(e, day){
   if(statutCarte === "complet") tags += '<span class="tag">Complet</span>';
   /* L'alerte ne s'affiche que sur un événement coché : elle signale deux
      choix à la même heure, pas un simple voisin dans la liste. */
-  if(picked && chevauchementAvec(e, day)) tags += '<span class="tag alerte">⚠︎ En même temps</span>';
+  if(dejaAuCalendrier(e) && chevauchementAvec(e, day)) tags += '<span class="tag alerte">⚠︎ En même temps</span>';
   var corps = el(
     '<div class="c-row">' +
     '<div class="c-heure">' + esc(fmtPlage(e)) + "</div>" +
@@ -5216,7 +5221,7 @@ var MA_POSITION = null;
 var DEPART_EDITION = false; // le choix du départ est ouvert dans le plan
 var PLAN_LECTURE_SEULE = false; // plan reçu par lien : rien à changer
 var PLAN_DATE = null; // jour du plan ouvert
-var PLAN_FILTRE_CONFIRMES = !!(state && state.planFiltreConfirmes); // carte du plan : seulement les événements confirmés
+var PLAN_FILTRE_CONFIRMES = (state && state.planFiltreConfirmes === undefined) ? true : !!(state && state.planFiltreConfirmes); // carte du plan : seulement les événements confirmés
 var PLAN_PLEIN_OUVERT = false; // carte du plan en plein écran
 var PLAN_PLEIN_PICKS = null; // arrêts de la carte plein écran
 var PLAN_JOUR_COURANT = null; // jour du plan ouvert dans la feuille

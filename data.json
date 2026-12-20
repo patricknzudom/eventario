@@ -2752,7 +2752,7 @@
         "danse",
         "social"
        ],
-       "imageUrl": ""
+       "imageUrl": "img/insta/3893.jpg"
       },
       {
        "id": 4004,
@@ -5613,7 +5613,7 @@
      "isWeekend": false,
      "events": [
       {
-       "id": null,
+       "id": 4165,
        "date": "2026-12-21",
        "title": "Patinoire de l'esplanade Tranquille",
        "host": "Quartier des spectacles",
@@ -5626,7 +5626,7 @@
        "sourceUrl": "https://www.mavieamontreal.ca/actualites/i/98897732/patinoire-esplanade-tranquille-2026-2027-horaires-location",
        "category": "groupe",
        "dance": false,
-       "imageUrl": null,
+       "imageUrl": "img/insta/4165.jpg",
        "tags": [
         "sport",
         "plein-air",
@@ -5634,7 +5634,7 @@
        ]
       },
       {
-       "id": null,
+       "id": 4166,
        "date": "2026-12-21",
        "title": "Randonnée familiale en raquettes : Une histoire de crottes",
        "host": "Les Amis de la montagne",
@@ -5647,14 +5647,14 @@
        "sourceUrl": "https://www.lemontroyal.qc.ca/fr/evenements/detail/pour-les-familles-une-histoire-de-crottes/47664",
        "category": "groupe",
        "dance": false,
-       "imageUrl": null,
+       "imageUrl": "img/insta/4166.jpg",
        "tags": [
         "plein-air",
         "sport"
        ]
       },
       {
-       "id": null,
+       "id": 4167,
        "date": "2026-12-21",
        "title": "Film pour tous : Le Grinch (2018)",
        "host": "Robin des Bois",
@@ -5716,7 +5716,7 @@
        "id": 2815
       },
       {
-       "id": null,
+       "id": 4168,
        "date": "2026-12-21",
        "title": "Monsieur André",
        "host": "Village de Noël de Montréal",
@@ -5758,7 +5758,7 @@
        "id": 2814
       },
       {
-       "id": null,
+       "id": 4169,
        "date": "2026-12-21",
        "title": "Come From Away",
        "host": "Segal Centre for Performing Arts",
@@ -5771,14 +5771,14 @@
        "sourceUrl": "https://www.segalcentre.org/fr/shows/2026-2027/come-from-away-fr",
        "category": "groupe",
        "dance": false,
-       "imageUrl": null,
+       "imageUrl": "img/insta/4169.png",
        "tags": [
         "arts",
         "musique"
        ]
       },
       {
-       "id": null,
+       "id": 4170,
        "date": "2026-12-21",
        "title": "Un monde pour Noël",
        "host": "Noël dans le Parc",
@@ -5799,7 +5799,7 @@
        ]
       },
       {
-       "id": null,
+       "id": 4171,
        "date": "2026-12-21",
        "title": "Chronovisor",
        "host": "Cinéma Moderne",
@@ -5812,13 +5812,13 @@
        "sourceUrl": "https://cinemamoderne.com/en/movies/chronovisor/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": null,
+       "imageUrl": "img/insta/4171.webp",
        "tags": [
         "arts"
        ]
       },
       {
-       "id": null,
+       "id": 4172,
        "date": "2026-12-21",
        "title": "Dune : Troisième partie",
        "host": "Cinéma du Parc",
@@ -5831,13 +5831,13 @@
        "sourceUrl": "https://cinemacinema.ca/fr",
        "category": "groupe",
        "dance": false,
-       "imageUrl": null,
+       "imageUrl": "img/insta/4172.jpg",
        "tags": [
         "arts"
        ]
       },
       {
-       "id": null,
+       "id": 4173,
        "date": "2026-12-21",
        "title": "Minotaure (v.o.s.-t.f.)",
        "host": "Cinéma Public",
@@ -5850,7 +5850,7 @@
        "sourceUrl": "https://cinemapublic.ca/horaire/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": null,
+       "imageUrl": "img/insta/4173.png",
        "tags": [
         "arts"
        ]
@@ -5875,7 +5875,7 @@
        "id": 2816
       },
       {
-       "id": null,
+       "id": 4174,
        "date": "2026-12-21",
        "title": "Jérôme Charlebois et Annie Roy",
        "host": "Noël dans le Parc",
@@ -5895,7 +5895,7 @@
        ]
       },
       {
-       "id": null,
+       "id": 4175,
        "date": "2026-12-21",
        "title": "Décembre",
        "host": "Québec Issime",
@@ -5908,7 +5908,7 @@
        "sourceUrl": "https://pierre-mercure.uqam.ca/evenement/decembre/",
        "category": "groupe",
        "dance": true,
-       "imageUrl": null,
+       "imageUrl": "img/insta/4175.jpg",
        "tags": [
         "arts",
         "musique",
@@ -5916,7 +5916,7 @@
        ]
       },
       {
-       "id": null,
+       "id": 4176,
        "date": "2026-12-21",
        "title": "Le secret des Lutins",
        "host": "Village de Noël de Montréal",
@@ -5937,7 +5937,7 @@
        ]
       },
       {
-       "id": null,
+       "id": 4177,
        "date": "2026-12-21",
        "title": "Randonnée pédestre : À la découverte des oiseaux du mont Royal",
        "host": "Les Amis de la montagne",
@@ -5950,7 +5950,7 @@
        "sourceUrl": "https://www.lemontroyal.qc.ca/fr/evenements/detail/a-la-decouverte-des-oiseaux-du-mont-royal/36895",
        "category": "groupe",
        "dance": false,
-       "imageUrl": null,
+       "imageUrl": "img/insta/4177.jpg",
        "tags": [
         "plein-air",
         "sport"
@@ -5977,7 +5977,7 @@
        "imageUrl": "https://evelya-lexya-images.s3.amazonaws.com/2b790073-f1d5-4217-8776-45147c01d15e"
       },
       {
-       "id": null,
+       "id": 4178,
        "date": "2026-12-21",
        "title": "Autofiction",
        "host": "Cinéma Moderne",
@@ -5990,13 +5990,13 @@
        "sourceUrl": "https://cinemamoderne.com/films/autofiction/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": null,
+       "imageUrl": "img/insta/4178.webp",
        "tags": [
         "arts"
        ]
       },
       {
-       "id": null,
+       "id": 4179,
        "date": "2026-12-21",
        "title": "Noël s'invite chez vous",
        "host": "Village de Noël de Montréal",
@@ -6017,7 +6017,7 @@
        ]
       },
       {
-       "id": null,
+       "id": 4180,
        "date": "2026-12-21",
        "title": "Petite soirée magique des Fêtes",
        "host": "L'Adversaire - Pub et Boutique Ludiques",
@@ -6037,7 +6037,7 @@
        ]
       },
       {
-       "id": null,
+       "id": 4181,
        "date": "2026-12-21",
        "title": "Vivaldi et moi",
        "host": "Ciné-Outremont",
@@ -6078,7 +6078,7 @@
        "id": 3182
       },
       {
-       "id": null,
+       "id": 4182,
        "date": "2026-12-21",
        "title": "What's Brewing in China: Trends & Opportunities",
        "host": "Non précisé",
@@ -6091,7 +6091,7 @@
        "sourceUrl": "https://allevents.in/montr%C3%A9al/whats-brewing-in-china-trends-and-opportunities/4700031282046558",
        "category": "groupe",
        "dance": false,
-       "imageUrl": null,
+       "imageUrl": "img/insta/4182.jpg",
        "tags": [
         "etudes",
         "bouffe",
@@ -6099,7 +6099,7 @@
        ]
       },
       {
-       "id": null,
+       "id": 4183,
        "date": "2026-12-21",
        "title": "Le célibataire",
        "host": "Cinémathèque québécoise",
@@ -6118,7 +6118,7 @@
        ]
       },
       {
-       "id": null,
+       "id": 4184,
        "date": "2026-12-21",
        "title": "Les Grandes chansons de Noël - Supplémentaire",
        "host": "Le Rendez-Vous du Thé",
@@ -6138,7 +6138,7 @@
        ]
       },
       {
-       "id": null,
+       "id": 4185,
        "date": "2026-12-21",
        "title": "Prière pour une mitaine perdue",
        "host": "Cinéma Moderne",
@@ -6151,7 +6151,7 @@
        "sourceUrl": "https://cinemamoderne.com/films/priere-pour-une-mitaine-perdue-cine-rencontre/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": null,
+       "imageUrl": "img/insta/4185.webp",
        "tags": [
         "arts"
        ]
@@ -6177,7 +6177,7 @@
        "imageUrl": ""
       },
       {
-       "id": null,
+       "id": 4186,
        "date": "2026-12-21",
        "title": "Marche du canal Lachine : Atwater → Vieux-Montréal / Lachine Canal Walk",
        "host": "Plein Air Montréal - Outdoor Montreal (Meetup)",
@@ -6190,7 +6190,7 @@
        "sourceUrl": "https://www.meetup.com/randonneurs-du-mt-royal-mt-royal-walkers-group/events/317766640/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": null,
+       "imageUrl": "img/insta/4186.jpg",
        "tags": [
         "meetup",
         "marche",
@@ -6217,7 +6217,7 @@
        "id": 2817
       },
       {
-       "id": null,
+       "id": 4187,
        "date": "2026-12-21",
        "title": "Soirée Loup Garou de Thiercelieux",
        "host": "Double Menton et Saucisson",
@@ -6257,7 +6257,7 @@
        "id": 2819
       },
       {
-       "id": null,
+       "id": 4188,
        "date": "2026-12-21",
        "title": "Alex Bellegarde Jazz Latin Quartet",
        "host": "Dièse Onze",
@@ -6276,7 +6276,7 @@
        ]
       },
       {
-       "id": null,
+       "id": 4189,
        "date": "2026-12-21",
        "title": "Alexis Fortin | SOURCILS",
        "host": "Le Terminal Comédie Club",
@@ -6289,14 +6289,14 @@
        "sourceUrl": "https://www.instagram.com/p/DhIVlK9EdTR/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": null,
+       "imageUrl": "img/insta/4189.jpg",
        "tags": [
         "arts",
         "social"
        ]
       },
       {
-       "id": null,
+       "id": 4190,
        "date": "2026-12-21",
        "title": "Board Game Night - Soirée Jeux de Société",
        "host": "Petite Révolution Montréal (Meetup)",
@@ -6376,7 +6376,7 @@
        ]
       },
       {
-       "id": null,
+       "id": 4191,
        "date": "2026-12-21",
        "title": "Jazz Nécessaire: The Jeff Louch Trio (LIVE)",
        "host": "Bar Le Mal Nécessaire",
@@ -6389,14 +6389,14 @@
        "sourceUrl": "https://lemalnecessaire.com/dj-musique/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": null,
+       "imageUrl": "img/insta/4191.jpg",
        "tags": [
         "musique",
         "party"
        ]
       },
       {
-       "id": null,
+       "id": 4192,
        "date": "2026-12-21",
        "title": "LUMINOUS: A full moon gathering",
        "host": "Stellar Yoga",
@@ -6409,14 +6409,14 @@
        "sourceUrl": "https://allevents.in/montr%C3%A9al/luminous-a-full-moon-gathering/100002006680486353",
        "category": "groupe",
        "dance": false,
-       "imageUrl": null,
+       "imageUrl": "img/insta/4192.jpg",
        "tags": [
         "social",
         "sport"
        ]
       },
       {
-       "id": null,
+       "id": 4193,
        "date": "2026-12-21",
        "title": "Les sessions de musique traditionnelle québécoise de La Cale",
        "host": "La Cale – pub zéro déchet",
@@ -6436,7 +6436,7 @@
        ]
       },
       {
-       "id": null,
+       "id": 4194,
        "date": "2026-12-21",
        "title": "Lundi Quiz",
        "host": "Vices & Versa",
@@ -6456,7 +6456,7 @@
        ]
       },
       {
-       "id": null,
+       "id": 4195,
        "date": "2026-12-21",
        "title": "Monday Munchies: Montreal 20's edition | Foodies + New Friends",
        "host": "Non précisé",
@@ -6476,7 +6476,7 @@
        ]
       },
       {
-       "id": null,
+       "id": 4196,
        "date": "2026-12-21",
        "title": "Montreal Letter Writing Event — Last Evening of the Year",
        "host": "RCDA Montreal",
@@ -6489,7 +6489,7 @@
        "sourceUrl": "https://www.instagram.com/p/Dg8UuXxOtu8/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": null,
+       "imageUrl": "img/insta/4196.jpg",
        "tags": [
         "social",
         "arts"
@@ -6517,7 +6517,7 @@
        "id": 2818
       },
       {
-       "id": null,
+       "id": 4197,
        "date": "2026-12-21",
        "title": "SOLSTICE & RÉGÉNÉRATION",
        "host": "L'Auberge / Pascale Ruas",
@@ -6538,7 +6538,7 @@
        ]
       },
       {
-       "id": null,
+       "id": 4198,
        "date": "2026-12-21",
        "title": "Solstice d'hiver avec Liddy Flewelling",
        "host": "Claire e. Herboristerie et Magasin Général",
@@ -6551,7 +6551,7 @@
        "sourceUrl": "https://www.instagram.com/p/DgLnotfpV_U/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": null,
+       "imageUrl": "img/insta/4198.jpg",
        "tags": [
         "social",
         "arts"
@@ -6579,7 +6579,7 @@
        "imageUrl": ""
       },
       {
-       "id": null,
+       "id": 4199,
        "date": "2026-12-21",
        "title": "Tango 3 chez Las Piernas — lundis de décembre",
        "host": "Las Piernas école de tango argentin",
@@ -6592,7 +6592,7 @@
        "sourceUrl": "https://qorebeat.com/fr/montreal/events/tango-3-at-las-piernas-november-30-and-december-mondays-2150",
        "category": "groupe",
        "dance": true,
-       "imageUrl": null,
+       "imageUrl": "img/insta/4199.jpg",
        "tags": [
         "danse",
         "tango",
@@ -6600,7 +6600,7 @@
        ]
       },
       {
-       "id": null,
+       "id": 4200,
        "date": "2026-12-21",
        "title": "The Backstage x Saint Willow & GORGE",
        "host": "VOL 11 Productions",
@@ -6613,7 +6613,7 @@
        "sourceUrl": "https://www.instagram.com/p/Dg_zRGHnlZR/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": null,
+       "imageUrl": "img/insta/4200.jpg",
        "tags": [
         "musique",
         "party",
@@ -6680,7 +6680,7 @@
        "imageUrl": ""
       },
       {
-       "id": null,
+       "id": 4201,
        "date": "2026-12-21",
        "title": "Ligue d'impro Underdog",
        "host": "Ligue d'impro Underdog",
@@ -6693,7 +6693,7 @@
        "sourceUrl": "https://www.labrassee.cafe/scene",
        "category": "groupe",
        "dance": false,
-       "imageUrl": null,
+       "imageUrl": "img/insta/4201.jpg",
        "tags": [
         "arts",
         "social"
@@ -6719,7 +6719,7 @@
        "id": 2820
       },
       {
-       "id": null,
+       "id": 4202,
        "date": "2026-12-21",
        "title": "Quiz bilingue du lundi",
        "host": "Bar de Courcelle",
@@ -6739,7 +6739,7 @@
        ]
       },
       {
-       "id": null,
+       "id": 4203,
        "date": "2026-12-21",
        "title": "Trivia",
        "host": "Barfly",
@@ -6819,7 +6819,7 @@
        "id": 2822
       },
       {
-       "id": null,
+       "id": 4204,
        "date": "2026-12-21",
        "title": "Hillbilly Night",
        "host": "The Wheel Club",
@@ -6861,7 +6861,7 @@
        "imageUrl": "https://img.casadelpopolo.com/ACto7IW7NP_tB0xXPc_Gsoys0ZM9yDRmExvSzZ8TcP0/el:1/aHR0cHM6Ly90ZXNz/ZWxsYXRpb24uczMu/dXMtd2VzdC0wMDEu/YmFja2JsYXplYjIu/Y29tL3k3ZHh5cXFj/Y2xvb3dqdW1rY2po/N2NncGthZXo"
       },
       {
-       "id": null,
+       "id": 4205,
        "date": "2026-12-21",
        "title": "LES LUNDIS",
        "host": "Théâtre Sainte-Catherine",
@@ -6881,7 +6881,7 @@
        ]
       },
       {
-       "id": null,
+       "id": 4206,
        "date": "2026-12-21",
        "title": "La Milonguita Neolonga",
        "host": "Nicolas Lavoie / La Milonguita–neolonga",
@@ -6894,7 +6894,7 @@
        "sourceUrl": "https://qorebeat.com/fr/montreal/events/la-milonguita-neolonga-five-mondays-november-30-december-28-2151",
        "category": "groupe",
        "dance": true,
-       "imageUrl": null,
+       "imageUrl": "img/insta/4206.jpg",
        "tags": [
         "danse",
         "tango",
@@ -6902,7 +6902,7 @@
        ]
       },
       {
-       "id": null,
+       "id": 4207,
        "date": "2026-12-21",
        "title": "Les Lundis Stand-up",
        "host": "Bar Chez Roger",
@@ -6942,7 +6942,7 @@
        "imageUrl": ""
       },
       {
-       "id": null,
+       "id": 4208,
        "date": "2026-12-21",
        "title": "Martine fait de l'impro - Histoires d'improvisatrices",
        "host": "La Rocambolesque",
@@ -6955,7 +6955,7 @@
        "sourceUrl": "https://www.thepos.co/tickets/spectacle-improvisation-feminin3",
        "category": "groupe",
        "dance": false,
-       "imageUrl": null,
+       "imageUrl": "img/insta/4208.png",
        "tags": [
         "arts"
        ]
@@ -7002,7 +7002,7 @@
        "id": 3187
       },
       {
-       "id": null,
+       "id": 4209,
        "date": "2026-12-21",
        "title": "You Can See Everything",
        "host": "Cinéma Moderne",
@@ -7015,13 +7015,13 @@
        "sourceUrl": "https://cinemamoderne.com/en/movies/you-can-see-everything/",
        "category": "groupe",
        "dance": false,
-       "imageUrl": null,
+       "imageUrl": "img/insta/4209.webp",
        "tags": [
         "arts"
        ]
       },
       {
-       "id": null,
+       "id": 4210,
        "date": "2026-12-21",
        "title": "Candlelight : hommage à Pink Floyd",
        "host": "Fever",
@@ -7034,14 +7034,14 @@
        "sourceUrl": "https://feverup.com/m/125837/en",
        "category": "groupe",
        "dance": false,
-       "imageUrl": null,
+       "imageUrl": "img/insta/4210.jpg",
        "tags": [
         "musique",
         "arts"
        ]
       },
       {
-       "id": null,
+       "id": 4211,
        "date": "2026-12-21",
        "title": "Judy Décarie avec Pataugeoire, Embo/Phlébite, Erwan et Mauvaise Augure",
        "host": "des sympathiques personnes",
@@ -7054,14 +7054,14 @@
        "sourceUrl": "https://lepointdevente.com/billets/zt0261221001",
        "category": "groupe",
        "dance": false,
-       "imageUrl": null,
+       "imageUrl": "img/insta/4211.png",
        "tags": [
         "musique",
         "arts"
        ]
       },
       {
-       "id": null,
+       "id": 4212,
        "date": "2026-12-21",
        "title": "Open-Mic Bordel",
        "host": "Le Bordel Comédie Club",
