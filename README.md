@@ -69,6 +69,7 @@ Pour Muse :
 - **`statut`** — optionnel : `annule` (l'app le masque et le retire du calendrier), `reporte` (étiquette « Reporté »), `complet` (étiquette « Complet »).
 - **`sourceUrl`** — la page de l'événement, pas une page liste.
 - Ne pas écrire `comments`, `alreadyInCalendar` ni `pickStatus` : ils sont retirés.
+- **Ville de Montréal** — `tools/collecte-structuree.py --integrer` ajoute les événements d'une journée du jeu « Événements publics » (montreal.ca) qui manquent. Leur `sourceUrl` commence par `https://montreal.ca/evenements/`, avec `category: "asso"`, `price: "Gratuit"` (sauf `Payant`), et `startTime: null` avec `timeLabel: "Horaire à confirmer"` si la page donne minuit. Au refresh : garder ces événements, ne pas les supprimer. Un seul événement par titre et date : si Muse trouve le même événement, il garde sa version (avec son `id` et son `statut`) et retire l'autre. Ne pas reprendre les expositions ni les événements de plusieurs jours de la Ville.
 
 Pour republier le service :
 
@@ -96,19 +97,23 @@ Picks, suppressions (×), filtres et préférences sont gardés dans le `localSt
 
 Un scan quotidien (commit automatique) régénère `data.json` avec les nouvelles données : mêmes semaines glissantes (lundi → dimanche), mêmes filtres permanents. Le site se met à jour tout seul ; un simple rechargement affiche les données fraîches. Quand un lieu nouveau apparaît, ajouter son entrée dans `lieux.json` (Nominatim, 1 requête par seconde).
 
+Après le refresh de Muse, `python3 tools/collecte-structuree.py --integrer` ajoute les événements de la Ville de Montréal qui manquent, puis `python3 tools/apres-refresh.py` finit la chaîne.
+
 Si `data.json` arrive sans passer par `tools/apres-refresh.py`, l'app retire elle-même les champs morts (`comments`, `alreadyInCalendar`, `pickStatus`) et les doublons exacts (même source, date, heure et titre) au chargement.
 
-## Essai collecte structurée
+## Collecte structurée (Ville de Montréal)
 
-`tools/collecte-structuree.py` lit trois sources publiques, sans clé et en lecture seule, pour mesurer ce qu'elles ajoutent ou corrigent par rapport à `data.json` :
+`tools/collecte-structuree.py` lit trois sources publiques, sans clé. Seule la Ville de Montréal est intégrée à `data.json` :
 
-- `eventsmontreal.ca` — en option seulement (`--eventsmontreal`) : sitemap des dates, pages du jour, pages d'événement (heure de début et de fin en ISO, lieu, prix, catégorie). Le site refuse la lecture automatique au-delà de quelques centaines de pages (HTTP 403, accès suspendu environ une heure) ; le script s'arrête alors proprement et garde un cache local par jour dans `/tmp/eventario-collecte/` ;
-- `donnees.montreal.ca` — jeu « Événements publics » (API CKAN), dates de début et de fin, sans heure ;
-- `eventcalendarmtl.com` — API `/api/v1/shows`, spectacles à l'affiche, sans heure.
+- `donnees.montreal.ca` — jeu « Événements publics » (API CKAN). Le script garde les événements d'une journée hors expositions, dans la fenêtre de `data.json`, puis lit la page montreal.ca de chaque nouvel événement (JSON-LD Event : heure de début et de fin, lieu, adresse, prix, image) ;
+- `eventsmontreal.ca` — en option seulement (`--eventsmontreal`) : sitemap des dates, pages du jour, pages d'événement (heure de début et de fin en ISO, lieu, prix, catégorie). Le site refuse la lecture automatique au-delà de quelques centaines de pages (HTTP 403, accès suspendu environ une heure) ; le script s'arrête alors proprement et garde un cache local par jour dans `/tmp/eventario-collecte/`. Source non retenue ;
+- `eventcalendarmtl.com` — API `/api/v1/shows`, spectacles à l'affiche, sans heure. Source non retenue.
 
-Le script n'écrit pas dans `data.json`. Il compare les candidats aux événements actuels (titre et date, ou lien et date) et peut écrire un bilan Markdown :
+Sans option, le script n'écrit rien : il compare les candidats aux événements actuels (titre et date, ou lien et date) et affiche un bilan. `--integrer` ajoute à `data.json` les événements d'une journée de la Ville qui manquent, puis `tools/apres-refresh.py` leur donne un id stable :
 
 ```sh
+python3 tools/collecte-structuree.py --integrer
+python3 tools/apres-refresh.py
 python3 tools/collecte-structuree.py --rapport audit/essai-collecte.md
 python3 tools/collecte-structuree.py --eventsmontreal --limite 40   # essai rapide
 ```

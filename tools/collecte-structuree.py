@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
-"""Essai de collecte structuree pour Eventario (3 sources).
+"""Collecte structuree pour Eventario (3 sources).
 
 Sources lues sans cle ni compte :
 1. eventsmontreal.ca  : sitemap des dates -> pages du jour (ItemList) -> pages
    d'evenement (dl.facts : <time datetime>, lieu, prix, categorie).
 2. Ville de Montreal  : API donnees ouvertes (CKAN datastore_search), jeu
-   « Evenements publics ». Dates de debut et de fin, sans heures.
+   « Evenements publics », puis la page montreal.ca de chaque nouvel
+   evenement (JSON-LD Event : heures, lieu, adresse, prix, image).
+   Retenus pour l'integration : evenements d'une journee hors expositions.
 3. eventcalendarmtl.com : API /api/v1/shows. Spectacles, dates de debut et de
-   fin, sans heures.
+   fin, sans heures (source non retenue).
 
-Le script n'ecrit rien dans data.json. Il produit des candidats au schema
-Eventario, les compare aux evenements actuels et affiche un bilan.
+Par defaut le script n'ecrit rien dans data.json : il compare et affiche un
+bilan. --integrer ajoute a data.json les evenements de la Ville de Montreal
+qui manquent ; tools/apres-refresh.py leur donne ensuite un id stable.
 
     python3 tools/collecte-structuree.py                 # bilan seulement
+    python3 tools/collecte-structuree.py --integrer      # ajoute la Ville a data.json
     python3 tools/collecte-structuree.py --sortie /tmp/essai.json
     python3 tools/collecte-structuree.py --rapport audit/essai-collecte.md
     python3 tools/collecte-structuree.py --limite 40     # essai rapide
@@ -61,6 +65,7 @@ TAGS_EM = {
     "community & cultural": ["social"],
 }
 # Type d'evenement Ville de Montreal -> etiquettes Eventario.
+# Cles normalisees par norm() (sans accents ni tirets).
 TAGS_VILLE = {
     "exposition": ["arts"],
     "jeux": ["jeux"],
@@ -68,11 +73,26 @@ TAGS_VILLE = {
     "sport et plein air": ["sport", "plein-air"],
     "heure du conte": ["etudes"],
     "club de lecture et litterature": ["etudes"],
-    "bien-etre": ["social"],
+    "bien etre": ["social"],
     "soutien et echange": ["social"],
     "musique": ["musique"],
     "danse": ["danse"],
     "conference": ["etudes"],
+    "science et techno": ["etudes"],
+    "informatique": ["etudes"],
+    "cinema": ["arts"],
+    "theatre": ["arts"],
+    "cirque": ["arts"],
+    "art de la parole": ["arts"],
+    "humour": ["arts"],
+    "initiation a la musique": ["musique"],
+    "societe et histoire": ["etudes"],
+    "langues": ["etudes"],
+    "fete et marche": ["party", "bouffe"],
+    "cuisine": ["bouffe"],
+    "consultation publique": ["social"],
+    "assemblee publique": ["social"],
+    "conseil et comite": ["social"],
 }
 
 
@@ -528,6 +548,211 @@ def collecter_shows(fenetre_debut, fenetre_fin, journal=print):
     return candidats, {"pages_lues": 1, "total_source": len(shows), "erreurs": []}
 
 
+# ------------------------------------------------------- Integration Ville
+
+def etiquette_heure(debut, fin):
+    if not debut:
+        return "Horaire à confirmer"
+
+    def h(t):
+        return "%d h" % int(t[:2]) if t[3:] == "00" else "%d h %s" % (int(t[:2]), t[3:])
+
+    return h(debut) + (" – " + h(fin) if fin else "")
+
+
+def heure_locale(iso):
+    """Date et heure 'HH:MM' d'une valeur ISO ; minuit ou date seule -> None."""
+    if not iso:
+        return None, None
+    brut = str(iso)
+    try:
+        d = datetime.datetime.fromisoformat(brut.replace("Z", "+00:00"))
+    except ValueError:
+        return None, None
+    if d.tzinfo is not None:
+        d = d.astimezone(FUSEAU)
+    h = d.strftime("%H:%M") if "T" in brut and len(brut) >= 16 else None
+    if h == "00:00":
+        h = None
+    return d.date(), h
+
+
+def texte_html(s):
+    s = re.sub(r"<br\s*/?>|</p>", " ", str(s or ""))
+    s = re.sub(r"<[^>]+>", " ", s)
+    return norm_espaces(html.unescape(s))
+
+
+def court(s, n=300):
+    s = texte_html(s)
+    if len(s) <= n:
+        return s
+    return s[:n].rsplit(" ", 1)[0].rstrip(",;:.") + "…"
+
+
+def parser_ville_page(h):
+    """Objet Event du JSON-LD d'une page montreal.ca (ou None)."""
+    blocs = re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', h or "", re.S)
+    for bloc in blocs:
+        try:
+            j = json.loads(bloc)
+        except Exception:
+            continue
+        for x in (j if isinstance(j, list) else [j]):
+            if isinstance(x, dict) and x.get("@type") == "Event":
+                return x
+    return None
+
+
+def evenement_ville(cand, page):
+    """Evenement Eventario a partir du candidat Ville et du JSON-LD de sa page."""
+    if not page:
+        return None
+    j = page
+    if str(j.get("eventStatus") or "").endswith("EventCancelled"):
+        return None
+    loc = j.get("location") or {}
+    if isinstance(loc, list):
+        loc = loc[0] if loc else {}
+    adr = loc.get("address") or {}
+    if not isinstance(adr, dict):
+        adr = {"streetAddress": str(adr)}
+    d1, h1 = heure_locale(j.get("startDate"))
+    d2, h2 = heure_locale(j.get("endDate"))
+    if d1 and d1.isoformat() != cand["date"]:
+        return None
+    if not h1:
+        h2 = None
+    elif not (d2 and d2 == d1 and h2 and h2 > h1):
+        h2 = None
+    nom_lieu = norm_espaces(texte_html(loc.get("name")))
+    rue = norm_espaces(str(adr.get("streetAddress") or ""))
+    morceaux = [x for x in (nom_lieu, rue) if x]
+    venue = cand.get("venue")
+    if morceaux:
+        venue = ", ".join(morceaux)
+        if not re.search(r"Montr[eé]al", rue):
+            venue += ", Montréal"
+    prix = cand.get("price")
+    offre = j.get("offers")
+    if isinstance(offre, list):
+        offre = offre[0] if offre else {}
+    if isinstance(offre, dict) and offre.get("price") not in (None, ""):
+        try:
+            p = float(offre["price"])
+            prix = "Gratuit" if p == 0 else ("%g $" % p).replace(".", ",")
+        except (TypeError, ValueError):
+            pass
+    image = j.get("image")
+    if isinstance(image, list):
+        image = image[0] if image else ""
+    if isinstance(image, dict):
+        image = image.get("url") or ""
+    tags = cand.get("tags") or []
+    return {
+        "id": "",
+        "date": cand["date"],
+        "title": norm_espaces(j.get("name")) or cand["title"],
+        "host": "Ville de Montréal",
+        "venue": venue,
+        "startTime": h1,
+        "endTime": h2,
+        "timeLabel": etiquette_heure(h1, h2),
+        "price": prix,
+        "note": court(j.get("description") or cand.get("note")) or None,
+        "sourceUrl": j.get("url") or cand["sourceUrl"],
+        "category": "asso",
+        "tags": tags,
+        "dance": "danse" in tags,
+        "imageUrl": str(image or ""),
+    }
+
+
+def integrer(journal=print):
+    """Ajoute a data.json les evenements du jour de la Ville qui manquent."""
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    fenetre = frise(data)
+    journal("Fenetre Eventario : %s → %s" % fenetre)
+    candidats, info = collecter_ville(fenetre[0], fenetre[1], journal)
+    index_titre, index_url = index_actuel(data)
+    jours = {}
+    for w in data.get("weeks", []):
+        for j in w.get("days", []):
+            jours[j.get("date")] = j
+
+    ignores = collections.Counter()
+    retenus = []
+    vus = set()
+    for c in candidats:
+        if c.get("_serie") or norm(c.get("_categorie")) == "exposition":
+            ignores["exposition ou plusieurs jours"] += 1
+            continue
+        d = c.get("date")
+        if d not in jours:
+            ignores["hors fenetre"] += 1
+            continue
+        cle = (norm(c.get("title")), d)
+        if cle in vus:
+            ignores["doublon dans la source"] += 1
+            continue
+        vus.add(cle)
+        u = (c.get("sourceUrl") or "").rstrip("/")
+        if cle in index_titre or (u and (u, d) in index_url):
+            ignores["deja dans data.json"] += 1
+            continue
+        retenus.append(c)
+
+    journal("  Ville de Montreal : %d pages montreal.ca a lire (%d retenus, %d ignores)"
+            % (len(retenus), len(retenus), sum(ignores.values())))
+
+    def lire_page(c):
+        url = c.get("_url") or c.get("sourceUrl")
+        try:
+            return url, lire(url), None
+        except Exception as err:
+            return url, None, err
+
+    pages = {}
+    refus = 0
+    erreurs = []
+    if retenus:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+            for url, h, err in ex.map(lire_page, retenus):
+                if err:
+                    if isinstance(err, AccesRefuse):
+                        refus += 1
+                    erreurs.append("%s : %s" % (url, err))
+                else:
+                    pages[url] = h
+
+    ajoutes = 0
+    touches = set()
+    for c in retenus:
+        url = c.get("_url") or c.get("sourceUrl")
+        if url not in pages:
+            continue
+        ev = evenement_ville(c, parser_ville_page(pages[url]))
+        if not ev:
+            ignores["page sans donnees utilisables"] += 1
+            continue
+        jours[c["date"]]["events"].append(ev)
+        touches.add(c["date"])
+        ajoutes += 1
+    for d in touches:
+        jours[d]["events"].sort(key=lambda e: (e.get("startTime") is None, e.get("startTime") or ""))
+    if ajoutes:
+        DATA.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+    journal("Ville de Montreal : %d ajoutes, %d deja presents, %d ignores ; erreurs de lecture %d%s"
+            % (ajoutes, ignores["deja dans data.json"], sum(ignores.values()) - ignores["deja dans data.json"],
+               len(erreurs), " (dont %d refus)" % refus if refus else ""))
+    for k, n in sorted(ignores.items()):
+        journal("  - %s : %d" % (k, n))
+    if erreurs:
+        journal("  - erreur : %s" % erreurs[0][:140])
+    return {"ajoutes": ajoutes, "ignores": dict(ignores), "erreurs": erreurs, "refus": refus}
+
+
 # ------------------------------------------------------------------- Comparaison
 
 def index_actuel(data):
@@ -719,7 +944,13 @@ def main():
                     help="lire aussi eventsmontreal.ca (optionnel : le site bloque la lecture automatique)")
     ap.add_argument("--sans-ville", action="store_true")
     ap.add_argument("--sans-shows", action="store_true")
+    ap.add_argument("--integrer", action="store_true",
+                    help="ajoute a data.json les evenements du jour de la Ville de Montreal qui manquent")
     args = ap.parse_args()
+
+    if args.integrer:
+        res = integrer()
+        return 1 if res.get("refus") else 0
 
     data = json.loads(DATA.read_text(encoding="utf-8"))
     fenetre = frise(data)
