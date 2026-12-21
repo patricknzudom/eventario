@@ -98,6 +98,21 @@ Un scan quotidien (commit automatique) régénère `data.json` avec les nouvelle
 
 Si `data.json` arrive sans passer par `tools/apres-refresh.py`, l'app retire elle-même les champs morts (`comments`, `alreadyInCalendar`, `pickStatus`) et les doublons exacts (même source, date, heure et titre) au chargement.
 
+## Essai collecte structurée
+
+`tools/collecte-structuree.py` lit trois sources publiques, sans clé et en lecture seule, pour mesurer ce qu'elles ajoutent ou corrigent par rapport à `data.json` :
+
+- `eventsmontreal.ca` — en option seulement (`--eventsmontreal`) : sitemap des dates, pages du jour, pages d'événement (heure de début et de fin en ISO, lieu, prix, catégorie). Le site refuse la lecture automatique au-delà de quelques centaines de pages (HTTP 403, accès suspendu environ une heure) ; le script s'arrête alors proprement et garde un cache local par jour dans `/tmp/eventario-collecte/` ;
+- `donnees.montreal.ca` — jeu « Événements publics » (API CKAN), dates de début et de fin, sans heure ;
+- `eventcalendarmtl.com` — API `/api/v1/shows`, spectacles à l'affiche, sans heure.
+
+Le script n'écrit pas dans `data.json`. Il compare les candidats aux événements actuels (titre et date, ou lien et date) et peut écrire un bilan Markdown :
+
+```sh
+python3 tools/collecte-structuree.py --rapport audit/essai-collecte.md
+python3 tools/collecte-structuree.py --eventsmontreal --limite 40   # essai rapide
+```
+
 ## Vérification locale
 
 ```sh
