@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21T07:45:00-05:00",
+ "generatedAt": "2026-12-21T17:05:00-05:00",
  "weeks": [
   {
    "weekStart": "2026-12-21",
@@ -8,7 +8,7 @@
    "rangeLabel": "Du lundi 21 décembre au dimanche 27 décembre",
    "shortLabel": "21 déc. – 27 déc.",
    "windowStart": "2026-12-21",
-   "lastRefreshAt": "2026-12-21T07:45:00-05:00",
+   "lastRefreshAt": "2026-12-21T17:05:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -1163,25 +1163,23 @@
        ]
       },
       {
-       "id": 3516,
+       "id": "",
        "date": "2026-12-21",
-       "title": "Zambomba Flamenca",
-       "host": "Rocío Vadillo",
-       "venue": "Cabaret Lion d'Or, 1676 rue Ontario Est, Montréal",
+       "title": "Atelier des Fêtes Latin Groove — Learn Bachata avec Francisco",
+       "host": "Latin Groove Dance School",
+       "venue": "Latin Groove, 372 rue Sainte-Catherine Ouest, #520, Montréal",
        "startTime": "19:30",
        "endTime": "21:30",
        "timeLabel": "19 h 30 – 21 h 30",
-       "price": "17,35–39,43 $",
-       "note": "Fête de Noël à l'andalouse, flamenco.",
-       "sourceUrl": "https://poudingchomeur.com/en/event/zambomba-flamenca-2026-12-21",
+       "price": "35 $",
+       "note": "Atelier d'introduction de 2 h, sans partenaire requis, souliers d'intérieur requis. Taxes en sus.",
+       "sourceUrl": "https://latingroove.ca/learn-to-dance-in-2-hours/",
        "category": "groupe",
        "dance": true,
+       "imageUrl": "",
        "tags": [
-        "danse",
-        "musique",
-        "arts"
-       ],
-       "imageUrl": ""
+        "danse"
+       ]
       },
       {
        "date": "2026-12-21",
@@ -1810,6 +1808,45 @@
        "id": 2826
       },
       {
+       "id": "",
+       "date": "2026-12-22",
+       "title": "Atelier des Fêtes Latin Groove — Learn Kizomba avec Fanja",
+       "host": "Latin Groove Dance School",
+       "venue": "Latin Groove, 372 rue Sainte-Catherine Ouest, #520, Montréal",
+       "startTime": "17:30",
+       "endTime": "19:30",
+       "timeLabel": "17 h 30 – 19 h 30",
+       "price": "35 $",
+       "note": "Atelier d'introduction de 2 h, sans partenaire requis, souliers d'intérieur requis. Taxes en sus. Autres ateliers le même soir sur la page source.",
+       "sourceUrl": "https://latingroove.ca/learn-to-dance-in-2-hours/",
+       "category": "groupe",
+       "dance": true,
+       "imageUrl": "",
+       "tags": [
+        "danse"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-22",
+       "title": "Fantaisie de Noël",
+       "host": "Chœur Walter",
+       "venue": "Centre communautaire Régent-Martimbeau, 455 rue Lausanne, Laval",
+       "startTime": "18:00",
+       "endTime": "19:40",
+       "timeLabel": "18 h – 19 h 40",
+       "price": "25 $ adultes, 15 $ enfants",
+       "note": "Concert de Noël du Chœur Walter sous la direction de Marjorie Walter; portes 17 h 30. Billetterie Lepointdevente.",
+       "sourceUrl": "https://www.canadaeventspot.com/events/laval/fantaisie-de-noel-dec-22-2026",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": "https://canadaeventspot.com/storage/events/41364/hero.webp",
+       "tags": [
+        "musique",
+        "social"
+       ]
+      },
+      {
        "id": 3826,
        "date": "2026-12-22",
        "title": "COMMERCIAL - Reggaeton - Afro Dancehall",
@@ -2082,6 +2119,47 @@
        "imageUrl": null,
        "tags": [
         "arts"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-22",
+       "title": "Les Mardis Rock n Roll",
+       "host": "Les Enfants du Rock MTL",
+       "venue": "Les Enfants du Rock MTL, 1550 avenue Mont-Royal Est, Montréal",
+       "startTime": "19:00",
+       "endTime": "00:00",
+       "timeLabel": "19 h – minuit",
+       "price": "8 $",
+       "note": "Cours d'initiation rockabilly jive gratuit à 19 h, soirée dansante rock'n'roll dès 20 h jusqu'à minuit.",
+       "sourceUrl": "https://danz.ly/series/les-mardis-rock-n-roll-1?date=2026-12-22",
+       "category": "groupe",
+       "dance": true,
+       "imageUrl": "",
+       "tags": [
+        "danse",
+        "musique"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-22",
+       "title": "Brazilian Zouk Fusion — Holiday Party",
+       "host": "Mirage Loft",
+       "venue": "",
+       "startTime": "19:00",
+       "endTime": "00:00",
+       "timeLabel": "19 h – minuit",
+       "price": "",
+       "note": "Danse sociale zouk, potluck et performances, DJ Visual Heightz. Adresse exacte communiquée à l'inscription (Mirage Loft, près du métro Charlevoix), billets limités, arrivée avant 22 h.",
+       "sourceUrl": "https://danz.ly/event/brazilian-zouk-fusion-holiday-party",
+       "category": "groupe",
+       "dance": true,
+       "imageUrl": "",
+       "tags": [
+        "danse",
+        "party",
+        "social"
        ]
       },
       {
@@ -2758,6 +2836,25 @@
        "id": 2845
       },
       {
+       "id": "",
+       "date": "2026-12-23",
+       "title": "Atelier des Fêtes Latin Groove — Learn Tango avec Ligaya",
+       "host": "Latin Groove Dance School",
+       "venue": "Latin Groove, 372 rue Sainte-Catherine Ouest, #520, Montréal",
+       "startTime": "17:30",
+       "endTime": "19:30",
+       "timeLabel": "17 h 30 – 19 h 30",
+       "price": "35 $",
+       "note": "Atelier d'introduction de 2 h, sans partenaire requis, souliers d'intérieur requis. Taxes en sus. Autres ateliers le même soir sur la page source.",
+       "sourceUrl": "https://latingroove.ca/learn-to-dance-in-2-hours/",
+       "category": "groupe",
+       "dance": true,
+       "imageUrl": "",
+       "tags": [
+        "danse"
+       ]
+      },
+      {
        "date": "2026-12-23",
        "title": "Wednesday Mafia | Social Deduction Game Night",
        "host": "Montreal Social Deduction Game Nights | Classic Mafia",
@@ -2778,6 +2875,46 @@
        "id": 3608
       },
       {
+       "id": "",
+       "date": "2026-12-23",
+       "title": "Unmasking: A Drama Workshop on Mask Work",
+       "host": "Freedom Drama Studio - Montréal",
+       "venue": "White Wall Studio, 4532 avenue Laval, Montréal",
+       "startTime": "18:00",
+       "endTime": "21:00",
+       "timeLabel": "18 h – 21 h",
+       "price": "35 $",
+       "note": "Atelier de théâtre et travail du masque, petit groupe, aucune expérience requise. Places restantes selon Meetup.",
+       "sourceUrl": "https://www.meetup.com/montreal-freedomdramastudio/events/317764941/",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": "",
+       "tags": [
+        "arts",
+        "social"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-23",
+       "title": "Life Drawing — séance de dessin de modèle vivant",
+       "host": "Life Drawing MTL",
+       "venue": "FIGURA, 48 rue Notre-Dame Ouest, Montréal",
+       "startTime": "18:25",
+       "endTime": "20:25",
+       "timeLabel": "18 h 25 – 20 h 25",
+       "price": "",
+       "note": "Dessin de modèle vivant; billets à acheter à l'externe selon la page Meetup.",
+       "sourceUrl": "https://www.meetup.com/lifedrawingmtl/events/317694837/",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": "",
+       "tags": [
+        "arts",
+        "social"
+       ]
+      },
+      {
        "date": "2026-12-23",
        "title": "Soirée Salsa — cours et social",
        "host": "Petite Révolution de Montréal",
@@ -2796,6 +2933,26 @@
        ],
        "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1198184522%252F1078219922943%252F1%252Foriginal.20261117-190824%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3D9e9a51d854c51787abdcff9b87ffe8ce&amp;w=940&amp;q=75",
        "id": 2846
+      },
+      {
+       "id": "",
+       "date": "2026-12-23",
+       "title": "Bonfire — chants de Noël et classiques des Fêtes",
+       "host": "Bandsintown Presents",
+       "venue": "La Chapelle Scènes Contemporaines, 3700 rue Saint-Dominique, Montréal",
+       "startTime": "18:30",
+       "endTime": "19:30",
+       "timeLabel": "18 h 30 – 19 h 30",
+       "price": "25 $",
+       "note": "Expérience musicale immersive autour d'un feu de camp : chants de Noël et classiques de La Bolduc, environ 1 h.",
+       "sourceUrl": "https://bandsintownpresents.com/bonfire/montreal/01021302",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": "https://bandsintownpresents.com/media/series/bonfire-card-a-1793126334986.jpg",
+       "tags": [
+        "musique",
+        "social"
+       ]
       },
       {
        "date": "2026-12-23",
@@ -3140,6 +3297,26 @@
       {
        "id": "",
        "date": "2026-12-23",
+       "title": "Bonfire — hommage aux Beatles, Oasis et autres",
+       "host": "Bandsintown Presents",
+       "venue": "La Chapelle Scènes Contemporaines, 3700 rue Saint-Dominique, Montréal",
+       "startTime": "20:45",
+       "endTime": "21:45",
+       "timeLabel": "20 h 45 – 21 h 45",
+       "price": "25 $",
+       "note": "Expérience musicale immersive autour d'un feu de camp : Beatles, Oasis et classiques, environ 1 h.",
+       "sourceUrl": "https://bandsintownpresents.com/bonfire/montreal/01020302",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": "https://bandsintownpresents.com/media/series/bonfire-card-a-1793126334986.jpg",
+       "tags": [
+        "musique",
+        "social"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-23",
        "title": "Concert de Noël",
        "host": "Bar Le Cocktail",
        "venue": "Bar Le Cocktail, Montréal",
@@ -3430,6 +3607,46 @@
        "id": 3609
       },
       {
+       "id": "",
+       "date": "2026-12-24",
+       "title": "Concert et messe de la veille de Noël",
+       "host": "Chapelle Notre-Dame-de-Bon-Secours",
+       "venue": "Chapelle Notre-Dame-de-Bon-Secours, 400 rue Saint-Paul Est, Montréal",
+       "startTime": "18:15",
+       "endTime": "20:30",
+       "timeLabel": "18 h 15 – 20 h 30",
+       "price": "11,43 $ adulte, gratuit enfant",
+       "note": "Concert d'ensemble vocal et instrumental suivi de la messe de la veille de Noël; réservation Lepointdevente.",
+       "sourceUrl": "https://lepointdevente.com/tickets/concert-et-messe-de-la-nuit-de-noel",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": "",
+       "tags": [
+        "musique",
+        "social"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-24",
+       "title": "Soirée Donjons & Dragons à l'Expédition",
+       "host": "D&D Montréal (Meetup)",
+       "venue": "L'Expédition, 6571 rue Saint-Hubert, Montréal",
+       "startTime": "18:30",
+       "endTime": "21:30",
+       "timeLabel": "18 h 30 – 21 h 30",
+       "price": "10 $ + taxes par joueur",
+       "note": "Partie de Donjons & Dragons sur place; inscription Meetup.",
+       "sourceUrl": "https://www.meetup.com/dndmontreal/events/317708366/",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": "",
+       "tags": [
+        "jeux",
+        "social"
+       ]
+      },
+      {
        "date": "2026-12-24",
        "title": "Free Blitz Tourney",
        "host": "Blitz Bishops",
@@ -3533,6 +3750,26 @@
        "id": 3200
       },
       {
+       "id": "",
+       "date": "2026-12-24",
+       "title": "Seydina Ndiaye (Seydina and the Soul Jam)",
+       "host": "Club Balattou",
+       "venue": "Club Balattou, 4372 boul. Saint-Laurent, Montréal",
+       "startTime": "21:30",
+       "endTime": "23:30",
+       "timeLabel": "21 h 30 – 23 h 30",
+       "price": "16,37 $",
+       "note": "Concert soul au Club Balattou, veille de Noël.",
+       "sourceUrl": "https://lepointdevente.com/tickets/pna261220002",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": "",
+       "tags": [
+        "musique",
+        "party"
+       ]
+      },
+      {
        "date": "2026-12-24",
        "title": "CHRISTMAS EVE — party de la veille de Noël",
        "host": "Cavally's",
@@ -3572,6 +3809,27 @@
         "party",
         "danse",
         "musique"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-24",
+       "title": "NEW YEAR'S PARTY — party de Noël",
+       "host": "Bazzar",
+       "venue": "Entourage Club, 1441 rue Crescent, Montréal",
+       "startTime": "22:00",
+       "endTime": "04:00",
+       "timeLabel": "22 h – 4 h",
+       "price": "dès 19 $ en ligne",
+       "note": "Party club 18 ans et plus, DJ et hits de plusieurs décennies, jusqu'à 4 h.",
+       "sourceUrl": "https://allevents.in/montr%C3%A9al/new-years-party-montreal-december-24/100002006892947831",
+       "category": "groupe",
+       "dance": true,
+       "imageUrl": "",
+       "tags": [
+        "party",
+        "musique",
+        "danse"
        ]
       },
       {
@@ -5594,7 +5852,7 @@
    "rangeLabel": "Du lundi 28 décembre au dimanche 3 janvier",
    "shortLabel": "28 déc. – 3 janv.",
    "windowStart": "2026-12-28",
-   "lastRefreshAt": "2026-12-21T07:45:00-05:00",
+   "lastRefreshAt": "2026-12-21T17:05:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -9166,7 +9424,7 @@
    "rangeLabel": "Du lundi 4 janvier au dimanche 10 janvier",
    "shortLabel": "4 janv. – 10 janv.",
    "windowStart": "2027-01-04",
-   "lastRefreshAt": "2026-12-21T07:45:00-05:00",
+   "lastRefreshAt": "2026-12-21T17:05:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -11789,7 +12047,7 @@
    "rangeLabel": "Du lundi 11 janvier au dimanche 17 janvier",
    "shortLabel": "11 janv. – 17 janv.",
    "windowStart": "2027-01-11",
-   "lastRefreshAt": "2026-12-21T07:45:00-05:00",
+   "lastRefreshAt": "2026-12-21T17:05:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -15631,7 +15889,7 @@
    "rangeLabel": "Du lundi 18 janvier au dimanche 24 janvier",
    "shortLabel": "18 janv. – 24 janv.",
    "windowStart": "2027-01-18",
-   "lastRefreshAt": "2026-12-21T07:45:00-05:00",
+   "lastRefreshAt": "2026-12-21T17:05:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -20318,5 +20576,5 @@
    ]
   }
  ],
- "lastRefreshAt": "2026-12-21T07:45:00-05:00"
+ "lastRefreshAt": "2026-12-21T17:05:00-05:00"
 }
