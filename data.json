@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T07:45:00-05:00",
+ "generatedAt": "2026-12-22T17:05:00-05:00",
  "weeks": [
   {
    "weekStart": "2026-12-21",
@@ -8,7 +8,7 @@
    "rangeLabel": "Du lundi 21 décembre au dimanche 27 décembre",
    "shortLabel": "21 déc. – 27 déc.",
    "windowStart": "2026-12-21",
-   "lastRefreshAt": "2026-12-22T07:45:00-05:00",
+   "lastRefreshAt": "2026-12-22T17:05:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -163,6 +163,25 @@
        ],
        "dance": false,
        "imageUrl": ""
+      },
+      {
+       "id": "",
+       "date": "2026-12-22",
+       "title": "Atelier des Fêtes Latin Groove — Learn Cha Cha Cha avec Rodolfo",
+       "host": "Latin Groove Dance School",
+       "venue": "Latin Groove, 372 rue Sainte-Catherine Ouest, #520, Montréal",
+       "startTime": "17:30",
+       "endTime": "19:30",
+       "timeLabel": "17 h 30 – 19 h 30",
+       "price": "35 $",
+       "note": "Atelier de danse de 2 heures, inscription requise.",
+       "sourceUrl": "https://latingroove.ca/learn-to-dance-in-2-hours/",
+       "category": "groupe",
+       "dance": true,
+       "imageUrl": "",
+       "tags": [
+        "danse"
+       ]
       },
       {
        "id": "",
@@ -556,6 +575,25 @@
        "imageUrl": "https://rideauvert.qc.ca/app/uploads/2016/03/facebookDisplayLink.png",
        "tags": [
         "arts"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-22",
+       "title": "Atelier des Fêtes Latin Groove — Learn Salsa on 2 avec Rodolfo",
+       "host": "Latin Groove Dance School",
+       "venue": "Latin Groove, 372 rue Sainte-Catherine Ouest, #520, Montréal",
+       "startTime": "19:30",
+       "endTime": "21:30",
+       "timeLabel": "19 h 30 – 21 h 30",
+       "price": "35 $",
+       "note": "Atelier de danse de 2 heures, inscription requise.",
+       "sourceUrl": "https://latingroove.ca/learn-to-dance-in-2-hours/",
+       "category": "groupe",
+       "dance": true,
+       "imageUrl": "",
+       "tags": [
+        "danse"
        ]
       },
       {
@@ -1234,6 +1272,26 @@
       {
        "id": "",
        "date": "2026-12-23",
+       "title": "Oussama",
+       "host": "Maison de la culture de Pointe-aux-Trembles",
+       "venue": "Maison de la culture de Pointe-aux-Trembles, 3655 boul. du Tricentenaire, Montréal",
+       "startTime": "18:00",
+       "endTime": "19:00",
+       "timeLabel": "18 h – 19 h",
+       "price": "6,89 $",
+       "note": "Spectacle d'humour, deux représentations ce soir-là.",
+       "sourceUrl": "https://lepointdevente.com/billets/oussama",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": "",
+       "tags": [
+        "arts",
+        "social"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-23",
        "title": "Unmasking: A Drama Workshop on Mask Work",
        "host": "Freedom Drama Studio - Montréal",
        "venue": "White Wall Studio, 4532 avenue Laval, Montréal",
@@ -1354,6 +1412,25 @@
       {
        "id": "",
        "date": "2026-12-23",
+       "title": "Daniel Thouin présente Le Noël de Charlie Brown",
+       "host": "Daniel Thouin",
+       "venue": "Dièse Onze, 4115-A rue Saint-Denis, Montréal",
+       "startTime": "19:00",
+       "endTime": "21:00",
+       "timeLabel": "19 h – 21 h",
+       "price": "25 $ (salle avant et bar), 15 $ (salle arrière)",
+       "note": "Trio jazz : Daniel Thouin au piano, Louis-Vincent Hamel à la batterie, Morgan Moore à la contrebasse. Réservations par téléphone auprès du Dièse Onze.",
+       "sourceUrl": "https://myscena.org/events/diese-onze-daniel-thouin-presente-le-noel-de-charlie-brown-3/",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": "",
+       "tags": [
+        "musique"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-23",
        "title": "Humour Rosemont",
        "host": "Maison du Conseil des arts de Montréal",
        "venue": "Maison du Conseil des arts de Montréal, Montréal",
@@ -1470,6 +1547,25 @@
        ]
       },
       {
+       "id": "",
+       "date": "2026-12-23",
+       "title": "Atelier des Fêtes Latin Groove — Learn Rumba avec Ligaya",
+       "host": "Latin Groove Dance School",
+       "venue": "Latin Groove, 372 rue Sainte-Catherine Ouest, #520, Montréal",
+       "startTime": "19:30",
+       "endTime": "21:30",
+       "timeLabel": "19 h 30 – 21 h 30",
+       "price": "35 $",
+       "note": "Atelier de danse de 2 heures, inscription requise.",
+       "sourceUrl": "https://latingroove.ca/learn-to-dance-in-2-hours/",
+       "category": "groupe",
+       "dance": true,
+       "imageUrl": "",
+       "tags": [
+        "danse"
+       ]
+      },
+      {
        "date": "2026-12-23",
        "title": "Casse-Noisette",
        "host": "Les Grands Ballets",
@@ -1532,6 +1628,27 @@
        ]
       },
       {
+       "id": "",
+       "date": "2026-12-23",
+       "title": "Golden Tropicale — cours de konpa et soirée konpa/kizomba",
+       "host": "Golden Tropicale (@goldentropicale_mtl)",
+       "venue": "The Bar, 3575 av. du Parc, Montréal",
+       "startTime": "20:00",
+       "endTime": "",
+       "timeLabel": "Cours 20 h, soirée dès 21 h",
+       "price": "10 $ (comptant seulement)",
+       "note": "Cours de konpa à 20 h avec MC Konpa et Ricky, puis soirée konpa et kizomba dès 21 h avec DJ Dr Tee.",
+       "sourceUrl": "https://www.instagram.com/p/DhN_FXIOoWi/",
+       "category": "groupe",
+       "dance": true,
+       "imageUrl": "",
+       "tags": [
+        "danse",
+        "party",
+        "musique"
+       ]
+      },
+      {
        "date": "2026-12-23",
        "title": "Le père Noël est une ordure",
        "host": "Cinémathèque québécoise",
@@ -1570,6 +1687,26 @@
         "social"
        ],
        "imageUrl": "https://img.casadelpopolo.com/rPHIkU07b9t789JTAU2H8bDv3dLLgUBtCVsJg4CDf3Y/el:1/aHR0cHM6Ly90ZXNz/ZWxsYXRpb24uczMu/dXMtd2VzdC0wMDEu/YmFja2JsYXplYjIu/Y29tL2RvMTdnb2I0/aHdiejRidnoxcTh3/cHE5bzA2NHU"
+      },
+      {
+       "id": "",
+       "date": "2026-12-23",
+       "title": "Oussama",
+       "host": "Maison de la culture de Pointe-aux-Trembles",
+       "venue": "Maison de la culture de Pointe-aux-Trembles, 3655 boul. du Tricentenaire, Montréal",
+       "startTime": "20:00",
+       "endTime": "21:00",
+       "timeLabel": "20 h – 21 h",
+       "price": "6,89 $",
+       "note": "Spectacle d'humour, deux représentations ce soir-là.",
+       "sourceUrl": "https://lepointdevente.com/billets/oussama",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": "",
+       "tags": [
+        "arts",
+        "social"
+       ]
       },
       {
        "id": "",
@@ -1670,6 +1807,26 @@
        "dance": true,
        "imageUrl": "",
        "id": ""
+      },
+      {
+       "id": "",
+       "date": "2026-12-23",
+       "title": "McLean's Public Comedy Night - Every Wednesday",
+       "host": "Canadian Comedy Cartel",
+       "venue": "Maison Publique McLean's, 1420 rue Peel, Montréal",
+       "startTime": "20:30",
+       "endTime": "22:00",
+       "timeLabel": "20 h 30 – 22 h",
+       "price": "Gratuit",
+       "note": "Stand-up en anglais, environ 90 minutes, une consommation minimum. Instance du mercredi 23 décembre confirmée sur la liste Eventbrite du jour.",
+       "sourceUrl": "https://www.eventbrite.ca/e/mcleans-public-comedy-night-every-wednesday-tickets-1992478795714?aff=ebdssbdestsearch",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": "",
+       "tags": [
+        "arts",
+        "social"
+       ]
       },
       {
        "id": "",
@@ -1791,6 +1948,27 @@
        "dance": true,
        "imageUrl": "https://tpos.s3.amazonaws.com/events/DS6/26/12/23/001/ds6261223001-1152x648-fr-6b0878a5.png",
        "id": 3194
+      },
+      {
+       "id": "",
+       "date": "2026-12-23",
+       "title": "On a Wednesday: The Last Call — R&B 200",
+       "host": "RNB200 (@rnb200mtl)",
+       "venue": "Apt. 200, 3643 boulevard Saint-Laurent, Montréal",
+       "startTime": "22:00",
+       "endTime": "03:00",
+       "timeLabel": "22 h – 3 h",
+       "price": "",
+       "note": "Dernière édition R&B 200 à Apt. 200 avant sa fermeture; portes à 22 h, plusieurs DJs annoncés sur l'affiche. Prix non précisé dans la source.",
+       "sourceUrl": "https://www.instagram.com/p/DhMhOq0PnBN/",
+       "category": "groupe",
+       "dance": true,
+       "imageUrl": "",
+       "tags": [
+        "party",
+        "musique",
+        "danse"
+       ]
       }
      ]
     },
@@ -1965,6 +2143,26 @@
        "id": 3198
       },
       {
+       "id": "",
+       "date": "2026-12-24",
+       "title": "Christmas Eve with Paul Arthur Band",
+       "host": "Paul Arthur Band",
+       "venue": "Kwizinn Vieux-Montréal, 311 rue Saint-Paul Est, Montréal",
+       "startTime": "18:00",
+       "endTime": "21:00",
+       "timeLabel": "18 h – 21 h",
+       "price": "",
+       "note": "Concert de la veille de Noël au Kwizinn Vieux-Montréal, réservations par téléphone. Prix non indiqué sur la source.",
+       "sourceUrl": "https://www.facebook.com/events/1802141977558411/",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": "",
+       "tags": [
+        "musique",
+        "bouffe"
+       ]
+      },
+      {
        "date": "2026-12-24",
        "title": "English Conversation (with one Spanish table)",
        "host": "Downtown Montreal Chat Club - DMCC",
@@ -2000,6 +2198,26 @@
        "imageUrl": "",
        "tags": [
         "musique",
+        "social"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-24",
+       "title": "Christmas Eve Paint & Sip – BYOB Creative Lab",
+       "host": "Geovanni Aguirre (Studio Créatif ArtLab11)",
+       "venue": "Studio Créatif ArtLab11, 9800 boul. Cavendish, suite 110, Montréal",
+       "startTime": "18:30",
+       "endTime": "20:00",
+       "timeLabel": "18 h 30 – 20 h",
+       "price": "Gratuit",
+       "note": "Atelier peinture guidé, matériel fourni, tisane incluse. Boissons alcoolisées apportées par les participants de 21 ans et plus. Billet requis pour chaque participant.",
+       "sourceUrl": "https://www.eventbrite.com/e/christmas-eve-paint-sip-byob-creative-lab-tickets-2006133594585?aff=ebdssbdestsearch",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": "",
+       "tags": [
+        "arts",
         "social"
        ]
       },
@@ -2083,6 +2301,26 @@
        ],
        "imageUrl": "https://assets.fabriquenotredame.ca/production/Basilique/Alain-Regimbald-2016/_1200x630_crop_center-center_82_none/700_7799.jpg?mtime=1712933058",
        "id": 2856
+      },
+      {
+       "id": "",
+       "date": "2026-12-24",
+       "title": "It's Christmas Eve at Theatre VME!",
+       "host": "Mile End Improv",
+       "venue": "Theatre VME / Variations Mile End, 5337 boul. Saint-Laurent, Montréal",
+       "startTime": "20:30",
+       "endTime": "21:30",
+       "timeLabel": "20 h 30 – 21 h 30",
+       "price": "11,98 $",
+       "note": "Spectacle d'improvisation en anglais, édition veille de Noël du Every Thursday Improv Show.",
+       "sourceUrl": "https://www.eventbrite.be/e/its-christmas-eve-at-theatre-vme-tickets-2004966726451?aff=ebdsoporgprofile",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": "",
+       "tags": [
+        "arts",
+        "social"
+       ]
       },
       {
        "date": "2026-12-24",
@@ -2421,6 +2659,47 @@
        "id": 2860
       },
       {
+       "id": "",
+       "date": "2026-12-25",
+       "title": "Un Noël en famille et entre amis",
+       "host": "Église Restaurée de Jésus-Christ",
+       "venue": "Église restaurée de Jésus-Christ, 2500 boul. Rosemont, Montréal",
+       "startTime": "18:30",
+       "endTime": "21:00",
+       "timeLabel": "18 h 30 – 21 h",
+       "price": "Gratuit",
+       "note": "Repas de Noël communautaire et tombola.",
+       "sourceUrl": "https://www.eventbrite.com/e/un-noel-en-famille-et-entre-amis-tickets-2006674511482?aff=ebdssbdestsearch",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": "",
+       "tags": [
+        "bouffe",
+        "social"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-25",
+       "title": "Danse Tôt Taverna (DJ 19 h – 23 h)",
+       "host": "Taverna",
+       "venue": "Taverna, 4177 rue Saint-Denis, 2e étage, Montréal",
+       "startTime": "19:00",
+       "endTime": "23:00",
+       "timeLabel": "19 h – 23 h",
+       "price": "Gratuit",
+       "note": "DJ et piste de danse dès 19 h, happy hour 18 h – 21 h. La soirée se poursuit de 23 h à 3 h avec un autre DJ. Instance du vendredi 25 décembre confirmée sur la liste Eventbrite du jour.",
+       "sourceUrl": "https://www.eventbrite.com/e/danse-tot-taverna-dj-19h-23h-tickets-1979990975307?aff=ebdssbdestsearch",
+       "category": "groupe",
+       "dance": true,
+       "imageUrl": "",
+       "tags": [
+        "danse",
+        "party",
+        "musique"
+       ]
+      },
+      {
        "date": "2026-12-25",
        "title": "Pin N Go - Vendredi Multisocial - Gratuit",
        "host": "Pin N Go – Conversation & Social Meetup – Montreal",
@@ -2459,6 +2738,26 @@
        ],
        "imageUrl": null,
        "id": 2862
+      },
+      {
+       "id": "",
+       "date": "2026-12-25",
+       "title": "Date Night — HO HO HOT",
+       "host": "Velours",
+       "venue": "323 rue Ontario Est, Montréal",
+       "startTime": "20:00",
+       "endTime": "03:00",
+       "timeLabel": "20 h – 3 h",
+       "price": "17,25 $",
+       "note": "Soirée de rencontres rapides de Noël avec karaoké, animée par Gleb, 18 ans et plus. Description en russe sur la page Eventbrite.",
+       "sourceUrl": "https://www.eventbrite.com/e/2007147936509?aff=oddtdtcreator",
+       "category": "groupe",
+       "dance": false,
+       "imageUrl": "",
+       "tags": [
+        "social",
+        "party"
+       ]
       },
       {
        "date": "2026-12-25",
@@ -2544,6 +2843,27 @@
       {
        "id": "",
        "date": "2026-12-25",
+       "title": "Arabic x Latin Christmas Szn @ 212",
+       "host": "YAMAA WORLD",
+       "venue": "212 Montréal, 212 rue Notre-Dame Ouest, Montréal",
+       "startTime": "22:00",
+       "endTime": "",
+       "timeLabel": "22 h",
+       "price": "dès 27,51 $",
+       "note": "Party de Noël sons arabes et latins dans le Vieux-Montréal. Le billet indique 22 h, la description annonce 23 h jusqu'à tard. Premier palier de billets épuisé, autres paliers encore en vente.",
+       "sourceUrl": "https://www.eventbrite.ca/e/arabic-x-latin-christmas-szn-212-fri-dec-25-yamaa-world-mtl-tickets-2006047603383?aff=ebdssbdestsearch",
+       "category": "groupe",
+       "dance": true,
+       "imageUrl": "",
+       "tags": [
+        "party",
+        "danse",
+        "musique"
+       ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-25",
        "title": "NOËL LES MAL-AIMÉS",
        "host": "Clebard",
        "venue": "Clebard, Montréal",
@@ -2579,6 +2899,27 @@
        "dance": false,
        "imageUrl": "https://events.nfb.ca/wp-content/uploads/2026/11/EPK-Header-1440x810-English-No-Credits.jpg",
        "id": 3207
+      },
+      {
+       "id": "",
+       "date": "2026-12-25",
+       "title": "Perreo Navideño — The Christmas Afterparty (Changó)",
+       "host": "Changó (@mtlchango)",
+       "venue": "Changó, 410 rue Rachel Est, Montréal",
+       "startTime": "",
+       "endTime": "",
+       "timeLabel": "",
+       "price": "15 $",
+       "note": "Afterparty de Noël reggaetón/perreo avec plusieurs DJs; heure de début non précisée dans la caption ni l'affiche lue (bio du lieu : 22 h – 3 h, non reprise comme heure d'événement).",
+       "sourceUrl": "https://www.instagram.com/p/DhOi_ikFu6I/",
+       "category": "groupe",
+       "dance": true,
+       "imageUrl": "",
+       "tags": [
+        "party",
+        "danse",
+        "musique"
+       ]
       },
       {
        "date": "2026-12-25",
@@ -4269,7 +4610,7 @@
    "rangeLabel": "Du lundi 28 décembre au dimanche 3 janvier",
    "shortLabel": "28 déc. – 3 janv.",
    "windowStart": "2026-12-28",
-   "lastRefreshAt": "2026-12-22T07:45:00-05:00",
+   "lastRefreshAt": "2026-12-22T17:05:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -7861,7 +8202,7 @@
    "rangeLabel": "Du lundi 4 janvier au dimanche 10 janvier",
    "shortLabel": "4 janv. – 10 janv.",
    "windowStart": "2027-01-04",
-   "lastRefreshAt": "2026-12-22T07:45:00-05:00",
+   "lastRefreshAt": "2026-12-22T17:05:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -10504,7 +10845,7 @@
    "rangeLabel": "Du lundi 11 janvier au dimanche 17 janvier",
    "shortLabel": "11 janv. – 17 janv.",
    "windowStart": "2027-01-11",
-   "lastRefreshAt": "2026-12-22T07:45:00-05:00",
+   "lastRefreshAt": "2026-12-22T17:05:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -14386,7 +14727,7 @@
    "rangeLabel": "Du lundi 18 janvier au dimanche 24 janvier",
    "shortLabel": "18 janv. – 24 janv.",
    "windowStart": "2027-01-18",
-   "lastRefreshAt": "2026-12-22T07:45:00-05:00",
+   "lastRefreshAt": "2026-12-22T17:05:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -19139,7 +19480,7 @@
    "rangeLabel": "Du lundi 25 janvier au dimanche 31 janvier",
    "shortLabel": "25 janv. – 31 janv.",
    "windowStart": "2027-01-25",
-   "lastRefreshAt": "2026-12-22T07:45:00-05:00",
+   "lastRefreshAt": "2026-12-22T17:05:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -19433,5 +19774,5 @@
    ]
   }
  ],
- "lastRefreshAt": "2026-12-22T07:45:00-05:00"
+ "lastRefreshAt": "2026-12-22T17:05:00-05:00"
 }
