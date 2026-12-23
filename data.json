@@ -112,6 +112,46 @@
        "id": 2842
       },
       {
+       "id": null,
+       "date": "2026-12-23",
+       "title": "Bingo des Fêtes — Robin des Bois",
+       "host": "Le Resto Robin des bois",
+       "venue": "Le Resto Robin des bois, 3933 avenue du Parc-La Fontaine, Montréal",
+       "startTime": "14:00",
+       "endTime": "16:00",
+       "timeLabel": "14 h – 16 h",
+       "price": "10 $ adulte, 5 $ (6-17 ans)",
+       "note": "Bingo des Fêtes en après-midi.",
+       "sourceUrl": "https://www.zeffy.com/fr-CA/ticketing/noel-decoration-dornements-23-decembre",
+       "category": "groupe",
+       "tags": [
+        "jeux",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "https://res.cloudinary.com/hxn9dbuhd/image/upload/f_auto%2Cc_limit%2Cw_1280%2Cq_auto/v1796139972/organizations/7/9/9/9/7999a27b-294d-419e-bcef-28f27208662c/9185ccf1-de74-4529-9961-86fc86c5d3e6.jpg"
+      },
+      {
+       "id": null,
+       "date": "2026-12-23",
+       "title": "Le Magicien d'Oz",
+       "host": "TOHU",
+       "venue": "TOHU, 2345 rue Jarry Est, Montréal",
+       "startTime": "14:00",
+       "endTime": "15:15",
+       "timeLabel": "14 h – 15 h 15",
+       "price": "dès 38,50 $",
+       "note": "Cirque musical familial, 75 minutes sans entracte.",
+       "sourceUrl": "https://tohu.ca/fr/programmation/le-magicien-doz",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "musique"
+       ],
+       "dance": false,
+       "imageUrl": null
+      },
+      {
        "date": "2026-12-23",
        "title": "Le Noël de Charlie Brown — hommage (chapelle)",
        "host": "Basilique Notre-Dame",
@@ -173,6 +213,27 @@
        "id": 3191
       },
       {
+       "id": null,
+       "date": "2026-12-23",
+       "title": "Soirée de Noël chez Randolph 2026",
+       "host": "AGEEI UQAM",
+       "venue": "Randolph Pub Ludique Rosemont, 6505 rue des Écores, Montréal",
+       "startTime": "17:00",
+       "endTime": "20:00",
+       "timeLabel": "17 h – 20 h",
+       "price": "10 $ membre, 20 $ invité",
+       "note": "Jeux de société et nourriture, fin de session informatique UQAM.",
+       "sourceUrl": "https://www.zeffy.com/fr-CA/ticketing/soiree-de-noel-chez-randolph--2026-2",
+       "category": "asso",
+       "tags": [
+        "jeux",
+        "social",
+        "bouffe"
+       ],
+       "dance": false,
+       "imageUrl": "https://res.cloudinary.com/hxn9dbuhd/image/upload/f_auto%2Cc_limit%2Cw_1280%2Cq_auto/v1797513967/organizations/c/1/e/9/c1e9ba74-f374-477b-9a39-6150252cb41c/afa9e21b-de9c-4575-8138-dee09c00ff39.png"
+      },
+      {
        "id": "",
        "date": "2026-12-23",
        "title": "Atelier des Fêtes Latin Groove — Learn Tango avec Ligaya",
@@ -209,6 +270,64 @@
        ],
        "imageUrl": "https://res.cloudinary.com/villemontreal/image/upload/w_1200,h_630,c_fill/f_auto,dpr_auto,q_auto/v1/portail/srls2aelpw7pvn1jzu79.jpg",
        "id": 2845
+      },
+      {
+       "id": null,
+       "date": "2026-12-23",
+       "title": "Atelier Latin Groove — Bachata 1 et 2 Recap avec Francisco",
+       "host": "Latin Groove",
+       "venue": "Latin Groove, 372 rue Sainte-Catherine Ouest, #520, Montréal",
+       "startTime": "17:30",
+       "endTime": "19:30",
+       "timeLabel": "17 h 30 – 19 h 30",
+       "price": "35 $",
+       "note": "Atelier des Fêtes de 2 h, inscription en ligne.",
+       "sourceUrl": "https://latingroove.ca/learn-to-dance-in-2-hours/",
+       "category": "groupe",
+       "tags": [
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": null
+      },
+      {
+       "id": null,
+       "date": "2026-12-23",
+       "title": "Ikiru (Akira Kurosawa)",
+       "host": "Cinéma Public",
+       "venue": "Cinéma Public, 505 rue Jean-Talon Est, Montréal",
+       "startTime": "17:30",
+       "endTime": "19:53",
+       "timeLabel": "17 h 30 – 19 h 53",
+       "price": "12 $",
+       "note": "Japonais, sous-titres anglais, 143 minutes.",
+       "sourceUrl": "https://cinemapublic.ca/films/ikiru/",
+       "category": "groupe",
+       "tags": [
+        "arts"
+       ],
+       "dance": false,
+       "imageUrl": null
+      },
+      {
+       "id": null,
+       "date": "2026-12-23",
+       "title": "AURA — expérience immersive à la basilique Notre-Dame",
+       "host": "Moment Factory",
+       "venue": "Basilique Notre-Dame de Montréal, 110 rue Notre-Dame Ouest, Montréal",
+       "startTime": "17:30",
+       "endTime": "18:15",
+       "timeLabel": "17 h 30 – 18 h 15",
+       "price": "dès 23,50 $",
+       "note": "Séances aussi à 19 h 30 et 21 h 30.",
+       "sourceUrl": "https://feverup.com/m/134291/en?thm=29",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "musique"
+       ],
+       "dance": false,
+       "imageUrl": "https://applications-media.feverup.com/image/upload/f_auto,w_1440,q_auto:good/fever2/plan/photo/8bae9080-14f6-11ee-b163-6e020104701d.jpg"
       },
       {
        "id": "",
@@ -269,6 +388,45 @@
        "dance": false,
        "imageUrl": "img/insta/3608.jpg",
        "id": 3608
+      },
+      {
+       "id": null,
+       "date": "2026-12-23",
+       "title": "Les Mercredis Grozépa — musique cubaine live avec TCMS",
+       "host": "Grozépa Brasserie Urbaine",
+       "venue": "Grozépa Brasserie Urbaine, 5885 avenue Papineau, Montréal",
+       "startTime": "18:00",
+       "endTime": "23:30",
+       "timeLabel": "18 h – 23 h 30",
+       "price": null,
+       "note": "Souper dès 18 h, band live à 20 h, DJ après. Réservation souper conseillée.",
+       "sourceUrl": "https://danz.ly/series/mercredis-grozepa?date=2026-12-23",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "musique"
+       ],
+       "dance": true,
+       "imageUrl": null
+      },
+      {
+       "id": null,
+       "date": "2026-12-23",
+       "title": "Le ballon rouge + Jim Henson's The Christmas Toy",
+       "host": "Cinémathèque québécoise",
+       "venue": "Cinémathèque québécoise, 335 boulevard De Maisonneuve Est, Montréal",
+       "startTime": "18:00",
+       "endTime": "19:24",
+       "timeLabel": "18 h – 19 h 24",
+       "price": "Entrée libre",
+       "note": "Double programme, 84 minutes au total.",
+       "sourceUrl": "https://www.cinematheque.qc.ca/fr/cinema/jim-hensons-the-christmas-toy/",
+       "category": "groupe",
+       "tags": [
+        "arts"
+       ],
+       "dance": false,
+       "imageUrl": "https://www.cinematheque.qc.ca/cdn-cgi/image/format=auto/workspace/uploads/films/jim-henson-s-the-christmas-toy-aff-fr-1794252786.jpg"
       },
       {
        "id": "",
@@ -448,6 +606,47 @@
        ]
       },
       {
+       "id": null,
+       "date": "2026-12-23",
+       "title": "Soirée-réconfort : mélodies pour réchauffer le cœur",
+       "host": "BAnQ",
+       "venue": "Grande Bibliothèque, 475 boulevard De Maisonneuve Est, Montréal",
+       "startTime": "19:00",
+       "endTime": "20:00",
+       "timeLabel": "19 h – 20 h",
+       "price": "Gratuit",
+       "note": "Guitare et trompette jazz, boisson chaude gratuite, salle M.425.",
+       "sourceUrl": "https://www.banq.qc.ca/calendrier/a-venir/148370",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": null
+      },
+      {
+       "id": null,
+       "date": "2026-12-23",
+       "title": "Bingo musical Party des Fêtes",
+       "host": "Joker Resto Ludique Verdun",
+       "venue": "Joker Resto Ludique Verdun, 4330 rue Wellington, Montréal",
+       "startTime": "19:00",
+       "endTime": null,
+       "timeLabel": "19 h",
+       "price": "9 $",
+       "note": "Bingo musical, prix à gagner.",
+       "sourceUrl": "https://www.instagram.com/p/DhIDbr0pkeF/",
+       "category": "groupe",
+       "tags": [
+        "jeux",
+        "musique",
+        "party"
+       ],
+       "dance": false,
+       "imageUrl": null
+      },
+      {
        "date": "2026-12-23",
        "title": "Noël dans le parc — Mary Zôl, Maryse Letarte, Mélisande",
        "host": "Noël dans le parc",
@@ -547,6 +746,45 @@
        ],
        "imageUrl": "https://www.montrealswingdance.com/_next/static/media/splotch.dabc8b0e.svg",
        "id": 2851
+      },
+      {
+       "id": null,
+       "date": "2026-12-23",
+       "title": "Elektrik Erik — Quiz musical",
+       "host": "Chez Ernest",
+       "venue": "Chez Ernest, 6596 rue Saint-Hubert, Montréal",
+       "startTime": "19:30",
+       "endTime": null,
+       "timeLabel": "19 h 30",
+       "price": null,
+       "note": "Quiz musical du mercredi.",
+       "sourceUrl": "https://poudingchomeur.com/en/event/elektrik-erik-quiz-musical-2026-12-23",
+       "category": "groupe",
+       "tags": [
+        "jeux",
+        "musique"
+       ],
+       "dance": false,
+       "imageUrl": "https://poudingchomeur.com/media/2026/10/4b9fa39369299c2cd420751d.jpg"
+      },
+      {
+       "id": null,
+       "date": "2026-12-23",
+       "title": "Atelier Latin Groove — Salsa 1 et 2 Recap avec Francisco",
+       "host": "Latin Groove",
+       "venue": "Latin Groove, 372 rue Sainte-Catherine Ouest, #520, Montréal",
+       "startTime": "19:30",
+       "endTime": "21:30",
+       "timeLabel": "19 h 30 – 21 h 30",
+       "price": "35 $",
+       "note": "Atelier des Fêtes de 2 h, inscription en ligne.",
+       "sourceUrl": "https://latingroove.ca/learn-to-dance-in-2-hours/",
+       "category": "groupe",
+       "tags": [
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": null
       },
       {
        "id": "",
@@ -730,6 +968,129 @@
        ]
       },
       {
+       "id": null,
+       "date": "2026-12-23",
+       "title": "A Charlie Brown Christmas — jazz en direct",
+       "host": "Savoir Faire",
+       "venue": "Savoir Faire, 14 rue Prince-Arthur Est, Montréal",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": null,
+       "note": "Jazz en direct, classiques de Vince Guaraldi.",
+       "sourceUrl": "https://www.instagram.com/p/DhMALVikith/",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": null
+      },
+      {
+       "id": null,
+       "date": "2026-12-23",
+       "title": "Voix de Ville Variety Show",
+       "host": "The Wiggle Room",
+       "venue": "The Wiggle Room, 3874 boulevard Saint-Laurent, Montréal",
+       "startTime": "20:00",
+       "endTime": "22:30",
+       "timeLabel": "20 h – 22 h 30",
+       "price": "25,92 $",
+       "note": "Portes 19 h. Variétés : burlesque, comédie, magie, danse, cirque, musique.",
+       "sourceUrl": "https://www.wiggleroom.ca/fr/event-details/voix-de-ville-159",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "danse",
+        "musique"
+       ],
+       "dance": true,
+       "imageUrl": null
+      },
+      {
+       "id": null,
+       "date": "2026-12-23",
+       "title": "Trivia Night at Hurley's",
+       "host": "Hurley's Irish Pub",
+       "venue": "Hurley's Irish Pub, 1225 rue Crescent, Montréal",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": null,
+       "note": "Trivia du mercredi.",
+       "sourceUrl": "https://poudingchomeur.com/en/event/trivia-night-at-hurley-s-2026-12-23",
+       "category": "groupe",
+       "tags": [
+        "jeux",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": null
+      },
+      {
+       "id": null,
+       "date": "2026-12-23",
+       "title": "Customer Appreciation and Karaoke Christmas Party",
+       "host": "The Wheel Club",
+       "venue": "The Wheel Club, 3373 boulevard Cavendish, Montréal",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": "Gratuit",
+       "note": "Karaoké de Noël, entrée gratuite.",
+       "sourceUrl": "https://fr.wheelclubndg.com/event-details/customer-appreciation-and-karaoke-christmas-party-at-montreals-legendary-wheel-club",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "party",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": null
+      },
+      {
+       "id": null,
+       "date": "2026-12-23",
+       "title": "Cumbiazo de Noël avec Less Toches et Venus 25",
+       "host": "L'Escogriffe",
+       "venue": "L'Escogriffe, 4461 rue Saint-Denis, Montréal",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": "20 $ à la porte",
+       "note": "Portes 20 h, Venus 25 à 20 h 30, Less Toches à 21 h 30.",
+       "sourceUrl": "https://poudingchomeur.com/en/event/cumbiazo-de-noel-avec-less-toches-et-venus-25-2026-12-23",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "danse",
+        "party"
+       ],
+       "dance": true,
+       "imageUrl": "https://poudingchomeur.com/media/2026/12/9e2d02763ea9e07375bd3833.jpg"
+      },
+      {
+       "id": null,
+       "date": "2026-12-23",
+       "title": "The Comedy Lab Show",
+       "host": "The Comedy Nest",
+       "venue": "The Comedy Nest, 2313 rue Sainte-Catherine Ouest, Montréal",
+       "startTime": "20:00",
+       "endTime": "21:30",
+       "timeLabel": "20 h – 21 h 30",
+       "price": "6 $ à l'entrée",
+       "note": "Portes 19 h 15, 18 ans et plus, en anglais.",
+       "sourceUrl": "https://www.eventbrite.ca/e/the-comedy-lab-show-wednesday-december-23rd-8pm-tickets-2006460588633",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": null
+      },
+      {
        "date": "2026-12-23",
        "title": "Milonga du mercredi — Studio Tango Montréal",
        "host": "Studio Tango Montréal",
@@ -868,6 +1229,46 @@
        "dance": true,
        "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1199023056%252F548485945631%252F1%252Foriginal.20261201-223300%3Fw%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26rect%3D0%252C0%252C1774%252C887%26s%3D7b29ad38cf7b1f2fd52c786a03e71f1b&amp;w=940&amp;q=75",
        "id": 3193
+      },
+      {
+       "id": null,
+       "date": "2026-12-23",
+       "title": "Angélique Duruisseau",
+       "host": "Le P'tit Bar",
+       "venue": "Le P'tit Bar, 3451 rue Saint-Denis, Montréal",
+       "startTime": "21:00",
+       "endTime": null,
+       "timeLabel": "21 h",
+       "price": null,
+       "note": "Concert en bar.",
+       "sourceUrl": "https://poudingchomeur.com/en/event/angelique-duruisseau-2026-12-23",
+       "category": "groupe",
+       "tags": [
+        "musique"
+       ],
+       "dance": false,
+       "imageUrl": "https://poudingchomeur.com/media/2026/11/003423ab644f35f17bf33582.jpg"
+      },
+      {
+       "id": null,
+       "date": "2026-12-23",
+       "title": "NOS: Moonrise — Elias Erium b2b Frey",
+       "host": "NWHR",
+       "venue": "NWHR, 1055 boulevard Saint-Laurent, Montréal",
+       "startTime": "21:00",
+       "endTime": "04:00",
+       "timeLabel": "21 h – 4 h",
+       "price": "Gratuit avant 22 h 30 avec billet limité",
+       "note": "Progressive house et techno.",
+       "sourceUrl": "https://ra.co/events/2598806",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": "https://imgproxy.ra.co/_/quality:66/aHR0cHM6Ly9pbWFnZXMucmEuY28vYmIwMDg4NGNjYzkzYzhkMzlmMTM4Nzg1ZDRlNzVmMjk3YTdhYWQ1NS5wbmc="
       },
       {
        "date": "2026-12-23",
