@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T07:35:00-05:00",
+ "generatedAt": "2026-12-23T17:05:00-05:00",
  "weeks": [
   {
    "weekStart": "2026-12-21",
@@ -8,7 +8,7 @@
    "rangeLabel": "Du lundi 21 décembre au dimanche 27 décembre",
    "shortLabel": "21 déc. – 27 déc.",
    "windowStart": "2026-12-21",
-   "lastRefreshAt": "2026-12-23T07:35:00-05:00",
+   "lastRefreshAt": "2026-12-23T17:05:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -648,6 +648,26 @@
       },
       {
        "date": "2026-12-23",
+       "title": "Montreal Entrepreneur Networking Event",
+       "host": "SUM OF FIVE",
+       "venue": "El Lounge Resto-Bar, 1735 rue Saint-Denis, Montréal",
+       "startTime": "19:00",
+       "endTime": null,
+       "timeLabel": "19 h",
+       "price": "dès 24,89 $",
+       "note": "Soirée de réseautage pour entrepreneurs et professionnels, 18 ans et plus.",
+       "sourceUrl": "https://allevents.in/montréal/montreal-entrepreneur-networking-event/100002000082154565",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "social",
+        "etudes"
+       ],
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2026-12-23",
        "title": "Noël dans le parc — Mary Zôl, Maryse Letarte, Mélisande",
        "host": "Noël dans le parc",
        "venue": "Parc La Fontaine, 3819 av. Calixa-Lavallée, Montréal",
@@ -785,6 +805,26 @@
        ],
        "dance": true,
        "imageUrl": null
+      },
+      {
+       "date": "2026-12-23",
+       "title": "English Montreal Comedy Show",
+       "host": "Montreal Comedy Club",
+       "venue": "Hôtel Zéro1, 1 boul. René-Lévesque Est, Montréal",
+       "startTime": "19:55",
+       "endTime": "21:35",
+       "timeLabel": "19 h 55 – 21 h 35",
+       "price": "dès 13,97 $",
+       "note": "Stand-up en anglais.",
+       "sourceUrl": "https://www.eventbrite.ca/e/english-montreal-comedy-show-stand-up-comedy-montreal-comedy-club-tickets-236760957397",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "imageUrl": "",
+       "id": ""
       },
       {
        "id": "",
@@ -1708,6 +1748,26 @@
       },
       {
        "date": "2026-12-24",
+       "title": "The Remedy — stand-up du jeudi",
+       "host": "Comedyville",
+       "venue": "Deli Planet, 895 rue De la Gauchetière Ouest, Montréal",
+       "startTime": "20:30",
+       "endTime": null,
+       "timeLabel": "20 h 30",
+       "price": "dès 13,78 $",
+       "note": "Stand-up en anglais; portes à 20 h.",
+       "sourceUrl": "https://www.eventbrite.com/e/the-remedy-the-1-thursday-night-stand-up-english-comedy-show-tickets-1689270576769",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2026-12-24",
        "title": "Baila con Gusto — Christmas Eve Social",
        "host": "Baila con Gusto",
        "venue": "Espaces des Arts, 9 rue Sainte-Catherine Est, 2e étage, Montréal",
@@ -2248,6 +2308,27 @@
        "imageUrl": ""
       },
       {
+       "date": "2026-12-25",
+       "title": "La Gozadera Night — salsa et bachata",
+       "host": "Latin Groove",
+       "venue": "Montreal Palladium, 372 rue Sainte-Catherine Ouest, #516, Montréal",
+       "startTime": "21:00",
+       "endTime": "01:00",
+       "timeLabel": "21 h – 1 h",
+       "price": "12 $",
+       "note": "Atelier de danse puis soirée sociale salsa et bachata avec DJ Sam.",
+       "sourceUrl": "https://danzina.com/fr/evenements/la-gozadera-night-montreal-2026-17",
+       "category": "groupe",
+       "dance": true,
+       "tags": [
+        "danse",
+        "party",
+        "social"
+       ],
+       "imageUrl": "https://danzina.com/api/img/1536/82/aHR0cHM6Ly9sYXRpbmdyb292ZS5jYS93cC1jb250ZW50L3VwbG9hZHMvMjAyNi8wOS9sYV9nb3phZGVyYV9yZWJ1aWx0LUVOLndlYnA.webp",
+       "id": ""
+      },
+      {
        "id": "",
        "date": "2026-12-25",
        "title": "BLAISE LABAMBA",
@@ -2495,6 +2576,26 @@
        "dance": false,
        "imageUrl": "https://assets.tohu.ca/production/files/_1200x630_crop_center-center_82_none_ns/TOHU_28022026_-36_2026-11-16-175914_vaxm.jpg?mtime=1794851954",
        "id": 3210
+      },
+      {
+       "date": "2026-12-26",
+       "title": "Clara et Casse-Noisette — film immersif à la SAT (13 h)",
+       "host": "Société des arts technologiques",
+       "venue": "SAT (dôme), 1201 boul. Saint-Laurent, Montréal",
+       "startTime": "13:00",
+       "endTime": null,
+       "timeLabel": "13 h",
+       "price": "22,85 $",
+       "note": "Deuxième projection du film 360° dans le dôme, après celle de 11 h.",
+       "sourceUrl": "https://www.tixr.com/groups/sat/events/clara-et-casse-noisette-215486",
+       "category": "groupe",
+       "dance": true,
+       "tags": [
+        "danse",
+        "arts"
+       ],
+       "imageUrl": "https://static.tixr.com/static/images/external/img/fedf3e64-64cd-4eb7-9c34-6f273e7674ef.jpg",
+       "id": ""
       },
       {
        "id": 3483,
@@ -2997,6 +3098,87 @@
       },
       {
        "date": "2026-12-26",
+       "title": "SAMEDI Studio Décarie — Boxing Day salsa et bachata",
+       "host": "Mika Events",
+       "venue": "Studio Décarie (Mika Events), 7327 boul. Décarie, Mont-Royal",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": "",
+       "note": "Soirée sociale salsa et bachata du Boxing Day au Studio Décarie.",
+       "sourceUrl": "https://abcdancer.com/events/event/samedi-studio-decarie-boxing-day-salsa-and-bachata-in-montre-cf413815",
+       "category": "groupe",
+       "dance": true,
+       "tags": [
+        "danse",
+        "party",
+        "social"
+       ],
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2026-12-26",
+       "title": "Home for the Ha-Lidays",
+       "host": "The Comedy Nest",
+       "venue": "The Comedy Nest, 2313 rue Sainte-Catherine Ouest, Montréal",
+       "startTime": "20:00",
+       "endTime": "21:30",
+       "timeLabel": "20 h – 21 h 30",
+       "price": "17,50 $",
+       "note": "Stand-up en anglais, 9 humoristes en 90 minutes, 18 ans et plus.",
+       "sourceUrl": "https://comedynest.com/shows/home-for-the-halidays-3/",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "imageUrl": "https://comedynest.com/wp-content/uploads/2021/12/Home-for-the-HA-lidays-16x9-1-1024x576.png",
+       "id": ""
+      },
+      {
+       "date": "2026-12-26",
+       "title": "Montreal Comedy Shows: Comedy Sensations",
+       "host": "MTL Comedy Club",
+       "venue": "Estrella Restaurant, 1165 boul. Saint-Laurent, Montréal",
+       "startTime": "20:00",
+       "endTime": "21:30",
+       "timeLabel": "20 h – 21 h 30",
+       "price": "10 $ à 20 $",
+       "note": "Stand-up en anglais.",
+       "sourceUrl": "https://happeningnext.com/event/saturday-december-26th-2026-montreal-comedy-shows-comedy-sensations-eid3a0eat0uec",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2026-12-26",
+       "title": "Comedy After Dusk — Comedyville St-Laurent",
+       "host": "Comedyville",
+       "venue": "Estrella Resto-Bar, 1165 boul. Saint-Laurent, Montréal",
+       "startTime": "20:00",
+       "endTime": null,
+       "timeLabel": "20 h",
+       "price": "dès 19,90 $",
+       "note": "Stand-up en anglais; une consommation minimum par personne.",
+       "sourceUrl": "https://www.eventbrite.ca/e/montreal-comedy-show-8-pm-comedy-after-dusk-at-comedyville-st-laurent-tickets-1105535920699",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2026-12-26",
        "title": "FUNKYTOWN — Disco Experience",
        "host": "JURO Productions",
        "venue": "Le Balcon, 463 rue Sainte-Catherine Ouest, Montréal",
@@ -3036,6 +3218,26 @@
        ],
        "imageUrl": "https://clubsoda.ca/assets/img/events/party-du-temps-des-fetes-du-2pierrots-2026/1152X648-SITE-WEB-PARTY-DE-NOEL-1_2PIERROTS.png",
        "id": 2878
+      },
+      {
+       "date": "2026-12-26",
+       "title": "Best of Saturdays Live Comedy Show",
+       "host": "3rd Floor Comedy Club",
+       "venue": "3rd Floor Comedy Club, 2015 rue Crescent, Montréal",
+       "startTime": "20:30",
+       "endTime": "22:30",
+       "timeLabel": "20 h 30 – 22 h 30",
+       "price": "dès 11,62 $",
+       "note": "Stand-up en anglais.",
+       "sourceUrl": "https://www.eventbrite.ca/e/best-of-saturdays-live-comedy-show-3rd-floor-comedy-club-tickets-459042928757",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "imageUrl": "",
+       "id": ""
       },
       {
        "id": "",
@@ -3198,6 +3400,26 @@
         "musique"
        ],
        "dance": true,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2026-12-26",
+       "title": "Montreal Comedy Show (21 h) — Comedyville Central Station",
+       "host": "Comedyville",
+       "venue": "Deli Planet, 895 rue De la Gauchetière Ouest, Montréal",
+       "startTime": "21:00",
+       "endTime": null,
+       "timeLabel": "21 h",
+       "price": "19,47 $",
+       "note": "Stand-up en anglais.",
+       "sourceUrl": "https://www.eventbrite.ca/e/montreal-comedy-show-9-pm-live-stand-up-at-comedyville-central-station-tickets-122823952749",
+       "category": "groupe",
+       "dance": false,
+       "tags": [
+        "arts",
+        "social"
+       ],
        "imageUrl": "",
        "id": ""
       },
@@ -3386,6 +3608,48 @@
        ],
        "dance": true,
        "imageUrl": "https://www.eventbrite.com/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1199794517%252F2814447073251%252F1%252Foriginal.20261214-230243%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.408%26fp-y%3D0.522%26s%3D752edf809cc3ae5c4a1b9f83c302e678&w=1880&q=75",
+       "id": ""
+      },
+      {
+       "date": "2026-12-26",
+       "title": "MAGIC XMAS — Eastern European Party",
+       "host": "Plan B Entertainment",
+       "venue": "Roasters BBQ Grill & Bar, 931 boul. Crémazie Ouest, Montréal",
+       "startTime": "22:00",
+       "endTime": "03:00",
+       "timeLabel": "22 h – 3 h",
+       "price": "40 $ à la porte",
+       "note": "Party avec DJ MLNK, 18 ans et plus, stationnement gratuit.",
+       "sourceUrl": "https://planbentertainment.ca/events/magic-xmas/",
+       "category": "groupe",
+       "dance": true,
+       "tags": [
+        "party",
+        "danse",
+        "musique"
+       ],
+       "imageUrl": "https://planbentertainment.ca/assets/magic-xmas-poster-plan-b-entertainment-montreal.webp",
+       "id": ""
+      },
+      {
+       "date": "2026-12-26",
+       "title": "Winter Vibe 2026",
+       "host": "DJ PADDA, DJ PAUL, DJ PLINK et MR VIK",
+       "venue": "Balam Cuisine Mexicaine & Bar, 8510 chemin Royden, Mont-Royal",
+       "startTime": "22:00",
+       "endTime": "03:00",
+       "timeLabel": "22 h – 3 h",
+       "price": "39 $",
+       "note": "Party de fin d'année, 18 ans et plus.",
+       "sourceUrl": "https://www.eventbrite.ca/e/winter-vibe-2026-tickets-2005604217203",
+       "category": "groupe",
+       "dance": true,
+       "tags": [
+        "party",
+        "danse",
+        "musique"
+       ],
+       "imageUrl": "",
        "id": ""
       },
       {
@@ -4407,7 +4671,7 @@
    "rangeLabel": "Du lundi 28 décembre au dimanche 3 janvier",
    "shortLabel": "28 déc. – 3 janv.",
    "windowStart": "2026-12-28",
-   "lastRefreshAt": "2026-12-23T07:35:00-05:00",
+   "lastRefreshAt": "2026-12-23T17:05:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -7976,7 +8240,7 @@
    "rangeLabel": "Du lundi 4 janvier au dimanche 10 janvier",
    "shortLabel": "4 janv. – 10 janv.",
    "windowStart": "2027-01-04",
-   "lastRefreshAt": "2026-12-23T07:35:00-05:00",
+   "lastRefreshAt": "2026-12-23T17:05:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -10619,7 +10883,7 @@
    "rangeLabel": "Du lundi 11 janvier au dimanche 17 janvier",
    "shortLabel": "11 janv. – 17 janv.",
    "windowStart": "2027-01-11",
-   "lastRefreshAt": "2026-12-23T07:35:00-05:00",
+   "lastRefreshAt": "2026-12-23T17:05:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -14481,7 +14745,7 @@
    "rangeLabel": "Du lundi 18 janvier au dimanche 24 janvier",
    "shortLabel": "18 janv. – 24 janv.",
    "windowStart": "2027-01-18",
-   "lastRefreshAt": "2026-12-23T07:35:00-05:00",
+   "lastRefreshAt": "2026-12-23T17:05:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -19234,7 +19498,7 @@
    "rangeLabel": "Du lundi 25 janvier au dimanche 31 janvier",
    "shortLabel": "25 janv. – 31 janv.",
    "windowStart": "2027-01-25",
-   "lastRefreshAt": "2026-12-23T07:35:00-05:00",
+   "lastRefreshAt": "2026-12-23T17:05:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -20002,5 +20266,5 @@
    ]
   }
  ],
- "lastRefreshAt": "2026-12-23T07:35:00-05:00"
+ "lastRefreshAt": "2026-12-23T17:05:00-05:00"
 }
