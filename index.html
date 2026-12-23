@@ -540,8 +540,7 @@
   .detail-minicarte{width:100%;height:180px;border-radius:10px;overflow:hidden;margin-top:10px;background:var(--fond-doux)}
   .detail-minicarte .maplibregl-ctrl-attrib{font-size:8px}
   /* ---------- Fiche d'un événement : nouveau visuel ---------- */
-  #feuilleDetail .feuille-top{padding:14px 20px 6px}
-  #feuilleDetail .feuille-top h2{font-size:15px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--gris)}
+  #feuilleDetail .detail-corps{padding-top:16px}
   .dt{padding-bottom:10px}
   .dt-hero{margin:0 16px 16px;border-radius:18px;overflow:hidden;background:var(--fond-doux);aspect-ratio:16/10}
   .dt-hero img{display:block;width:100%;height:100%;object-fit:cover}
@@ -1127,7 +1126,7 @@ header{background:var(--fond);-webkit-backdrop-filter:none;backdrop-filter:none}
 .feuille{background:var(--fond);border-top:1px solid var(--texte);border-radius:6px 6px 0 0}
 .feuille::before{display:none}
 .feuille-top{padding:18px 20px 10px;border-bottom:1px solid var(--separateur);align-items:baseline}
-.feuille-top h2,#feuilleDetail .feuille-top h2{
+.feuille-top h2{
   font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:-.01em;
   text-transform:none;color:var(--texte);
 }
@@ -1400,10 +1399,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,*:
 
 <div class="voile voile-detail" id="voileDetail"></div>
 <section class="feuille feuille-detail" id="feuilleDetail" role="dialog" aria-modal="true" aria-label="Détail de l'événement">
-  <div class="feuille-top">
-    <h2></h2>
-    <button class="btn-termine" id="btnDetailTermine">Terminé</button>
-  </div>
   <div class="detail-corps" id="detailCorps"></div>
 </section>
 
@@ -4652,8 +4647,6 @@ function ouvrirDetail(e, contexte){
       rerenderKeepScroll(); /* reste en vue calendrier, même défilement */
     });
   }
-  var h2Detail = document.querySelector("#feuilleDetail .feuille-top h2");
-  if(h2Detail) h2Detail.textContent = "Événement";
   document.getElementById("voileDetail").classList.add("ouvert");
   document.getElementById("feuilleDetail").classList.add("ouverte");
   majDefilementFeuilles();
@@ -5986,7 +5979,6 @@ function toutAfficherFiltres(){
 }
 document.getElementById("btnToutAfficher").addEventListener("click", toutAfficherFiltres);
 document.getElementById("voileDetail").addEventListener("click", fermerDetail);
-document.getElementById("btnDetailTermine").addEventListener("click", fermerDetail);
 document.getElementById("voileCarte").addEventListener("click", fermerCarteJour);
 document.getElementById("btnCarteTermine").addEventListener("click", fermerCarteJour);
 document.getElementById("btnDonnees").addEventListener("click", ouvrirDonnees);
