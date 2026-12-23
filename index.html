@@ -390,7 +390,7 @@
   .c-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
   .tag{
     font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;
-    background:var(--carte);color:var(--texte-doux);max-width:100%;overflow-wrap:anywhere;white-space:nowrap;
+    background:var(--carte);color:var(--texte-doux);max-width:100%;overflow-wrap:anywhere;white-space:normal;
   }
   /* Les étiquettes d'état ne se coupent pas sur deux lignes. */
   .tag.deja,.tag.ajoute{white-space:nowrap}
@@ -1096,8 +1096,12 @@ header{background:var(--fond);-webkit-backdrop-filter:none;backdrop-filter:none}
   font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;
   font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
   padding:2px 6px;border-radius:2px;background:transparent;
-  border:1px solid var(--separateur);color:var(--gris-texte);white-space:nowrap;line-height:1.5;
+  border:1px solid var(--separateur);color:var(--gris-texte);white-space:normal;line-height:1.5;
+  max-width:100%;overflow-wrap:anywhere;
 }
+/* Une étiquette trop longue pour la largeur de la fiche passe à la ligne
+   au lieu de déborder de sa case. */
+.tag.deja,.tag.ajoute,.dt-pastille.confirme{white-space:nowrap}
 .dt-pastille{padding:3px 7px;gap:5px}
 .dt-pastille .pt{width:6px;height:6px;border-radius:1px}
 .tag.prix,.dt-pastille.prix{background:transparent;border-color:#C9A36B;color:#7A5312}
