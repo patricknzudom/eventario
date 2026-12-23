@@ -879,6 +879,7 @@
 .pj-leg-libre{padding:4px 10px;border-radius:999px;background:#EDF0E4;color:#2F5E36;font-size:11.5px;font-weight:700}
 .pj-leg-alerte{font-size:12px;font-weight:700;color:var(--rouge)}
 .pj-alerte-ici{display:block;margin-top:8px;line-height:1.35}
+.h-icone.h-langue{width:auto;min-width:34px;padding:0 8px;font-family:inherit;font-size:11.5px;font-weight:700;letter-spacing:.06em}
 .pj-leg-liens{font-size:12px;line-height:1.5}
 .pj-leg-liens .plan-lien{font-size:12px}
 .pj .plan-dep-trajet{gap:6px;margin-top:0}
@@ -1343,6 +1344,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,*:
       <button class="h-icone" id="btnTypes" aria-label="Filtres" aria-haspopup="true" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h9M17.5 7H21M3 12h3.5M12 12h9M3 17h11M19.5 17H21" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="14.75" cy="7" r="2.4" stroke="currentColor" stroke-width="1.9"/><circle cx="9.25" cy="12" r="2.4" stroke="currentColor" stroke-width="1.9"/><circle cx="16.75" cy="17" r="2.4" stroke="currentColor" stroke-width="1.9"/></svg></button>
       <button class="h-icone" id="btnChercher" aria-label="Chercher un événement"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <button class="h-icone" id="btnCarteLieux" aria-label="Carte des lieux"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3V7z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 4v13M15 7v13" stroke="currentColor" stroke-width="1.9"/></svg></button>
+      <button class="h-icone h-langue" id="btnLangue" data-sans-trad aria-label="Version anglaise" title="English version">EN</button>
       
     </div>
   </div>
@@ -2402,6 +2404,15 @@ function unsyncedPicksCount(){
 }
 /* ---------- Libellés de dates ---------- */
 var MOIS_FR = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+/* Initiale du jour dans le bandeau : suit la langue de l'interface. */
+function initialeJour(nom){
+  if(typeof LANGUE !== "undefined" && LANGUE === "en"){
+    var en = { "Lundi": "M", "Mardi": "T", "Mercredi": "W", "Jeudi": "T",
+      "Vendredi": "F", "Samedi": "S", "Dimanche": "S" };
+    if(en[nom]) return en[nom];
+  }
+  return String(nom || "").charAt(0);
+}
 function fullDayLabel(d){
   var parts = d.date.split("-");
   return d.dayName + " " + parseInt(parts[2], 10) + " " + MOIS_FR[parseInt(parts[1], 10) - 1];
@@ -2507,7 +2518,7 @@ function renderHeader(){
     if(vue === "calendrier") cls += capsuleClasses(idx, curDay, page, JOURS.length);
     var b = el(
       '<button class="' + cls + '" aria-label="' + esc(fullDayLabel(d)) + '">' +
-      '<span class="initiale">' + esc(d.dayName.charAt(0)) + "</span>" +
+      '<span class="initiale">' + esc(initialeJour(d.dayName)) + "</span>" +
       '<span class="rangee-numero"><span class="numero">' +
       parseInt(d.date.split("-")[2], 10) + "</span></span></button>"
     );
@@ -6344,6 +6355,472 @@ function demarrer(){
     erreurChargement();
   });
 }
+/* ---------- Langue de l'interface : français (défaut) ou anglais ----------
+   Le français reste la langue du code et des données. En anglais, on change
+   seulement le texte affiché : les calculs, les filtres et les comparaisons
+   ne changent jamais. Les titres et les notes des événements restent en
+   français (ce sont des données), sauf les mots ci-dessous. */
+var CLE_LANGUE = "eventario-langue";
+var LANGUE = "fr";
+try{ if(localStorage.getItem(CLE_LANGUE) === "en") LANGUE = "en"; }catch(e){}
+
+/* Phrase entière (ou fragment entre deux balises) → anglais. */
+var EN_PHRASES = {
+  "Aller au contenu": "Skip to content",
+  "Eventario a besoin de JavaScript.": "Eventario needs JavaScript.",
+  "Vue annuelle": "Year view",
+  "Vue mensuelle": "Month view",
+  "Fermer la vue mensuelle": "Close month view",
+  "Barre d'outils": "Toolbar",
+  "Aujourd'hui": "Today",
+  "Calendrier": "Calendar",
+  "Liste": "List",
+  "Récap": "Saved",
+  "Chargement…": "Loading…",
+  "Filtres": "Filters",
+  "Filtres actifs": "Filters on",
+  "Chercher": "Search",
+  "Chercher un événement": "Search for an event",
+  "Carte des lieux": "Map of places",
+  "Terminé": "Done",
+  "Raccourcis": "Shortcuts",
+  "Types": "Types",
+  "Activités": "Activities",
+  "Quartier": "Area",
+  "Prix max": "Max price",
+  "Près de moi": "Near me",
+  "Lieux masqués": "Hidden places",
+  "Tous les quartiers": "All areas",
+  "Seuls tes événements cochés apparaissent.": "Only your checked events appear.",
+  "Événements cochés": "Saved events",
+  "Par activité": "By activity",
+  "Ce lieu": "This place",
+  "Voir les événements à ce lieu": "See the events at this place",
+  "lun.": "Mon",
+  "mar.": "Tue",
+  "mer.": "Wed",
+  "jeu.": "Thu",
+  "ven.": "Fri",
+  "sam.": "Sat",
+  "dim.": "Sun",
+  "Trier par distance": "Sort by distance",
+  "Centre-ville": "Downtown",
+  "Tout afficher": "Show all",
+  "Données manquantes": "Missing data",
+  "Titre, lieu, groupe…": "Title, place, group…",
+  "Détail de l'événement": "Event details",
+  "Plan du jour": "Day plan",
+  "Fermer la carte": "Close map",
+  "Carte du plan": "Plan map",
+  "Aucun arrêt.": "No stop yet.",
+  "Aucun événement dans le plan": "No event in the plan",
+  "Aucun événement": "No event",
+  "Aucun événement avec ces filtres": "No event matches these filters",
+  "Toute la semaine": "All week",
+  "Tu y vas": "You are going",
+  "Partager": "Share",
+  "Partager le plan": "Share the plan",
+  "Bilan": "Day summary",
+  "Bilan de la journée": "Day summary",
+  "Dernière mise à jour :": "Last update:",
+  "Illimité": "No limit",
+  "Filtrer par quartier": "Filter by area",
+  "Récurrent": "Recurring",
+  "Récurrents": "Recurring",
+  "En anglais": "In English",
+  "Tri par prix": "Sort by price",
+  "Ce soir": "Tonight",
+  "Bientôt": "Soon",
+  "Ce week-end": "This weekend",
+  "Mes suivis": "Following",
+  "Assos étudiantes": "Student clubs",
+  "Assos": "Clubs",
+  "Groupes et personnes": "Groups and people",
+  "Groupes": "Groups",
+  "Danse": "Dance",
+  "Sport": "Sport",
+  "Musique": "Music",
+  "Party": "Party",
+  "Arts": "Arts",
+  "Bouffe": "Food",
+  "Jeux": "Games",
+  "Études & carrière": "Study and career",
+  "Études": "Study",
+  "Plein air": "Outdoors",
+  "Social": "Social",
+  "À confirmer": "To confirm",
+  "✓ Confirmé": "✓ Confirmed",
+  "Confirmé": "Confirmed",
+  "Confirmation retirée": "Confirmation removed",
+  "Annulé": "Cancelled",
+  "Reporté": "Postponed",
+  "Complet": "Full",
+  "En même temps": "At the same time",
+  "Suivi": "Following",
+  "Nouveau": "New",
+  "Cocher cet événement": "Add this event",
+  "Décocher cet événement": "Remove this event",
+  "Supprimer cet événement": "Delete this event",
+  "Confirmer ma présence": "Confirm you go",
+  "Retirer la confirmation": "Remove confirmation",
+  "Ouvrir le plan du jour": "Open the day plan",
+  "Ouvrir la page ↗": "Open the page ↗",
+  "Carte du lieu": "Map of the place",
+  "Hôte": "Host",
+  "Météo": "Weather",
+  "Garder pour plus tard": "Save for later",
+  "Retirer des gardés": "Remove from saved",
+  "Suivre ce groupe": "Follow this group",
+  "Ne plus suivre ce groupe": "Stop following this group",
+  "Suivre ce lieu": "Follow this place",
+  "Ne plus suivre ce lieu": "Stop following this place",
+  "Masquer ce lieu": "Hide this place",
+  "Réafficher ce lieu": "Show this place again",
+  "Lieu suivi": "Place followed",
+  "Lieu retiré": "Place removed",
+  "Lieu masqué": "Place hidden",
+  "Lieu réaffiché": "Place shown again",
+  "Groupe retiré": "Group removed",
+  "Ajouté au plan": "Added to the plan",
+  "Retiré du plan": "Removed from the plan",
+  "Événement retiré": "Event removed",
+  "Annuler": "Undo",
+  "Lien copié": "Link copied",
+  "Copié": "Copied",
+  "Copie impossible": "Could not copy",
+  "Plan partagé": "Plan shared",
+  "Déjà dans ton plan ✓": "Already in your plan ✓",
+  "Ajouter tout à mon plan": "Add all to my plan",
+  "Ajouté à ton plan ✓": "Added to your plan ✓",
+  "Plan ajouté à ton horaire": "Plan added to your schedule",
+  "Plan déjà dans ton horaire": "Plan already in your schedule",
+  "Ce plan n'est plus disponible": "This plan is no longer available",
+  "Rien à enregistrer": "Nothing to save",
+  "Échec": "Failed",
+  "Recherche de ta position…": "Finding your location…",
+  "Position refusée": "Location refused",
+  "Vérifie ta connexion, puis réessaie.": "Check your connection, then try again.",
+  "Lieu sans coordonnées": "Place without coordinates",
+  "Lieu à confirmer": "Place to confirm",
+  "Enregistrement non confirmé sur cet appareil.": "Save not confirmed on this device.",
+  "Enregistrement impossible sur cet appareil.": "Cannot save on this device.",
+  "Départ": "Start",
+  "Départ de ce jour": "Start of this day",
+  "Heure de départ (optionnel)": "Start time (optional)",
+  "Adresse ou lieu à Montréal": "Address or place in Montréal",
+  "Utiliser cette adresse": "Use this address",
+  "Changer": "Change",
+  "Ma position": "My location",
+  "Suggestions de départ": "Start suggestions",
+  "Position inconnue": "Location unknown",
+  "ta position": "your location",
+  "Lieu choisi pour ce jour": "Place chosen for this day",
+  "Lieu introuvable.": "Place not found.",
+  "Lieu introuvable. Essaie une adresse plus précise.": "Place not found. Try a more precise address.",
+  "Écris une adresse ou un lieu.": "Write an address or a place.",
+  "Choisis d'abord un lieu de départ.": "Choose a start place first.",
+  "Recherche du départ…": "Searching for the start place…",
+  "Heure de départ mise à jour.": "Start time updated.",
+  "Départ : recherche de ta position…": "Start: finding your location…",
+  "Moyen de déplacement": "Travel mode",
+  "Moyen de déplacement pour ce trajet": "Travel mode for this trip",
+  "Se déplacer": "Getting around",
+  "Transport": "Transit",
+  "À pied": "Walk",
+  "Auto": "Car",
+  "Aperçu du trajet": "Trip preview",
+  "Agrandir la carte": "Enlarge the map",
+  "Itinéraire complet": "Full route",
+  "Prochain arrêt": "Next stop",
+  "Partir": "Go",
+  "Monter cet arrêt": "Move this stop up",
+  "Descendre cet arrêt": "Move this stop down",
+  "Cet arrêt ne peut pas passer avant un arrêt qui finit après son début.":
+    "This stop cannot go before a stop that ends after it starts.",
+  "Heure à confirmer": "Time to confirm",
+  "Coût estimé :": "Estimated cost:",
+  "Gratuit": "Free",
+  "Chevauchement : tu arrives après le début": "Overlap: you arrive after the start",
+  "Itinéraire ›": "Directions ›",
+  "🎉 Premier événement de la journée !": "🎉 First event of the day!",
+  "partir": "leave",
+  "départ": "start",
+  "fin": "end",
+  "coût": "cost",
+  "arrêt": "stop",
+  "arrêts": "stops",
+  "libre": "free",
+  "sur place": "there",
+  "de trajet": "of travel",
+  "événement": "event",
+  "événements": "events",
+  "à pied": "on foot",
+  "en auto": "by car",
+  "en transport": "by transit",
+  "Lundi": "Monday",
+  "Mardi": "Tuesday",
+  "Mercredi": "Wednesday",
+  "Jeudi": "Thursday",
+  "Vendredi": "Friday",
+  "Samedi": "Saturday",
+  "Dimanche": "Sunday",
+  "janvier": "January",
+  "février": "February",
+  "mars": "March",
+  "avril": "April",
+  "mai": "May",
+  "juin": "June",
+  "juillet": "July",
+  "août": "August",
+  "septembre": "September",
+  "octobre": "October",
+  "novembre": "November",
+  "décembre": "December",
+  "Janvier": "January",
+  "Février": "February",
+  "Mars": "March",
+  "Avril": "April",
+  "Mai": "May",
+  "Juin": "June",
+  "Juillet": "July",
+  "Août": "August",
+  "Septembre": "September",
+  "Octobre": "October",
+  "Novembre": "November",
+  "Décembre": "December",
+  "dégagé": "clear",
+  "nuageux": "cloudy",
+  "brouillard": "fog",
+  "pluie": "rain",
+  "neige": "snow",
+  "averses": "showers",
+  "orage": "storm",
+  "janv.": "Jan",
+  "févr.": "Feb",
+  "avr.": "Apr",
+  "juil.": "Jul",
+  "sept.": "Sep",
+  "oct.": "Oct",
+  "nov.": "Nov",
+  "déc.": "Dec",
+};
+
+/* Phrases avec un nombre ou un nom dedans. */
+var EN_MOTIFS = [
+  [/^(\d+) arrêts?$/, function(m){ return m[1] + (m[1] === "1" ? " stop" : " stops"); }],
+  [/^(\d+) trajets? en retard dans la journée\.$/, function(m){ return m[1] + (m[1] === "1" ? " late trip" : " late trips") + " today."; }],
+  [/^(\d+) chevauchements? dans la journée\.$/, function(m){ return m[1] + (m[1] === "1" ? " overlap" : " overlaps") + " today."; }],
+  [/^(\d+) événements? partagés$/, function(m){ return m[1] + " shared events"; }],
+  [/^(\d+) événements? à confirmer$/, function(m){ return m[1] + (m[1] === "1" ? " event to confirm" : " events to confirm"); }],
+  [/^(\d+) événement à confirmer$/, function(m){ return m[1] + " event to confirm"; }],
+  [/^Récap · (\d+) (\S+) au (\d+) (\S+)$/, function(m){
+    return "Saved · " + m[1] + " " + (EN_PHRASES[m[2]] || m[2]) + " to " + m[3] + " " + (EN_PHRASES[m[4]] || m[4]);
+  }],
+  [/^Récap · (.+)$/, function(m){ return "Saved · " + m[1]; }],
+  [/^Récap, (.+)$/, function(m){ return "Saved, " + enPhrase(m[1]); }],
+  [/^Tu arrives (.+) après le début$/, function(m){ return "You arrive " + m[1] + " after the start"; }],
+  [/^Commence dans (.+)$/, function(m){ return "Starts in " + m[1]; }],
+  [/^Dans (.+)$/, function(m){ return "In " + m[1]; }],
+  [/^Départ · (.+)$/, function(m){ return "Start · " + (EN_PHRASES[m[1]] || m[1]); }],
+  [/^(.+) · commencé$/, function(m){ return m[1] + " · started"; }],
+  [/^(.+) · dans (.+)$/, function(m){ return m[1] + " · in " + m[2]; }],
+  [/^Scan : (.+)$/, function(m){ return "Scan: " + m[1]; }],
+  [/^⚠︎? « (.+) » et « (.+) » en même temps$/, function(m){ return "⚠︎ « " + m[1] + " » and « " + m[2] + " » at the same time"; }],
+  [/^(Lundi|Mardi|Mercredi|Jeudi|Vendredi|Samedi|Dimanche) (\d+) (janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)(.*)$/,
+    function(m){
+      /* La fin (« · 9 °C · pluie ») est traduite morceau par morceau. */
+      var fin = m[4] || "";
+      fin = fin.split(" · ").map(function(piece){
+        return piece.replace(/^\s+|\s+$/g, "");
+      }).filter(function(piece){ return piece; }).map(function(piece){
+        return EN_PHRASES[piece] || piece;
+      }).join(" · ");
+      return EN_PHRASES[m[1]] + " " + m[2] + " " + EN_PHRASES[m[3]] + (fin ? " · " + fin : "");
+    }],
+  [/^(\d+) au (\d+) (.+)$/, function(m){ return m[1] + " to " + m[2] + " " + (EN_PHRASES[m[3]] || m[3]); }],
+  [/^Dernière mise à jour : (.+)$/, function(m){ return "Last update: " + m[1]; }],
+  [/^Scan : (.+)$/, function(m){ return "Scan: " + m[1]; }],
+  [/^Trier par distance$/, function(){ return "Sort by distance"; }],
+  [/^(lun|mar|mer|jeu|ven|sam|dim)\. (\d+) (janv|févr|avr|juil|sept|oct|nov|déc)\.(.*)$/, function(m){
+    return (EN_PHRASES[m[1] + "."] || m[1]) + " " + m[2] + " " + (EN_PHRASES[m[3] + "."] || m[3]) + (m[4] || "");
+  }],
+  [/^Lieu sans coordonnées · (.+)$/, function(m){ return "Place without coordinates · " + m[1]; }],
+  [/^(.+) · (dégagé|nuageux|brouillard|pluie|neige|averses|orage)$/,
+    function(m){ return m[1] + " · " + (EN_PHRASES[m[2]] || m[2]); }],
+  [/^(\d+) (janv\.|févr\.|mars|avr\.|mai|juin|juil\.|août|sept\.|oct\.|nov\.|déc\.)$/, function(m){ return m[1] + " " + (EN_PHRASES[m[2]] || m[2]); }],
+  [/^(\d+) événements? sur (\d+) jours?$/, function(m){ return m[1] + (m[1] === "1" ? " event" : " events") + " in " + m[2] + (m[2] === "1" ? " day" : " days"); }],
+  [/^(.+) en transport( · .+)?$/, function(m){ return m[1] + " by transit" + (m[2] || ""); }],
+  [/^(.+) en auto( · .+)?$/, function(m){ return m[1] + " by car" + (m[2] || ""); }],
+  [/^(.+) à pied( · .+)?$/, function(m){ return m[1] + " on foot" + (m[2] || ""); }],
+  [/^(.+) de trajet$/, function(m){ return m[1] + " of travel"; }],
+  [/^(.+) libre$/, function(m){ return m[1] + " free"; }]
+];
+
+/* Morceaux de phrase à traduire à l'intérieur d'un texte plus long. */
+var EN_MORCEAUX = [
+  ["coût estimé", "estimated cost"],
+  [" sur place", " there"],
+  [" prix inconnu", " unknown price"],
+  [" de trajet", " of travel"]
+];
+
+/* Texte français d'origine de chaque nœud, pour pouvoir revenir au français. */
+var FR_TEXTE = new WeakMap();
+var FR_ATTR = new WeakMap();
+var ECRIT_TEXTE = new WeakMap();   /* dernière valeur posée par nous */
+var ECRIT_ATTR = new WeakMap();
+var EN_COURS = false;
+
+function enPhrase(fr){
+  var t = String(fr);
+  var cle = t.replace(/^\s+|\s+$/g, "");
+  if(!cle) return t;
+  var out = null;
+  if(Object.prototype.hasOwnProperty.call(EN_PHRASES, cle)){
+    out = t.replace(cle, EN_PHRASES[cle]);
+  } else {
+    for(var i = 0; i < EN_MOTIFS.length; i++){
+      var m = cle.match(EN_MOTIFS[i][0]);
+      if(m){ out = t.replace(cle, EN_MOTIFS[i][1](m)); break; }
+    }
+  }
+  if(out === null) out = t;
+  /* Morceaux connus au milieu d'une phrase (ex. « coût estimé »). */
+  for(var j = 0; j < EN_MORCEAUX.length; j++){
+    if(out.indexOf(EN_MORCEAUX[j][0]) !== -1) out = out.split(EN_MORCEAUX[j][0]).join(EN_MORCEAUX[j][1]);
+  }
+  return out;
+}
+function sansTrad(node){
+  var p = node.parentNode;
+  if(!p) return true;
+  var tag = p.nodeName;
+  if(tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT") return true;
+  return !!(p.closest && p.closest("[data-sans-trad]"));
+}
+function appliquerTexte(n){
+  if(!n || n.nodeType !== 3 || sansTrad(n)) return;
+  if(!FR_TEXTE.has(n)) FR_TEXTE.set(n, n.nodeValue);
+  var fr = FR_TEXTE.get(n);
+  var cible = (LANGUE === "en") ? enPhrase(fr) : fr;
+  if(cible !== n.nodeValue){
+    n.nodeValue = cible;
+    ECRIT_TEXTE.set(n, cible);
+  }
+}
+var ATTRS_TRAD = ["aria-label", "placeholder", "title"];
+function appliquerAttributs(elm){
+  if(!elm || elm.nodeType !== 1 || (elm.closest && elm.closest("[data-sans-trad]"))) return;
+  var memoire = FR_ATTR.get(elm);
+  for(var i = 0; i < ATTRS_TRAD.length; i++){
+    var a = ATTRS_TRAD[i];
+    if(!elm.hasAttribute(a)) continue;
+    if(!memoire){ memoire = {}; FR_ATTR.set(elm, memoire); }
+    if(!(a in memoire)) memoire[a] = elm.getAttribute(a);
+    var fr = memoire[a];
+    var cible = (LANGUE === "en") ? enPhrase(fr) : fr;
+    if(cible !== elm.getAttribute(a)){
+      elm.setAttribute(a, cible);
+      var pose = ECRIT_ATTR.get(elm);
+      if(!pose){ pose = {}; ECRIT_ATTR.set(elm, pose); }
+      pose[a] = cible;
+    }
+  }
+}
+function appliquerLangue(racine){
+  if(!racine) return;
+  if(racine.nodeType === 3){ appliquerTexte(racine); return; }
+  if(racine.nodeType !== 1) return;
+  appliquerAttributs(racine);
+  var w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, null);
+  while(w.nextNode()) appliquerTexte(w.currentNode);
+  if(racine.querySelectorAll){
+    var liste = racine.querySelectorAll("[aria-label],[placeholder],[title]");
+    for(var i = 0; i < liste.length; i++) appliquerAttributs(liste[i]);
+  }
+}
+function majBoutonLangue(){
+  var b = document.getElementById("btnLangue");
+  if(!b) return;
+  b.textContent = LANGUE === "en" ? "FR" : "EN";
+  b.setAttribute("aria-label", LANGUE === "en" ? "Show the French version" : "Afficher la version anglaise");
+  b.setAttribute("title", LANGUE === "en" ? "French version" : "English version");
+}
+/* Une passe complète un peu plus tard : elle ratisse ce qui a été dessiné
+   pendant que la traduction était en cours. */
+var passePlanifiee = false;
+function planifierPasse(){
+  if(passePlanifiee || LANGUE !== "en") return;
+  passePlanifiee = true;
+  setTimeout(function(){
+    passePlanifiee = false;
+    if(LANGUE !== "en") return;
+    EN_COURS = true;
+    try{
+      appliquerLangue(document.body);
+    } finally {
+      EN_COURS = false;
+    }
+  }, 0);
+}
+function changerLangue(l){
+  LANGUE = (l === "en") ? "en" : "fr";
+  try{ localStorage.setItem(CLE_LANGUE, LANGUE); }catch(e){}
+  document.documentElement.setAttribute("lang", LANGUE);
+  EN_COURS = true;
+  try{
+    appliquerLangue(document.body);
+    majBoutonLangue();
+  } finally {
+    EN_COURS = false;
+  }
+  /* Redessiner : l'initiale des jours et les textes passent par le rendu. */
+  try{ render(); }catch(e){}
+  planifierPasse();
+}
+(function brancherLangue(){
+  document.documentElement.setAttribute("lang", LANGUE);
+  var b = document.getElementById("btnLangue");
+  if(b) b.addEventListener("click", function(){ changerLangue(LANGUE === "en" ? "fr" : "en"); });
+  majBoutonLangue();
+  /* Tout ce que le site dessine ensuite passe par ici : un seul point
+     de traduction, et le français est gardé pour le retour. */
+  var obs = new MutationObserver(function(records){
+    planifierPasse();
+    if(EN_COURS || LANGUE !== "en") return;
+    EN_COURS = true;
+    try{
+      for(var i = 0; i < records.length; i++){
+        var r = records[i];
+        if(r.type === "characterData"){
+          if(r.target.nodeType === 3){
+            /* Notre propre écriture revient ici : on la laisse tranquille. */
+            if(ECRIT_TEXTE.get(r.target) === r.target.nodeValue) continue;
+            FR_TEXTE.set(r.target, r.target.nodeValue);
+            appliquerTexte(r.target);
+          }
+        } else if(r.type === "attributes"){
+          var mem = FR_ATTR.get(r.target);
+          var pose2 = ECRIT_ATTR.get(r.target);
+          if(pose2 && pose2[r.attributeName] === r.target.getAttribute(r.attributeName)) continue;
+          if(mem) delete mem[r.attributeName];
+          appliquerAttributs(r.target);
+        } else {
+          for(var j = 0; j < r.addedNodes.length; j++) appliquerLangue(r.addedNodes[j]);
+        }
+      }
+    } finally {
+      EN_COURS = false;
+    }
+  });
+  obs.observe(document.body, {
+    childList: true,
+    subtree: true,
+    characterData: true,
+    attributes: true,
+    attributeFilter: ATTRS_TRAD
+  });
+})();
 demarrer();
 /* Service worker : cache réseau d'abord, pour un démarrage hors ligne. */
 /* Retour dans l'app (Safari <-> écran d'accueil) : on relit le stockage durable
