@@ -3056,8 +3056,12 @@ function planJourHtml(day, picks){
     if(k < etapes.length - 1){
       var leg = legs[k];
       var alerte = '';
-      if(leg && leg.impossible) alerte = "Tu arrives " + dureeTexte(leg.retard) + " après le début";
-      else if(leg && leg.tard) alerte = "Chevauchement : tu arrives après le début";
+      /* L'alerte parle de l'arrêt suivant, pas de celui du dessus. On nomme
+         l'arrêt visé pour éviter de croire qu'on arrive en retard au précédent. */
+      var versTitre = etapes[k + 1].e.title;
+      if(versTitre.length > 42) versTitre = versTitre.slice(0, 41).trim() + "…";
+      if(leg && leg.impossible) alerte = "Tu arrives " + dureeTexte(leg.retard) + " après le début de « " + versTitre + " »";
+      else if(leg && leg.tard) alerte = "Chevauchement : tu arrives après le début de « " + versTitre + " »";
       html += '<li class="pj-leg">';
       html += '<div class="pj-time">' + (leg && !alerte ? '<b>' + fmtMin(leg.depart) + '</b><span>partir</span>' : '') + '</div>';
       html += '<div class="pj-rail"><span class="pj-line pj-pointille"></span></div>';
