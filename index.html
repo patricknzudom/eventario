@@ -878,6 +878,7 @@
 .pj-leg-chip{padding:4px 10px;border-radius:999px;background:var(--fond-doux);font-size:11.5px;font-weight:700;color:var(--gris-texte);white-space:nowrap}
 .pj-leg-libre{padding:4px 10px;border-radius:999px;background:#EDF0E4;color:#2F5E36;font-size:11.5px;font-weight:700}
 .pj-leg-alerte{font-size:12px;font-weight:700;color:var(--rouge)}
+.pj-alerte-ici{display:block;margin-top:8px;line-height:1.35}
 .pj-leg-liens{font-size:12px;line-height:1.5}
 .pj-leg-liens .plan-lien{font-size:12px}
 .pj .plan-dep-trajet{gap:6px;margin-top:0}
@@ -3048,28 +3049,31 @@ function planJourHtml(day, picks){
     if(dejaAuCalendrier(ev)) tags += '<span class="tag ajoute">✓ Confirmé</span>';
     else tags += '<span class="tag">À confirmer</span>';
     if(tags) html += '<span class="plan-tags">' + tags + '</span>';
-    if(k === 0 && retardDepart !== null) html += '<span class="pj-leg-alerte">' + esc("Tu arrives " + dureeTexte(retardDepart) + " après le début") + '</span>';
+    /* L'alerte rouge parle de cet arrêt-ci, jamais d'un autre. */
+    var alerteIci = null;
+    if(k === 0 && retardDepart !== null){
+      alerteIci = "Tu arrives " + dureeTexte(retardDepart) + " après le début";
+    } else if(k > 0 && legs[k - 1]){
+      var legPrec = legs[k - 1];
+      if(legPrec.impossible && legPrec.retard > 0) alerteIci = "Tu arrives " + dureeTexte(legPrec.retard) + " après le début";
+      else if(legPrec.tard) alerteIci = "Chevauchement : tu arrives après le début";
+    }
+    if(alerteIci) html += '<span class="pj-leg-alerte pj-alerte-ici">' + esc(alerteIci) + '</span>';
     html += '</button>' + (PLAN_LECTURE_SEULE ? '' : '<div class="pj-order">' +
       '<button type="button" class="plan-ordre-btn" data-ordre="up" data-etape="' + st.idx + '" aria-label="Monter cet arrêt" ' + ((st.idx === 0 || !peutPermuter(picksPlan, st.idx, -1)) ? 'disabled' : '') + '>↑</button>' +
       '<button type="button" class="plan-ordre-btn" data-ordre="down" data-etape="' + st.idx + '" aria-label="Descendre cet arrêt" ' + ((k === etapes.length - 1 || !peutPermuter(picksPlan, st.idx, 1)) ? 'disabled' : '') + '>↓</button>' +
       '</div>') + '</div></li>';
     if(k < etapes.length - 1){
       var leg = legs[k];
-      var alerte = '';
-      /* L'alerte parle de l'arrêt suivant, pas de celui du dessus. On nomme
-         l'arrêt visé pour éviter de croire qu'on arrive en retard au précédent. */
-      var versTitre = etapes[k + 1].e.title;
-      if(versTitre.length > 42) versTitre = versTitre.slice(0, 41).trim() + "…";
-      if(leg && leg.impossible) alerte = "Tu arrives " + dureeTexte(leg.retard) + " après le début de « " + versTitre + " »";
-      else if(leg && leg.tard) alerte = "Chevauchement : tu arrives après le début de « " + versTitre + " »";
+      /* Ce bloc décrit seulement le trajet. Le retard s'affiche dans
+         la carte de l'arrêt concerné (voir alerteIci plus haut). */
       html += '<li class="pj-leg">';
-      html += '<div class="pj-time">' + (leg && !alerte ? '<b>' + fmtMin(leg.depart) + '</b><span>partir</span>' : '') + '</div>';
+      html += '<div class="pj-time">' + (leg ? '<b>' + fmtMin(leg.depart) + '</b><span>partir</span>' : '') + '</div>';
       html += '<div class="pj-rail"><span class="pj-line pj-pointille"></span></div>';
       html += '<div class="pj-leg-body">';
       html += '<div class="pj-leg-info">' +
-        (alerte ? '<span class="pj-leg-alerte">' + esc(alerte) + '</span>'
-                : '<span class="pj-leg-chip">' + esc(leg ? texteTrajetLeg(leg) : "Heure à confirmer") + '</span>') +
-        (leg && !alerte && leg.libre >= 20 ? '<span class="pj-leg-libre">' + dureeTexte(leg.libre) + ' libre</span>' : '') +
+        '<span class="pj-leg-chip">' + esc(leg ? texteTrajetLeg(leg) : "Heure à confirmer") + '</span>' +
+        (leg && leg.libre >= 20 ? '<span class="pj-leg-libre">' + dureeTexte(leg.libre) + ' libre</span>' : '') +
         '</div>';
       var liensLeg = leg ? lienItineraire(etapes[k].e, etapes[k + 1].e) : '';
       if(liensLeg) html += '<div class="pj-leg-liens">' + liensLeg.trim() + '</div>';
