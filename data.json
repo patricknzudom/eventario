@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T07:45:00-05:00",
+ "generatedAt": "2026-12-25T11:30:00-05:00",
  "weeks": [
   {
    "weekStart": "2026-12-21",
@@ -698,27 +698,6 @@
      "dayName": "Samedi",
      "isWeekend": true,
      "events": [
-      {
-       "date": "2026-12-26",
-       "title": "Jazz Hot — soirée swing avec Pat Loiselle",
-       "host": "Studio 88 Swing (@studio88swing)",
-       "venue": "",
-       "startTime": "",
-       "endTime": "",
-       "timeLabel": "Heure à confirmer",
-       "price": "",
-       "note": "Soirée swing avec band live et Pat Loiselle. Lieu, heure et prix non précisés dans le post du 21 décembre.",
-       "sourceUrl": "https://www.instagram.com/reel/DhONHugpKtY/",
-       "category": "groupe",
-       "tags": [
-        "danse",
-        "musique",
-        "social"
-       ],
-       "dance": true,
-       "imageUrl": "https://scontent.cdninstagram.com/v/t51.71878-15/958302594_3052493055110000_1900573208311086002_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&ig_cache_key=NDA1NzIzODAxOTg4ODE2MzY3Mg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=a54f6b&efg=eyJlZmdfdGFnIjoiYmVzdF9pbWFnZV91cmxnZW4uQ0xJUFMuQzMifQ%3D%3D&_nc_ohc=TDhkPaOcVSEQ7kNvwHCG8OB&_nc_oc=AdowXU_ZUSA1ttjXPqYyTryAZ4a5ZPKnDdB2CREsqpA27lMlNbhDSr7T0hm23_Ok7RNWO1seF1rW61j6T_RIXfQZ&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=YMrBmi3nx6yZ3PEhsKq2GQ&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQV6DFynRjOI0chLL52r8XS7cWyQ-WhspoOAnlkzs0kUlg&oe=6B3194EA",
-       "id": ""
-      },
       {
        "date": "2026-12-26",
        "title": "Game Dev Co-Working",
@@ -1843,6 +1822,27 @@
        ]
       },
       {
+       "id": "",
+       "date": "2026-12-26",
+       "title": "Platinum Celebration — Karizma, Sanders et 5Lan",
+       "host": "Platinum D",
+       "venue": "Amiens Salle de Réception, 8700 boul. Langelier, Montréal",
+       "startTime": "21:00",
+       "endTime": "",
+       "timeLabel": "21 h",
+       "price": "35 $ + taxes",
+       "note": "Soirée konpa live avec Karizma, Sanders et 5Lan, DJ Firejones et Belgarçon. Certaines affiches annoncent gratuit avant minuit, la billetterie affiche 35 $ + taxes.",
+       "sourceUrl": "https://ennery.ca/platinumd/evenements/41",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "party",
+        "musique"
+       ],
+       "dance": true,
+       "imageUrl": ""
+      },
+      {
        "date": "2026-12-26",
        "title": "SOIREE COUPE DECALE A MONTRÉAL",
        "host": "SPN Production & JSPROD",
@@ -1927,27 +1927,6 @@
       },
       {
        "date": "2026-12-26",
-       "title": "All White Party — afrobeat",
-       "host": "All White Party",
-       "venue": "8446 boul. Saint-Laurent, Montréal",
-       "startTime": "22:00",
-       "endTime": "03:00",
-       "timeLabel": "22 h – 3 h",
-       "price": "35 $",
-       "note": "Soirée afrobeat tout en blanc, Boxing Day.",
-       "sourceUrl": "http://eventbrite.com/e/billets-all-white-party-2026-2003753512696",
-       "category": "groupe",
-       "dance": true,
-       "tags": [
-        "party",
-        "danse",
-        "musique"
-       ],
-       "imageUrl": "https://www.eventbrite.com/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1196335147%252F3018728620870%252F1%252Foriginal.20261022-030017%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3D6e9c4796ae0d35aeb9f29373cec0bfbf&amp;w=940&amp;q=75",
-       "id": 2879
-      },
-      {
-       "date": "2026-12-26",
        "title": "APRÈS LA GAME, C'EST LE PARTY!",
        "host": "Club Electric Avenue",
        "venue": "Club Electric Avenue, 1476A rue Crescent, Montréal",
@@ -1966,6 +1945,27 @@
        "dance": true,
        "imageUrl": "",
        "id": ""
+      },
+      {
+       "date": "2026-12-26",
+       "title": "All White Party — afrobeat",
+       "host": "All White Party",
+       "venue": "8446 boul. Saint-Laurent, Montréal",
+       "startTime": "22:00",
+       "endTime": "03:00",
+       "timeLabel": "22 h – 3 h",
+       "price": "35 $",
+       "note": "Soirée afrobeat tout en blanc, Boxing Day.",
+       "sourceUrl": "http://eventbrite.com/e/billets-all-white-party-2026-2003753512696",
+       "category": "groupe",
+       "dance": true,
+       "tags": [
+        "party",
+        "danse",
+        "musique"
+       ],
+       "imageUrl": "https://www.eventbrite.com/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1196335147%252F3018728620870%252F1%252Foriginal.20261022-030017%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3D6e9c4796ae0d35aeb9f29373cec0bfbf&amp;w=940&amp;q=75",
+       "id": 2879
       },
       {
        "date": "2026-12-26",
@@ -2279,6 +2279,27 @@
        ],
        "dance": true,
        "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2026-12-26",
+       "title": "Jazz Hot — soirée swing avec Pat Loiselle",
+       "host": "Studio 88 Swing (@studio88swing)",
+       "venue": "",
+       "startTime": "",
+       "endTime": "",
+       "timeLabel": "Heure à confirmer",
+       "price": "",
+       "note": "Soirée swing avec band live et Pat Loiselle. Lieu, heure et prix non précisés dans le post du 21 décembre.",
+       "sourceUrl": "https://www.instagram.com/reel/DhONHugpKtY/",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "musique",
+        "social"
+       ],
+       "dance": true,
+       "imageUrl": "https://scontent.cdninstagram.com/v/t51.71878-15/958302594_3052493055110000_1900573208311086002_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&ig_cache_key=NDA1NzIzODAxOTg4ODE2MzY3Mg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=a54f6b&efg=eyJlZmdfdGFnIjoiYmVzdF9pbWFnZV91cmxnZW4uQ0xJUFMuQzMifQ%3D%3D&_nc_ohc=TDhkPaOcVSEQ7kNvwHCG8OB&_nc_oc=AdowXU_ZUSA1ttjXPqYyTryAZ4a5ZPKnDdB2CREsqpA27lMlNbhDSr7T0hm23_Ok7RNWO1seF1rW61j6T_RIXfQZ&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=YMrBmi3nx6yZ3PEhsKq2GQ&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQV6DFynRjOI0chLL52r8XS7cWyQ-WhspoOAnlkzs0kUlg&oe=6B3194EA",
        "id": ""
       }
      ]
@@ -3044,25 +3065,24 @@
        "id": ""
       },
       {
+       "id": "",
        "date": "2026-12-27",
-       "title": "New Orleans Blues — souper-spectacle",
-       "host": "Espace St-Denis",
-       "venue": "Studio St-Denis, 1594 rue Saint-Denis, Montréal",
+       "title": "Le Social — Christmas dance with Jean Nonez",
+       "host": "Le Social",
+       "venue": "Le Social, 7755 boul. Saint-Laurent, local 200B, Montréal",
        "startTime": "18:00",
        "endTime": "22:00",
        "timeLabel": "18 h – 22 h",
-       "price": "108,73 $ – 171,97 $",
-       "note": "Souper-spectacle louisianais dirigé par Normand Brathwaite : portes 18 h, souper 18 h 30, spectacle 20 h 30 (90 min).",
-       "sourceUrl": "https://espacestdenis.com/en/events/new-orleans-blues",
+       "price": "10 $ comptant",
+       "note": "Soirée salsa, bachata et kizomba, vestiaire inclus.",
+       "sourceUrl": "https://qorebeat.com/en/montreal/events/le-social-christmas-dance-with-jean-nonez-2484",
        "category": "groupe",
        "tags": [
-        "musique",
-        "bouffe",
-        "party"
+        "danse",
+        "social"
        ],
-       "dance": false,
-       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/1200x1800.jpg?mtime=1778757202",
-       "id": 3217
+       "dance": true,
+       "imageUrl": ""
       },
       {
        "date": "2026-12-27",
@@ -3084,6 +3104,27 @@
        "imageUrl": "https://www.olympiamontreal.com/wp-content/uploads/2026/11/NDA-2426x1365-1.jpg",
        "id": 2892,
        "statut": "complet"
+      },
+      {
+       "date": "2026-12-27",
+       "title": "New Orleans Blues — souper-spectacle",
+       "host": "Espace St-Denis",
+       "venue": "Studio St-Denis, 1594 rue Saint-Denis, Montréal",
+       "startTime": "18:00",
+       "endTime": "22:00",
+       "timeLabel": "18 h – 22 h",
+       "price": "108,73 $ – 171,97 $",
+       "note": "Souper-spectacle louisianais dirigé par Normand Brathwaite : portes 18 h, souper 18 h 30, spectacle 20 h 30 (90 min).",
+       "sourceUrl": "https://espacestdenis.com/en/events/new-orleans-blues",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "bouffe",
+        "party"
+       ],
+       "dance": false,
+       "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/1200x1800.jpg?mtime=1778757202",
+       "id": 3217
       },
       {
        "date": "2026-12-27",
@@ -5041,6 +5082,27 @@
        ],
        "dance": true,
        "imageUrl": "https://api.mtl.org/files/default/styles/square_600_600/public/2024-01/55204.png.webp?itok=Gds2mkXk"
+      },
+      {
+       "id": "",
+       "date": "2026-12-30",
+       "title": "Riddim & Resolutions 2027",
+       "host": "Roots & Riddim",
+       "venue": "Caché, 3614 boul. Saint-Laurent, Montréal",
+       "startTime": "23:00",
+       "endTime": "03:00",
+       "timeLabel": "23 h – 3 h",
+       "price": "17,59 $ à 33,64 $",
+       "note": "Soirée mixte dancehall, reggae, soca, afro et kompa, 19 ans et plus.",
+       "sourceUrl": "https://www.eventbrite.ca/e/riddim-resolutions-2027-tickets-2006853511877",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "danse",
+        "musique"
+       ],
+       "dance": true,
+       "imageUrl": ""
       }
      ]
     },
@@ -5449,8 +5511,8 @@
        "startTime": "20:30",
        "endTime": "02:00",
        "timeLabel": "20 h 30 – 2 h",
-       "price": null,
-       "note": "Édition spéciale du réveillon annoncée par Baila con Gusto : salsa, bachata, kizomba. Tarif du format spécial à confirmer sur la page.",
+       "price": "30 $ prévente / 40 $ porte",
+       "note": "Réveillon Baila con Gusto : cours de konpa et de kizomba à 20 h 30, salle dédiée konpa avec DJ Angel Brown, salsa et bachata, champagne à minuit.",
        "sourceUrl": "https://qorebeat.com/en/montreal/events/baila-con-gusto-1900",
        "category": "groupe",
        "dance": true,
@@ -6364,6 +6426,27 @@
        "dance": true,
        "imageUrl": "",
        "id": ""
+      },
+      {
+       "id": "",
+       "date": "2027-01-01",
+       "title": "LA SÉNÉGALAISE",
+       "host": "D'THRUTH Resto Lounge",
+       "venue": "D'THRUTH Resto Lounge, 230 rue Notre-Dame Ouest, Montréal",
+       "startTime": "22:00",
+       "endTime": "03:00",
+       "timeLabel": "22 h – 3 h",
+       "price": "22,94 $ à 28,30 $",
+       "note": "Afrobeat, amapiano, hip-hop, mbalax et kompa avec DJ Delfa et Orchestre Sabar.",
+       "sourceUrl": "https://www.eventbrite.com/e/la-senegalaise-tickets-2005828327523",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "danse",
+        "musique"
+       ],
+       "dance": true,
+       "imageUrl": ""
       }
      ]
     },
@@ -20810,5 +20893,5 @@
    ]
   }
  ],
- "lastRefreshAt": "2026-12-25T07:45:00-05:00"
+ "lastRefreshAt": "2026-12-25T11:30:00-05:00"
 }
