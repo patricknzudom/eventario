@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T11:30:00-05:00",
+ "generatedAt": "2026-12-25T17:05:00-05:00",
  "weeks": [
   {
    "weekStart": "2026-12-21",
@@ -284,6 +284,26 @@
        "dance": false,
        "imageUrl": "https://saint-joseph.org/wp-content/uploads/2024/12/Rectangle-1.png",
        "id": 3204
+      },
+      {
+       "id": "",
+       "date": "2026-12-25",
+       "title": "ARcade par Moment Factory au Casino de Montréal",
+       "host": "Moment Factory / Casino de Montréal",
+       "venue": "Casino de Montréal, 1 av. du Casino, Montréal",
+       "startTime": "17:30",
+       "endTime": "",
+       "timeLabel": "Séances de 17 h 30 à 23 h 30",
+       "price": "",
+       "note": "Expérience ARcade par Moment Factory, séances d'une heure (aussi 30 minutes); séances restantes du jour de Noël dès 17 h 30, prix à confirmer à la billetterie.",
+       "sourceUrl": "https://lepointdevente.com/billets/arcade1h",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "jeux"
+       ],
+       "dance": false,
+       "imageUrl": ""
       },
       {
        "date": "2026-12-25",
@@ -648,7 +668,8 @@
        "tags": [
         "party",
         "musique"
-       ]
+       ],
+       "statut": "complet"
       },
       {
        "category": "groupe",
@@ -670,6 +691,26 @@
        "timeLabel": "22 h – 3 h",
        "title": "Ugly Sweater Xmas x In Too Deep : Manu, Manuel Falardeau, Latour",
        "venue": "StereoBar, 856, rue Sainte-Catherine Est, Montréal"
+      },
+      {
+       "id": "",
+       "date": "2026-12-25",
+       "title": "MADMIX Late Night Stand-Up Comedy – Fridays on St-Laurent",
+       "host": "Comedyville Comedy Club",
+       "venue": "Estrella Resto-Bar, 1165 boul. Saint-Laurent, Montréal",
+       "startTime": "22:15",
+       "endTime": "",
+       "timeLabel": "22 h 15",
+       "price": "dès 19,90 $",
+       "note": "Stand-up en anglais, portes 22 h 15, spectacle 22 h 30, une consommation minimum, minimum de 12 invités pour que le spectacle ait lieu.",
+       "sourceUrl": "https://www.comedyville.ca/sktevents/friday-late-night-comedy-show-estrella-1015-pm/",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": ""
       },
       {
        "date": "2026-12-25",
@@ -879,6 +920,26 @@
         "social"
        ],
        "imageUrl": "img/insta/3483.jpg"
+      },
+      {
+       "id": "",
+       "date": "2026-12-26",
+       "title": "ARcade par Moment Factory au Casino de Montréal",
+       "host": "Moment Factory / Casino de Montréal",
+       "venue": "Casino de Montréal, 1 av. du Casino, Montréal",
+       "startTime": "13:30",
+       "endTime": "",
+       "timeLabel": "Séances de 13 h 30 à 23 h 30",
+       "price": "",
+       "note": "Expérience ARcade par Moment Factory, séances d'une heure (aussi 30 minutes) toute la journée, prix à confirmer à la billetterie.",
+       "sourceUrl": "https://lepointdevente.com/billets/arcade1h",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "jeux"
+       ],
+       "dance": false,
+       "imageUrl": ""
       },
       {
        "date": "2026-12-26",
@@ -1156,6 +1217,26 @@
        "imageUrl": ""
       },
       {
+       "id": "",
+       "date": "2026-12-26",
+       "title": "La Onda Social — bachata de fin d'année",
+       "host": "La Onda Social",
+       "venue": "Espaces des Arts, 9 rue Sainte-Catherine Est, 2e étage, Montréal",
+       "startTime": "16:00",
+       "endTime": "20:00",
+       "timeLabel": "16 h – 20 h",
+       "price": "10 $",
+       "note": "Social bachata, cours puis danse sociale. Entrée 10 $ selon les éditions du 5 et du 19 déc. de la même série.",
+       "sourceUrl": "https://abcdancer.com/events/event/la-onda-social-26-decembre-bachata-bachata-in-montreal-e986a4b1",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "social"
+       ],
+       "dance": true,
+       "imageUrl": "https://media.abcdancer.com/events/e986a4b1-8ae0bbfb.jpg"
+      },
+      {
        "date": "2026-12-26",
        "title": "Festilumi — parcours lumineux des Fêtes",
        "host": "Festilumi",
@@ -1220,10 +1301,10 @@
        "title": "LE GRAND SOIR",
        "host": "Théâtre La Comédie de Montréal",
        "venue": "Théâtre La Comédie de Montréal, 1113 boul. de Maisonneuve Est, Montréal",
-       "startTime": "18:00",
-       "endTime": "19:30",
-       "timeLabel": "18 h – 19 h 30",
-       "price": "23,49 $",
+       "startTime": "20:00",
+       "endTime": "22:00",
+       "timeLabel": "20 h – 22 h",
+       "price": "19,84 $ à 36,68 $",
        "note": "Comédie théâtrale; prix à confirmer sur Lepointdevente.",
        "sourceUrl": "https://lepointdevente.com/billets/cmt261226003",
        "category": "groupe",
@@ -1380,10 +1461,10 @@
        "title": "SCRAM 2026 – La Revue de fin d'année",
        "host": "Chez Ernest",
        "venue": "Chez Ernest, 6596 rue Saint-Hubert, Montréal",
-       "startTime": "19:00",
-       "endTime": "21:30",
-       "timeLabel": "19 h – 21 h 30",
-       "price": "25 $",
+       "startTime": "20:00",
+       "endTime": "23:00",
+       "timeLabel": "20 h – 23 h",
+       "price": "19,06 $ en ligne, 20 $ à la porte",
        "note": "",
        "sourceUrl": "https://lepointdevente.com/billets/scram2026",
        "category": "groupe",
@@ -2409,6 +2490,26 @@
        ]
       },
       {
+       "id": "",
+       "date": "2026-12-27",
+       "title": "Atelier de Qigong et de Méditation à Montréal",
+       "host": "Centre de bien-être Montréal",
+       "venue": "Berri-UQAM, 505 rue Sainte-Catherine Est, Montréal",
+       "startTime": "10:30",
+       "endTime": "",
+       "timeLabel": "10 h 30",
+       "price": "Gratuit",
+       "note": "Atelier de qigong et méditation Falun Dafa, aucune expérience nécessaire, appeler avant de venir pour confirmer sa présence.",
+       "sourceUrl": "https://www.eventbrite.ca/e/atelier-de-qigong-et-de-meditation-a-montreal-tickets-1203980260369",
+       "category": "groupe",
+       "tags": [
+        "sport",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F936865543%2F2185608397423%2F1%2Foriginal.20250115-223455?crop=focalpoint&fit=crop&w=1880&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=e29c27dc5a147656966d636f5e991f5c"
+      },
+      {
        "date": "2026-12-27",
        "title": "Clara et Casse-Noisette — film immersif à la SAT",
        "host": "Société des arts technologiques",
@@ -2624,6 +2725,46 @@
        "tags": [
         "sport",
         "social"
+       ],
+       "dance": false,
+       "imageUrl": ""
+      },
+      {
+       "id": "",
+       "date": "2026-12-27",
+       "title": "Méditation pleine conscience et écriture spontanée",
+       "host": "Yoga Vero Sol y luna",
+       "venue": "Espace des Possibles dans La Petite-Patrie, 1056 rue Beaubien Est, Montréal",
+       "startTime": "13:30",
+       "endTime": "16:00",
+       "timeLabel": "13 h 30 – 16 h",
+       "price": "Gratuit",
+       "note": "Moment de calme et de détente en temps des Fêtes, ouvert à tous.",
+       "sourceUrl": "https://www.eventbrite.ca/e/meditation-pleine-conscience-et-ecriture-spontanee-tickets-2006312251954",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199492627%2F862588132923%2F1%2Foriginal.20261209-170316?crop=focalpoint&fit=crop&w=1880&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=0fe6ecdad0f7adc1bb74e698112bc766"
+      },
+      {
+       "id": "",
+       "date": "2026-12-27",
+       "title": "ARcade par Moment Factory au Casino de Montréal",
+       "host": "Moment Factory / Casino de Montréal",
+       "venue": "Casino de Montréal, 1 av. du Casino, Montréal",
+       "startTime": "13:30",
+       "endTime": "",
+       "timeLabel": "Séances de 13 h 30 à 23 h 30",
+       "price": "",
+       "note": "Expérience ARcade par Moment Factory, séances d'une heure (aussi 30 minutes) toute la journée, prix à confirmer à la billetterie.",
+       "sourceUrl": "https://lepointdevente.com/billets/arcade1h",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "jeux"
        ],
        "dance": false,
        "imageUrl": ""
@@ -3127,6 +3268,26 @@
        "id": 3217
       },
       {
+       "id": "",
+       "date": "2026-12-27",
+       "title": "Yoga, méditation et sagesse védique – Découverte de la Bhagavad-Gītā",
+       "host": "ISKCON Montreal",
+       "venue": "ISKCON Montreal: Centre Hare Krishna, 1626 boulevard Pie-IX, Montréal",
+       "startTime": "18:00",
+       "endTime": "19:30",
+       "timeLabel": "18 h – 19 h 30",
+       "price": "Gratuit",
+       "note": "Rencontre en français ouverte à tous, méditation et kirtan, repas végétarien partagé après la rencontre.",
+       "sourceUrl": "https://www.eventbrite.com/e/yoga-meditation-et-sagesse-vedique-decouverte-de-la-bhagavad-gita-tickets-2006893981924",
+       "category": "groupe",
+       "tags": [
+        "social",
+        "bouffe"
+       ],
+       "dance": false,
+       "imageUrl": ""
+      },
+      {
        "date": "2026-12-27",
        "title": "Canadiens de Montréal c. Dallas Stars",
        "host": "Canadiens de Montréal",
@@ -3323,6 +3484,46 @@
         "danse"
        ],
        "dance": true,
+       "imageUrl": ""
+      },
+      {
+       "id": "",
+       "date": "2026-12-27",
+       "title": "Home for the Ha-Lidays",
+       "host": "The Comedy Nest",
+       "venue": "The Comedy Nest, 2313 rue Sainte-Catherine Ouest, Montréal",
+       "startTime": "20:00",
+       "endTime": "21:30",
+       "timeLabel": "20 h – 21 h 30",
+       "price": "17,50 $",
+       "note": "Stand-up en anglais, 18 ans et plus, portes 19 h 15.",
+       "sourceUrl": "https://comedynest.com/shows/home-for-the-ha-lidays-4/",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "https://comedynest.com/wp-content/uploads/2021/12/Home-for-the-HA-lidays-16x9-1-1024x576.png"
+      },
+      {
+       "id": "",
+       "date": "2026-12-27",
+       "title": "Sunday Night Stand-Up | English Comedy In Montreal",
+       "host": "Jump Comedy",
+       "venue": "Brass Door Pub, 2171 rue Crescent, Montréal",
+       "startTime": "20:00",
+       "endTime": "22:00",
+       "timeLabel": "20 h – 22 h",
+       "price": "10 $ à l'avance, 15 $ à la porte, taxes en sus",
+       "note": "Stand-up en anglais, menu souper et bar sur place.",
+       "sourceUrl": "https://www.jumpcomedy.com/e/sunday-night-stand-up-english-comedy-in-montreal-java-corona",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
        "imageUrl": ""
       },
       {
@@ -3586,6 +3787,26 @@
        "dance": false,
        "imageUrl": "https://pacmusee.qc.ca/workspace/uploads/calendrier/2025_fetes_nadm_1920x1080-fr-1794495062.jpg",
        "id": 3218
+      },
+      {
+       "id": "",
+       "date": "2026-12-28",
+       "title": "Clara et Casse-Noisette — film immersif à la SAT (13 h)",
+       "host": "Société des arts technologiques",
+       "venue": "SAT (dôme), 1201 boul. Saint-Laurent, Montréal",
+       "startTime": "13:00",
+       "endTime": "",
+       "timeLabel": "13 h",
+       "price": "23 $",
+       "note": "Film immersif 360° de 35 minutes sous le dôme de la Satosphère, séance de 13 h.",
+       "sourceUrl": "https://www.tixr.com/groups/sat/events/clara-et-casse-noisette-215486",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "arts"
+       ],
+       "dance": true,
+       "imageUrl": "https://static.tixr.com/static/images/external/img/fedf3e64-64cd-4eb7-9c34-6f273e7674ef.jpg"
       },
       {
        "id": 2969,
@@ -3904,7 +4125,8 @@
        "imageUrl": "https://cabaretliondor.com/ldo-content/uploads/2026/11/POINTDEVENTE_REVUE-300x169.png",
        "tags": [
         "arts"
-       ]
+       ],
+       "statut": "complet"
       },
       {
        "id": "",
@@ -20893,5 +21115,5 @@
    ]
   }
  ],
- "lastRefreshAt": "2026-12-25T11:30:00-05:00"
+ "lastRefreshAt": "2026-12-25T17:05:00-05:00"
 }
