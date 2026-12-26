@@ -877,8 +877,6 @@
 .pj-leg-info{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .pj-leg-chip{padding:4px 10px;border-radius:999px;background:var(--fond-doux);font-size:11.5px;font-weight:700;color:var(--gris-texte);white-space:nowrap}
 .pj-leg-libre{padding:4px 10px;border-radius:999px;background:#EDF0E4;color:#2F5E36;font-size:11.5px;font-weight:700}
-.pj-leg-alerte{font-size:12px;font-weight:700;color:var(--rouge)}
-.pj-alerte-ici{display:block;margin-top:8px;line-height:1.35}
 .h-icone.h-langue{width:auto;min-width:34px;padding:0 8px;font-family:inherit;font-size:11.5px;font-weight:700;letter-spacing:.06em}
 .pj-leg-liens{font-size:12px;line-height:1.5}
 .pj-leg-liens .plan-lien{font-size:12px}
@@ -2956,10 +2954,6 @@ function planJourHtml(day, picks){
     html += '<p class="pj-alerte">⚠ ' + chevauchements +
       ' chevauchement' + (chevauchements > 1 ? 's' : '') + ' dans la journée.</p>';
   }
-  if(impossibles){
-    html += '<p class="pj-alerte">⚠ ' + impossibles +
-      ' trajet' + (impossibles > 1 ? 's' : '') + ' en retard dans la journée.</p>';
-  }
   html += '</header>';
   if(picks.length > 0){
     var videPlan = picks.length === 0;
@@ -3026,11 +3020,6 @@ function planJourHtml(day, picks){
     var heureDepartAuto = (versPremier && etapes[0].s !== null) ? etapes[0].s - versPremier.minutes : null;
     var heureDepartManuelle = (state.heuresDepart && typeof state.heuresDepart[day.date] === "number") ? state.heuresDepart[day.date] : null;
     var heureDepart = (heureDepartManuelle !== null) ? heureDepartManuelle : heureDepartAuto;
-    var retardDepart = null;
-    if(heureDepartManuelle !== null && versPremier && etapes.length && etapes[0].s !== null){
-      var arriveePrevue = heureDepartManuelle + versPremier.minutes;
-      if(arriveePrevue > etapes[0].s) retardDepart = arriveePrevue - etapes[0].s;
-    }
     html += '<div class="pj-start"><span class="pj-start-point" aria-hidden="true"></span>' +
       '<div class="pj-start-txt"><span class="pj-start-label">Départ · ' + esc(nomDepart(day.date)) + '</span>' +
       '<span class="pj-start-meta">' + esc(versPremier
@@ -3060,24 +3049,14 @@ function planJourHtml(day, picks){
     if(dejaAuCalendrier(ev)) tags += '<span class="tag ajoute">✓ Confirmé</span>';
     else tags += '<span class="tag">À confirmer</span>';
     if(tags) html += '<span class="plan-tags">' + tags + '</span>';
-    /* L'alerte rouge parle de cet arrêt-ci, jamais d'un autre. */
-    var alerteIci = null;
-    if(k === 0 && retardDepart !== null){
-      alerteIci = "Tu arrives " + dureeTexte(retardDepart) + " après le début";
-    } else if(k > 0 && legs[k - 1]){
-      var legPrec = legs[k - 1];
-      if(legPrec.impossible && legPrec.retard > 0) alerteIci = "Tu arrives " + dureeTexte(legPrec.retard) + " après le début";
-      else if(legPrec.tard) alerteIci = "Chevauchement : tu arrives après le début";
-    }
-    if(alerteIci) html += '<span class="pj-leg-alerte pj-alerte-ici">' + esc(alerteIci) + '</span>';
+    /* Aucune note de retard dans les cartes : l'utilisateur n'en veut plus. */
     html += '</button>' + (PLAN_LECTURE_SEULE ? '' : '<div class="pj-order">' +
       '<button type="button" class="plan-ordre-btn" data-ordre="up" data-etape="' + st.idx + '" aria-label="Monter cet arrêt" ' + ((st.idx === 0 || !peutPermuter(picksPlan, st.idx, -1)) ? 'disabled' : '') + '>↑</button>' +
       '<button type="button" class="plan-ordre-btn" data-ordre="down" data-etape="' + st.idx + '" aria-label="Descendre cet arrêt" ' + ((k === etapes.length - 1 || !peutPermuter(picksPlan, st.idx, 1)) ? 'disabled' : '') + '>↓</button>' +
       '</div>') + '</div></li>';
     if(k < etapes.length - 1){
       var leg = legs[k];
-      /* Ce bloc décrit seulement le trajet. Le retard s'affiche dans
-         la carte de l'arrêt concerné (voir alerteIci plus haut). */
+      /* Ce bloc décrit seulement le trajet. */
       html += '<li class="pj-leg">';
       html += '<div class="pj-time">' + (leg ? '<b>' + fmtMin(leg.depart) + '</b><span>partir</span>' : '') + '</div>';
       html += '<div class="pj-rail"><span class="pj-line pj-pointille"></span></div>';
@@ -6540,7 +6519,6 @@ var EN_PHRASES = {
   "Heure à confirmer": "Time to confirm",
   "Coût estimé :": "Estimated cost:",
   "Gratuit": "Free",
-  "Chevauchement : tu arrives après le début": "Overlap: you arrive after the start",
   "Itinéraire ›": "Directions ›",
   "🎉 Premier événement de la journée !": "🎉 First event of the day!",
   "partir": "leave",
@@ -6608,7 +6586,6 @@ var EN_PHRASES = {
 /* Phrases avec un nombre ou un nom dedans. */
 var EN_MOTIFS = [
   [/^(\d+) arrêts?$/, function(m){ return m[1] + (m[1] === "1" ? " stop" : " stops"); }],
-  [/^(\d+) trajets? en retard dans la journée\.$/, function(m){ return m[1] + (m[1] === "1" ? " late trip" : " late trips") + " today."; }],
   [/^(\d+) chevauchements? dans la journée\.$/, function(m){ return m[1] + (m[1] === "1" ? " overlap" : " overlaps") + " today."; }],
   [/^(\d+) événements? partagés$/, function(m){ return m[1] + " shared events"; }],
   [/^(\d+) événements? à confirmer$/, function(m){ return m[1] + (m[1] === "1" ? " event to confirm" : " events to confirm"); }],
@@ -6618,7 +6595,6 @@ var EN_MOTIFS = [
   }],
   [/^Récap · (.+)$/, function(m){ return "Saved · " + m[1]; }],
   [/^Récap, (.+)$/, function(m){ return "Saved, " + enPhrase(m[1]); }],
-  [/^Tu arrives (.+) après le début$/, function(m){ return "You arrive " + m[1] + " after the start"; }],
   [/^Commence dans (.+)$/, function(m){ return "Starts in " + m[1]; }],
   [/^Dans (.+)$/, function(m){ return "In " + m[1]; }],
   [/^Départ · (.+)$/, function(m){ return "Start · " + (EN_PHRASES[m[1]] || m[1]); }],
