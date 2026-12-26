@@ -528,7 +528,10 @@
   }
   /* ---------- Détail d'un événement (vue calendrier) ---------- */
   .voile-detail{z-index:72}
-  .feuille-detail{z-index:73;max-height:86vh;overflow-y:auto}
+  /* 86vh dépend du navigateur : dans l'app Instagram (et d'autres
+     navigateurs intégrés), la barre du bas cache les derniers
+     centimètres. svh puis une hauteur en pixels règlent le cas. */
+  .feuille-detail{z-index:73;max-height:86vh;max-height:86svh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:12px}
   .detail-corps{padding:0 16px 4px}
   .detail-carte{background:var(--carte);border-radius:12px;padding:16px}
   .detail-titre{font-size:22px;font-weight:700;letter-spacing:-.3px;line-height:1.2;margin:0 0 4px}
@@ -4998,7 +5001,24 @@ function ouvrirFeuille(){
    feuille se ferme. La position de lecture est mémorisée puis remise,
    sinon iOS remonte la page en haut et on perd l'événement tapé. */
 var VERROU_DEFILEMENT = {actif:false, y:0};
+function ajusterHauteurFeuilles(){
+  /* Hauteur de la feuille bornée à la vraie zone visible. Un navigateur
+     intégré (Instagram, Facebook) compte parfois une zone plus grande
+     que l'écran : la fin de la feuille passait alors sous la barre. */
+  var vv = window.visualViewport ? window.visualViewport.height : 0;
+  var mesures = [window.innerHeight || 0, document.documentElement.clientHeight || 0, vv || 0]
+    .filter(function(v){ return v > 0; });
+  var ecran = Math.min.apply(null, mesures);
+  if(!ecran || ecran < 320) return;
+  var h = Math.round(ecran * 0.86);
+  var feuilles = document.querySelectorAll(".feuille");
+  for(var i = 0; i < feuilles.length; i++) feuilles[i].style.maxHeight = h + "px";
+}
+window.addEventListener("resize", ajusterHauteurFeuilles);
+if(window.visualViewport) window.visualViewport.addEventListener("resize", ajusterHauteurFeuilles);
+window.addEventListener("orientationchange", function(){ setTimeout(ajusterHauteurFeuilles, 250); });
 function majDefilementFeuilles(){
+  ajusterHauteurFeuilles();
   var ouvert = ["feuille", "feuilleDetail", "feuilleCarte", "feuilleRecherche", "feuilleDonnees"].some(function(id){
     var f = document.getElementById(id);
     return f && f.classList.contains("ouverte");
