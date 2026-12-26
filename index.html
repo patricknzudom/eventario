@@ -3260,8 +3260,8 @@ function ouvrirCarteJour(day, picks){
   var btnPartagerPlan = document.querySelector("#carteCorps .plan-partager");
   if(btnPartagerPlan){
     btnPartagerPlan.addEventListener("click", function(){
-      /* Le lien suit le filtre « Confirmés » quand il est allumé. */
-      var aPartager = picks;
+      /* Le lien porte tout le plan, tous les jours, sans les filtres. */
+      var aPartager = picksPlanComplet();
       if(!aPartager.length){ toastSimple("Aucun événement dans le plan"); return; }
       partager(textePartagePlan(day, aPartager), "Plan du jour");
     });
@@ -3619,7 +3619,11 @@ function tuYVas(day){
   var btnCarte = box.querySelector(".btn-carte-jour:not(.btn-partage-jour)");
   if(btnCarte){ btnCarte.addEventListener("click", function(){ ouvrirCarteJour(day, picks); }); }
   var btnPartageJour = box.querySelector(".btn-partage-jour");
-  if(btnPartageJour){ btnPartageJour.addEventListener("click", function(){ partager(textePartagePlan(day, picks), "Plan du jour"); }); }
+  if(btnPartageJour){ btnPartageJour.addEventListener("click", function(){
+    var tout = picksPlanComplet();
+    if(!tout.length){ toastSimple("Aucun événement dans le plan"); return; }
+    partager(textePartagePlan(day, tout), "Plan du jour");
+  }); }
   picks.forEach(function(e){
     var confirme = estConfirme(e);
     var couleur = catColor(e);
@@ -5080,6 +5084,22 @@ function ouvrirEvenementSiHash(){
 function textePartagePlan(day, picks){
   return lienPlan(picks);
 }
+function picksPlanComplet(){
+  /* Tout le plan, tous les jours : les choix de la personne, sans les
+     filtres de la vue (qui ne servent qu'à parcourir la liste). */
+  var vus = {}, out = [];
+  eachEvent(function(e){
+    if(!isPicked(e) || isPast(e)) return;
+    var k = keyOf(e);
+    if(vus[k]) return;
+    vus[k] = true;
+    out.push(e);
+  });
+  out.sort(function(a, b){
+    return String(a.date + " " + (a.startTime || "99")).localeCompare(String(b.date + " " + (b.startTime || "99")));
+  });
+  return out;
+}
 
 /* ---------- Lien du plan et plan reçu ---------- */
 function lienPlan(picks){
@@ -5094,8 +5114,14 @@ function planPartageDepuisHash(){
   var cles = m[1].split(",").filter(Boolean).map(function(s){
     try{ return decodeURIComponent(s); }catch(err){ return s; }
   });
-  var out = [];
-  eachEvent(function(e){ if(cles.indexOf(keyOf(e)) !== -1 || cles.indexOf(legacyKeyOf(e)) !== -1 || cles.indexOf("id:" + e.id) !== -1) out.push(e); });
+  var out = [], vus = {};
+  eachEvent(function(e){
+    if(cles.indexOf(keyOf(e)) === -1 && cles.indexOf(legacyKeyOf(e)) === -1 && cles.indexOf("id:" + e.id) === -1) return;
+    var k = keyOf(e);
+    if(vus[k]) return;
+    vus[k] = true;
+    out.push(e);
+  });
   out.sort(function(a, b){
     return String(a.date + " " + (a.startTime || "99")).localeCompare(String(b.date + " " + (b.startTime || "99")));
   });
