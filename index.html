@@ -1957,7 +1957,13 @@ function dureeTrajetReelle(a, b){
   var mode = modeTrajetEntre(a, b);
   var km = distanceArrets(a, b);
   if(km === null){
+    /* Lieu sans coordonnées : l'estimation vaut pour le transport.
+       Le mode choisi la change quand même (le temps doit réagir). */
     var m = trajetMinutes(a, b);
+    if(m > 0){
+      var rapport = {transit: 1, marche: 18 / 4.8, auto: 18 / 24};
+      m = Math.max(1, Math.round(m * (rapport[mode] || 1)));
+    }
     return {minutes: m, km: null, mode: mode};
   }
   if(km < 0.05) return {minutes: 0, km: km, mode: mode};
@@ -1985,10 +1991,9 @@ function googleModeLabel(mode){
 }
 function texteTrajetLeg(leg){
   /* « 25 min en transport · 2,3 km » ; sans coordonnées : « 25 min de trajet ». */
-  var base = dureeTexte(leg.t) + " de trajet";
-  if(leg.km !== null && leg.km !== undefined){
-    base = dureeTexte(leg.t) + " " + modeTrajetLabel(leg.mode);
-    if(leg.km >= 0.05) base += " · " + leg.km.toFixed(1).replace(".", ",") + " km";
+  var base = dureeTexte(leg.t) + " " + modeTrajetLabel(leg.mode);
+  if(leg.km !== null && leg.km !== undefined && leg.km >= 0.05){
+    base += " · " + leg.km.toFixed(1).replace(".", ",") + " km";
   }
   return base;
 }
@@ -2983,8 +2988,9 @@ function planJourHtml(day, picks){
         '</div>';
     }
   }
-  var arrGeocodes = picks.filter(function(e){ return coordLieu(e); }).length;
-  if(arrGeocodes > 0){
+  /* Le choix du déplacement s'affiche dès qu'il y a un arrêt : même sans
+     coordonnées, le mode change les durées et les heures de départ. */
+  if(picks.length > 0){
     var modeActuel = state.deplacement || "transit";
     html += '<div class="pj-modes"><span class="pj-modes-label">Se déplacer</span>' +
       '<div class="plan-deplacement" role="group" aria-label="Moyen de déplacement">' +
@@ -5198,6 +5204,17 @@ function ouvrirPlanPartage(list){
     corps.querySelectorAll(".plan-dep-btn").forEach(function(b){
       b.addEventListener("click", function(){
         state.deplacement = this.getAttribute("data-dep");
+        saveState();
+        ouvrirPlanPartage(list);
+      });
+    });
+    corps.querySelectorAll(".plan-dep-leg").forEach(function(b){
+      b.addEventListener("click", function(){
+        var i = parseInt(this.getAttribute("data-etape"), 10);
+        var a = picks[i], suite = picks[i + 1];
+        if(!a || !suite) return;
+        if(!state.trajets) state.trajets = {};
+        state.trajets[cleTrajet(a, suite)] = this.getAttribute("data-dep");
         saveState();
         ouvrirPlanPartage(list);
       });
