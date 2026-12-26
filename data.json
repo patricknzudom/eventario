@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T07:40:00-05:00",
+ "generatedAt": "2026-12-26T11:25:00-05:00",
  "weeks": [
   {
    "weekStart": "2026-12-21",
@@ -150,6 +150,45 @@
       },
       {
        "date": "2026-12-26",
+       "title": "Les Fêtes au Musée McCord Stewart — vitrines d'Ogilvy",
+       "host": "Musée McCord Stewart",
+       "venue": "Musée McCord Stewart, 690 rue Sherbrooke Ouest, Montréal",
+       "startTime": "12:00",
+       "endTime": "17:00",
+       "timeLabel": "12 h – 17 h",
+       "price": "",
+       "note": "Vitrines mécaniques d'Ogilvy jusqu'au 10 janv. et atelier familial en journée ; vitrine extérieure gratuite, contribution volontaire suggérée à l'intérieur.",
+       "sourceUrl": "https://www.musee-mccord-stewart.ca/fr/nouvelles/fetes-musee-mccord-stewart-2026/",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2026-12-26",
+       "title": "La patrie (Fatherland)",
+       "host": "Cinéma Public",
+       "venue": "Cinéma Public, 505 rue Jean-Talon Est, Montréal",
+       "startTime": "12:00",
+       "endTime": "",
+       "timeLabel": "12 h",
+       "price": "12 $",
+       "note": "Thomas Mann de retour en Allemagne en 1949, VOSTF.",
+       "sourceUrl": "https://cinemapublic.ca/horaire/",
+       "category": "groupe",
+       "tags": [
+        "arts"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2026-12-26",
        "title": "Clara et Casse-Noisette — film immersif à la SAT (13 h)",
        "host": "Société des arts technologiques",
        "venue": "SAT (dôme), 1201 boul. Saint-Laurent, Montréal",
@@ -207,6 +246,27 @@
        "dance": false,
        "imageUrl": "https://assets.tohu.ca/production/files/_1200x630_crop_center-center_82_none_ns/TOHU_28022026_-36_2026-11-16-175914_vaxm.jpg?mtime=1794851954",
        "id": 3210
+      },
+      {
+       "date": "2026-12-26",
+       "title": "Après-midi musical — Tribal Sound Collective",
+       "host": "Tribal Sound Collective",
+       "venue": "Robin des Bois, 3933 avenue du Parc-La Fontaine, Montréal",
+       "startTime": "13:00",
+       "endTime": "",
+       "timeLabel": "13 h",
+       "price": "Contribution volontaire",
+       "note": "Brunch amapiano et afro house.",
+       "sourceUrl": "https://www.instagram.com/reel/DhZZU5HKfp1/",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "danse",
+        "bouffe"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "id": "",
@@ -368,6 +428,25 @@
        "id": ""
       },
       {
+       "date": "2026-12-26",
+       "title": "L'innocente (Visconti)",
+       "host": "Cinéma Public",
+       "venue": "Cinéma Public, 505 rue Jean-Talon Est, Montréal",
+       "startTime": "14:00",
+       "endTime": "",
+       "timeLabel": "14 h",
+       "price": "12 $",
+       "note": "Film de Visconti, VOSTA.",
+       "sourceUrl": "https://cinemapublic.ca/horaire/",
+       "category": "groupe",
+       "tags": [
+        "arts"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
        "id": 3057,
        "date": "2026-12-26",
        "title": "English Meetup (at Café Leo) (1$ or 2$ suggested contribution/no transfers)",
@@ -503,6 +582,27 @@
        "id": 2871
       },
       {
+       "date": "2026-12-26",
+       "title": "Patinage thématique de Noël",
+       "host": "Ville de Montréal",
+       "venue": "Aréna Sportplexe Pierrefonds, 14700 boul. de Pierrefonds, Montréal",
+       "startTime": "15:45",
+       "endTime": "21:15",
+       "timeLabel": "15 h 45 – 21 h 15",
+       "price": "Gratuit",
+       "note": "Glace animée et costumes, sans réservation.",
+       "sourceUrl": "https://montreal.ca/articles/patinage-libre-au-sportplexe-pierrefonds-11257",
+       "category": "groupe",
+       "tags": [
+        "sport",
+        "plein-air",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
        "id": "",
        "date": "2026-12-26",
        "title": "Afro Gospel Family Vibes – Danse, Louange & Joie en famille",
@@ -565,6 +665,44 @@
        "id": ""
       },
       {
+       "date": "2026-12-26",
+       "title": "Mick Martel",
+       "host": "Bistro à Jojo",
+       "venue": "Bistro à Jojo, 1627 rue Saint-Denis, Montréal",
+       "startTime": "17:00",
+       "endTime": "20:30",
+       "timeLabel": "17 h – 20 h 30",
+       "price": "",
+       "note": "Blues en fin de journée.",
+       "sourceUrl": "https://www.bluesmontreal.com/live-music",
+       "category": "groupe",
+       "tags": [
+        "musique"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2026-12-26",
+       "title": "You Can See Everything",
+       "host": "Cinéma Public",
+       "venue": "Cinéma Public, 505 rue Jean-Talon Est, Montréal",
+       "startTime": "17:00",
+       "endTime": "",
+       "timeLabel": "17 h",
+       "price": "12 $",
+       "note": "Documentaire sur Elizabeth Holmes, VOSTF, 2 h 55.",
+       "sourceUrl": "https://cinemapublic.ca/horaire/",
+       "category": "groupe",
+       "tags": [
+        "arts"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
        "category": "groupe",
        "dance": false,
        "date": "2026-12-26",
@@ -623,6 +761,27 @@
        "dance": false,
        "imageUrl": "https://cdn.espacestdenis.com/uploads/_1200x630_crop_center-center_82_none/1200x1800.jpg?mtime=1778757202",
        "id": 3213
+      },
+      {
+       "date": "2026-12-26",
+       "title": "Noël ukrainien",
+       "host": "Restaurant Leopolis",
+       "venue": "Restaurant Leopolis, 7310 boul. Maurice-Duplessis, Montréal",
+       "startTime": "18:00",
+       "endTime": "22:00",
+       "timeLabel": "18 h – 22 h",
+       "price": "79 $ + taxes",
+       "note": "Cuisine ukrainienne et musique live.",
+       "sourceUrl": "https://www.zeffy.com/fr-CA/ticketing/ukrayinske-rizdvo-noel-ukrainien",
+       "category": "groupe",
+       "tags": [
+        "bouffe",
+        "musique",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "https://res.cloudinary.com/hxn9dbuhd/image/upload/f_auto%2Cc_limit%2Cw_1280%2Cq_auto/v1796080060/organizations/4/7/2/2/4722a1f5-a574-4a92-a5e6-ed054ebe69cd/d58614ba-ef63-44a2-ab26-9e03511b7ab0.png",
+       "id": ""
       },
       {
        "id": "",
@@ -756,6 +915,26 @@
        "category": "groupe",
        "tags": [
         "musique",
+        "bouffe"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2026-12-26",
+       "title": "Saturday Social Hour (4–6)",
+       "host": "Montréal 5a7 & happy hour social",
+       "venue": "",
+       "startTime": "19:00",
+       "endTime": "21:00",
+       "timeLabel": "19 h – 21 h",
+       "price": "",
+       "note": "Lieu communiqué après jumelage, réservation via l'app 5à7.",
+       "sourceUrl": "https://www.meetup.com/montreal-5a7-happy-hour-social/events/317901475/",
+       "category": "groupe",
+       "tags": [
+        "social",
         "bouffe"
        ],
        "dance": false,
@@ -1089,6 +1268,25 @@
        "id": 2878
       },
       {
+       "date": "2026-12-26",
+       "title": "The History of Concrete",
+       "host": "Cinéma Public",
+       "venue": "Cinéma Public, 505 rue Jean-Talon Est, Montréal",
+       "startTime": "20:30",
+       "endTime": "",
+       "timeLabel": "20 h 30",
+       "price": "12 $",
+       "note": "Documentaire de John Wilson.",
+       "sourceUrl": "https://cinemapublic.ca/horaire/",
+       "category": "groupe",
+       "tags": [
+        "arts"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
        "id": "",
        "date": "2026-12-26",
        "title": "Club Mercedez Reunion 2",
@@ -1312,6 +1510,44 @@
         "party"
        ],
        "imageUrl": "img/insta/3484.jpg"
+      },
+      {
+       "date": "2026-12-26",
+       "title": "Jean-Michel Pilc solo — 2e spectacle",
+       "host": "Dièse Onze",
+       "venue": "Dièse Onze, 4115 rue Saint-Denis, Montréal",
+       "startTime": "21:30",
+       "endTime": "",
+       "timeLabel": "21 h 30",
+       "price": "15 $",
+       "note": "Deuxième spectacle de la soirée, le premier à 19 h.",
+       "sourceUrl": "http://www.dieseonze.com/evenements.php?l=fr",
+       "category": "groupe",
+       "tags": [
+        "musique"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2026-12-26",
+       "title": "Julian Gutierrez Quintet — 2e set",
+       "host": "Upstairs Jazz Bar & Grill",
+       "venue": "Upstairs Jazz Bar & Grill, 1254 rue Mackay, Montréal",
+       "startTime": "21:30",
+       "endTime": "",
+       "timeLabel": "21 h 30",
+       "price": "18,50 $ + taxes",
+       "note": "Deuxième set de la soirée, le premier à 19 h.",
+       "sourceUrl": "https://www.mmediajazz.com/en/post/julian-gutierrez-at-upstairs-dec-26th-2026",
+       "category": "groupe",
+       "tags": [
+        "musique"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "date": "2026-12-26",
@@ -1587,6 +1823,88 @@
        "id": ""
       },
       {
+       "date": "2026-12-26",
+       "title": "Pickup soccer 5v5",
+       "host": "GoodRec",
+       "venue": "UNLMTD - Le Plateau, 5061 rue Fullum, Montréal",
+       "startTime": "22:00",
+       "endTime": "23:00",
+       "timeLabel": "22 h – 23 h",
+       "price": "20,99 $",
+       "note": "Inscription via l'app GoodRec, annulé si moins de 8 joueurs.",
+       "sourceUrl": "https://www.goodrec.com/event/472f8c65-717c-4206-83e9-9fb667dffd4a",
+       "category": "groupe",
+       "tags": [
+        "sport",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2026-12-26",
+       "title": "OSMOSIS VOL.1",
+       "host": "OSMOSIS",
+       "venue": "Blue Room, 3956 boul. Saint-Laurent, 3e étage, Montréal",
+       "startTime": "22:00",
+       "endTime": "03:00",
+       "timeLabel": "22 h – 3 h",
+       "price": "20 $",
+       "note": "Latin club et guaracha avec FEL!, mCherry et Casa Kobrae.",
+       "sourceUrl": "https://ra.co/events/2582027",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "party",
+        "musique"
+       ],
+       "dance": true,
+       "imageUrl": "https://imgproxy.ra.co/_/quality:66/aHR0cHM6Ly9pbWFnZXMucmEuY28vYjAzYjkyZGI1NWRhMDU4YmU4Njk5YzE2MDg0ODk2NTlhY2E2ODY2My5wbmc=",
+       "id": ""
+      },
+      {
+       "date": "2026-12-26",
+       "title": "NWHR Speakeasy",
+       "host": "NWHR",
+       "venue": "NWHR, 1055 boul. Saint-Laurent, Montréal",
+       "startTime": "22:00",
+       "endTime": "06:00",
+       "timeLabel": "22 h – 6 h",
+       "price": "Gratuit avant 23 h 30",
+       "note": "Techno, line-up non annoncé.",
+       "sourceUrl": "https://ra.co/events/2601110",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "party",
+        "musique"
+       ],
+       "dance": true,
+       "imageUrl": "https://imgproxy.ra.co/_/quality:66/aHR0cHM6Ly9pbWFnZXMucmEuY28vMWM4NTUwNTIxYjhkMmEyYjUwZDljZTBhM2QwOGJkNGZmYWQ1MWM2Zi5qcGc=",
+       "id": ""
+      },
+      {
+       "date": "2026-12-26",
+       "title": "Saturday Night Comedy After Dark",
+       "host": "Comedyville",
+       "venue": "Estrella Resto-Bar, 1165 boul. Saint-Laurent, Montréal",
+       "startTime": "22:15",
+       "endTime": "23:45",
+       "timeLabel": "22 h 15 – 23 h 45",
+       "price": "dès 19,90 $",
+       "note": "Stand-up de fin de soirée.",
+       "sourceUrl": "https://festro.com/events/91s5g574",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "party"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
        "id": 3936,
        "date": "2026-12-26",
        "title": "Play RnB — Certified Lovers V.I.B.E.",
@@ -1630,6 +1948,26 @@
       },
       {
        "date": "2026-12-26",
+       "title": "Whole Lotta Zeppelin",
+       "host": "Bistro à Jojo",
+       "venue": "Bistro à Jojo, 1627 rue Saint-Denis, Montréal",
+       "startTime": "22:30",
+       "endTime": "03:00",
+       "timeLabel": "22 h 30 – 3 h",
+       "price": "",
+       "note": "Hommage à Led Zeppelin ; un agrégateur annonce 21 h, la programmation du lieu 22 h 30.",
+       "sourceUrl": "https://poudingchomeur.com/en/event/whole-lotta-zeppelin-2026-12-26",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "party"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2026-12-26",
        "title": "KOLÉ AT MADAME BOVARY",
        "host": "KOLÉ",
        "venue": "Madame Bovary - Laval, 1780 avenue Pierre-Péladeau, Laval",
@@ -1647,6 +1985,69 @@
        ],
        "dance": true,
        "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1196705121%252F2532806725261%252F1%252Foriginal.20261027-180408%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3Ded512d9a885521beea82b1d43e3b9f04&w=1880&q=75",
+       "id": ""
+      },
+      {
+       "date": "2026-12-26",
+       "title": "MODE AVION // R&B Night",
+       "host": "Bar Maybe",
+       "venue": "Bar Maybe, 1616 rue Sainte-Catherine Ouest, Montréal",
+       "startTime": "23:00",
+       "endTime": "",
+       "timeLabel": "23 h à tard",
+       "price": "",
+       "note": "Soirée R&B, sounds by GHXST ; arrivée guestlist avant minuit, pièce d'identité requise, dress code.",
+       "sourceUrl": "https://www.instagram.com/p/DhBpPf0slNp/",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": "",
+       "id": ""
+      },
+      {
+       "date": "2026-12-26",
+       "title": "DATCHA NONSTOP",
+       "host": "Bar Datcha",
+       "venue": "Bar Datcha, 98 avenue Laurier Ouest, Montréal",
+       "startTime": "23:00",
+       "endTime": "06:00",
+       "timeLabel": "23 h – 6 h",
+       "price": "12 $",
+       "note": "Latex Destiny, Abel, Terre et newfriend.",
+       "sourceUrl": "https://ra.co/events/2595125",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "party",
+        "musique"
+       ],
+       "dance": true,
+       "imageUrl": "https://imgproxy.ra.co/_/quality:66/aHR0cHM6Ly9pbWFnZXMucmEuY28vMjNkYjBhZmViYzgzYTMyMTg3ZDZjZGViYTllNGI5YTU3ZjEwNGY0Ni5qcGc=",
+       "id": ""
+      },
+      {
+       "date": "2026-12-26",
+       "title": "DéCaDANSE",
+       "host": "Système",
+       "venue": "Système, 7119 rue Saint-Hubert, Montréal",
+       "startTime": "23:00",
+       "endTime": "05:00",
+       "timeLabel": "23 h – 5 h",
+       "price": "15 $",
+       "note": "DJ Michael Terzian et Don Barbarino.",
+       "sourceUrl": "https://ra.co/events/2593306",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "party",
+        "musique"
+       ],
+       "dance": true,
+       "imageUrl": "https://imgproxy.ra.co/_/quality:66/aHR0cHM6Ly9pbWFnZXMucmEuY28vZWQ5YTkxYzQ0MDg1ZWJjMTlkNDYwMzdjMjE3ZmNiODgzYmJlYzhiNC5qcGc=",
        "id": ""
       },
       {
@@ -22181,5 +22582,5 @@
    ]
   }
  ],
- "lastRefreshAt": "2026-12-26T07:40:00-05:00"
+ "lastRefreshAt": "2026-12-26T11:25:00-05:00"
 }
