@@ -3260,8 +3260,8 @@ function ouvrirCarteJour(day, picks){
   var btnPartagerPlan = document.querySelector("#carteCorps .plan-partager");
   if(btnPartagerPlan){
     btnPartagerPlan.addEventListener("click", function(){
-      /* Le lien porte tout le plan, tous les jours, sans les filtres. */
-      var aPartager = picksPlanComplet();
+      /* Le lien porte la journée ouverte, sans les filtres. */
+      var aPartager = picksPlanComplet(day);
       if(!aPartager.length){ toastSimple("Aucun événement dans le plan"); return; }
       partager(textePartagePlan(day, aPartager), "Plan du jour");
     });
@@ -3620,7 +3620,7 @@ function tuYVas(day){
   if(btnCarte){ btnCarte.addEventListener("click", function(){ ouvrirCarteJour(day, picks); }); }
   var btnPartageJour = box.querySelector(".btn-partage-jour");
   if(btnPartageJour){ btnPartageJour.addEventListener("click", function(){
-    var tout = picksPlanComplet();
+    var tout = picksPlanComplet(day);
     if(!tout.length){ toastSimple("Aucun événement dans le plan"); return; }
     partager(textePartagePlan(day, tout), "Plan du jour");
   }); }
@@ -5084,15 +5084,15 @@ function ouvrirEvenementSiHash(){
 function textePartagePlan(day, picks){
   return lienPlan(picks);
 }
-function picksPlanComplet(){
-  /* Tout le plan, tous les jours : les choix de la personne, sans les
-     filtres de la vue (qui ne servent qu'à parcourir la liste). */
-  var vus = {}, out = [];
+function picksPlanComplet(day){
+  /* Le plan partagé, c'est le plan de la journée ouverte : tous ses
+     arrêts, sans les filtres de la vue (qui ne servent qu'à parcourir
+     la liste). */
+  var out = [];
   eachEvent(function(e){
     if(!isPicked(e) || isPast(e)) return;
-    var k = keyOf(e);
-    if(vus[k]) return;
-    vus[k] = true;
+    if(day && e.date !== day.date) return;
+    if(out.indexOf(e) !== -1) return;
     out.push(e);
   });
   out.sort(function(a, b){
@@ -5114,13 +5114,20 @@ function planPartageDepuisHash(){
   var cles = m[1].split(",").filter(Boolean).map(function(s){
     try{ return decodeURIComponent(s); }catch(err){ return s; }
   });
-  var out = [], vus = {};
-  eachEvent(function(e){
-    if(cles.indexOf(keyOf(e)) === -1 && cles.indexOf(legacyKeyOf(e)) === -1 && cles.indexOf("id:" + e.id) === -1) return;
-    var k = keyOf(e);
-    if(vus[k]) return;
-    vus[k] = true;
-    out.push(e);
+  /* Un arrêt par clé du lien, dans l'ordre du lien : deux événements
+     différents ne se perdent pas, même s'ils ont la même clé. */
+  var out = [], pris = {};
+  cles.forEach(function(cle, i){
+    if(pris[i]) return;
+    var trouve = null;
+    eachEvent(function(e){
+      if(trouve) return;
+      if(keyOf(e) !== cle && legacyKeyOf(e) !== cle && ("id:" + e.id) !== cle) return;
+      trouve = e;
+    });
+    if(!trouve) return;
+    pris[i] = true;
+    if(out.indexOf(trouve) === -1) out.push(trouve);
   });
   out.sort(function(a, b){
     return String(a.date + " " + (a.startTime || "99")).localeCompare(String(b.date + " " + (b.startTime || "99")));
@@ -5150,6 +5157,7 @@ function ouvrirPlanPartage(list){
     corps.innerHTML = planJourHtml(jour, picks);
     PLAN_JOUR_COURANT = jour;
     PLAN_PICKS_COURANT = picks;
+    PLAN_DATE = jour.date;
     var btnAjouter = document.createElement("button");
     btnAjouter.type = "button";
     btnAjouter.className = "plan-ajouter";
@@ -5185,6 +5193,24 @@ function ouvrirPlanPartage(list){
     /* Le plein écran marche aussi dans un plan reçu par lien. */
     var btnAgrandirPartage = corps.querySelector("[data-plan-agrandir]");
     if(btnAgrandirPartage) btnAgrandirPartage.addEventListener("click", function(){ ouvrirPlanPlein(picks); });
+    /* Même vue que le plan du jour : le mode de déplacement marche et
+       l'itinéraire démarre à la position de la personne qui reçoit. */
+    corps.querySelectorAll(".plan-dep-btn").forEach(function(b){
+      b.addEventListener("click", function(){
+        state.deplacement = this.getAttribute("data-dep");
+        saveState();
+        ouvrirPlanPartage(list);
+      });
+    });
+    var lienRoutePartage = corps.querySelector(".plan-route[data-route]");
+    if(lienRoutePartage) lienRoutePartage.addEventListener("click", function(ev){
+      ev.preventDefault();
+      ouvrirItineraireComplet(picks);
+    });
+    assurerPosition(function(){
+      var f = document.getElementById("feuilleCarte");
+      if(f && f.classList.contains("ouverte")) ouvrirPlanPartage(list);
+    });
     if(document.getElementById("planCarteMap")) setTimeout(function(){ initCarteMap("planCarteMap", picks, "plan"); }, 420);
   } else {
     corps.appendChild(el('<p class="plan-note" style="text-align:left;margin:0 0 12px">' +
