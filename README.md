@@ -52,7 +52,9 @@ Le Récap donne un bouton **S'abonner** : le calendrier ne contient que les év�
 
 Le flux vient du petit service `worker/` (Cloudflare Worker + KV), en ligne sur `eventario-calendrier.eventario-calendrier.workers.dev`. Chaque appareil y reçoit un code privé, créé tout seul et gardé dans son état local. Son lien est `https://…/<code>/calendrier.ics`. L'app envoie chaque confirmation et chaque retrait au service. Safari et l'app de l'écran d'accueil ont des états séparés sur iPhone : chacun a donc son code et son calendrier.
 
-Quand un événement confirmé disparaît de `data.json` (annulé par Muse), l'app le retire du calendrier du service à l'ouverture et affiche un bandeau « 1 événement confirmé a été annulé ». Un événement qui a `statut: annule` est aussi retiré, avec le même bandeau. Un événement confirmé déjà passé sort du calendrier sans message.
+Un événement confirmé reste dans le calendrier iPhone pour toujours. Il ne sort du service que s'il est encore à venir et qu'il disparaît de `data.json` (annulé par Muse) ou qu'il a `statut: annule` : l'app le retire à l'ouverture et affiche un bandeau « 1 événement confirmé a été annulé ». Un événement déjà passé reste en place, sans message.
+
+Le poids reste faible : environ 0,5 Ko par événement dans le service et dans le flux `.ics`. Mille confirmations font environ 500 Ko.
 
 Après chaque refresh de `data.json` (Muse), une seule commande fait toute la chaîne :
 

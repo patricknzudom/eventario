@@ -2388,10 +2388,14 @@ function verifierConfirmesDisparus(t0){
     var m = state.confirmes[k];
     delete state.confirmes[k];
     changed = true;
-    syncCalendrier("remove", null, k);
-    /* Bandeau seulement si l'événement n'était pas encore fini :
-       un confirmé simplement passé sort sans message. */
-    if(m && typeof m === "object" && (m.date > t0 || (m.fin && m.fin > nowToronto().getTime()))) annules.push(m.titre || "");
+    /* Un confirmé déjà terminé reste dans le calendrier du service : il
+       a quitté les données parce qu'il est passé, pas parce qu'il est
+       annulé. Le calendrier iPhone le garde donc pour toujours.
+       On retire seulement un événement encore à venir (annulé). */
+    if(m && typeof m === "object" && (m.date > t0 || (m.fin && m.fin > nowToronto().getTime()))){
+      syncCalendrier("remove", null, k);
+      annules.push(m.titre || "");
+    }
   });
   if(changed) saveState();
   if(annules.length) toastConfirmesAnnules(annules);

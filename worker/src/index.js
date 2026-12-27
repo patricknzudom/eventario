@@ -154,8 +154,17 @@ export default {
 
     const m = url.pathname.match(/^\/([a-z0-9]{12,64})\/calendrier\.ics$/);
     if (m) {
-      const liste = await env.CONFIRMES.list({ prefix: m[1] + "|", limit: 1000 });
-      const bruts = await Promise.all(liste.keys.map((k) => env.CONFIRMES.get(k.name)));
+      // Toutes les confirmations de cet appareil, sans limite : le
+      // calendrier garde les événements passés pour toujours, la liste
+      // dépasse donc 1000 clés avec le temps.
+      const cles = [];
+      let curseur;
+      do {
+        const lot = await env.CONFIRMES.list({ prefix: m[1] + "|", limit: 1000, cursor: curseur });
+        cles.push(...lot.keys);
+        curseur = lot.list_complete ? null : lot.cursor;
+      } while (curseur);
+      const bruts = await Promise.all(cles.map((k) => env.CONFIRMES.get(k.name)));
       const events = bruts.map((t) => {
         try {
           return JSON.parse(t);
