@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T11:45:00-05:00",
+ "generatedAt": "2026-12-27T17:00:00-05:00",
  "weeks": [
   {
    "weekStart": "2026-12-21",
@@ -8,7 +8,7 @@
    "rangeLabel": "Du lundi 21 décembre au dimanche 27 décembre",
    "shortLabel": "21 déc. – 27 déc.",
    "windowStart": "2026-12-21",
-   "lastRefreshAt": "2026-12-27T11:45:00-05:00",
+   "lastRefreshAt": "2026-12-27T17:00:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -2016,7 +2016,7 @@
    "rangeLabel": "Du lundi 28 décembre au dimanche 3 janvier",
    "shortLabel": "28 déc. – 3 janv.",
    "windowStart": "2026-12-28",
-   "lastRefreshAt": "2026-12-27T11:45:00-05:00",
+   "lastRefreshAt": "2026-12-27T17:00:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -2527,6 +2527,26 @@
        ]
       },
       {
+       "category": "groupe",
+       "dance": false,
+       "date": "2026-12-28",
+       "endTime": "21:00",
+       "host": "The Writer's Coven",
+       "imageUrl": "",
+       "note": "Séance d'écriture bilingue du lundi : arrivée 18 h, écriture 18 h 30 – 20 h, débrief jusqu'à 21 h. Inscription Eventbrite.",
+       "price": "Gratuit",
+       "sourceUrl": "https://www.eventbrite.ca/e/writing-sessionseance-decriture-fren-tickets-1982547488908",
+       "startTime": "18:00",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "timeLabel": "18 h – 21 h",
+       "title": "Writing Session/Séance d'écriture (FR/EN)",
+       "venue": "La Boite Gourmande, 445 avenue Laurier Est, Montréal",
+       "id": ""
+      },
+      {
        "id": 3487,
        "date": "2026-12-28",
        "title": "DOUBLES badminton MONDAY 6:30 - 8:30 PM LUNDI - ST HENRI",
@@ -2589,14 +2609,14 @@
       {
        "id": 3058,
        "date": "2026-12-28",
-       "title": "Board Game Night - Soirée Jeux de Société",
+       "title": "Special Snack Edition of Board Game Night!",
        "host": "Petite Révolution Montréal",
-       "venue": "Restaurant L'Evidence, 3817 rue Saint-Denis, Montréal",
+       "venue": "M Montreal Hostel, 1245 rue Saint-André, Montréal",
        "startTime": "19:00",
        "endTime": "22:00",
-       "timeLabel": "19 h 00 – 22 h 00",
-       "price": "10 $ (5 $ petit budget)",
-       "note": "Jeux de société fournis (Catan, Codenames, etc.), ambiance fête à la maison.",
+       "timeLabel": "19 h – 22 h",
+       "price": "15 $ (5 $ petit budget)",
+       "note": "Changement de lieu annoncé par l'organisateur; apporter un en-cas, aucune restauration sur place.",
        "sourceUrl": "https://www.meetup.com/petiterevmtl/events/317178645/",
        "category": "groupe",
        "dance": false,
@@ -2808,7 +2828,7 @@
        "date": "2026-12-28",
        "title": "MONDAY Stand-Up Comedy Show",
        "host": "Honey Martin",
-       "venue": "Honey Martin, Montréal",
+       "venue": "Honey Martin, 5916 rue Sherbrooke Ouest, Montréal",
        "startTime": "20:00",
        "endTime": null,
        "timeLabel": "20 h",
@@ -2861,6 +2881,46 @@
        ],
        "dance": false,
        "imageUrl": "",
+       "id": ""
+      },
+      {
+       "category": "groupe",
+       "dance": false,
+       "date": "2026-12-28",
+       "endTime": "21:30",
+       "host": "MTLCOMEDYCLUB.COM",
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F957446873%252F227789289943%252F1%252Foriginal.20250210-215803%3Fw%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26rect%3D0%252C0%252C1640%252C820%26s%3D2e2fe300e104d9869b69bd34d86f9e70&w=1880&q=75",
+       "note": "Stand-up en anglais, portes 19 h. Page Eventbrite : 10 $ à l'avance, 15 $ à la porte, avant frais.",
+       "price": "13,78 $ à 19,91 $",
+       "sourceUrl": "https://www.eventbrite.ca/e/1-monday-night-english-comedy-show-in-montreal-tickets-2005752383372",
+       "startTime": "20:00",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "timeLabel": "20 h – 21 h 30",
+       "title": "#1 Monday Night English Comedy Show in Montreal",
+       "venue": "McKibbin's, 1426 rue Bishop, Montréal",
+       "id": ""
+      },
+      {
+       "category": "groupe",
+       "dance": false,
+       "date": "2026-12-28",
+       "endTime": "21:45",
+       "host": "MTLCOMEDYCLUB.COM et Straightouttamontreal",
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1200416061%252F227789289943%252F1%252Foriginal.20261226-213234%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3D145dc4fe78462665047494cbb462abb2&w=1880&q=75",
+       "note": "Stand-up en anglais (Monday's Am I Right?!), portes 19 h, menu complet sur place.",
+       "price": "7,66 $ à 13,77 $",
+       "sourceUrl": "https://www.eventbrite.ca/e/monday-night-comedy-live-stand-up-comedy-at-brass-door-tickets-2007929709814",
+       "startTime": "20:15",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "timeLabel": "20 h 15 – 21 h 45",
+       "title": "Monday Night Comedy — Live Stand-Up Comedy at Brass Door",
+       "venue": "Brass Door Pub, 2171 rue Crescent, Montréal",
        "id": ""
       },
       {
@@ -3269,6 +3329,26 @@
        ]
       },
       {
+       "category": "groupe",
+       "dance": false,
+       "date": "2026-12-29",
+       "endTime": "20:00",
+       "host": "KREYOL Magazine et MORENA Magazine",
+       "imageUrl": "",
+       "note": "5 à 7 de réseautage culturel, collecte de fonds pour Kreyol Magazine. 18 ans et plus, RSVP demandé, nourriture et boissons en sus.",
+       "price": "10 $ à l'avance, 15 $ à la porte",
+       "sourceUrl": "https://www.eventbrite.ca/e/kreyol-connect-montreals-premier-afterwork-cocktail-relentlessly-tickets-2006735763689",
+       "startTime": "17:00",
+       "tags": [
+        "social",
+        "bouffe"
+       ],
+       "timeLabel": "17 h – 20 h",
+       "title": "KREYOL CONNECT: Montreal's Premier Afterwork Cocktail — Relentlessly",
+       "venue": "Bloom Sushi, 288 rue Sainte-Catherine Ouest, Montréal",
+       "id": ""
+      },
+      {
        "date": "2026-12-29",
        "title": "Grown-Ass Pizza Party — Santos",
        "host": "No Def Collective",
@@ -3466,6 +3546,26 @@
        "dance": false,
        "imageUrl": "https://secure.meetupstatic.com/photos/event/4/6/9/7/600_531738071.jpeg",
        "id": 3224
+      },
+      {
+       "date": "2026-12-29",
+       "title": "Holiday Sweater Karaoke",
+       "host": "Petite Révolution Montréal",
+       "venue": "Restaurant L'Evidence, 3817 rue Saint-Denis, Montréal",
+       "startTime": "19:00",
+       "endTime": "21:00",
+       "timeLabel": "19 h – 21 h",
+       "price": "15 $ (5 $ petit budget)",
+       "note": "Karaoké en pull de Noël, jam facultative.",
+       "sourceUrl": "https://www.meetup.com/petiterevmtl/events/317216500/",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "id": ""
       },
       {
        "id": 3017,
@@ -3724,6 +3824,26 @@
        ]
       },
       {
+       "category": "groupe",
+       "dance": false,
+       "date": "2026-12-29",
+       "endTime": "21:15",
+       "host": "Les soirées Voulévou Comédie",
+       "imageUrl": "https://www.eventbrite.fr/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1197542920%252F3005297083680%252F1%252Foriginal.20261108-185911%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.502%26fp-y%3D0.412%26s%3Deaa9c501174b47a7f134645ddcdb806d&w=1880&q=75",
+       "note": "Open mic stand-up du mardi au Café Gitana, instance du 29 décembre confirmée sur Eventbrite et Lepointdevente.",
+       "price": "6,66 $",
+       "sourceUrl": "https://www.eventbrite.fr/e/billets-les-mardis-soiree-humour-au-cafe-gitana-1998703237186",
+       "startTime": "20:00",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "timeLabel": "20 h – 21 h 15",
+       "title": "Les Mardis Voulévou Comédie — soirée humour au Café Gitana",
+       "venue": "Café Gitana, 2080 rue Saint-Denis, Montréal",
+       "id": ""
+      },
+      {
        "date": "2026-12-29",
        "title": "Bachata Nights Montreal",
        "host": "Bachata Nights Montreal",
@@ -3802,6 +3922,26 @@
         "danse",
         "social"
        ]
+      },
+      {
+       "date": "2026-12-29",
+       "title": "Tuesday Good Night Comedy Show",
+       "host": "Tuesday Good Night Comedy Show",
+       "venue": "M Montreal Hostel, 1245 rue Saint-André, Montréal",
+       "startTime": "20:30",
+       "endTime": "",
+       "timeLabel": "20 h 30",
+       "price": "10 $",
+       "note": "Stand-up en anglais animé par Amer Rez, portes 19 h 30.",
+       "sourceUrl": "https://lepointdevente.com/billets/21h261229001",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "https://tpos.s3.amazonaws.com/events/21H/26/12/29/001/21h261229001-1152x648-en-6b2c2f5c.png",
+       "id": ""
       },
       {
        "id": 3026,
@@ -4236,6 +4376,26 @@
        "imageUrl": ""
       },
       {
+       "category": "groupe",
+       "dance": false,
+       "date": "2026-12-30",
+       "endTime": "21:00",
+       "host": "August Daze Productions et Théâtre La Comédie de Montréal",
+       "imageUrl": "",
+       "note": "Comédie musicale jukebox originale, durée 2 h, 12 ans et plus, entrée dès 18 h. Prix non affiché sur la page Lepointdevente relue.",
+       "price": "",
+       "sourceUrl": "https://lepointdevente.com/billets/a-holiday-episode30122026",
+       "startTime": "19:00",
+       "tags": [
+        "arts",
+        "musique"
+       ],
+       "timeLabel": "19 h – 21 h",
+       "title": "A Holiday Episode",
+       "venue": "Théâtre La Comédie de Montréal, 1113 boul. de Maisonneuve Est, Montréal",
+       "id": ""
+      },
+      {
        "id": "",
        "date": "2026-12-30",
        "title": "HEREDIS, un spectacle Assassin's Creed",
@@ -4437,6 +4597,48 @@
        ],
        "dance": true,
        "imageUrl": "https://api.mtl.org/files/default/styles/square_600_600/public/2024-01/55204.png.webp?itok=Gds2mkXk"
+      },
+      {
+       "category": "groupe",
+       "dance": true,
+       "date": "2026-12-30",
+       "endTime": "03:00",
+       "host": "Cavally's",
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1198210745%252F253755580473%252F1%252Foriginal.20261118-013942%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3D16ffdf35d10bce596185b41d0e98cc65&w=1880&q=75",
+       "note": "Dernière soirée avant le Nouvel An avec DJ Polla et MC Djodjo.",
+       "price": "33,40 $",
+       "sourceUrl": "https://www.eventbrite.ca/e/one-last-dance-tickets-2004986348140",
+       "startTime": "22:00",
+       "tags": [
+        "party",
+        "danse",
+        "musique"
+       ],
+       "timeLabel": "22 h – 3 h",
+       "title": "ONE LAST DANCE",
+       "venue": "Cavally's, 1449 rue Crescent, Montréal",
+       "id": ""
+      },
+      {
+       "category": "groupe",
+       "dance": true,
+       "date": "2026-12-30",
+       "endTime": "03:00",
+       "host": "FRIKA",
+       "imageUrl": "https://www.eventbrite.com/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1199375047%252F1663646019143%252F1%252Foriginal.20261208-000718%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.557%26fp-y%3D0.167%26s%3D4c9433dbdcd1733ee74b874c9e00797a&w=1880&q=75",
+       "note": "Premier anniversaire de Montréal Mix Masters : afrobeat, afrotrap, amapiano, shatta. Lieu à annoncer selon la page Eventbrite.",
+       "price": "33,64 $",
+       "sourceUrl": "https://www.eventbrite.com/e/african-money-tickets-2006093560843",
+       "startTime": "22:00",
+       "tags": [
+        "party",
+        "danse",
+        "musique"
+       ],
+       "timeLabel": "22 h – 3 h",
+       "title": "African Money",
+       "venue": "",
+       "id": ""
       },
       {
        "id": "",
@@ -7562,7 +7764,7 @@
    "rangeLabel": "Du lundi 4 janvier au dimanche 10 janvier",
    "shortLabel": "4 janv. – 10 janv.",
    "windowStart": "2027-01-04",
-   "lastRefreshAt": "2026-12-27T11:45:00-05:00",
+   "lastRefreshAt": "2026-12-27T17:00:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -11363,7 +11565,7 @@
    "rangeLabel": "Du lundi 11 janvier au dimanche 17 janvier",
    "shortLabel": "11 janv. – 17 janv.",
    "windowStart": "2027-01-11",
-   "lastRefreshAt": "2026-12-27T11:45:00-05:00",
+   "lastRefreshAt": "2026-12-27T17:00:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -16769,7 +16971,7 @@
    "rangeLabel": "Du lundi 18 janvier au dimanche 24 janvier",
    "shortLabel": "18 janv. – 24 janv.",
    "windowStart": "2027-01-18",
-   "lastRefreshAt": "2026-12-27T11:45:00-05:00",
+   "lastRefreshAt": "2026-12-27T17:00:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -22703,7 +22905,7 @@
    "rangeLabel": "Du lundi 25 janvier au dimanche 31 janvier",
    "shortLabel": "25 janv. – 31 janv.",
    "windowStart": "2027-01-25",
-   "lastRefreshAt": "2026-12-27T11:45:00-05:00",
+   "lastRefreshAt": "2026-12-27T17:00:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -28117,5 +28319,5 @@
    ]
   }
  ],
- "lastRefreshAt": "2026-12-27T11:45:00-05:00"
+ "lastRefreshAt": "2026-12-27T17:00:00-05:00"
 }
