@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T12:00:49-05:00",
+ "generatedAt": "2026-12-26T17:03:00-05:00",
  "weeks": [
   {
    "weekStart": "2026-12-21",
@@ -739,7 +739,8 @@
         "musique"
        ],
        "dance": false,
-       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1195699926%252F2971912619901%252F1%252Foriginal.20261013-154903%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.507%26fp-y%3D0.095%26s%3D8aa88978dca12ef5fbce904b56f9e0db&w=1880&q=75"
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1195699926%252F2971912619901%252F1%252Foriginal.20261013-154903%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.507%26fp-y%3D0.095%26s%3D8aa88978dca12ef5fbce904b56f9e0db&w=1880&q=75",
+       "statut": "complet"
       },
       {
        "date": "2026-12-26",
@@ -1164,27 +1165,6 @@
        ],
        "imageUrl": "",
        "id": ""
-      },
-      {
-       "id": "",
-       "date": "2026-12-26",
-       "title": "Saturday Night Fever — Club Soda",
-       "host": "Club Soda",
-       "venue": "Club Soda, 1225 boul. Saint-Laurent, Montréal",
-       "startTime": "20:00",
-       "endTime": null,
-       "timeLabel": "20 h",
-       "price": "",
-       "note": "Soirée disco du samedi au Club Soda.",
-       "sourceUrl": "https://lepointdevente.com/tickets/cho261226001",
-       "category": "groupe",
-       "tags": [
-        "party",
-        "musique",
-        "danse"
-       ],
-       "dance": true,
-       "imageUrl": ""
       },
       {
        "id": "",
@@ -3563,6 +3543,26 @@
        "id": ""
       },
       {
+       "date": "2026-12-27",
+       "title": "COMEDY @ THE OLD ORCHARD",
+       "host": "Host Dom",
+       "venue": "Orchard Pub & Grill, 5563 av. de Monkland, Montréal",
+       "startTime": "20:00",
+       "endTime": "21:00",
+       "price": "Gratuit",
+       "note": "Open mic de stand-up gratuit, spectacle à 20 h.",
+       "sourceUrl": "https://www.eventbrite.ca/e/comedy-the-old-orchard-tickets-2005211213719",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "timeLabel": "20 h – 21 h",
+       "id": ""
+      },
+      {
        "id": "",
        "date": "2026-12-27",
        "title": "Home for the Ha-Lidays",
@@ -3612,7 +3612,7 @@
        "timeLabel": "20 h – 22 h 30",
        "price": "",
        "note": "Revue humoristique de fin d'année, édition 2026. Tarifs au choix selon les moyens (montants non publiés dans la source consultée).",
-       "sourceUrl": "https://allevents.in/montreal/la-revue-humoristique-du-lion-dor-édition-2026/200031108677300",
+       "sourceUrl": "https://lepointdevente.com/billets/clo261227001",
        "category": "groupe",
        "tags": [
         "arts",
@@ -3642,27 +3642,6 @@
        ],
        "imageUrl": "https://s3.amazonaws.com/files.venuepilot.com/attachments/cover_small_be0f08bb33e1ee74696c703badb87f42d6ed918449a54954346ea2a3b148e59b.jpg",
        "id": 2897
-      },
-      {
-       "id": "",
-       "date": "2026-12-27",
-       "title": "R&B Sunday — Club Soda",
-       "host": "Club Soda",
-       "venue": "Club Soda, 1225 boul. Saint-Laurent, Montréal",
-       "startTime": "20:00",
-       "endTime": null,
-       "timeLabel": "20 h",
-       "price": "",
-       "note": "Soirée R&B du dimanche au Club Soda.",
-       "sourceUrl": "https://lepointdevente.com/tickets/cho261227001",
-       "category": "groupe",
-       "tags": [
-        "party",
-        "musique",
-        "danse"
-       ],
-       "dance": true,
-       "imageUrl": ""
       },
       {
        "date": "2026-12-27",
@@ -3724,6 +3703,26 @@
        ],
        "dance": false,
        "imageUrl": ""
+      },
+      {
+       "date": "2026-12-27",
+       "title": "The Best Damn Trivia in Montreal - at Grumpy's",
+       "host": "Michael Brodie",
+       "venue": "Grumpy's Bar, 1242 rue Bishop, Montréal",
+       "startTime": "20:00",
+       "endTime": "22:00",
+       "price": "Gratuit",
+       "note": "Trivia du dimanche, quatre rondes et prix.",
+       "sourceUrl": "https://www.eventbrite.ca/e/the-best-damn-trivia-in-montreal-at-grumpys-tickets-951941371267",
+       "category": "groupe",
+       "tags": [
+        "jeux",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "timeLabel": "20 h – 22 h",
+       "id": ""
       },
       {
        "id": 3521,
@@ -4689,6 +4688,26 @@
       },
       {
        "date": "2026-12-28",
+       "title": "Le Rire Vert - Open Mic d'humour",
+       "host": "Le Rire Vert",
+       "venue": "Café La Ligne Verte, 2531 rue Ontario Est, Montréal",
+       "startTime": "19:30",
+       "endTime": "22:00",
+       "price": "Gratuit",
+       "note": "Soirée d'humour gratuite, plus de 8 humoristes.",
+       "sourceUrl": "https://www.eventbrite.com/e/le-rire-vert-open-mic-dhumour-tickets-1999277053486",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "timeLabel": "19 h 30 – 22 h",
+       "id": ""
+      },
+      {
+       "date": "2026-12-28",
        "title": "Chaleur Tropicale",
        "host": "Chaleur Tropicale",
        "venue": "The Bar, 3575 av. du Parc, Montréal",
@@ -4759,7 +4778,7 @@
        "timeLabel": "20 h – 22 h 30",
        "price": null,
        "note": "Revue humoristique de fin d'année, représentations les 27, 28 et 29 décembre.",
-       "sourceUrl": "https://cabaretliondor.com/evenement/la-revue-humoristique-du-lion-dor/?id=3642",
+       "sourceUrl": "https://lepointdevente.com/billets/clo261228001",
        "category": "groupe",
        "dance": false,
        "imageUrl": "https://cabaretliondor.com/ldo-content/uploads/2026/11/POINTDEVENTE_REVUE-300x169.png",
@@ -5365,7 +5384,7 @@
        "timeLabel": "19 h",
        "price": null,
        "note": "Comédie des Fêtes; prix à confirmer sur Lepointdevente.",
-       "sourceUrl": "https://lepointdevente.com/?type=physical&locality=11&radius=0&page=8",
+       "sourceUrl": "https://lepointdevente.com/billets/a-holiday-episode29122026",
        "category": "groupe",
        "dance": false,
        "imageUrl": "https://cdn.lepointdevente.com/themes/tpos/ogp-img-fr-5f32b556.gif",
@@ -5540,7 +5559,7 @@
        "timeLabel": "20 h – 23 h",
        "price": "Gratuit (billet payant 16,50 $ à 20,07 $ pour entrée garantie)",
        "note": "Hommage aux Colocs avec P'tit Gros Bison en première partie; 18 ans et plus; billets gratuits jusqu'au jour du spectacle.",
-       "sourceUrl": "https://clubsoda.ca/en/events",
+       "sourceUrl": "https://lepointdevente.com/billets/cho261229001",
        "category": "groupe",
        "dance": false,
        "imageUrl": "https://clubsoda.ca/assets/img/events/hommage-aux-colocs-passe-moé-la-puck-2026-2/_eventMedium/1-Event-banner-1152x648-1.jpg",
@@ -5560,13 +5579,14 @@
        "timeLabel": "20 h – 22 h 30",
        "price": null,
        "note": "Revue satirique de fin d'année, cinq humoristes reviennent sur 2026.",
-       "sourceUrl": "https://cabaretliondor.com/evenement/la-revue-humoristique-du-lion-dor/?id=3642",
+       "sourceUrl": "https://lepointdevente.com/billets/clo261229001",
        "category": "groupe",
        "dance": false,
        "imageUrl": "https://cabaretliondor.com/ldo-content/uploads/2026/11/POINTDEVENTE_REVUE-300x169.png",
        "tags": [
         "arts"
-       ]
+       ],
+       "statut": "complet"
       },
       {
        "id": 3021,
@@ -5579,7 +5599,7 @@
        "timeLabel": "20 h",
        "price": null,
        "note": "Spectacle d'improvisation de fin d'année; prix à confirmer sur Lepointdevente.",
-       "sourceUrl": "https://lepointdevente.com/?type=physical&locality=11&radius=0&page=8",
+       "sourceUrl": "https://lepointdevente.com/billets/improlastcall2026",
        "category": "groupe",
        "dance": false,
        "imageUrl": "https://cdn.lepointdevente.com/themes/tpos/ogp-img-fr-5f32b556.gif",
@@ -5706,6 +5726,27 @@
         "musique",
         "party"
        ]
+      },
+      {
+       "date": "2026-12-29",
+       "title": "Chick Pick'n Chuckles",
+       "host": "Sarah Warren",
+       "venue": "Grumpy's Bar, 1242 rue Bishop, Montréal",
+       "startTime": "21:30",
+       "endTime": "23:30",
+       "price": "Gratuit",
+       "note": "Musique et humour par des femmes, en anglais. Horaire Eventbrite 21 h 30; description indique 21 h 45.",
+       "sourceUrl": "https://www.eventbrite.ca/e/chick-pickn-chuckles-tickets-2006011664890",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "musique",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "",
+       "timeLabel": "21 h 30 – 23 h 30",
+       "id": ""
       },
       {
        "date": "2026-12-29",
@@ -23630,5 +23671,5 @@
    ]
   }
  ],
- "lastRefreshAt": "2026-12-26T12:00:49-05:00"
+ "lastRefreshAt": "2026-12-26T17:03:00-05:00"
 }
