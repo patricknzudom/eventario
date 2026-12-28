@@ -17,6 +17,23 @@ function codeValide(code) {
   return typeof code === "string" && /^[a-z0-9]{12,64}$/.test(code);
 }
 
+// Clé de confirmation : KV limite une clé à 512 octets. Une clé longue
+// est remplacée par une empreinte courte, pour ne pas la couper au milieu
+// (deux clés coupées au même endroit se confondraient).
+function cleCourte(k) {
+  const s = String(k == null ? "" : k);
+  if (s.length <= 400) return s;
+  let h1 = 0x811c9dc5, h2 = 0x01000193;
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    h1 = (h1 ^ c) >>> 0;
+    h1 = Math.imul(h1, 0x01000193) >>> 0;
+    h2 = (h2 + Math.imul(c, i + 1)) >>> 0;
+    h2 = Math.imul(h2, 0x85ebca6b) >>> 0;
+  }
+  return "h:" + s.length.toString(36) + ":" + h1.toString(16) + h2.toString(16);
+}
+
 function esc(v) {
   return String(v == null ? "" : v)
     .replace(/\\/g, "\\\\")
@@ -141,7 +158,7 @@ export default {
       }
       const code = String((corps && corps.code) || "");
       if (!codeValide(code)) return avecCors(new Response("code invalide", { status: 400 }), req);
-      const cle = code + "|" + String((corps && corps.key) || "").slice(0, 400);
+      const cle = code + "|" + cleCourte(corps && corps.key);
       if (corps.action === "remove") {
         await env.CONFIRMES.delete(cle);
       } else if (corps.event && corps.event.title) {
