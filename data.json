@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T07:46:00-05:00",
+ "generatedAt": "2026-12-28T17:18:00-05:00",
  "weeks": [
   {
    "weekStart": "2026-12-28",
@@ -8,7 +8,7 @@
    "rangeLabel": "Du lundi 28 décembre au dimanche 3 janvier",
    "shortLabel": "28 déc. – 3 janv.",
    "windowStart": "2026-12-28",
-   "lastRefreshAt": "2026-12-28T07:46:00-05:00",
+   "lastRefreshAt": "2026-12-28T17:18:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -1956,26 +1956,6 @@
        "imageUrl": ""
       },
       {
-       "id": "",
-       "date": "2026-12-29",
-       "title": "Soirée Westie du mardi (WCS)",
-       "host": "Westie Montréal",
-       "venue": "Espaces des Arts, 9 rue Sainte-Catherine Est, 2e étage, Montréal",
-       "startTime": "20:30",
-       "endTime": "22:30",
-       "timeLabel": "20 h 30 – 22 h 30",
-       "price": "7 $",
-       "note": "Danse sociale West Coast Swing hebdomadaire du mardi; inscription en ligne requise.",
-       "sourceUrl": "https://bailaspot.com/fr/events/soiree-westie-du-mardi-westie-montreal-studio-mac?instanceDate=2026-12-29",
-       "category": "groupe",
-       "dance": true,
-       "imageUrl": "",
-       "tags": [
-        "danse",
-        "social"
-       ]
-      },
-      {
        "date": "2026-12-29",
        "title": "Tuesday Good Night Comedy Show",
        "host": "Tuesday Good Night Comedy Show",
@@ -2734,6 +2714,27 @@
       {
        "id": "",
        "date": "2026-12-30",
+       "title": "Down2Techno: Aly, Dark Frequencies, PixelLightz",
+       "host": "Le Red Room",
+       "venue": "Le Red Room, 2037 rue Saint-Denis, Montréal",
+       "startTime": "22:00",
+       "endTime": "03:00",
+       "timeLabel": "22 h – 3 h",
+       "price": "Gratuit à 8,01 $",
+       "note": "Soirée techno avec Aly, Dark Frequencies et PixelLightz.",
+       "sourceUrl": "https://lepointdevente.com/billets/ds6261223002",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "party",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": ""
+      },
+      {
+       "id": "",
+       "date": "2026-12-30",
        "title": "Riddim & Resolutions 2027",
        "host": "Roots & Riddim",
        "venue": "Caché, 3614 boul. Saint-Laurent, Montréal",
@@ -2759,6 +2760,27 @@
      "dayName": "Jeudi",
      "isWeekend": false,
      "events": [
+      {
+       "date": "2026-12-31",
+       "title": "Party du jour de l'An au Casino de Montréal",
+       "host": "Casino de Montréal",
+       "venue": "Casino de Montréal, 1 av. du Casino, Montréal",
+       "startTime": null,
+       "endTime": null,
+       "timeLabel": "soirée du 31 décembre",
+       "price": "dès 75 $",
+       "note": "Billet Expérience à 75 $; formules avec repas aussi offertes, à vérifier sur la page du Casino.",
+       "sourceUrl": "https://casinos.lotoquebec.com/en/montreal/evenements/party-jour-de-l-an",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "https://casinos.lotoquebec.com/.imaging/mte/casinos-theme/retinaLrg-1920w/website/casinos/montreal/evenements/party-jour-de-l-an/image/JDL_2025-fb-og.jpg",
+       "id": 3663
+      },
       {
        "date": "2026-12-31",
        "title": "Patinoire de l'esplanade Tranquille — réveillon sur glace",
@@ -2883,6 +2905,27 @@
        "id": 3632
       },
       {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "Nouvel An au Bon Délire",
+       "host": "Bon Délire",
+       "venue": "Bon Délire, 4855 rue Notre-Dame Ouest, Montréal",
+       "startTime": "17:00",
+       "endTime": "03:00",
+       "timeLabel": "17 h – 3 h",
+       "price": "95 $ + taxes (accès bar ouvert)",
+       "note": "DJ toute la soirée; menu complet jusqu’à 23 h, hot dogs ensuite; entrée sans billet selon la capacité, 18 ans et plus.",
+       "sourceUrl": "https://lepointdevente.com/billets/nouvel-an-bon-delire",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique",
+        "bouffe"
+       ],
+       "dance": true,
+       "imageUrl": ""
+      },
+      {
        "date": "2026-12-31",
        "title": "English Conversation (with one Spanish table)",
        "host": "Downtown Montreal Chat Club - DMCC",
@@ -2982,7 +3025,8 @@
        ],
        "dance": false,
        "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1197371049%252F282704608024%252F1%252Foriginal.20261105-191222%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3Db325cafd9ddc16f3e9704014c975648d&w=940&q=75",
-       "id": 3637
+       "id": 3637,
+       "statut": "complet"
       },
       {
        "id": "",
@@ -3234,6 +3278,26 @@
        "id": ""
       },
       {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "New Year's Eve with Joey Elias at Hurley's",
+       "host": "World's Smallest Comedy",
+       "venue": "Hurley's Irish Pub, 1225, rue Crescent, Montréal",
+       "startTime": "19:00",
+       "endTime": "21:00",
+       "timeLabel": "19 h – 21 h",
+       "price": "65,75 $ à 76,45 $",
+       "note": "Stand-up du Nouvel An avec Joey Elias, 5e édition; bulles et collations incluses.",
+       "sourceUrl": "https://www.eventbrite.ca/e/new-years-eve-with-joey-elias-at-hurleys-tickets-2005211628961",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "party"
+       ],
+       "dance": false,
+       "imageUrl": "https://cdn.evbuc.com/images/1198464339/273768087224/1/original.20261121-231012"
+      },
+      {
        "date": "2026-12-31",
        "title": "Grand Minuit de Montréal — réveillon gratuit au Vieux-Port",
        "host": "Grand Minuit",
@@ -3460,6 +3524,25 @@
        "dance": true,
        "imageUrl": "https://clubsoda.ca/assets/img/events/party-du-temps-des-fetes-du-2pierrots-2026/1152X648-SITE-WEB-PARTY-DE-NOEL-1_2PIERROTS.png",
        "id": 3649
+      },
+      {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "It's New Year's Eve at Theatre VME!",
+       "host": "Mile End Improv",
+       "venue": "Theatre VME / Variations Mile End, 5337, boulevard Saint-Laurent, Montréal",
+       "startTime": "20:30",
+       "endTime": "21:30",
+       "timeLabel": "20 h 30 – 21 h 30",
+       "price": "11,98 $",
+       "note": "Impro du jeudi soir, édition du Nouvel An.",
+       "sourceUrl": "https://www.eventbrite.ca/e/its-new-years-eve-at-theatre-vme-tickets-2004967455632",
+       "category": "groupe",
+       "tags": [
+        "arts"
+       ],
+       "dance": false,
+       "imageUrl": "https://cdn.evbuc.com/images/1198186256/1445470194673/1/original.20261117-193129"
       },
       {
        "date": "2026-12-31",
@@ -3713,6 +3796,69 @@
        ],
        "imageUrl": "img/insta/3654.png",
        "id": 3654
+      },
+      {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "SOUL, R&B, HIP-HOP at SAMPLE. for NEW YEAR'S EVE ! With DJ Phono",
+       "host": "SAMPLE. Listening bar",
+       "venue": "Sample Listening Bar, 101, rue de la Commune Ouest, Montréal",
+       "startTime": "21:00",
+       "endTime": "01:00",
+       "timeLabel": "21 h – 1 h",
+       "price": "172,50 $",
+       "note": "DJ Phono, soul, R et B et hip-hop sur vinyles; boissons et collations de minuit incluses, 18 ans et plus.",
+       "sourceUrl": "https://www.eventbrite.com/e/soul-rb-hip-hop-at-sample-for-new-years-eve-with-dj-phono-tickets-2005994853607",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "party",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": "https://cdn.evbuc.com/images/1199226896/3004279412501/1/original.20261204-223100"
+      },
+      {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "31 décembre au Studio Décarie — célébrons 2027 ensemble",
+       "host": "Mika Events",
+       "venue": "Studio Décarie (Mika Events), 7327, boulevard Décarie, Montréal",
+       "startTime": "21:00",
+       "endTime": null,
+       "timeLabel": "21 h",
+       "price": "20 $ à la porte",
+       "note": "Soirée salsa-bachata du Nouvel An avec Mika Events.",
+       "sourceUrl": "https://allevents.in/mount-royal/31-décembre-au-studio-décarie-célébrons-2027-ensemble/200031152284200",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "party",
+        "social"
+       ],
+       "dance": true,
+       "imageUrl": ""
+      },
+      {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "Bulles, steamés & Y2K : le party du 31 au MALT",
+       "host": "MALT",
+       "venue": "MALT, 300 rue Ontario Est, Montréal",
+       "startTime": "21:00",
+       "endTime": "03:00",
+       "timeLabel": "21 h – 3 h",
+       "price": "40 $",
+       "note": "DJ Wanderer, set 100 % vinyle Y2K; cocktail de bienvenue, steamés et bulles du décompte inclus.",
+       "sourceUrl": "https://lepointdevente.com/billets/malt",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": ""
       },
       {
        "id": "",
@@ -4091,6 +4237,109 @@
        "imageUrl": ""
       },
       {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "New Year's Eve at The Comedy Nest",
+       "host": "The Comedy Nest",
+       "venue": "The Comedy Nest, 2313, rue Sainte-Catherine Ouest, Montréal",
+       "startTime": "22:00",
+       "endTime": "23:59",
+       "timeLabel": "22 h – 23 h 59",
+       "price": "61,85 $",
+       "note": "Stand-up avec Gino Durante, décompte, bulles à minuit et collations après le spectacle, 18 ans et plus.",
+       "sourceUrl": "https://www.eventbrite.ca/e/new-years-eve-at-the-comedy-nest-tickets-2006898416187",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "party"
+       ],
+       "dance": false,
+       "imageUrl": "https://cdn.evbuc.com/images/454501189/90858285893/1/original.20221219-172454"
+      },
+      {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "New Year’s Eve Party at Estrella – Montreal’s Ultimate NYE Celebration!",
+       "host": "mtlcomedyclub.com",
+       "venue": "Estrella Restaurant - Bar - Salle de réception, 1165, boulevard Saint-Laurent, Montréal",
+       "startTime": "22:00",
+       "endTime": "03:00",
+       "timeLabel": "22 h – 3 h",
+       "price": "26,02 $ à 50,52 $",
+       "note": "Party du Nouvel An, succès des années 80, 90, 2000 et d'aujourd'hui.",
+       "sourceUrl": "https://www.eventbrite.ca/e/new-years-eve-party-at-estrella-montreals-ultimate-nye-celebration-tickets-2003837150860",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": "https://cdn.evbuc.com/images/1198834287/227789289943/1/original.20261128-182122"
+      },
+      {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "New Year's Eve Party Montreal 2027 | Hotel Zero One",
+       "host": "Hotel Zero One",
+       "venue": "Hôtel Zéro1, 1, boulevard René-Lévesque Est, Montréal",
+       "startTime": "22:00",
+       "endTime": "03:00",
+       "timeLabel": "22 h – 3 h",
+       "price": "26,02 $ à 75 $",
+       "note": "Party du Nouvel An avec DJ et piste de danse.",
+       "sourceUrl": "https://www.eventbrite.com/e/2006018919589/",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": ""
+      },
+      {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "YUME NEW YEAR'S EVE - THE COUNTDOWN",
+       "host": "YUME Montréal",
+       "venue": "YUME Montréal, 3612, boulevard Saint-Laurent, Montréal",
+       "startTime": "22:00",
+       "endTime": "06:00",
+       "timeLabel": "22 h – 6 h",
+       "price": "32,15 $ à 44,39 $",
+       "note": "Décompte du Nouvel An avec SALVH et FRNKO, 18 ans et plus.",
+       "sourceUrl": "https://www.eventbrite.ca/e/yume-new-years-eve-the-countdown-tickets-2007777699146",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": "https://cdn.evbuc.com/images/1200406049/3022846057575/1/original.20261226-152735"
+      },
+      {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "I Hate New Years Eve Comedy Night - Late show",
+       "host": "3rd Floor Comedy Club",
+       "venue": "3rd Floor Comedy Club, 2015, rue Crescent, Montréal",
+       "startTime": "22:00",
+       "endTime": "00:30",
+       "timeLabel": "22 h – 0 h 30",
+       "price": "39 $ à 55,05 $",
+       "note": "Six humoristes, toast de minuit inclus dans la soirée.",
+       "sourceUrl": "https://www.eventbrite.ca/e/i-hate-new-years-eve-comedy-night-late-show-tickets-2005646012213",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "party"
+       ],
+       "dance": false,
+       "imageUrl": "https://cdn.evbuc.com/images/1198926585/903074396733/1/original.20261130-172740"
+      },
+      {
        "date": "2026-12-31",
        "title": "Atmos NYE 2027",
        "host": "Atmos",
@@ -4131,6 +4380,26 @@
         "musique"
        ],
        "imageUrl": ""
+      },
+      {
+       "id": 3926,
+       "date": "2026-12-31",
+       "title": "Konpa Social — Last Dance of the Year (Danse Sélect Canada)",
+       "host": "Danse Sélect Canada (@danseselectcanada)",
+       "venue": "Danse Sélect Canada, 10820 rue Lajeunesse, local 202, Montréal",
+       "startTime": "22:30",
+       "endTime": "04:00",
+       "timeLabel": "22 h 30 – 4 h",
+       "price": "20 $ jusqu’au 29 décembre",
+       "note": "Réveillon konpa, zouk love et gouyad; bar ouvert de 22 h à minuit, soupe joumou après minuit.",
+       "sourceUrl": "https://www.instagram.com/p/Dhfy7lMlXZl/",
+       "category": "groupe",
+       "dance": true,
+       "tags": [
+        "danse",
+        "party"
+       ],
+       "imageUrl": "img/insta/3926.jpg"
       },
       {
        "date": "2026-12-31",
@@ -4175,45 +4444,25 @@
        "id": 3662
       },
       {
-       "id": 3926,
+       "id": "",
        "date": "2026-12-31",
-       "title": "Konpa Social — Last Dance of the Year (Danse Sélect Canada)",
-       "host": "Danse Sélect Canada (@danseselectcanada)",
-       "venue": "10820 rue Lajeunesse, bureau 202, Montréal",
-       "startTime": null,
-       "endTime": "04:00",
-       "timeLabel": "Jusqu'à 4 h",
-       "price": null,
-       "note": "Réveillon konpa, zouk love et gouyad, bar ouvert jusqu'à minuit et soupe joumou après minuit.",
-       "sourceUrl": "https://www.instagram.com/p/DhBkN3fFTox/",
-       "category": "groupe",
-       "dance": true,
-       "tags": [
-        "danse",
-        "party"
-       ],
-       "imageUrl": "img/insta/3926.jpg"
-      },
-      {
-       "date": "2026-12-31",
-       "title": "Party du jour de l'An au Casino de Montréal",
-       "host": "Casino de Montréal",
-       "venue": "Casino de Montréal, 1 av. du Casino, Montréal",
-       "startTime": null,
-       "endTime": null,
-       "timeLabel": "soirée du 31 décembre",
-       "price": "dès 75 $",
-       "note": "Billet Expérience à 75 $; formules avec repas aussi offertes, à vérifier sur la page du Casino.",
-       "sourceUrl": "https://casinos.lotoquebec.com/en/montreal/evenements/party-jour-de-l-an",
+       "title": "The BYOB Bollywood NYE Party Montréal 2027",
+       "host": "Collectif MTL",
+       "venue": "Collectif MTL, 397A, rue Sainte-Catherine Ouest, Montréal",
+       "startTime": "23:00",
+       "endTime": "03:00",
+       "timeLabel": "23 h – 3 h",
+       "price": "42,80 $ à 78,07 $",
+       "note": "Party Bollywood avec DJ Deep, apportez vos boissons en canette ou carton, 18 ans et plus.",
+       "sourceUrl": "https://www.eventbrite.ca/e/the-byob-bollywood-nye-party-montreal-2027-new-years-eve-tickets-2005653518665",
        "category": "groupe",
        "tags": [
         "party",
         "musique",
-        "social"
+        "danse"
        ],
-       "dance": false,
-       "imageUrl": "https://casinos.lotoquebec.com/.imaging/mte/casinos-theme/retinaLrg-1920w/website/casinos/montreal/evenements/party-jour-de-l-an/image/JDL_2025-fb-og.jpg",
-       "id": 3663
+       "dance": true,
+       "imageUrl": ""
       }
      ]
     },
@@ -5973,7 +6222,7 @@
    "rangeLabel": "Du lundi 4 janvier au dimanche 10 janvier",
    "shortLabel": "4 janv. – 10 janv.",
    "windowStart": "2027-01-04",
-   "lastRefreshAt": "2026-12-28T07:46:00-05:00",
+   "lastRefreshAt": "2026-12-28T17:18:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -6525,26 +6774,6 @@
        ],
        "dance": true,
        "imageUrl": ""
-      },
-      {
-       "id": "",
-       "date": "2027-01-05",
-       "title": "Soirée Westie du mardi (WCS)",
-       "host": "Westie Montréal",
-       "venue": "Espaces des Arts, 9 rue Sainte-Catherine Est, 2e étage, Montréal",
-       "startTime": "20:30",
-       "endTime": "22:30",
-       "timeLabel": "20 h 30 – 22 h 30",
-       "price": "7 $",
-       "note": "Danse sociale West Coast Swing hebdomadaire du mardi; inscription en ligne requise.",
-       "sourceUrl": "https://bailaspot.com/fr/events/soiree-westie-du-mardi-westie-montreal-studio-mac?instanceDate=2027-01-05",
-       "category": "groupe",
-       "dance": true,
-       "imageUrl": "",
-       "tags": [
-        "danse",
-        "social"
-       ]
       }
      ]
     },
@@ -9775,7 +10004,7 @@
    "rangeLabel": "Du lundi 11 janvier au dimanche 17 janvier",
    "shortLabel": "11 janv. – 17 janv.",
    "windowStart": "2027-01-11",
-   "lastRefreshAt": "2026-12-28T07:46:00-05:00",
+   "lastRefreshAt": "2026-12-28T17:18:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -15201,7 +15430,7 @@
    "rangeLabel": "Du lundi 18 janvier au dimanche 24 janvier",
    "shortLabel": "18 janv. – 24 janv.",
    "windowStart": "2027-01-18",
-   "lastRefreshAt": "2026-12-28T07:46:00-05:00",
+   "lastRefreshAt": "2026-12-28T17:18:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -21135,7 +21364,7 @@
    "rangeLabel": "Du lundi 25 janvier au dimanche 31 janvier",
    "shortLabel": "25 janv. – 31 janv.",
    "windowStart": "2027-01-25",
-   "lastRefreshAt": "2026-12-28T07:46:00-05:00",
+   "lastRefreshAt": "2026-12-28T17:18:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -27432,5 +27661,5 @@
    ]
   }
  ],
- "lastRefreshAt": "2026-12-28T07:46:00-05:00"
+ "lastRefreshAt": "2026-12-28T17:18:00-05:00"
 }
