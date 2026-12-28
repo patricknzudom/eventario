@@ -1634,6 +1634,7 @@ function normalize(s){
     quartier: null
   };
   var rapides = {
+    nonVu: !!(s.rapides && s.rapides.nonVu),
     gratuit: !!(s.rapides && s.rapides.gratuit),
     soir: !!(s.rapides && s.rapides.soir),
     proche: !!(s.rapides && s.rapides.proche),
@@ -1655,6 +1656,8 @@ function normalize(s){
     /* Vrai quand on a déjà appuyé sur « S'abonner » sur cet appareil. */
     abonnement: !!s.abonnement,
     picks: s.picks || {},
+    /* Clés des événements dont la carte a déjà été montrée à l'écran. */
+    vus: (s.vus && typeof s.vus === "object") ? s.vus : {},
     /* Événements confirmés : eux seuls entrent dans le calendrier. */
     confirmes: (s.confirmes && typeof s.confirmes === "object") ? s.confirmes : (s.exported || {}),
     dismissed: s.dismissed || [],
@@ -1810,6 +1813,37 @@ function statutEvenement(e){
   return "";
 }
 function isDismissed(e){ return statutEvenement(e) === "annule" || state.dismissed.indexOf(keyOf(e)) !== -1; }
+/* « Non vu » : un événement est vu quand sa carte est apparue à l'écran,
+   même sans être ouverte. On note la date pour pouvoir purger la liste. */
+function estVu(e){ return !!(state.vus && state.vus[keyOf(e)]); }
+var OBS_VUS = null, SAUV_VUS = 0;
+function marquerVu(k, date){
+  if(!k) return;
+  if(!state.vus) state.vus = {};
+  if(state.vus[k]) return;
+  state.vus[k] = date || "";
+  if(!SAUV_VUS){
+    SAUV_VUS = setTimeout(function(){ SAUV_VUS = 0; saveState(); }, 600);
+  }
+}
+function initObserverVus(){
+  if(OBS_VUS || !("IntersectionObserver" in window)) return;
+  OBS_VUS = new IntersectionObserver(function(entrees){
+    entrees.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var c = en.target;
+      OBS_VUS.unobserve(c);
+      marquerVu(c.getAttribute("data-cle"), c.getAttribute("data-date"));
+    });
+  }, {threshold: 0.01});
+}
+function observerCarteVue(c, k, date){
+  initObserverVus();
+  if(!OBS_VUS) return;
+  c.setAttribute("data-cle", k);
+  c.setAttribute("data-date", date || "");
+  OBS_VUS.observe(c);
+}
 function isPicked(e){ return !!state.picks[keyOf(e)]; }
 function estConfirme(e){ return !!(state.confirmes && state.confirmes[keyOf(e)]); }
 /* ---------- Calendrier partagé des confirmés ----------
@@ -2285,6 +2319,7 @@ function matchFilter(e, filtres){
   if(r.anglais && !enAnglais(e)) return false;
   if(r.dixhuit && !pourAdultes(e)) return false;
   if(r.accessible && !lieuAccessible(e)) return false;
+  if(r.nonVu && estVu(e)) return false;
   if(typeof r.prixMax === "number" && prixEvenement(e) > r.prixMax) return false;
   if(filtres && filtres.quartier && quartierEvenement(e) !== filtres.quartier) return false;
   return true;
@@ -2549,7 +2584,7 @@ function renderBarreBas(){
   var btnTypes = document.getElementById("btnTypes");
   /* Icône teintée quand des filtres sont actifs dans la vue courante. */
   var f = filtresCourants();
-  var actifs = !tousFiltresActifs(f) || state.rapides.gratuit || state.rapides.soir || state.rapides.proche ||
+  var actifs = !tousFiltresActifs(f) || state.rapides.nonVu || state.rapides.gratuit || state.rapides.soir || state.rapides.proche ||
     state.rapides.anglais || state.rapides.dixhuit || state.rapides.accessible;
   btnTypes.classList.toggle("filtres-actifs", actifs);
   btnTypes.setAttribute("aria-label", actifs ? "Filtres actifs" : "Filtres");
@@ -2591,6 +2626,8 @@ function render(){
   renderBarreBas();
   var main = document.getElementById("main");
   main.className = vue === "calendrier" ? "vue-calendrier" : "";
+  /* Le rendu remplace les cartes : l'observateur repart de zéro. */
+  if(OBS_VUS) OBS_VUS.disconnect();
   main.innerHTML = "";
   rendreContenu(main);
   if(idFocus){
@@ -3720,6 +3757,8 @@ function card(e, day){
   var picked = isPicked(e);
   var couleur = catColor(e);
   var c = el('<article class="carte" id="card-' + cssId(k) + '"></article>');
+  /* Carte montrée à l'écran = événement vu (filtre « Non vu »). */
+  observerCarteVue(c, k, e.date);
   /* contrôles à droite : case à cocher (absente si déjà au calendrier), × */
   var controles = el('<div class="c-controles"></div>');
   /* La case est toujours affichée : on peut décocher même un événement
@@ -4705,6 +4744,7 @@ function ouvrirLieu(venue){
 
 /* ---------- Feuille des filtres (types + activités, sélection multiple) ---------- */
 var RAPIDES = [
+  {id:"nonVu", nom:"Non vus", court:"Non vu", couleur:"#3F5C6B"},
   {id:"gratuit", nom:"Gratuit", court:"Gratuit", couleur:"#4F6B3A"},
   {id:"soir", nom:"Ce soir (17 h et après)", court:"Ce soir", couleur:"#A8741A"},
   {id:"bientot", nom:"Bientôt (2 h)", court:"Bientôt", couleur:"#8E3B5E"},
@@ -6014,7 +6054,7 @@ function toutAfficherFiltres(){
     types: TYPES.map(function(t){ return t.id; }),
     tags: ACTIVITES.map(function(a){ return a.id; })
   };
-      state.rapides = {gratuit:false, soir:false, proche:false, bientot:false, recurrent:false, prixMax:null};
+      state.rapides = {nonVu:false, gratuit:false, soir:false, proche:false, bientot:false, recurrent:false, prixMax:null};
     state.wishlist = {};
   MA_POSITION = null;
   saveState();
@@ -6169,7 +6209,20 @@ document.addEventListener("keydown", function(ev){
     }
   }, true);
 })();
-function pruneExpiredState(t0){ var keep = {}; eachEvent(function(e){ keep[keyOf(e)] = true; }); var changed = false; [state.picks, state.dismissed, state.confirmes, state.exported, state.touched].forEach(function(obj){ if(!obj) return; Object.keys(obj).forEach(function(k){ if(!keep[k]){ delete obj[k]; changed = true; } }); }); if(changed) saveState(); }
+function pruneExpiredState(t0){
+  var keep = {};
+  eachEvent(function(e){ keep[keyOf(e)] = true; });
+  var changed = false;
+  [state.picks, state.dismissed, state.confirmes, state.exported, state.touched].forEach(function(obj){ if(!obj) return; Object.keys(obj).forEach(function(k){ if(!keep[k]){ delete obj[k]; changed = true; } }); });
+  /* Événements vus : on garde 30 jours. Assez pour ne pas les revoir
+     comme « non vus », sans faire grossir l'état sans fin. */
+  if(state.vus){
+    var lim = new Date(new Date(String(t0) + "T00:00:00Z").getTime() - 30 * 86400000);
+    var limYMD = lim.getUTCFullYear() + "-" + ("0" + (lim.getUTCMonth() + 1)).slice(-2) + "-" + ("0" + lim.getUTCDate()).slice(-2);
+    Object.keys(state.vus).forEach(function(k){ if(!state.vus[k] || state.vus[k] < limYMD){ delete state.vus[k]; changed = true; } });
+  }
+  if(changed) saveState();
+}
   
 /* ---------- Démarrage ---------- */
 var JOURS_FR = ["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];

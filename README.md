@@ -32,7 +32,8 @@ Thème éditorial : fond papier, encre, filets fins, titres en serif, heures et 
 
 ## Filtres et recherche
 
-- Feuille des filtres : raccourcis (**Gratuit**, **Ce soir**, **Bientôt**, **Ce week-end**, **Mes suivis**…), types, activités, quartier, puis deux sections fixes en bas — **Prix max** et **Près de moi**.
+- Feuille des filtres : raccourcis (**Non vu**, **Gratuit**, **Ce soir**, **Bientôt**, **Ce week-end**, **Mes suivis**…), types, activités, quartier, puis deux sections fixes en bas — **Prix max** et **Près de moi**.
+- **Non vu** : garde les événements dont la carte n'est jamais apparue à l'écran. Une carte visible (même sans être ouverte) marque son événement comme vu sur cet appareil. Les événements vus sont gardés 30 jours, puis oubliés.
 - **Près de moi** n'est pas un raccourci : c'est une section fixe, comme le prix. Elle trie la liste du jour par distance, affiche la distance sur chaque carte et propose un rayon (Tout, 2, 5, 10 ou 25 km). La position est demandée à l'autorisation iOS et reste sur l'appareil : elle n'est ni enregistrée ni envoyée.
 - La recherche couvre toute la fenêtre affichée (35 jours) : titre, groupe, lieu, note, prix, activités.
 
