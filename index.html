@@ -1814,14 +1814,15 @@ function statutEvenement(e){
 }
 function isDismissed(e){ return statutEvenement(e) === "annule" || state.dismissed.indexOf(keyOf(e)) !== -1; }
 /* « Non vu » : un événement est vu quand sa carte est apparue à l'écran,
-   même sans être ouverte. On note la date pour pouvoir purger la liste. */
+   même sans être ouverte. La marque reste aussi longtemps que l'événement
+   est dans l'app : elle n'a pas de date d'expiration. */
 function estVu(e){ return !!(state.vus && state.vus[keyOf(e)]); }
 var OBS_VUS = null, SAUV_VUS = 0;
-function marquerVu(k, date){
+function marquerVu(k){
   if(!k) return;
   if(!state.vus) state.vus = {};
   if(state.vus[k]) return;
-  state.vus[k] = date || "";
+  state.vus[k] = 1;
   if(!SAUV_VUS){
     SAUV_VUS = setTimeout(function(){ SAUV_VUS = 0; saveState(); }, 600);
   }
@@ -1833,15 +1834,14 @@ function initObserverVus(){
       if(!en.isIntersecting) return;
       var c = en.target;
       OBS_VUS.unobserve(c);
-      marquerVu(c.getAttribute("data-cle"), c.getAttribute("data-date"));
+      marquerVu(c.getAttribute("data-cle"));
     });
   }, {threshold: 0.01});
 }
-function observerCarteVue(c, k, date){
+function observerCarteVue(c, k){
   initObserverVus();
   if(!OBS_VUS) return;
   c.setAttribute("data-cle", k);
-  c.setAttribute("data-date", date || "");
   OBS_VUS.observe(c);
 }
 function isPicked(e){ return !!state.picks[keyOf(e)]; }
@@ -3758,7 +3758,7 @@ function card(e, day){
   var couleur = catColor(e);
   var c = el('<article class="carte" id="card-' + cssId(k) + '"></article>');
   /* Carte montrée à l'écran = événement vu (filtre « Non vu »). */
-  observerCarteVue(c, k, e.date);
+  observerCarteVue(c, k);
   /* contrôles à droite : case à cocher (absente si déjà au calendrier), × */
   var controles = el('<div class="c-controles"></div>');
   /* La case est toujours affichée : on peut décocher même un événement
@@ -6214,13 +6214,9 @@ function pruneExpiredState(t0){
   eachEvent(function(e){ keep[keyOf(e)] = true; });
   var changed = false;
   [state.picks, state.dismissed, state.confirmes, state.exported, state.touched].forEach(function(obj){ if(!obj) return; Object.keys(obj).forEach(function(k){ if(!keep[k]){ delete obj[k]; changed = true; } }); });
-  /* Événements vus : on garde 30 jours. Assez pour ne pas les revoir
-     comme « non vus », sans faire grossir l'état sans fin. */
-  if(state.vus){
-    var lim = new Date(new Date(String(t0) + "T00:00:00Z").getTime() - 30 * 86400000);
-    var limYMD = lim.getUTCFullYear() + "-" + ("0" + (lim.getUTCMonth() + 1)).slice(-2) + "-" + ("0" + lim.getUTCDate()).slice(-2);
-    Object.keys(state.vus).forEach(function(k){ if(!state.vus[k] || state.vus[k] < limYMD){ delete state.vus[k]; changed = true; } });
-  }
+  /* Événements vus : la marque reste tant que l'événement est dans l'app
+     (même purge que les choix). Aucune date d'expiration. */
+  if(state.vus) Object.keys(state.vus).forEach(function(k){ if(!keep[k]){ delete state.vus[k]; changed = true; } });
   if(changed) saveState();
 }
   
