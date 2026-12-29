@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T07:40:00-05:00",
+ "generatedAt": "2026-12-29T17:10:00-05:00",
  "weeks": [
   {
    "weekStart": "2026-12-28",
@@ -8,7 +8,7 @@
    "rangeLabel": "Du lundi 28 décembre au dimanche 3 janvier",
    "shortLabel": "28 déc. – 3 janv.",
    "windowStart": "2026-12-28",
-   "lastRefreshAt": "2026-12-29T07:40:00-05:00",
+   "lastRefreshAt": "2026-12-29T17:10:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -419,6 +419,27 @@
        ]
       },
       {
+       "id": "",
+       "date": "2026-12-29",
+       "title": "Bingo Musical Année 80!!",
+       "host": "L'Adversaire - Pub et Boutique Ludiques",
+       "venue": "L'Adversaire - Pub et Boutique Ludiques, 4303, rue Sainte-Catherine Est, Montréal",
+       "startTime": "19:00",
+       "endTime": null,
+       "timeLabel": "19 h",
+       "price": "7,50 $",
+       "note": "Trois joutes de bingo musical années 80, prix de participation.",
+       "sourceUrl": "https://www.facebook.com/events/4055211161451832/",
+       "category": "groupe",
+       "tags": [
+        "jeux",
+        "musique",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": ""
+      },
+      {
        "date": "2026-12-29",
        "title": "Canadiens de Montréal c. Columbus Blue Jackets",
        "host": "Canadiens de Montréal",
@@ -436,6 +457,26 @@
        "dance": false,
        "imageUrl": "",
        "id": ""
+      },
+      {
+       "id": "",
+       "date": "2026-12-29",
+       "title": "Elizabeth Cormier présente : L'entre-deux, un Spécial des Fêtes",
+       "host": "Elizabeth Cormier / Upstairs Jazz Bar & Grill",
+       "venue": "Upstairs Jazz Bar & Grill, 1254, rue Mackay, Montréal",
+       "startTime": "19:00",
+       "endTime": "23:00",
+       "timeLabel": "19 h – 23 h",
+       "price": "15 $ + taxes",
+       "note": "Jazz vocal des Fêtes, deux concerts (19 h et 21 h 30), même prix.",
+       "sourceUrl": "https://www.upstairsjazz.com/fr/events/elizabeth-cormier-quartet/var/ri-0.l-L2",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": ""
       },
       {
        "date": "2026-12-29",
@@ -701,7 +742,7 @@
        "startTime": "20:00",
        "endTime": "23:00",
        "timeLabel": "20 h – 23 h",
-       "price": "Gratuit (billet payant 16,50 $ à 20,07 $ pour entrée garantie)",
+       "price": "17 $ entrée garantie (billets gratuits épuisés)",
        "note": "Hommage aux Colocs avec P'tit Gros Bison en première partie; 18 ans et plus; billets gratuits jusqu'au jour du spectacle.",
        "sourceUrl": "https://lepointdevente.com/billets/cho261229001",
        "category": "groupe",
@@ -750,7 +791,8 @@
        "tags": [
         "arts",
         "social"
-       ]
+       ],
+       "statut": "complet"
       },
       {
        "id": 3023,
@@ -793,6 +835,26 @@
        "id": ""
       },
       {
+       "id": "",
+       "date": "2026-12-29",
+       "title": "Newbie Tuesday — The Comedy Nest",
+       "host": "The Comedy Nest",
+       "venue": "The Comedy Nest, 2313, rue Sainte-Catherine Ouest, 3e étage du Forum de Montréal, Montréal",
+       "startTime": "20:00",
+       "endTime": "21:30",
+       "timeLabel": "20 h – 21 h 30",
+       "price": "6 $",
+       "note": "Stand-up en anglais, pros et débutants testent de nouvelles blagues ; portes 19 h 15 ; 18 ans et plus.",
+       "sourceUrl": "https://comedynest.com/fr-ca/shows/newbie-tuesday-dec-29-2026/",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "https://comedynest.com/wp-content/uploads/2017/04/Comedy_Nest_Interior_20161.jpg"
+      },
+      {
        "id": 3022,
        "date": "2026-12-29",
        "title": "Punch créole — Richardson Zéphir",
@@ -810,6 +872,26 @@
        "tags": [
         "arts"
        ]
+      },
+      {
+       "id": "",
+       "date": "2026-12-29",
+       "title": "Tuesday Night Comedy Jam — English Stand-Up Comedy Show",
+       "host": "Montreal Comedy Club",
+       "venue": "Brass Door Pub, 2171, rue Crescent, Montréal",
+       "startTime": "20:00",
+       "endTime": "22:00",
+       "timeLabel": "20 h – 22 h",
+       "price": "12 $",
+       "note": "Stand-up en anglais, humoristes montréalais et invités surprises.",
+       "sourceUrl": "https://www.jumpcomedy.com/e/tuesday-night-comedy-jam-english-stand-up-comedy-show-mask-popcorn",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": ""
       },
       {
        "date": "2026-12-29",
@@ -877,9 +959,9 @@
        "host": "Tuesday Good Night Comedy Show",
        "venue": "M Montreal Hostel, 1245 rue Saint-André, Montréal",
        "startTime": "20:30",
-       "endTime": "",
-       "timeLabel": "20 h 30",
-       "price": "10 $",
+       "endTime": "22:00",
+       "timeLabel": "20 h 30 – 22 h",
+       "price": "11,43 $",
        "note": "Stand-up en anglais animé par Amer Rez, portes 19 h 30.",
        "sourceUrl": "https://lepointdevente.com/billets/21h261229001",
        "category": "groupe",
@@ -912,6 +994,47 @@
        ]
       },
       {
+       "id": "",
+       "date": "2026-12-29",
+       "title": "Rhum Boyz: 29 Degrees",
+       "host": "Rhum Boyz",
+       "venue": "ALUR Lounge, 3426, rue Notre-Dame Ouest, Montréal",
+       "startTime": "21:00",
+       "endTime": "01:00",
+       "timeLabel": "21 h – 1 h",
+       "price": "15 $ à la porte",
+       "note": "Soirée RnB, kizomba, afro et konpa de fin d'année.",
+       "sourceUrl": "https://www.facebook.com/events/1548882380387849/",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "party",
+        "social"
+       ],
+       "dance": true,
+       "imageUrl": ""
+      },
+      {
+       "id": "",
+       "date": "2026-12-29",
+       "title": "Alex Bellegarde Trio invite Guillaume Carpentier + Jam Session",
+       "host": "Alex Bellegarde Trio / Dièse Onze",
+       "venue": "Dièse Onze, 4115, rue Saint-Denis, Montréal",
+       "startTime": "21:30",
+       "endTime": null,
+       "timeLabel": "21 h 30",
+       "price": "8 $",
+       "note": "Jazz, portes 20 h, jam session à 23 h.",
+       "sourceUrl": "https://poudingchomeur.com/en/event/alex-bellegarde-trio-invite-guillaume-carpentier-jam-session-2026-12-29",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": ""
+      },
+      {
        "date": "2026-12-29",
        "title": "Chick Pick'n Chuckles",
        "host": "Sarah Warren",
@@ -940,9 +1063,9 @@
        "startTime": "21:30",
        "endTime": "03:00",
        "timeLabel": "21 h 30 – 3 h",
-       "price": "",
+       "price": "7 $",
        "note": "Soirée DJ rétro (1955 à 2004), 18 ans et plus.",
-       "sourceUrl": "https://lepointdevente.com/billets/cafecampus",
+       "sourceUrl": "https://lepointdevente.com/billets/261229-cafe-campus-mardi-retro-club-dance",
        "category": "groupe",
        "tags": [
         "danse",
@@ -992,6 +1115,26 @@
         "danse"
        ],
        "dance": true,
+       "imageUrl": ""
+      },
+      {
+       "id": "",
+       "date": "2026-12-29",
+       "title": "ERAS 2024-2026 — A Celebration of Life",
+       "host": "Apt. 200",
+       "venue": "Apt. 200, 3643, boul. Saint-Laurent, Montréal",
+       "startTime": null,
+       "endTime": null,
+       "timeLabel": "soirée du 29 décembre",
+       "price": "",
+       "note": "Soirée DJ rétrospective 2024-2026, hosted by Kajante and Friends. Heure de début non annoncée sur l'affiche.",
+       "sourceUrl": "https://www.instagram.com/p/DhgCAGKpCIL/",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique"
+       ],
+       "dance": false,
        "imageUrl": ""
       }
      ]
@@ -1286,6 +1429,26 @@
        "id": 3618
       },
       {
+       "id": "",
+       "date": "2026-12-30",
+       "title": "Life Drawing | 20-Min Poses",
+       "host": "Life Drawing MTL",
+       "venue": "48, rue Notre-Dame Ouest, Montréal",
+       "startTime": "18:25",
+       "endTime": "20:25",
+       "timeLabel": "18 h 25 – 20 h 25",
+       "price": "",
+       "note": "Séance de dessin de modèle vivant, poses de 20 minutes, tous niveaux ; places limitées.",
+       "sourceUrl": "https://www.meetup.com/lifedrawingmtl/events/317782453/",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": ""
+      },
+      {
        "date": "2026-12-30",
        "title": "Mercredis joueurs — Tiers-Lieu Montréal",
        "host": "Multi-activités au Tiers-Lieu Montréal",
@@ -1304,6 +1467,26 @@
        "dance": false,
        "imageUrl": "",
        "id": ""
+      },
+      {
+       "id": "",
+       "date": "2026-12-30",
+       "title": "Soiree Salsa (cours et social)",
+       "host": "Petite Révolution Montréal",
+       "venue": "M Montreal Hostel, 1245, rue Saint-André, Montréal",
+       "startTime": "18:30",
+       "endTime": "22:00",
+       "timeLabel": "18 h 30 – 22 h",
+       "price": "10 $ social seulement, 20 $ un cours, 30 $ deux cours",
+       "note": "Cours débutant 18 h 30, débutant/intermédiaire 19 h 15, danse sociale 20 h 15 ; sans partenaire requis ; bar comptant seulement.",
+       "sourceUrl": "https://sabor.bar/events/evt_OKyFA53KCU_C",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "social"
+       ],
+       "dance": true,
+       "imageUrl": ""
       },
       {
        "category": "groupe",
@@ -1340,6 +1523,26 @@
        "category": "groupe",
        "tags": [
         "jeux",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": ""
+      },
+      {
+       "id": "",
+       "date": "2026-12-30",
+       "title": "Jim Doxas Quintet avec Al McLean & Lex French",
+       "host": "Jim Doxas Quintet / Upstairs Jazz Bar & Grill",
+       "venue": "Upstairs Jazz Bar & Grill, 1254, rue Mackay, Montréal",
+       "startTime": "19:00",
+       "endTime": "23:00",
+       "timeLabel": "19 h – 23 h",
+       "price": "18,50 $ + taxes",
+       "note": "Jazz, deux concerts (19 h et 21 h 30), même prix.",
+       "sourceUrl": "https://www.upstairsjazz.com/fr/events/as-the-water-falls-jim-doxas-adrian-vedady-steve-raegele-jean-sebastien-williams/var/ri-0.l-L2",
+       "category": "groupe",
+       "tags": [
+        "musique",
         "social"
        ],
        "dance": false,
@@ -1527,9 +1730,9 @@
        "startTime": "20:00",
        "endTime": "",
        "timeLabel": "20 h",
-       "price": "10 $ prévente / 15 $ jour même",
-       "note": "Cours de konpa à 20 h, soirée dès 21 h. Prévente jusqu'au 27 décembre.",
-       "sourceUrl": "https://www.instagram.com/p/DhDxxJ1ud-P/",
+       "price": "15 $ à la porte, comptant seulement",
+       "note": "Cours de konpa 20 h, soirée konpa/kizomba 21 h avec DJ Tal. Red Carpet Party.",
+       "sourceUrl": "https://www.instagram.com/reel/DhiP_Ioul1v/",
        "category": "groupe",
        "tags": [
         "danse",
@@ -1562,6 +1765,26 @@
        "id": 3623
       },
       {
+       "id": "",
+       "date": "2026-12-30",
+       "title": "Groovy Mercredi Jazz au Bootlegger",
+       "host": "Bar Bootlegger",
+       "venue": "Bar Bootlegger, 3481, boul. Saint-Laurent, 2e étage, Montréal",
+       "startTime": "20:00",
+       "endTime": "23:30",
+       "timeLabel": "20 h – 23 h 30",
+       "price": "Gratuit",
+       "note": "Jazz live, entrée gratuite.",
+       "sourceUrl": "https://lepointdevente.com/billets/bootlegger-groovy-mercredi-jazz",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": ""
+      },
+      {
        "date": "2026-12-30",
        "title": "La Veillée de l'avant-Veille (29e édition)",
        "host": "Club Soda",
@@ -1569,8 +1792,8 @@
        "startTime": "20:00",
        "endTime": null,
        "timeLabel": "20 h",
-       "price": "63,24 $",
-       "note": "Musique et danse trad québécoise avec Le Vent du Nord et Galant, tu perds ton temps; veillée de danse traditionnelle en fin de soirée, public debout.",
+       "price": "63,24 $ à 74,74 $",
+       "note": "Le Vent du Nord et Galant, tu perds ton temps ; portes 19 h, public debout. Tarif étudiant/65 ans et plus annoncé à 50 $.",
        "sourceUrl": "https://clubsoda.ca/fr/evenements/29e-edition-de-la-veillee-de-lavant-veille",
        "category": "groupe",
        "tags": [
@@ -1591,9 +1814,9 @@
        "startTime": "20:00",
        "endTime": "23:00",
        "timeLabel": "20 h – 23 h",
-       "price": "35 $",
+       "price": "40 $",
        "note": "Folk franco-festif des Fêtes.",
-       "sourceUrl": "https://poudingchomeur.com/en/event/les-chiens-de-ruelles-dany-nicolas-raoul-lafleche-2026-12-30",
+       "sourceUrl": "https://lepointdevente.com/billets/clo261230001",
        "category": "groupe",
        "dance": false,
        "tags": [
@@ -1643,6 +1866,26 @@
        ]
       },
       {
+       "id": "",
+       "date": "2026-12-30",
+       "title": "The Comedy Showcase Montreal — Wednesday English Stand-Up Comedy Show",
+       "host": "Montreal Comedy Club",
+       "venue": "Estrella Restaurant, 1165, boulevard Saint-Laurent, Montréal",
+       "startTime": "20:00",
+       "endTime": "21:30",
+       "timeLabel": "20 h – 21 h 30",
+       "price": "13,73 $ à 18,96 $, frais inclus",
+       "note": "Stand-up en anglais ; portes 18 h 30 selon l'organisateur, menu complet et bar sur place.",
+       "sourceUrl": "https://admitone.com/events/montreal/community/comedy/the-comedy-showcase-montreal-wednesday-english-stand-up-comedy-show/6a570e5d2351d185f89e837d",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": ""
+      },
+      {
        "date": "2026-12-30",
        "title": "LaFête 2027 — Milonga du mercredi",
        "host": "Projet Tango / Studio Tango Montréal",
@@ -1682,6 +1925,27 @@
        ],
        "dance": true,
        "imageUrl": "https://api.mtl.org/files/default/styles/square_600_600/public/2024-01/55204.png.webp?itok=Gds2mkXk"
+      },
+      {
+       "id": "",
+       "date": "2026-12-30",
+       "title": "LUMEN 2026 — Maddix, ArioVistus, Dopamyne, Sara Lazz",
+       "host": "Produkt et Grey Goose / New City Gas",
+       "venue": "New City Gas, 950, rue Ottawa, Montréal",
+       "startTime": "21:00",
+       "endTime": "03:00",
+       "timeLabel": "21 h – 3 h",
+       "price": "52,51 $ admission générale ; 77,22 $ VIP",
+       "note": "Soirée électronique du festival LUMEN ; dernière entrée 2 h 15 ; 18 ans et plus.",
+       "sourceUrl": "https://www.tixr.com/groups/newcitygas/events/maddix-216484",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "party",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": ""
       },
       {
        "id": "",
@@ -1727,7 +1991,7 @@
       {
        "id": "",
        "date": "2026-12-30",
-       "title": "Down2Techno: Aly, Dark Frequencies, PixelLightz",
+       "title": "Down2Techno: Dark Frequencies, Jon Wait, PixelLightz",
        "host": "Le Red Room",
        "venue": "Le Red Room, 2037 rue Saint-Denis, Montréal",
        "startTime": "22:00",
@@ -2084,6 +2348,26 @@
        "imageUrl": ""
       },
       {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "Soirée Donjons & Dragons sur place à l'Expédition MTL",
+       "host": "Let's Play D&D!",
+       "venue": "L'Expédition Montréal, 6571, rue Saint-Hubert, Montréal",
+       "startTime": "18:30",
+       "endTime": "21:30",
+       "timeLabel": "18 h 30 – 21 h 30",
+       "price": "10 $ + taxes par joueur",
+       "note": "Soirée Donjons et Dragons et jeux de rôle, nouveaux joueurs bienvenus ; réservation par la billetterie du magasin recommandée.",
+       "sourceUrl": "https://www.meetup.com/dndmontreal/events/317794611/",
+       "category": "groupe",
+       "tags": [
+        "jeux",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": ""
+      },
+      {
        "date": "2026-12-31",
        "title": "2027 NYE Grand Bal / Le Grand Bal du Nouvel An 2027",
        "host": "Hôtel William Gray",
@@ -2186,6 +2470,27 @@
        "dance": true,
        "imageUrl": "",
        "id": ""
+      },
+      {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "M Montreal NYE 2027 : Music, Drinks & Games Bash!",
+       "host": "M Bar / M Montréal Hostel",
+       "venue": "M Bar (M Montréal Hostel), 1245, rue Saint-André, Montréal",
+       "startTime": "19:00",
+       "endTime": "03:00",
+       "timeLabel": "19 h – 3 h",
+       "price": "17,31 $ à 38,61 $",
+       "note": "Musique house, danse et jeux ; 18 ans et plus.",
+       "sourceUrl": "https://nye2027mbar.eventbrite.ca",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "jeux",
+        "social"
+       ],
+       "dance": true,
+       "imageUrl": ""
       },
       {
        "date": "2026-12-31",
@@ -2312,6 +2617,47 @@
        "imageUrl": "https://cdn.evbuc.com/images/1198464339/273768087224/1/original.20261121-231012"
       },
       {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "Party du Nouvel An Aux Angles Ronds",
+       "host": "La Rocambolesque",
+       "venue": "Café aux Angles Ronds, 5333, boul. Saint-Laurent, Montréal",
+       "startTime": "19:00",
+       "endTime": null,
+       "timeLabel": "19 h",
+       "price": "15 $ + taxes en prévente, gratuit après 22 h",
+       "note": "Party du Nouvel An dès 19 h.",
+       "sourceUrl": "https://lepointdevente.com/billets/nouvelanauxanglesronds2027",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": ""
+      },
+      {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "Soirée du Nouvel An avec Dawn Tyler Watson",
+       "host": "Dawn Tyler Watson / Upstairs Jazz Bar & Grill",
+       "venue": "Upstairs Jazz Bar & Grill, 1254, rue Mackay, Montréal",
+       "startTime": "19:00",
+       "endTime": "23:00",
+       "timeLabel": "19 h – 23 h",
+       "price": "197,50 $ + taxes et service, par personne",
+       "note": "Souper-spectacle du Nouvel An, portes 19 h, vin mousseux servi à minuit.",
+       "sourceUrl": "https://www.upstairsjazz.com/fr/events/new-years-eve-2021-with-dawn-tyler-watson/var/ri-0.l-L2",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "bouffe",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": ""
+      },
+      {
        "date": "2026-12-31",
        "title": "THE LAST SIN 2027 — Nouvel An Montréal au Cappella",
        "host": "Cappella Montreal",
@@ -2394,6 +2740,27 @@
        "imageUrl": "https://poudingchomeur.com/media/2026/11/40321e73f68aece9321420da.jpg"
       },
       {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "Habibi Montreal (New Year Party) | DJ EDZ | PANDORA CLUB",
+       "host": "WILD Events",
+       "venue": "Pandora Supper Club, 579, boulevard Saint-Martin Ouest, Laval",
+       "startTime": "20:00",
+       "endTime": "03:00",
+       "timeLabel": "20 h – 3 h",
+       "price": "16,50 $ à 50 $",
+       "note": "DJ EDZ, hits arabes, afro house et house, décompte de minuit ; 18 ans et plus.",
+       "sourceUrl": "https://www.eventbrite.ca/e/habibi-montreal-new-year-party-dj-edz-dec-31-pandora-club-18-tickets-2005372484083",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": ""
+      },
+      {
        "date": "2026-12-31",
        "title": "IL MATRIMONIO — New Year’s Eve 2027",
        "host": "Bambino",
@@ -2412,6 +2779,27 @@
        "dance": false,
        "imageUrl": "",
        "id": ""
+      },
+      {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "Nouvel An 2027 : arcade illimitée | FUNHUB Montréal",
+       "host": "FUNHUB Montréal",
+       "venue": "FUNHUB Montreal (Centre-ville), 733, rue Cathcart, local 2, Montréal",
+       "startTime": "20:00",
+       "endTime": "02:00",
+       "timeLabel": "20 h – 2 h",
+       "price": "25 $ par personne, taxes et frais en sus",
+       "note": "Carte d'arcade illimitée, tirages à 22 h et 0 h 30, bar sur place.",
+       "sourceUrl": "https://www.eventbrite.ca/e/billets-nouvel-an-2027-arcade-illimitee-funhub-montreal-2005708187180",
+       "category": "groupe",
+       "tags": [
+        "jeux",
+        "party",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": ""
       },
       {
        "date": "2026-12-31",
@@ -2460,11 +2848,11 @@
        "host": "Baila con Gusto",
        "venue": "Espaces des Arts, 9 rue Sainte-Catherine Est, 2e étage, Montréal",
        "startTime": "20:30",
-       "endTime": "02:00",
-       "timeLabel": "20 h 30 – 2 h",
+       "endTime": "03:00",
+       "timeLabel": "20 h 30 – 3 h",
        "price": "30 $ prévente / 40 $ porte",
-       "note": "Réveillon Baila con Gusto : cours de konpa et de kizomba à 20 h 30, salle dédiée konpa avec DJ Angel Brown, salsa et bachata, champagne à minuit.",
-       "sourceUrl": "https://qorebeat.com/en/montreal/events/baila-con-gusto-1900",
+       "note": "Cours salsa/konpa/kizomba 20 h 30, social 21 h, 4 salles.",
+       "sourceUrl": "https://www.facebook.com/events/1177988671342880/",
        "category": "groupe",
        "dance": true,
        "tags": [
@@ -2481,11 +2869,11 @@
        "host": "Club Balattou / Festival International Nuits d'Afrique",
        "venue": "Club Balattou, 4372 boul. Saint-Laurent, Montréal",
        "startTime": "20:30",
-       "endTime": "",
-       "timeLabel": "20 h 30",
-       "price": "35 $",
+       "endTime": "03:00",
+       "timeLabel": "20 h 30 – 3 h",
+       "price": "36,87 $",
        "note": "Réveillon 18 ans et plus : rythmes griots de Lasso, repas ouest-africain, puis soirée dansante tropicale.",
-       "sourceUrl": "https://www.festivalnuitsdafrique.com/concerts/bal-de-reveillon-a-la-tropicale-4/",
+       "sourceUrl": "https://lepointdevente.com/billets/pna261231001",
        "category": "groupe",
        "tags": [
         "party",
@@ -2507,7 +2895,7 @@
        "timeLabel": "20 h 30 – 3 h",
        "price": "40–50 $",
        "note": "Party dansant du Nouvel An, 18+, en vente sur la billetterie. Fin à confirmer.",
-       "sourceUrl": "https://lepointdevente.com/tickets/261231-nouvel-an-cafe-campus-bye2k-nye-party",
+       "sourceUrl": "https://lepointdevente.com/billets/261231-nouvel-an-cafe-campus-bye2k-nye-party",
        "category": "groupe",
        "dance": true,
        "tags": [
@@ -2515,7 +2903,8 @@
         "danse",
         "musique"
        ],
-       "imageUrl": "img/insta/3524.jpg"
+       "imageUrl": "img/insta/3524.jpg",
+       "statut": "complet"
       },
       {
        "id": "",
@@ -2694,7 +3083,7 @@
        "timeLabel": "21 h à 3 h",
        "price": "20 $ en prévente, 25 $ à la porte",
        "note": "Musique obscure des cinq dernières décennies, DJ Faith et DJ Draris, photobooth jusqu'à 23 h 30.",
-       "sourceUrl": "https://www.thepos.co/tickets/q0n261231001",
+       "sourceUrl": "https://lepointdevente.com/billets/q0n261231001",
        "category": "groupe",
        "tags": [
         "party",
@@ -2726,6 +3115,27 @@
        "id": ""
       },
       {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "ELEVATION 2027",
+       "host": "House Nation Montreal",
+       "venue": "925, rue Sainte-Catherine Est, Montréal",
+       "startTime": "21:00",
+       "endTime": null,
+       "timeLabel": "21 h",
+       "price": "31,60 $ en prévente, 40 $ à la porte",
+       "note": "Soirée house du Nouvel An, deux salles, portes 21 h, programmation jusqu'à 9 h le 1er janvier.",
+       "sourceUrl": "https://lepointdevente.com/billets/elevation2027",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": ""
+      },
+      {
        "date": "2026-12-31",
        "title": "Happy New Year 2027 at Kawalees",
        "host": "Kawalees",
@@ -2755,9 +3165,9 @@
        "startTime": "21:00",
        "endTime": "23:45",
        "timeLabel": "21 h – 23 h 45",
-       "price": "",
+       "price": "40 $",
        "note": "Portes à 20 h. Avec Destruction Derby, David Höff et Bisous.",
-       "sourceUrl": "https://poudingchomeur.com/en/event/le-nouvel-an-d-orloge-simard-2026-12-31",
+       "sourceUrl": "https://lepointdevente.com/billets/d7p261231001",
        "category": "groupe",
        "dance": false,
        "imageUrl": "https://poudingchomeur.com/media/2026/12/937e33bde75cfaf9d1ff2d54-t.jpg",
@@ -2795,7 +3205,7 @@
        "startTime": "21:00",
        "endTime": "03:00",
        "timeLabel": "21 h – 3 h",
-       "price": null,
+       "price": "58,13 $",
        "note": "Cours d'intro de swing, orchestre des Royal Pickles, danseurs professionnels et DJ; soirée dansante, 18 ans et plus.",
        "sourceUrl": "https://lepointdevente.com/billets/CLO261231001",
        "category": "groupe",
@@ -2806,8 +3216,7 @@
        ],
        "dance": true,
        "imageUrl": "https://tpos.s3.amazonaws.com/events/CLO/26/12/31/001/clo261231001-1152x648-fr-6b1707e5.png",
-       "id": 3652,
-       "statut": "complet"
+       "id": 3652
       },
       {
        "date": "2026-12-31",
@@ -2903,7 +3312,7 @@
        "timeLabel": "21 h – 3 h",
        "price": "Entrée gratuite sans billet (sans open bar) ; open bar 35 $ à 45 $ selon la date d'achat",
        "note": "Soirée du Nouvel An avec le duo Danny Dépanneur ; entrée gratuite sans open bar, billets open bar en option.",
-       "sourceUrl": "https://www.canadaeventspot.com/events/montreal/party-du-nouvel-an-2027-dec-31-2026",
+       "sourceUrl": "https://lepointdevente.com/billets/cxb261231001",
        "category": "groupe",
        "tags": [
         "party",
@@ -2955,6 +3364,27 @@
        ],
        "dance": true,
        "imageUrl": "https://cdn.evbuc.com/images/1199226896/3004279412501/1/original.20261204-223100"
+      },
+      {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "Cabaret Clébard pour le jour de l'an",
+       "host": "Clébard",
+       "venue": "Le Clébard, 4557, rue Saint-Denis, Montréal",
+       "startTime": "21:30",
+       "endTime": "23:45",
+       "timeLabel": "21 h 30 – 23 h 45",
+       "price": "27,22 $",
+       "note": "Cabaret du jour de l'an.",
+       "sourceUrl": "https://lepointdevente.com/billets/cabaret-clebard-for-new-year-s-eve",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "party",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": ""
       },
       {
        "id": "",
@@ -3017,6 +3447,27 @@
        ],
        "dance": true,
        "imageUrl": ""
+      },
+      {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "Patins Platines — Spécial du Jour de l'An avec DJ Hermano",
+       "host": "Quartier des spectacles",
+       "venue": "Patinoire de l'esplanade Tranquille, 1442, rue Clark, Montréal",
+       "startTime": "21:30",
+       "endTime": "01:00",
+       "timeLabel": "21 h 30 – 1 h",
+       "price": "Gratuit (location de patins payante)",
+       "note": "Disco, house et musique électronique sur la glace.",
+       "sourceUrl": "https://www.quartierdesspectacles.com/fr/activites-et-evenements/special-jour-de-lan-avec-dj-hermano",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "musique",
+        "plein-air"
+       ],
+       "dance": true,
+       "imageUrl": "https://cms.quartierdesspectacles.com/files/images/Esplanade-Tranquille/Patins-Platines/_2000x1333_crop_center-center_none/917899/DJ_Hermano_CC_Bruno_Aiello_Destombes.webp"
       },
       {
        "date": "2026-12-31",
@@ -3090,8 +3541,8 @@
        "endTime": "03:00",
        "timeLabel": "22 h – 3 h",
        "price": null,
-       "note": "Party disco du réveillon au Newspeak; prix à confirmer à la billetterie.",
-       "sourceUrl": "http://newspeaksound.squarespace.com",
+       "note": "Billets en ligne épuisés selon l'organisateur ; quelques billets à la porte seulement selon la capacité.",
+       "sourceUrl": "https://www.quartierdesspectacles.com/fr/activites-et-evenements/discorinho-extravaganza-nouvel-an",
        "category": "groupe",
        "tags": [
         "party",
@@ -3100,7 +3551,8 @@
        ],
        "dance": true,
        "imageUrl": "img/insta/3656.png",
-       "id": 3656
+       "id": 3656,
+       "statut": "complet"
       },
       {
        "id": "",
@@ -3217,7 +3669,7 @@
        "timeLabel": "22 h – 3 h",
        "price": "",
        "note": "Décompte du Nouvel An avec DJ Gorille.",
-       "sourceUrl": "https://poudingchomeur.com/en/event/le-decompte-du-31-au-powpow-avec-dj-gorille-2026-12-31",
+       "sourceUrl": "https://lepointdevente.com/billets/fg5261130001",
        "category": "groupe",
        "dance": true,
        "imageUrl": "",
@@ -3289,6 +3741,27 @@
        "dance": true,
        "imageUrl": "",
        "id": ""
+      },
+      {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "New Year's Eve 2027 — Le Red Room",
+       "host": "Le Red Room",
+       "venue": "Le Red Room, 2037, rue Saint-Denis, Montréal",
+       "startTime": "22:00",
+       "endTime": "03:00",
+       "timeLabel": "22 h – 3 h",
+       "price": "20 $ (phase 2)",
+       "note": "Soirée du Nouvel An au Red Room.",
+       "sourceUrl": "https://lepointdevente.com/billets/nye2027",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": ""
       },
       {
        "id": "",
@@ -3394,6 +3867,27 @@
        "imageUrl": "https://cdn.evbuc.com/images/1198834287/227789289943/1/original.20261128-182122"
       },
       {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "Nouvel An au Salon Daomé — Magda, Akufen, Nathan Burns, Artphorm b2b Dimitry",
+       "host": "Le Salon Daomé",
+       "venue": "Salon Daomé, 4465, boulevard Saint-Laurent, Montréal",
+       "startTime": "22:00",
+       "endTime": "06:00",
+       "timeLabel": "22 h – 6 h",
+       "price": "65,70 $ (2e palier)",
+       "note": "25 ans du club, house et minimal, décompte et bulles à minuit ; 18 ans et plus.",
+       "sourceUrl": "https://ra.co/events/2595089",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "party",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": "https://imgproxy.ra.co/_/quality:66/aHR0cHM6Ly9pbWFnZXMucmEuY28vMmU4MmE3Njk0OTM5MmY4NmY2NWY2ZDQxMGQwOTU4ZGY5YjUzNWY2NS5qcGc="
+      },
+      {
        "date": "2026-12-31",
        "title": "Nouvel An BSX — Bassix NYE 2027",
        "host": "Bassix Sound System",
@@ -3401,9 +3895,9 @@
        "startTime": "22:00",
        "endTime": "06:00",
        "timeLabel": "22 h – 6 h",
-       "price": "",
+       "price": "48,26 $ (dernier palier)",
        "note": "Soirée bass music du Nouvel An avec Dinzy, Dark Room Collective et les résidents Bassix ; capacité limitée, bar sur place.",
-       "sourceUrl": "https://www.canadaeventspot.com/events/montreal/nouvel-an-bsx-nye-2027-dec-31-2026",
+       "sourceUrl": "https://lepointdevente.com/billets/bsxnye2027",
        "category": "groupe",
        "tags": [
         "party",
@@ -3549,7 +4043,7 @@
        "startTime": "22:30",
        "endTime": "04:00",
        "timeLabel": "22 h 30 – 4 h",
-       "price": "20 $ jusqu’au 29 décembre",
+       "price": "20 $ jusqu'à minuit le 29 décembre, prix plus élevé ensuite",
        "note": "Réveillon konpa, zouk love et gouyad; bar ouvert de 22 h à minuit, soupe joumou après minuit.",
        "sourceUrl": "https://www.instagram.com/p/Dhfy7lMlXZl/",
        "category": "groupe",
@@ -3559,6 +4053,27 @@
         "party"
        ],
        "imageUrl": "img/insta/3926.jpg"
+      },
+      {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "ENCORE — NYE 2027",
+       "host": "Kwizinn",
+       "venue": "Kwizinn Vieux-Montréal, 311, rue Saint-Paul, Montréal",
+       "startTime": "23:00",
+       "endTime": "03:00",
+       "timeLabel": "23 h – 3 h",
+       "price": "à partir de 28,47 $",
+       "note": "Réveillon hip-hop et R&B.",
+       "sourceUrl": "https://www.eventbrite.ca/e/encore-nye-2027-tickets-2006559419238",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": ""
       },
       {
        "date": "2026-12-31",
@@ -3651,6 +4166,27 @@
      "dayName": "Vendredi",
      "isWeekend": false,
      "events": [
+      {
+       "id": "",
+       "date": "2027-01-01",
+       "title": "VISION : 29 Hours Non Stop — entrée du 1er janvier (Stereobar)",
+       "host": "Vision Productions / Stereobar",
+       "venue": "Stereobar, 856, rue Sainte-Catherine Est, Montréal",
+       "startTime": "08:00",
+       "endTime": "03:00",
+       "timeLabel": "8 h – 3 h",
+       "price": "",
+       "note": "Marathon house/tech house du 31 décembre 22 h au 2 janvier 3 h ; entrées du 1er janvier en vente.",
+       "sourceUrl": "https://ra.co/events/2611471",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "party",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": "https://imgproxy.ra.co/_/quality:66/aHR0cHM6Ly9pbWFnZXMucmEuY28vN2U2MzEzMTMxMDQwZGFhYjI1MzI2MDRlYzc3M2VlOWE4NWJhZWFkZS5wbmc="
+      },
       {
        "id": "",
        "date": "2027-01-01",
@@ -3763,7 +4299,7 @@
        "timeLabel": "14 h 30 – 16 h 45",
        "price": "69,99 $ à 124,99 $",
        "note": "Valses de Strauss, airs d'opérette et danse par l'Orchestre Strauss de Montréal; durée 2 h 15 avec entracte.",
-       "sourceUrl": "https://www.salutetovienna.com/montreal",
+       "sourceUrl": "https://www.placedesarts.com/evenement/hommage-vienne-le-concert-du-nouvel",
        "category": "groupe",
        "tags": [
         "musique",
@@ -3825,7 +4361,7 @@
        "endTime": "23:30",
        "timeLabel": "17 h 30 – 23 h 30",
        "price": "21 $",
-       "note": "Cocktail-souper 17 h 30 à 19 h 30, puis milonga 19 h 30 à 23 h 30.",
+       "note": "Cocktail/souper 17 h 30 – 19 h 30, puis milonga 19 h 30 – 23 h 30.",
        "sourceUrl": "https://studiotango.ca/la-fete-fr",
        "category": "groupe",
        "tags": [
@@ -3856,6 +4392,26 @@
         "social"
        ],
        "imageUrl": "img/insta/3829.jpg"
+      },
+      {
+       "id": "",
+       "date": "2027-01-01",
+       "title": "Guillaume Martineau joue les Beatles",
+       "host": "Guillaume Martineau / Upstairs Jazz Bar & Grill",
+       "venue": "Upstairs Jazz Bar & Grill, 1254, rue Mackay, Montréal",
+       "startTime": "19:00",
+       "endTime": "23:45",
+       "timeLabel": "19 h – 23 h 45",
+       "price": "18,50 $ + taxes",
+       "note": "Le répertoire des Beatles en trio jazz, deux concerts (19 h et 21 h 30), même prix.",
+       "sourceUrl": "https://www.upstairsjazz.com/fr/events/guillaume-martineau-quartet-hommage-a-nirvana/var/ri-0.l-L2",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": ""
       },
       {
        "date": "2027-01-01",
@@ -3941,6 +4497,26 @@
       {
        "id": "",
        "date": "2027-01-01",
+       "title": "Comedy Legends — Friday Night English Stand-Up Comedy Show",
+       "host": "Montreal Comedy Club",
+       "venue": "Deli Planet (Gare Centrale), 895, rue de la Gauchetière Ouest, suite 54, Montréal",
+       "startTime": "21:00",
+       "endTime": "23:00",
+       "timeLabel": "21 h – 23 h",
+       "price": "20 $ en prévente + taxes, 25 $ à la porte + taxes",
+       "note": "Stand-up en anglais, portes 19 h, cuisine et bar sur place.",
+       "sourceUrl": "https://www.jumpcomedy.com/e/comedy-legends-the-1-friday-night-english-stand-up-comedy-show-farmer-smart",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": ""
+      },
+      {
+       "id": "",
+       "date": "2027-01-01",
        "title": "KOMPA MEET CARIBBEAN — RNB Meets the Caribbean",
        "host": "FelVibe",
        "venue": "Mkali Moments Events, 7012 chemin de la Côte-de-Liesse, Montréal",
@@ -4007,11 +4583,11 @@
        "host": "Café Campus",
        "venue": "Café Campus, 57 rue Prince-Arthur Est, Montréal",
        "startTime": "21:30",
-       "endTime": null,
-       "timeLabel": "21 h 30",
-       "price": "",
+       "endTime": "03:00",
+       "timeLabel": "21 h 30 – 3 h",
+       "price": "16,25 $",
        "note": "DJ et piste de danse, 18 ans et plus.",
-       "sourceUrl": "https://lepointdevente.com/billets/cafecampus",
+       "sourceUrl": "https://lepointdevente.com/billets/270101-cafe-campus-vendredi-x-large-club-dance",
        "category": "groupe",
        "tags": [
         "party",
@@ -4103,6 +4679,27 @@
        ],
        "dance": true,
        "imageUrl": ""
+      },
+      {
+       "id": "",
+       "date": "2027-01-01",
+       "title": "RE:START",
+       "host": "Eventfly",
+       "venue": "Bar Le Red Room, 2037, rue Saint-Denis, Montréal",
+       "startTime": "22:00",
+       "endTime": "02:45",
+       "timeLabel": "22 h – 2 h 45",
+       "price": "",
+       "note": "Soirée du 1er janvier présentée par Eventfly.",
+       "sourceUrl": "https://lepointdevente.com/billets/mmj270101001",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": "https://tpos.s3.amazonaws.com/events/MMJ/27/01/01/001/mmj270101001-1152x648-fr-6b1d7438.png"
       },
       {
        "id": "",
@@ -5541,7 +6138,7 @@
    "rangeLabel": "Du lundi 4 janvier au dimanche 10 janvier",
    "shortLabel": "4 janv. – 10 janv.",
    "windowStart": "2027-01-04",
-   "lastRefreshAt": "2026-12-29T07:40:00-05:00",
+   "lastRefreshAt": "2026-12-29T17:10:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -9363,7 +9960,7 @@
    "rangeLabel": "Du lundi 11 janvier au dimanche 17 janvier",
    "shortLabel": "11 janv. – 17 janv.",
    "windowStart": "2027-01-11",
-   "lastRefreshAt": "2026-12-29T07:40:00-05:00",
+   "lastRefreshAt": "2026-12-29T17:10:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -14789,7 +15386,7 @@
    "rangeLabel": "Du lundi 18 janvier au dimanche 24 janvier",
    "shortLabel": "18 janv. – 24 janv.",
    "windowStart": "2027-01-18",
-   "lastRefreshAt": "2026-12-29T07:40:00-05:00",
+   "lastRefreshAt": "2026-12-29T17:10:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -20744,7 +21341,7 @@
    "rangeLabel": "Du lundi 25 janvier au dimanche 31 janvier",
    "shortLabel": "25 janv. – 31 janv.",
    "windowStart": "2027-01-25",
-   "lastRefreshAt": "2026-12-29T07:40:00-05:00",
+   "lastRefreshAt": "2026-12-29T17:10:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -27047,7 +27644,7 @@
    "rangeLabel": "Du lundi 1er février au dimanche 7 février",
    "shortLabel": "1er févr. – 7 févr.",
    "windowStart": "2027-02-01",
-   "lastRefreshAt": "2026-12-29T07:40:00-05:00",
+   "lastRefreshAt": "2026-12-29T17:10:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -27462,5 +28059,5 @@
    ]
   }
  ],
- "lastRefreshAt": "2026-12-29T07:40:00-05:00"
+ "lastRefreshAt": "2026-12-29T17:10:00-05:00"
 }
