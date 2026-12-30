@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T07:36:00-05:00",
+ "generatedAt": "2026-12-30T07:46:03-05:00",
  "weeks": [
   {
    "weekStart": "2026-12-28",
@@ -8,7 +8,7 @@
    "rangeLabel": "Du lundi 28 décembre au dimanche 3 janvier",
    "shortLabel": "28 déc. – 3 janv.",
    "windowStart": "2026-12-28",
-   "lastRefreshAt": "2026-12-30T07:36:00-05:00",
+   "lastRefreshAt": "2026-12-30T07:46:03-05:00",
    "allWeek": [],
    "days": [
     {
@@ -5048,7 +5048,7 @@
    "rangeLabel": "Du lundi 4 janvier au dimanche 10 janvier",
    "shortLabel": "4 janv. – 10 janv.",
    "windowStart": "2027-01-04",
-   "lastRefreshAt": "2026-12-30T07:36:00-05:00",
+   "lastRefreshAt": "2026-12-30T07:46:03-05:00",
    "allWeek": [],
    "days": [
     {
@@ -8870,7 +8870,7 @@
    "rangeLabel": "Du lundi 11 janvier au dimanche 17 janvier",
    "shortLabel": "11 janv. – 17 janv.",
    "windowStart": "2027-01-11",
-   "lastRefreshAt": "2026-12-30T07:36:00-05:00",
+   "lastRefreshAt": "2026-12-30T07:46:03-05:00",
    "allWeek": [],
    "days": [
     {
@@ -14316,7 +14316,7 @@
    "rangeLabel": "Du lundi 18 janvier au dimanche 24 janvier",
    "shortLabel": "18 janv. – 24 janv.",
    "windowStart": "2027-01-18",
-   "lastRefreshAt": "2026-12-30T07:36:00-05:00",
+   "lastRefreshAt": "2026-12-30T07:46:03-05:00",
    "allWeek": [],
    "days": [
     {
@@ -20271,7 +20271,7 @@
    "rangeLabel": "Du lundi 25 janvier au dimanche 31 janvier",
    "shortLabel": "25 janv. – 31 janv.",
    "windowStart": "2027-01-25",
-   "lastRefreshAt": "2026-12-30T07:36:00-05:00",
+   "lastRefreshAt": "2026-12-30T07:46:03-05:00",
    "allWeek": [],
    "days": [
     {
@@ -26574,7 +26574,7 @@
    "rangeLabel": "Du lundi 1er février au dimanche 7 février",
    "shortLabel": "1er févr. – 7 févr.",
    "windowStart": "2027-02-01",
-   "lastRefreshAt": "2026-12-30T07:36:00-05:00",
+   "lastRefreshAt": "2026-12-30T07:46:03-05:00",
    "allWeek": [],
    "days": [
     {
@@ -26994,19 +26994,80 @@
       {
        "id": "",
        "date": "2027-02-02",
-       "title": "VoixMonde : Lunar New Year",
+       "title": "Entraide aux devoirs",
+       "host": "Bibliothèque de Saint-Pierre",
+       "venue": "Bibliothèque de Saint-Pierre, 183 rue des Érables, Montréal",
+       "startTime": "15:30",
+       "endTime": "17:30",
+       "timeLabel": "15 h 30 – 17 h 30",
+       "price": "Gratuit",
+       "note": "Séance d'entraide aux devoirs à la bibliothèque, série récurrente.",
+       "sourceUrl": "https://lepointdevente.com/billets/ev3261210001",
+       "category": "groupe",
+       "tags": [
+        "etudes",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": ""
+      },
+      {
+       "id": "",
+       "date": "2027-02-02",
+       "title": "VoixMonde : Nouvel An Lunaire",
        "host": "9e Musique@17h",
        "venue": "Le 9e, Centre Eaton, 1500 boul. Robert-Bourassa, Montréal",
        "startTime": "17:00",
        "endTime": "18:00",
        "timeLabel": "17 h – 18 h",
-       "price": "dès 30 $",
+       "price": "dès 34,53 $",
        "note": "Concert de musique de chambre chinoise pour le Nouvel An lunaire, environ 60 minutes, portes 16 h 30, prix plus frais et taxes.",
-       "sourceUrl": "https://thepointofsale.com/tickets/9e17voixmondechinois",
+       "sourceUrl": "https://lepointdevente.com/billets/9e17voixmondechinois",
        "category": "groupe",
        "tags": [
         "musique",
         "arts"
+       ],
+       "dance": false,
+       "imageUrl": ""
+      },
+      {
+       "id": "",
+       "date": "2027-02-02",
+       "title": "60 ans de l'AEHEC",
+       "host": "AEHEC, HEC Montréal",
+       "venue": "Édifice Lise-et-Giuseppe-Racanelli, HEC Montréal, 3000, chemin de la Côte-Sainte-Catherine, Montréal",
+       "startTime": "18:00",
+       "endTime": "",
+       "timeLabel": "18 h",
+       "price": "dès 75,32 $",
+       "note": "Anniversaire des 60 ans de l'AEHEC, plage annoncée du 2 au 7 février 2027, début le 2 février à 18 h.",
+       "sourceUrl": "https://evelya.co/en/hec-montreal/hec/60-ans-de-l-aehec-9181",
+       "category": "asso",
+       "tags": [
+        "social",
+        "party"
+       ],
+       "dance": false,
+       "imageUrl": ""
+      },
+      {
+       "id": "",
+       "date": "2027-02-02",
+       "title": "Club de lecture de BD féministe",
+       "host": "Bibliothèque Henri-Bourassa",
+       "venue": "Bibliothèque Henri-Bourassa, 5400 boulevard Henri-Bourassa Est, Montréal",
+       "startTime": "18:00",
+       "endTime": "19:30",
+       "timeLabel": "18 h – 19 h 30",
+       "price": "Gratuit",
+       "note": "Club de lecture de bande dessinée féministe, série récurrente.",
+       "sourceUrl": "https://lepointdevente.com/billets/8zy270112001",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "etudes",
+        "social"
        ],
        "dance": false,
        "imageUrl": ""
@@ -27038,11 +27099,11 @@
        "host": "Théâtre Sainte-Catherine",
        "venue": "Théâtre Sainte-Catherine, 264 rue Sainte-Catherine Est, Montréal",
        "startTime": "19:00",
-       "endTime": null,
-       "timeLabel": "19 h",
-       "price": "",
+       "endTime": "20:00",
+       "timeLabel": "19 h – 20 h",
+       "price": "35,00 $",
        "note": "Spectacle solo de Broden Kelly, connu pour Aunty Donna.",
-       "sourceUrl": "https://thepointofsale.com/tickets/brodenkelly",
+       "sourceUrl": "https://lepointdevente.com/billets/brodenkelly",
        "category": "groupe",
        "tags": [
         "arts",
@@ -27097,11 +27158,11 @@
        "host": "Bibliothèque Le Prévost",
        "venue": "Bibliothèque Le Prévost, 7355 avenue Christophe-Colomb, Montréal",
        "startTime": "19:00",
-       "endTime": null,
-       "timeLabel": "19 h",
+       "endTime": "20:30",
+       "timeLabel": "19 h – 20 h 30",
        "price": "",
        "note": "Rencontre autour de son nouveau roman Je n'ai personne à qui dire que j'ai peur.",
-       "sourceUrl": "https://thepointofsale.com/tickets/5u1270202001",
+       "sourceUrl": "https://lepointdevente.com/billets/5u1270202001",
        "category": "groupe",
        "tags": [
         "arts",
@@ -27117,11 +27178,11 @@
        "host": "Le Baratineur",
        "venue": "Le Baratineur, 341 rue Saint-Charles Ouest, Longueuil",
        "startTime": "19:00",
-       "endTime": null,
-       "timeLabel": "19 h",
-       "price": "",
+       "endTime": "20:15",
+       "timeLabel": "19 h – 20 h 15",
+       "price": "26,55 $",
        "note": "Première heure de stand-up de Will Murphy, spectacle en rodage au Comedy Club de Longueuil.",
-       "sourceUrl": "https://thepointofsale.com/tickets/f7p270202001",
+       "sourceUrl": "https://lepointdevente.com/billets/f7p270202001",
        "category": "groupe",
        "tags": [
         "arts",
@@ -27157,11 +27218,11 @@
        "host": "Daniel Grenier",
        "venue": "Cabaret Lion d'Or, 1676 rue Ontario Est, Montréal",
        "startTime": "20:00",
-       "endTime": null,
-       "timeLabel": "20 h",
-       "price": "",
+       "endTime": "22:00",
+       "timeLabel": "20 h – 22 h",
+       "price": "36,88 $",
        "note": "Nouveau spectacle de Daniel Grenier, places non assignées, admission générale 8 ans et plus.",
-       "sourceUrl": "https://thepointofsale.com/tickets/clo270202002",
+       "sourceUrl": "https://lepointdevente.com/billets/clo270202002",
        "category": "groupe",
        "tags": [
         "arts",
@@ -27177,11 +27238,11 @@
        "host": "Le Banc d'Essai",
        "venue": "la Cale - Pub Zéro Déchet, 6839 rue Saint-Hubert, Montréal",
        "startTime": "20:00",
-       "endTime": null,
-       "timeLabel": "20 h",
-       "price": "",
+       "endTime": "22:30",
+       "timeLabel": "20 h – 22 h 30",
+       "price": "7,77 $",
        "note": "Open mic humour avec 10 humoristes invités et deux animateurs, 44 places assises.",
-       "sourceUrl": "https://thepointofsale.com/tickets/wz2270202001",
+       "sourceUrl": "https://lepointdevente.com/billets/wz2270202001",
        "category": "groupe",
        "tags": [
         "arts",
@@ -27236,11 +27297,11 @@
        "host": "William Bernaquez",
        "venue": "Broue Pub Brouhaha Ahuntsic, 10295 avenue Papineau, Montréal",
        "startTime": "20:00",
-       "endTime": null,
-       "timeLabel": "20 h",
-       "price": "",
+       "endTime": "22:00",
+       "timeLabel": "20 h – 22 h",
+       "price": "13,19 $ prévente / 16,26 $ admission générale",
        "note": "Soirée d'humour du mardi animée par William Bernaquez, avec JP Guay et Mathieu Chiasson à la chronique.",
-       "sourceUrl": "https://thepointofsale.com/tickets/37s270202002",
+       "sourceUrl": "https://lepointdevente.com/billets/37s270202002",
        "category": "groupe",
        "tags": [
         "arts",
@@ -27313,5 +27374,5 @@
    ]
   }
  ],
- "lastRefreshAt": "2026-12-30T07:36:00-05:00"
+ "lastRefreshAt": "2026-12-30T07:46:03-05:00"
 }
