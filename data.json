@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T07:46:03-05:00",
+ "generatedAt": "2026-12-30T16:57:55-05:00",
  "weeks": [
   {
    "weekStart": "2026-12-28",
@@ -8,7 +8,7 @@
    "rangeLabel": "Du lundi 28 décembre au dimanche 3 janvier",
    "shortLabel": "28 déc. – 3 janv.",
    "windowStart": "2026-12-28",
-   "lastRefreshAt": "2026-12-30T07:46:03-05:00",
+   "lastRefreshAt": "2026-12-30T16:57:55-05:00",
    "allWeek": [],
    "days": [
     {
@@ -905,6 +905,47 @@
       {
        "id": "",
        "date": "2026-12-30",
+       "title": "The Last Vibes",
+       "host": "Celamy Studios",
+       "venue": "Beau Reveil Restaurant, 4703 rue Charleroi, Montréal",
+       "startTime": "22:00",
+       "endTime": "03:00",
+       "timeLabel": "22 h – 3 h",
+       "price": "20 $ (femmes gratuit avant minuit)",
+       "note": "4 DJs et animateur Don Bosco, dress code noir et or, billets Eventbrite.",
+       "sourceUrl": "https://www.instagram.com/p/DhiPMmMTd0X/",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": ""
+      },
+      {
+       "id": "",
+       "date": "2026-12-30",
+       "title": "The Night Before Party",
+       "host": "Muzique",
+       "venue": "Muzique, 3781 boulevard Saint-Laurent, Montréal",
+       "startTime": "22:00",
+       "endTime": "03:00",
+       "timeLabel": "22 h – 3 h",
+       "price": "",
+       "note": "DJmo2times, guestlist ou réservation de table.",
+       "sourceUrl": "https://www.instagram.com/p/DhjXzEcPAoL/",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique"
+       ],
+       "dance": true,
+       "imageUrl": ""
+      },
+      {
+       "id": "",
+       "date": "2026-12-30",
        "title": "Riddim & Resolutions 2027",
        "host": "Roots & Riddim",
        "venue": "Caché, 3614 boul. Saint-Laurent, Montréal",
@@ -1133,6 +1174,26 @@
        "imageUrl": ""
       },
       {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "Revelion 2027 FaynParty!",
+       "host": "FaynParty",
+       "venue": "6000, 31e Avenue, Laval",
+       "startTime": "18:00",
+       "endTime": "",
+       "timeLabel": "18 h",
+       "price": "",
+       "note": "Réveillon du Nouvel An à Laval.",
+       "sourceUrl": "https://lepointdevente.com/billets/08o261231001",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique"
+       ],
+       "dance": true,
+       "imageUrl": ""
+      },
+      {
        "date": "2026-12-31",
        "title": "Réveillon du Nouvel An — Petite Révolution de Montréal",
        "host": "Petite Révolution de Montréal",
@@ -1295,6 +1356,27 @@
        "tags": [
         "party",
         "musique",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": ""
+      },
+      {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "Baby Boomers Band — souper-spectacle du Nouvel An",
+       "host": "Bistro le Rossignol",
+       "venue": "Bistro le Rossignol, 5580 boulevard des Rossignols, Laval",
+       "startTime": "19:00",
+       "endTime": "",
+       "timeLabel": "19 h",
+       "price": "",
+       "note": "Souper dès 19 h, spectacle vers 21 h, souper à la carte obligatoire, succès des années 1950 à 1970.",
+       "sourceUrl": "https://lepointdevente.com/billets/t88261231001",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "bouffe",
         "danse"
        ],
        "dance": true,
@@ -1713,6 +1795,48 @@
        "id": 3644
       },
       {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "Soirée du Nouvel An à La Taverne",
+       "host": "La Taverne du Vieux-Chambly",
+       "venue": "La Taverne du Vieux-Chambly, 1737 avenue Bourgogne, Chambly",
+       "startTime": "20:00",
+       "endTime": "",
+       "timeLabel": "20 h",
+       "price": "",
+       "note": "Cocktail de bienvenue, souper 4 services, bulles de minuit, animation, danse et chanson.",
+       "sourceUrl": "https://lepointdevente.com/billets/s3y261231001",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "bouffe",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": ""
+      },
+      {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "Soirée du Réveillon — AÚRA Bar Lounge",
+       "host": "AURA Bar Lounge",
+       "venue": "AURA Bar Lounge, 8899 boulevard Saint-Laurent, Montréal",
+       "startTime": "20:00",
+       "endTime": "",
+       "timeLabel": "20 h",
+       "price": "Gratuit",
+       "note": "Salome Star (danse), DJ Hichsell, Mahmoud Belghuith (percussions), parking gratuit, réservation de table.",
+       "sourceUrl": "https://www.instagram.com/p/DhkClrQhY2n/",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "danse",
+        "musique"
+       ],
+       "dance": true,
+       "imageUrl": ""
+      },
+      {
        "date": "2026-12-31",
        "title": "LaFête 2027 — Milonga étincelante du réveillon",
        "host": "Projet Tango / Studio Tango Montréal",
@@ -1922,6 +2046,26 @@
        "imageUrl": ""
       },
       {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "Champagne & Queens 2027",
+       "host": "Queens Resto Bar / TripleAAAEnt",
+       "venue": "Queens Event Space, 5137 boulevard Décarie, Montréal",
+       "startTime": "21:00",
+       "endTime": "",
+       "timeLabel": "21 h",
+       "price": "30 $ (early bird)",
+       "note": "DJs, toast champagne à minuit, bouchées avant minuit.",
+       "sourceUrl": "https://www.instagram.com/p/Dhhy5qSJJX5/",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique"
+       ],
+       "dance": true,
+       "imageUrl": ""
+      },
+      {
        "date": "2026-12-31",
        "title": "Cirque De Boudoir — CARNAVALESQUE NYE 2027",
        "host": "Cirque De Boudoir",
@@ -2027,6 +2171,27 @@
        "imageUrl": ""
       },
       {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "Glow paint party",
+       "host": "MF Entertainment",
+       "venue": "RB alliance, 2953 rue Bélanger, Montréal",
+       "startTime": "21:00",
+       "endTime": "03:00",
+       "timeLabel": "21 h – 3 h",
+       "price": "0 $ à 45 $",
+       "note": "Party peinture du Nouvel An avec DJ, 18 ans et plus, t-shirt blanc obligatoire.",
+       "sourceUrl": "https://www.eventbrite.ca/e/glow-paint-party-tickets-2005101736269?aff=ebdssbdestsearch",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique",
+        "arts"
+       ],
+       "dance": true,
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%2Fimages%2F1198400711%2F866045435813%2F1%2Foriginal.20261120-162941%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.504%26fp-y%3D0.182%26s%3D59c9e7306cd047cb73ad28532e17341a&w=1880&q=75"
+      },
+      {
        "date": "2026-12-31",
        "title": "Happy New Year 2027 at Kawalees",
        "host": "Kawalees",
@@ -2046,6 +2211,48 @@
        "dance": true,
        "imageUrl": "",
        "id": ""
+      },
+      {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "La Mascarada — El Último Baile",
+       "host": "WSC Montréal",
+       "venue": "",
+       "startTime": "21:00",
+       "endTime": "03:00",
+       "timeLabel": "21 h – 3 h",
+       "price": "",
+       "note": "Party latino du Nouvel An, 5 DJs, tacos, bal masqué, lieu secret au centre-ville, 90 % des billets vendus le 30 déc.",
+       "sourceUrl": "https://www.instagram.com/reel/DhldMr9vw_X/",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "danse",
+        "musique"
+       ],
+       "dance": true,
+       "imageUrl": ""
+      },
+      {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "Last Dance — Nuit Blanche (NYE)",
+       "host": "APT 200",
+       "venue": "APT 200, 3643 boulevard Saint-Laurent, Montréal",
+       "startTime": "21:00",
+       "endTime": "08:00",
+       "timeLabel": "21 h – 8 h",
+       "price": "",
+       "note": "Dernière soirée du lieu selon DJ KT, lineup KT, Grace, Kenny et autres.",
+       "sourceUrl": "https://www.instagram.com/p/DhlNCVmAIxA/",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": ""
       },
       {
        "id": "",
@@ -2150,6 +2357,27 @@
        ],
        "dance": true,
        "imageUrl": ""
+      },
+      {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "One Last Night | 2027 New Year Party",
+       "host": "5Stars Events",
+       "venue": "1445 rue Crescent, Montréal",
+       "startTime": "21:00",
+       "endTime": "03:00",
+       "timeLabel": "21 h – 3 h",
+       "price": "22,94 $ à 33,64 $",
+       "note": "Party du Nouvel An tout en blanc, DJ Ghxst et DJ Keesh, décompte à minuit.",
+       "sourceUrl": "https://www.eventbrite.com/e/one-last-night-2027-new-year-party-tickets-2006014348918?aff=ebdssbdestsearch",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": "https://www.eventbrite.com/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%2Fimages%2F1199685465%2F3023102221256%2F1%2Foriginal.20261212-210400%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.502%26fp-y%3D0.712%26s%3D04808e36fe205f7d86240b2fb9b8555b&w=1880&q=75"
       },
       {
        "id": "",
@@ -2568,7 +2796,8 @@
         "danse",
         "party",
         "musique"
-       ]
+       ],
+       "statut": "complet"
       },
       {
        "date": "2026-12-31",
@@ -2652,7 +2881,8 @@
         "danse"
        ],
        "dance": true,
-       "imageUrl": ""
+       "imageUrl": "",
+       "statut": "complet"
       },
       {
        "id": "",
@@ -2842,6 +3072,27 @@
        ]
       },
       {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "Réveillon au Maqui",
+       "host": "Le Maqui",
+       "venue": "Le Maqui, Montréal",
+       "startTime": "22:00",
+       "endTime": "",
+       "timeLabel": "22 h",
+       "price": "",
+       "note": "Afrobeat, konpa, dancehall, réservation en DM.",
+       "sourceUrl": "https://www.instagram.com/p/DhlI8qbJRji/",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "danse",
+        "musique"
+       ],
+       "dance": true,
+       "imageUrl": ""
+      },
+      {
        "id": 3525,
        "date": "2026-12-31",
        "title": "SUPER TASTE présente VOULEZ-VOUS 2027",
@@ -2934,7 +3185,7 @@
        "startTime": "22:30",
        "endTime": "04:00",
        "timeLabel": "22 h 30 – 4 h",
-       "price": "20 $ jusqu'à minuit le 29 décembre, prix plus élevé ensuite",
+       "price": "25 $ en ligne",
        "note": "Réveillon konpa, zouk love et gouyad; bar ouvert de 22 h à minuit, soupe joumou après minuit.",
        "sourceUrl": "https://www.instagram.com/p/Dhfy7lMlXZl/",
        "category": "groupe",
@@ -2988,6 +3239,27 @@
        "id": 3661
       },
       {
+       "id": "",
+       "date": "2026-12-31",
+       "title": "New Year's Rockin' Eve — Mod Nite Dance After-Party",
+       "host": "Mod Nite",
+       "venue": "Artloft Montréal, Montréal",
+       "startTime": "23:00",
+       "endTime": "",
+       "timeLabel": "23 h",
+       "price": "",
+       "note": "BYOB, piste dès 23 h après comedy 19 h et 21 h.",
+       "sourceUrl": "https://www.instagram.com/reel/DhlYb5zBbM0/",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "danse",
+        "musique"
+       ],
+       "dance": true,
+       "imageUrl": ""
+      },
+      {
        "date": "2026-12-31",
        "title": "SHATTA ISLAND - New Year 2027",
        "host": "Shatta Island",
@@ -3037,8 +3309,8 @@
        "startTime": null,
        "endTime": null,
        "timeLabel": "soirée du 31 décembre",
-       "price": "dès 75 $",
-       "note": "Billet Expérience à 75 $; formules avec repas aussi offertes, à vérifier sur la page du Casino.",
+       "price": "dès 215 $",
+       "note": "Option Expérience à 75 $ épuisée; formules Buffet 215 $, Cabaret 249 $, Gourmet 389 $.",
        "sourceUrl": "https://casinos.lotoquebec.com/en/montreal/evenements/party-jour-de-l-an",
        "category": "groupe",
        "tags": [
@@ -3466,6 +3738,27 @@
        ],
        "dance": true,
        "imageUrl": ""
+      },
+      {
+       "id": "",
+       "date": "2027-01-01",
+       "title": "MUQABLA: The Final Countdown - New Years 2027",
+       "host": "REIGN EVENTS",
+       "venue": "Rodeo Montreal, 690 rue Notre-Dame Ouest, Montréal",
+       "startTime": "21:00",
+       "endTime": "",
+       "timeLabel": "21 h",
+       "price": "38,61 $ à 49,26 $",
+       "note": "Party du Nouvel An thème western et musique tamoule, 18 ans et plus, code vestimentaire western.",
+       "sourceUrl": "https://www.eventbrite.ca/e/muqabla-the-final-countdown-new-years-2027-tickets-2006234783243?aff=ebdssbdestsearch",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%2Fimages%2F1199454573%2F1911588834103%2F1%2Foriginal.20261209-020302%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3Dcd8b49cda7ff9d8d27e4d62fae9286d7&w=1880&q=75"
       },
       {
        "id": "",
@@ -4142,6 +4435,25 @@
        "imageUrl": ""
       },
       {
+       "id": "",
+       "date": "2027-01-02",
+       "title": "DRÔLE DE MARIAGE !",
+       "host": "Théâtre La Comédie de Montréal",
+       "venue": "Théâtre La Comédie de Montréal, 1113 boulevard de Maisonneuve Est, Montréal",
+       "startTime": "20:00",
+       "endTime": "22:00",
+       "timeLabel": "20 h – 22 h",
+       "price": "",
+       "note": "Comédie de Jamin Chtouki avec Carole B. Thomas, dès 12 ans, entrée dès 19 h.",
+       "sourceUrl": "https://lepointdevente.com/billets/cmt270102001",
+       "category": "groupe",
+       "tags": [
+        "arts"
+       ],
+       "dance": false,
+       "imageUrl": ""
+      },
+      {
        "id": 3488,
        "date": "2027-01-02",
        "title": "Indoor Volleyball | Intermediate Level!",
@@ -4218,6 +4530,26 @@
        "dance": false,
        "imageUrl": "https://cdn.placedesarts.com/tranforms/_1200x630_crop_center-center_82_none_ns/Robert-en-CharleboisScope-2-2400x1035.jpg?mtime=1778008186",
        "id": 3682
+      },
+      {
+       "id": "",
+       "date": "2027-01-02",
+       "title": "Samedi sessions - Salamate Gnawa avec Maalem Said Halawa",
+       "host": "Salamate Gnawa",
+       "venue": "Mon Petit Poulet, 6776 boulevard Saint-Laurent, Montréal",
+       "startTime": "20:00",
+       "endTime": "23:00",
+       "timeLabel": "20 h – 23 h",
+       "price": "15 $",
+       "note": "Musique gnaoua du Maroc, guembri et qraqeb, dans la Petite-Italie.",
+       "sourceUrl": "https://lepointdevente.com/billets/sf7270102001",
+       "category": "groupe",
+       "tags": [
+        "musique",
+        "bouffe"
+       ],
+       "dance": false,
+       "imageUrl": ""
       },
       {
        "date": "2027-01-02",
@@ -5048,7 +5380,7 @@
    "rangeLabel": "Du lundi 4 janvier au dimanche 10 janvier",
    "shortLabel": "4 janv. – 10 janv.",
    "windowStart": "2027-01-04",
-   "lastRefreshAt": "2026-12-30T07:46:03-05:00",
+   "lastRefreshAt": "2026-12-30T16:57:55-05:00",
    "allWeek": [],
    "days": [
     {
@@ -8870,7 +9202,7 @@
    "rangeLabel": "Du lundi 11 janvier au dimanche 17 janvier",
    "shortLabel": "11 janv. – 17 janv.",
    "windowStart": "2027-01-11",
-   "lastRefreshAt": "2026-12-30T07:46:03-05:00",
+   "lastRefreshAt": "2026-12-30T16:57:55-05:00",
    "allWeek": [],
    "days": [
     {
@@ -14316,7 +14648,7 @@
    "rangeLabel": "Du lundi 18 janvier au dimanche 24 janvier",
    "shortLabel": "18 janv. – 24 janv.",
    "windowStart": "2027-01-18",
-   "lastRefreshAt": "2026-12-30T07:46:03-05:00",
+   "lastRefreshAt": "2026-12-30T16:57:55-05:00",
    "allWeek": [],
    "days": [
     {
@@ -20271,7 +20603,7 @@
    "rangeLabel": "Du lundi 25 janvier au dimanche 31 janvier",
    "shortLabel": "25 janv. – 31 janv.",
    "windowStart": "2027-01-25",
-   "lastRefreshAt": "2026-12-30T07:46:03-05:00",
+   "lastRefreshAt": "2026-12-30T16:57:55-05:00",
    "allWeek": [],
    "days": [
     {
@@ -26574,7 +26906,7 @@
    "rangeLabel": "Du lundi 1er février au dimanche 7 février",
    "shortLabel": "1er févr. – 7 févr.",
    "windowStart": "2027-02-01",
-   "lastRefreshAt": "2026-12-30T07:46:03-05:00",
+   "lastRefreshAt": "2026-12-30T16:57:55-05:00",
    "allWeek": [],
    "days": [
     {
@@ -27374,5 +27706,5 @@
    ]
   }
  ],
- "lastRefreshAt": "2026-12-30T07:46:03-05:00"
+ "lastRefreshAt": "2026-12-30T16:57:55-05:00"
 }
