@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T07:45:00-05:00",
+ "generatedAt": "2027-01-01T17:12:00-05:00",
  "weeks": [
   {
    "weekStart": "2026-12-28",
@@ -8,7 +8,7 @@
    "rangeLabel": "Du lundi 28 décembre au dimanche 3 janvier",
    "shortLabel": "28 déc. – 3 janv.",
    "windowStart": "2026-12-28",
-   "lastRefreshAt": "2027-01-01T07:45:00-05:00",
+   "lastRefreshAt": "2027-01-01T17:12:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -288,6 +288,26 @@
       {
        "id": "",
        "date": "2027-01-01",
+       "title": "123 Lutte! Présente : JOUR UN",
+       "host": "123 Lutte",
+       "venue": "1801, rue Rachel Est, Montréal",
+       "startTime": "19:00",
+       "endTime": "21:30",
+       "timeLabel": "19 h – 21 h 30",
+       "price": "7 $ à 25 $",
+       "note": "Gala de lutte du jour de l'An.",
+       "sourceUrl": "https://www.eventbrite.com/e/123-lutte-presente-jour-un-tickets-2004694289585",
+       "category": "groupe",
+       "tags": [
+        "sport",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": ""
+      },
+      {
+       "id": "",
+       "date": "2027-01-01",
        "title": "Free Blitz Tourney",
        "host": "Blitz Bishops",
        "venue": "Blitz Bishops Café, 1525 rue Sherbrooke Ouest, Montréal",
@@ -363,6 +383,26 @@
        ],
        "dance": false,
        "imageUrl": ""
+      },
+      {
+       "id": "",
+       "date": "2027-01-01",
+       "title": "VENDREDI - SOIRÉE HUMOUR - 19h00 au SOUND SOCIETY",
+       "host": "Les soirées Voulévou Comédie",
+       "venue": "Sound Society, 2087, rue Saint-Denis, Montréal",
+       "startTime": "19:00",
+       "endTime": "20:15",
+       "timeLabel": "19 h – 20 h 15",
+       "price": "11,98 $",
+       "note": "Stand-up et open-mic, série du vendredi.",
+       "sourceUrl": "https://www.eventbrite.fr/e/vendredi-soiree-humour-19h00-au-sound-society-tickets-2002075128604",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "https://www.eventbrite.fr/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1194218867%252F3005297083680%252F1%252Foriginal.20260923-183637%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.521%26fp-y%3D0.432%26s%3Dd2ca8442d100deea74cf69f9bcecdded&w=1880&q=75"
       },
       {
        "date": "2027-01-01",
@@ -490,26 +530,6 @@
       {
        "id": "",
        "date": "2027-01-01",
-       "title": "Milonga du vendredi — Cosy",
-       "host": "Milonga Cosy Tango",
-       "venue": "Cosy Montréal, 1483, avenue du Mont-Royal Est, Montréal",
-       "startTime": "21:00",
-       "endTime": "01:00",
-       "timeLabel": "21 h – 01 h",
-       "price": "15 $",
-       "note": "Milonga tango hebdomadaire du vendredi à Cosy.",
-       "sourceUrl": "https://www.buscatango.com/en/canada/?country_slug=canada&page=2",
-       "category": "groupe",
-       "tags": [
-        "danse",
-        "social"
-       ],
-       "dance": true,
-       "imageUrl": ""
-      },
-      {
-       "id": "",
-       "date": "2027-01-01",
        "title": "MUQABLA: The Final Countdown - New Years 2027",
        "host": "REIGN EVENTS",
        "venue": "Rodeo Montreal, 690 rue Notre-Dame Ouest, Montréal",
@@ -527,6 +547,26 @@
        ],
        "dance": true,
        "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%2Fimages%2F1199454573%2F1911588834103%2F1%2Foriginal.20261209-020302%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3Dcd8b49cda7ff9d8d27e4d62fae9286d7&w=1880&q=75"
+      },
+      {
+       "id": "",
+       "date": "2027-01-01",
+       "title": "Milonga du vendredi — Cosy",
+       "host": "Milonga Cosy Tango",
+       "venue": "Cosy Montréal, 1483, avenue du Mont-Royal Est, Montréal",
+       "startTime": "21:00",
+       "endTime": "01:00",
+       "timeLabel": "21 h – 01 h",
+       "price": "15 $",
+       "note": "Milonga tango hebdomadaire du vendredi à Cosy.",
+       "sourceUrl": "https://www.buscatango.com/en/canada/?country_slug=canada&page=2",
+       "category": "groupe",
+       "tags": [
+        "danse",
+        "social"
+       ],
+       "dance": true,
+       "imageUrl": ""
       },
       {
        "id": "",
@@ -568,7 +608,8 @@
         "musique"
        ],
        "dance": true,
-       "imageUrl": "https://tpos.s3.amazonaws.com/events/B4Z/25/09/05/001/b4z250905001-1152x648-fr-689273af.png"
+       "imageUrl": "https://tpos.s3.amazonaws.com/events/B4Z/25/09/05/001/b4z250905001-1152x648-fr-689273af.png",
+       "statut": "complet"
       },
       {
        "id": "",
@@ -612,6 +653,27 @@
        "imageUrl": "https://cdn-az.allevents.in/events10/banners/e20c80e0-f931-11f1-9647-0fa87a1e5484-rimg-w592-h740-dc080808-gmir.jpg"
       },
       {
+       "id": "",
+       "date": "2027-01-01",
+       "title": "DAY ONE (NEW YEAR PARTY)",
+       "host": "DAY ONE",
+       "venue": "Amiens - Salles de Réception, 8700, boulevard Langelier, Montréal",
+       "startTime": "22:00",
+       "endTime": "03:00",
+       "timeLabel": "22 h – 3 h",
+       "price": "13,18 $ à 60,03 $",
+       "note": "Party du Nouvel An à Saint-Léonard, plusieurs DJs.",
+       "sourceUrl": "https://www.eventbrite.ca/e/day-one-new-year-party-tickets-2004271032612",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1197139784%252F317563436615%252F1%252Foriginal.20261103-021549%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.485%26fp-y%3D0.365%26s%3D4781c878143fa378e9c80cc8f2a2980e&w=1880&q=75"
+      },
+      {
        "date": "2027-01-01",
        "title": "FIRST CLASS — Toast to the New Year 2027",
        "host": "Dte. (Down to Earth) / PlayBlack",
@@ -631,6 +693,27 @@
        "dance": true,
        "imageUrl": "",
        "id": ""
+      },
+      {
+       "id": "",
+       "date": "2027-01-01",
+       "title": "GENESIS",
+       "host": "Goodlife & Spotlight",
+       "venue": "Studio Notre-Dame, 500, rue Alphonse-D.-Roy, Montréal",
+       "startTime": "22:00",
+       "endTime": "03:00",
+       "timeLabel": "22 h – 3 h",
+       "price": "0 $ à 55,05 $",
+       "note": "Party du Nouvel An, DJs toute la nuit.",
+       "sourceUrl": "https://www.eventbrite.ca/e/genesis-tickets-2006669188561",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1199680278%252F904391593013%252F1%252Foriginal.20261212-182843%3Fw%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26s%3Daf76d5bc17a733c4b484fc86e5015fac&w=1880&q=75"
       },
       {
        "id": "",
@@ -735,6 +818,26 @@
         "musique"
        ],
        "dance": true,
+       "imageUrl": ""
+      },
+      {
+       "id": "",
+       "date": "2027-01-01",
+       "title": "MADMIX Late Night Stand-Up Comedy – Fridays on St-Laurent",
+       "host": "Comedyville",
+       "venue": "Estrella Resto-Bar, 1165, boulevard Saint-Laurent, Montréal",
+       "startTime": "22:30",
+       "endTime": "",
+       "timeLabel": "22 h 30",
+       "price": "19,90 $",
+       "note": "Stand-up en anglais, spectacle tardif du vendredi.",
+       "sourceUrl": "https://www.eventbrite.ca/e/madmix-late-night-stand-up-comedy-fridays-on-st-laurent-downtown-mtl-tickets-1329084931809",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
        "imageUrl": ""
       }
      ]
@@ -845,6 +948,25 @@
        "dance": false,
        "imageUrl": "https://noelmontreal.ca/grandmarchedenoel/wp-content/uploads/sites/3/2023/02/ManonDuval_GMN_1712-126-Grande-1024x682.jpeg",
        "id": 3673
+      },
+      {
+       "id": "",
+       "date": "2027-01-02",
+       "title": "Montreal Trampoline Fitness Class : Cardio + Strength = Sweat & Fun Workout",
+       "host": "Little Miss Bounce - Trampoline Fitness",
+       "venue": "Espaces des Arts, 9 rue Sainte-Catherine Est, 2e étage, Montréal",
+       "startTime": "11:15",
+       "endTime": "13:00",
+       "timeLabel": "11 h 15 – 13 h",
+       "price": "25 $",
+       "note": "Cours de fitness sur trampoline, 18 ans et plus.",
+       "sourceUrl": "https://www.eventbrite.ca/e/montreal-trampoline-fitness-class-cardio-strength-sweat-fun-workout-registration-427720673047",
+       "category": "groupe",
+       "tags": [
+        "sport"
+       ],
+       "dance": false,
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F925967473%252F233930228700%252F1%252Foriginal.20250102-030158%3Fw%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26rect%3D0%252C1042%252C12500%252C6250%26s%3Df2ce0d43106c18d58b08b96e19ad8657&w=1880&q=75"
       },
       {
        "id": "",
@@ -1127,6 +1249,26 @@
        "id": ""
       },
       {
+       "id": "",
+       "date": "2027-01-02",
+       "title": "Comedy Show Montreal (7 PM) Early Evening Comedy at a Montreal Comedy Club",
+       "host": "Comedyville Comedy Club",
+       "venue": "Comedyville at Deli Planet, 895, rue de la Gauchetière Ouest, Montréal",
+       "startTime": "19:00",
+       "endTime": "20:30",
+       "timeLabel": "19 h – 20 h 30",
+       "price": "19,90 $",
+       "note": "Stand-up en début de soirée à la Gare Centrale.",
+       "sourceUrl": "https://www.eventbrite.ca/e/comedy-show-montreal-7-pm-early-evening-comedy-at-a-montreal-comedy-club-tickets-2005284864009",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1185583821%252F261342116066%252F1%252Foriginal.20260528-024302%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3D4f4c9b11d7e739275c19482d7cfb12a9&w=1880&q=75"
+      },
+      {
        "category": "groupe",
        "dance": false,
        "date": "2027-01-02",
@@ -1163,6 +1305,26 @@
        ],
        "dance": false,
        "imageUrl": ""
+      },
+      {
+       "id": "",
+       "date": "2027-01-02",
+       "title": "Les Samedis Voulévou Comédie au Sound Society",
+       "host": "Les soirées Voulévou Comédie",
+       "venue": "Sound Society, 2087, rue Saint-Denis, Montréal",
+       "startTime": "19:00",
+       "endTime": "20:15",
+       "timeLabel": "19 h – 20 h 15",
+       "price": "12,84 $ US",
+       "note": "Stand-up et open-mic, série du samedi.",
+       "sourceUrl": "https://www.eventbrite.fr/e/les-samedis-voulevou-comedie-au-sound-society-tickets-2005296240035",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "https://www.eventbrite.fr/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1198545844%252F3005297083680%252F1%252Foriginal.20261123-171941%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.458%26fp-y%3D0.51%26s%3D525496a73bbdd29f33eddca352f281de&w=1880&q=75"
       },
       {
        "date": "2027-01-02",
@@ -1666,6 +1828,27 @@
       {
        "id": "",
        "date": "2027-01-02",
+       "title": "2027… ÇA NE FAIT QUE COMMENCER!",
+       "host": "Club Electric Avenue",
+       "venue": "Club Electric Avenue, 1476A rue Crescent, Montréal",
+       "startTime": "22:00",
+       "endTime": "03:00",
+       "timeLabel": "22 h – 3 h",
+       "price": "12,58 $",
+       "note": "Party du samedi avec DJ Superfly et DJ Happyman, hits des années 80 à 2000.",
+       "sourceUrl": "https://www.eventbrite.ca/e/billets-2027-ca-ne-fait-que-commencer-2006374580380",
+       "category": "groupe",
+       "tags": [
+        "party",
+        "musique",
+        "danse"
+       ],
+       "dance": true,
+       "imageUrl": ""
+      },
+      {
+       "id": "",
+       "date": "2027-01-02",
        "title": "After countdown",
        "host": "Bon Bagay Nation",
        "venue": "Pandora Supper Club, 579 boul. Saint-Martin Ouest, Laval",
@@ -1746,6 +1929,26 @@
        "dance": true,
        "imageUrl": "",
        "id": ""
+      },
+      {
+       "id": "",
+       "date": "2027-01-02",
+       "title": "Saturday Night Late Show (Live Stand Up Comedy)",
+       "host": "mtlcomedyclub.com",
+       "venue": "Estrella Resto-Bar, 1165, boulevard Saint-Laurent, Montréal",
+       "startTime": "22:15",
+       "endTime": "",
+       "timeLabel": "22 h 15",
+       "price": "17,31 $ à 22,63 $",
+       "note": "Stand-up en anglais, spectacle tardif du samedi.",
+       "sourceUrl": "https://www.eventbrite.ca/e/saturday-night-late-show-live-stand-up-comedy-tickets-870398454207",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F726834679%252F227789289943%252F1%252Foriginal.20221204-025950%3Fw%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26rect%3D29%252C137%252C1898%252C949%26s%3Dfebb434a1a1c2c18263767656e03dc87&w=1880&q=75"
       }
      ]
     },
@@ -1915,6 +2118,25 @@
        "dance": false,
        "imageUrl": "https://noelmontreal.ca/grandmarchedenoel/wp-content/uploads/sites/3/2023/02/ManonDuval_GMN_1712-126-Grande-1024x682.jpeg",
        "id": 3687
+      },
+      {
+       "id": "",
+       "date": "2027-01-03",
+       "title": "Grand événement de matchmaking pour célibataires musulmans",
+       "host": "My SoulMate",
+       "venue": "Le Château Royal, 3500, boulevard du Souvenir, Laval",
+       "startTime": "12:00",
+       "endTime": "14:00",
+       "timeLabel": "12 h – 14 h",
+       "price": "40 $",
+       "note": "Rencontres encadrées dans le cadre du Festival M, billet incluant l'accès au festival les 2 et 3 janvier.",
+       "sourceUrl": "https://www.eventbrite.ca/e/grand-evenement-de-matchmaking-pour-celibataires-musulmans-tickets-2005582432043",
+       "category": "groupe",
+       "tags": [
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": ""
       },
       {
        "id": "",
@@ -2528,7 +2750,7 @@
    "rangeLabel": "Du lundi 4 janvier au dimanche 10 janvier",
    "shortLabel": "4 janv. – 10 janv.",
    "windowStart": "2027-01-04",
-   "lastRefreshAt": "2027-01-01T07:45:00-05:00",
+   "lastRefreshAt": "2027-01-01T17:12:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -2734,6 +2956,26 @@
         "danse",
         "social"
        ]
+      },
+      {
+       "id": "",
+       "date": "2027-01-04",
+       "title": "Impro l'Originale - Spécial Banana Split",
+       "host": "La Rocambolesque",
+       "venue": "Aux Angles Ronds, 5333 boulevard Saint-Laurent, Montréal",
+       "startTime": "20:30",
+       "endTime": "22:30",
+       "timeLabel": "20 h 30 – 22 h 30",
+       "price": "4 $ à 10 $",
+       "note": "Improvisation, entrée dès 20 h. Tarif étudiant 4 $, régulier 6 $, soutien 10 $.",
+       "sourceUrl": "https://lepointdevente.com/billets/spectacle-impro-originale10",
+       "category": "groupe",
+       "tags": [
+        "arts",
+        "social"
+       ],
+       "dance": false,
+       "imageUrl": ""
       },
       {
        "id": 3438,
@@ -6350,7 +6592,7 @@
    "rangeLabel": "Du lundi 11 janvier au dimanche 17 janvier",
    "shortLabel": "11 janv. – 17 janv.",
    "windowStart": "2027-01-11",
-   "lastRefreshAt": "2027-01-01T07:45:00-05:00",
+   "lastRefreshAt": "2027-01-01T17:12:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -11796,7 +12038,7 @@
    "rangeLabel": "Du lundi 18 janvier au dimanche 24 janvier",
    "shortLabel": "18 janv. – 24 janv.",
    "windowStart": "2027-01-18",
-   "lastRefreshAt": "2027-01-01T07:45:00-05:00",
+   "lastRefreshAt": "2027-01-01T17:12:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -17751,7 +17993,7 @@
    "rangeLabel": "Du lundi 25 janvier au dimanche 31 janvier",
    "shortLabel": "25 janv. – 31 janv.",
    "windowStart": "2027-01-25",
-   "lastRefreshAt": "2027-01-01T07:45:00-05:00",
+   "lastRefreshAt": "2027-01-01T17:12:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -24054,7 +24296,7 @@
    "rangeLabel": "Du lundi 1er février au dimanche 7 février",
    "shortLabel": "1er févr. – 7 févr.",
    "windowStart": "2027-02-01",
-   "lastRefreshAt": "2027-01-01T07:45:00-05:00",
+   "lastRefreshAt": "2027-01-01T17:12:00-05:00",
    "allWeek": [],
    "days": [
     {
@@ -26724,5 +26966,5 @@
    ]
   }
  ],
- "lastRefreshAt": "2027-01-01T07:45:00-05:00"
+ "lastRefreshAt": "2027-01-01T17:12:00-05:00"
 }
