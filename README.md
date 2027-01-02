@@ -26,6 +26,8 @@ Site statique (GitHub Pages) : les événements étudiants et de groupes à Mont
 
 En-tête : mois/année à gauche, filtres et recherche à droite. Barre du bas : « Aujourd'hui », bascule liste/calendrier et Récap.
 
+À l'ouverture, le focus est sur aujourd'hui. La veille reste accessible : balayer vers la droite, taper la veille dans le bandeau ou reculer d'un jour en vue calendrier montre tous les événements de la journée d'avant, même terminés. Les jours plus anciens sont retirés.
+
 ## Apparence
 
 Thème éditorial : fond papier, encre, filets fins, titres en serif, heures et libellés en monospace, étiquettes en petites capitales, accent terre cuite. Inspiré de trois designs du dépôt [ui-catalogue](https://github.com/Danil0v3s/ui-catalogue) : « Deimos Designer Archive » (Evil Rabbit), « Friends of the New » (friendsofthenew.com) et « Newspaper Broadside » (shorya). Le CSS du thème est en fin de bloc `<style>` dans `index.html`.
@@ -35,7 +37,7 @@ Thème éditorial : fond papier, encre, filets fins, titres en serif, heures et 
 - Feuille des filtres : raccourcis (**Non vu**, **Gratuit**, **Ce soir**, **Bientôt**, **Ce week-end**, **Mes suivis**…), types, activités, quartier, puis deux sections fixes en bas — **Prix max** et **Près de moi**.
 - **Non vu** : garde les événements dont la carte n'est jamais apparue à l'écran. Une carte visible (même sans être ouverte) marque son événement comme vu sur cet appareil. Une marque reste tant que l'événement est dans l'app ; elle n'expire pas après un délai fixe.
 - **Près de moi** n'est pas un raccourci : c'est une section fixe, comme le prix. Elle trie la liste du jour par distance, affiche la distance sur chaque carte et propose un rayon (Tout, 2, 5, 10 ou 25 km). La position est demandée à l'autorisation iOS et reste sur l'appareil : elle n'est ni enregistrée ni envoyée.
-- La recherche couvre toute la fenêtre affichée (35 jours) : titre, groupe, lieu, note, prix, activités.
+- La recherche couvre toute la fenêtre affichée (36 jours, de la veille aux jours suivants) : titre, groupe, lieu, note, prix, activités.
 
 ## Partage
 
@@ -94,7 +96,7 @@ Pincer avec deux doigts zoome le contenu affiché (0,8× à 1,8×), comme Calend
 
 ## État local (sur l'appareil)
 
-Picks, suppressions (×), filtres et préférences sont gardés dans le `localStorage` (namespace `evenements-site-v1`), **sur cet appareil uniquement**. L'app ne prend plus ses picks de départ dans `data.json` ni dans `sync-state.json` : chaque personne qui ouvre le site part d'un calendrier vide et fait ses propres choix. Les clés hors de la fenêtre de 35 jours sont purgées à chaque chargement.
+Picks, suppressions (×), filtres et préférences sont gardés dans le `localStorage` (namespace `evenements-site-v1`), **sur cet appareil uniquement**. L'app ne prend plus ses picks de départ dans `data.json` ni dans `sync-state.json` : chaque personne qui ouvre le site part d'un calendrier vide et fait ses propres choix. Les clés hors de la fenêtre de 36 jours sont purgées à chaque chargement.
 
 ## Refresh quotidien
 

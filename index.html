@@ -1569,9 +1569,9 @@ var DATA = null;
 var METEO = null; // tableau {date, temp, code}
 var METEO_H = null; // tableau {date, heure, temp, code} : météo par heure
 var PLAN_MAP = null, PLAN_PLEIN_MAP = null, LIEUX_MAP = null, DETAIL_MAP = null;
-var JOURS = [];      // fourchette de 21 jours à partir d'aujourd'hui (jour présent inclus)
+var JOURS = [];      // fourchette de 36 jours : la veille, aujourd'hui et les jours suivants
 var state = loadState();
-var curDay = 0;      // index du jour choisi dans JOURS (0 = aujourd'hui)
+var curDay = 0;      // index du jour choisi dans JOURS (le focus à l'ouverture est sur aujourd'hui, pas forcément 0)
 var vue = "jour";    // "jour" (liste), "calendrier", "recap" ou "mensuel"
 var vueAvantRecap = "jour";
 var defilementAvantRecap = 0; // position dans la journée avant d'ouvrir le récap
@@ -2256,7 +2256,9 @@ function eachEvent(fn){
 function lieuMasque(e){
   return !!(e && e.venue && state.lieuxMasques && state.lieuxMasques.indexOf(e.venue) !== -1);
 }
-function visibleEvents(list, spanEnd){ return (list || []).filter(function(e){ return !isDismissed(e) && !lieuMasque(e) && !isPast(e, spanEnd); }); }
+/* `garderPasses` : pour la veille, on montre tous les événements, même
+   ceux qui sont déjà terminés. */
+function visibleEvents(list, spanEnd, garderPasses){ return (list || []).filter(function(e){ return !isDismissed(e) && !lieuMasque(e) && (garderPasses || !isPast(e, spanEnd)); }); }
 /* Raccourcis : « Gratuit » et « Ce soir ». Communs aux vues (liste et
    calendrier). Un prix inconnu compte comme gratuit : mieux vaut montrer
    un événement sans frais connus que le cacher. */
@@ -2707,6 +2709,7 @@ function rendreContenu(main){
   var bilanAvant = bilanJourHtml(JOURS[curDay]);
   if(bilanAvant) main.appendChild(el(bilanAvant));
   var day = JOURS[curDay];
+  var jourPasse = day.date < todayToronto();
   var indice = indiceBalayage();
   if(indice) main.appendChild(indice);
   main.appendChild(tuYVas(day));
@@ -2714,18 +2717,18 @@ function rendreContenu(main){
   if(pt) main.appendChild(pt);
   /* « Toute la semaine » = les événements « toute la journée » d'Apple :
      en haut de chaque jour de la semaine concernée. */
-  var semaine = day.semaine ? visibleEvents(day.semaine.allWeek, day.semaine.weekEnd).filter(function(e){ return matchFilter(e, state.filtres); }) : [];
+  var semaine = day.semaine ? visibleEvents(day.semaine.allWeek, day.semaine.weekEnd, jourPasse).filter(function(e){ return matchFilter(e, state.filtres); }) : [];
   if(state.rapides.proche && MA_POSITION) semaine = trierParDistance(semaine);
   if(state.rapides.triPrix && !(state.rapides.proche && MA_POSITION)) semaine = semaine.slice().sort(function(a,b){ var pa=prixEvenement(a), pb=prixEvenement(b); if(pa!==pb) return pa-pb; return String(a.startTime||"99").localeCompare(String(b.startTime||"99")); });
   if(semaine.length){
     main.appendChild(el('<h2 class="section-titre">Toute la semaine</h2>'));
     semaine.forEach(function(e){ main.appendChild(card(e, day)); });
   }
-  var list = visibleEvents(day.events).filter(function(e){ return matchFilter(e, state.filtres); });
+  var list = visibleEvents(day.events, null, jourPasse).filter(function(e){ return matchFilter(e, state.filtres); });
   if(state.rapides.proche && MA_POSITION) list = trierParDistance(list);
   if(state.rapides.triPrix && !(state.rapides.proche && MA_POSITION)) list = list.slice().sort(function(a,b){ var pa=prixEvenement(a), pb=prixEvenement(b); if(pa!==pb) return pa-pb; return String(a.startTime||"99").localeCompare(String(b.startTime||"99")); });
   if(!list.length && !semaine.length){
-    if(visibleEvents(day.events).length){
+    if(visibleEvents(day.events, null, jourPasse).length){
       /* Le jour a des événements, ce sont les filtres qui les cachent. */
       main.appendChild(el('<p class="vide">Aucun événement avec ces filtres</p>'));
       var btnTout = el('<button type="button" class="btn-tout-afficher">Tout afficher</button>');
@@ -3628,7 +3631,7 @@ function brancherPlanJour(day, picks){
 }
 function ouvrirCarteLieux(){
   var day = JOURS[curDay];
-  var list = visibleEvents(day.events).filter(function(e){ return matchFilter(e, state.filtres); });
+  var list = visibleEvents(day.events, null, day.date < todayToronto()).filter(function(e){ return matchFilter(e, state.filtres); });
   var vue = document.getElementById("vueCarteLieux");
   vue.hidden = false;
   vue.classList.add("ouvert");
@@ -3660,7 +3663,7 @@ function fermerCarteJour(){
   }
 }
 function tuYVas(day){
-  var picks = visibleEvents(day.events).filter(function(e){ return isPicked(e) && matchFilter(e, state.filtres); });
+  var picks = visibleEvents(day.events, null, day.date < todayToronto()).filter(function(e){ return isPicked(e) && matchFilter(e, state.filtres); });
   picks.sort(function(a, b){ return String(a.startTime || "99").localeCompare(String(b.startTime || "99")); });
   picks = ordrePlanPour(day, picks);
   if(!picks.length) return document.createDocumentFragment();
@@ -5029,7 +5032,7 @@ function refreshCarteSiOuverte(){
   var vueCarte = document.getElementById("vueCarteLieux");
   if(!vueCarte || !vueCarte.classList.contains("ouvert")) return;
   var day = JOURS[curDay];
-  var list = visibleEvents(day.events).filter(function(e){ return matchFilter(e, state.filtres); });
+  var list = visibleEvents(day.events, null, day.date < todayToronto()).filter(function(e){ return matchFilter(e, state.filtres); });
   if(LIEUX_MAP){ try{ LIEUX_MAP.remove(); }catch(err){} LIEUX_MAP = null; }
   setTimeout(function(){ initCarteMap("carteLieuxMap", list, "lieux"); }, 50);
 }
@@ -5093,7 +5096,7 @@ function fermerFeuille(){
   var vueCarte = document.getElementById("vueCarteLieux");
   if(vueCarte && vueCarte.classList.contains("ouvert")){
     var day = JOURS[curDay];
-    var list = visibleEvents(day.events).filter(function(e){ return matchFilter(e, state.filtres); });
+    var list = visibleEvents(day.events, null, day.date < todayToronto()).filter(function(e){ return matchFilter(e, state.filtres); });
     if(LIEUX_MAP){ try{ LIEUX_MAP.remove(); }catch(err){} LIEUX_MAP = null; }
     setTimeout(function(){ initCarteMap("carteLieuxMap", list, "lieux"); }, 50);
   }
@@ -6232,6 +6235,12 @@ function jourSuivant(dateStr){
   function pad(n){ return (n < 10 ? "0" : "") + n; }
   return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
 }
+function jourPrecedent(dateStr){
+  var p = dateStr.split("-");
+  var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] - 1));
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
+}
 /* Filet de sécurité si data.json arrive sans la chaîne de refresh :
    retire les champs morts et les doublons exacts, comme
    tools/apres-refresh.py. */
@@ -6390,60 +6399,41 @@ function demarrer(){
        on retire les semaines terminées, les jours passés et les
        événements déjà finis. */
     var t0 = todayToronto();
-    /* Un événement de la veille qui finit après minuit (ex. 22 h → 3 h)
-       reste visible aujourd'hui, en tête de liste, jusqu'à sa fin.
-       Collecté avant de retirer les jours passés. */
-    var nuitPrec = [];
-    (DATA.weeks || []).forEach(function(w){
-      (w.days || []).forEach(function(dd){
-        if(dd.date >= t0) return;
-        (dd.events || []).forEach(function(e){
-          if(eventEnd(e) > nowToronto()) nuitPrec.push(e);
-        });
-      });
-    });
-    DATA.weeks = (DATA.weeks || []).filter(function(w){ return w.weekEnd >= t0; });
+    /* La veille reste dans les données : on peut retourner sur la journée
+       d'avant et voir tous ses événements, même terminés. Les jours plus
+       anciens sont retirés, comme les événements finis d'aujourd'hui. */
+    var hier = jourPrecedent(t0);
+    DATA.weeks = (DATA.weeks || []).filter(function(w){ return w.weekEnd >= hier; });
     DATA.weeks.forEach(function(w){
-      w.days = w.days.filter(function(dd){ return dd.date >= t0; });
+      w.days = w.days.filter(function(dd){ return dd.date >= hier; });
       w.days.forEach(function(dd){
+        if(dd.date === hier) return;
         dd.events = dd.events.filter(function(e){ return !isPast(e); });
       });
-      w.allWeek = (w.allWeek || []).filter(function(e){ return !isPast(e, w.weekEnd); });
+      w.allWeek = (w.allWeek || []).filter(function(e){ return e.date >= hier && !isPast(e, w.weekEnd); });
     });
-    /* Fenêtre de 35 jours à partir d'aujourd'hui, jour présent inclus :
-       jours consécutifs, trous comblés par des jours vides. */
+    /* Fenêtre de 36 jours à partir de la veille : jours consécutifs,
+       trous comblés par des jours vides. Le focus se place sur aujourd'hui. */
     var parDate = {};
     DATA.weeks.forEach(function(w){
       w.days.forEach(function(dd){
         parDate[dd.date] = {date: dd.date, dayName: dd.dayName, events: dd.events, semaine: w};
       });
     });
-    /* La veille reste la première journée de la semaine tant qu'un de ses
-       événements n'est pas fini (ex. mercredi 22 h → 3 h). Le focus, lui,
-       se place sur aujourd'hui. */
-    var debutJours = t0;
-    if(nuitPrec.length){
-      nuitPrec.forEach(function(e){ if(e.date < debutJours) debutJours = e.date; });
-      parDate[debutJours] = parDate[debutJours] ||
-        {date: debutJours, dayName: nomJour(debutJours), events: [], semaine: null};
-      parDate[debutJours].events = nuitPrec;
-    }
-    var dates = Object.keys(parDate).sort();
+    var debutJours = hier;
     JOURS = [];
-    if(dates.length){
-      var curseur = debutJours, derniere = dates[dates.length - 1];
-      while(JOURS.length < 35){
-        JOURS.push(parDate[curseur] ||
-          {date: curseur, dayName: nomJour(curseur), events: [], semaine: null});
-        curseur = jourSuivant(curseur);
-      }
+    var curseur = debutJours;
+    while(JOURS.length < 36){
+      JOURS.push(parDate[curseur] ||
+        {date: curseur, dayName: nomJour(curseur), events: [], semaine: null});
+      curseur = jourSuivant(curseur);
     }
     if(!JOURS.length){
       document.getElementById("main").innerHTML =
         '<p class="vide">Aucun événement</p>';
       return;
     }
-    /* Index d'aujourd'hui dans JOURS : 0, ou 1 quand la veille est affichée. */
+    /* Index d'aujourd'hui dans JOURS : 1, la veille occupe l'index 0. */
     var idxAujourdhui = 0;
     for(var ia = 0; ia < JOURS.length; ia++){
       if(JOURS[ia].date === t0){ idxAujourdhui = ia; break; }

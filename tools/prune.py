@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Retire de data.json les jours deja passes (avant hier) et les evenements
-# « toute la semaine » termines. Hier est garde : la vue semaine commence
-# la veille, et le bilan de la veille doit rester lisible.
+# « toute la semaine » termines. Hier est garde : on peut retourner sur la
+# journee d'avant dans l'app et voir tous ses evenements.
 import datetime, json, os, sys
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
